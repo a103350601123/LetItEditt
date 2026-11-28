@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, it, expect, vi } from 'vitest';
 import { onRequest as middleware } from '../../functions/_middleware.js';
 import { onRequest, onRequestPost } from '../../functions/api/background-removal.js';
@@ -206,5 +207,46 @@ describe('Cloudflare Images Worker', () => {
   it('returns 503 when the Images binding is absent', async () => {
     const response = await call({ env: {} });
     expect(response.status).toBe(503);
+  });
+});
+
+describe('_headers cross-origin isolation rules', () => {
+  const text = readFileSync(new URL('../../_headers', import.meta.url), 'utf8');
+  const rules = new Map();
+  let current = null;
+  for (const raw of text.split(/\r?\n/)) {
+    if (!raw.trim() || raw.trim().startsWith('#')) continue;
+    if (!/^\s/.test(raw)) {
+      current = raw.trim();
+      rules.set(current, []);
+      continue;
+    }
+    const match = raw.trim().match(/^([A-Za-z-]+):\s*(.+)$/);
+    if (match && current) rules.get(current).push([match[1].toLowerCase(), match[2]]);
+  }
+
+  const headerValues = (path, name) =>
+    (rules.get(path) || []).filter(([key]) => key === name).map(([, value]) => value);
+
+  it('sends exactly one COEP and COOP value on the remover document', () => {
+    const pattern = '/media-and-motion/background-remover/*';
+    const matching = [...rules.keys()].filter((key) => key === pattern);
+    expect(matching).toHaveLength(1);
+    expect(headerValues(pattern, 'cross-origin-embedder-policy')).toEqual(['credentialless']);
+    expect(headerValues(pattern, 'cross-origin-opener-policy')).toEqual(['same-origin']);
+  });
+
+  it('gives the worker script its own COEP so Chrome can start it', () => {
+    expect(headerValues('/js/background-remover/*', 'cross-origin-embedder-policy')).toEqual([
+      'credentialless'
+    ]);
+  });
+
+  it('keeps the ONNX runtime isolated and immutable', () => {
+    const values = headerValues('/vendor/onnxruntime/*', 'cross-origin-embedder-policy');
+    expect(values).toEqual(['credentialless']);
+    expect(headerValues('/vendor/onnxruntime/*', 'cross-origin-resource-policy')).toEqual([
+      'same-origin'
+    ]);
   });
 });

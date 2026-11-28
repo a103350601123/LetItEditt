@@ -2,7 +2,13 @@
  * Runs BiRefNet Lite (MIT) locally with ONNX Runtime Web.
  * The model is kept in Cache Storage after a verified download so repeat
  * visits do not re-download the 94 MB file. Inference stays in this worker.
- * Images never leave the browser on this path. */
+ * Images never leave the browser on this path.
+ *
+ * This script is served with `Cross-Origin-Embedder-Policy: credentialless`
+ * from `_headers`. Chrome refuses to start a dedicated worker inside a
+ * cross-origin isolated page when the worker script itself has no COEP
+ * response header (blockedReason: coep-frame-resource-needs-coep-header), so
+ * the header rule for `/js/background-remover/*` must stay in place. */
 
 import { MODEL_CONFIG } from './model-config.mjs';
 import { verifyModelBuffer } from './integrity.js';

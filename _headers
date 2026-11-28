@@ -19,17 +19,23 @@
   Strict-Transport-Security: max-age=31536000
   Content-Security-Policy-Report-Only: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://models.letitedit.com; worker-src 'self' blob:; frame-src https://www.googletagmanager.com; media-src 'self' blob:
 
-/media-and-motion/background-remover/
+# A single rule: repeating the same header in two matching rules would join the
+# values ("credentialless, credentialless") and invalidate cross-origin isolation.
+/media-and-motion/background-remover/*
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: credentialless
 
-/media-and-motion/background-remover/*
-  Cross-Origin-Opener-Policy: same-origin
+# Chrome requires the dedicated worker script to carry COEP itself before it can
+# start inside an isolated document (blockedReason:
+# coep-frame-resource-needs-coep-header). Without this rule the local model never
+# loads, even though the page is cross-origin isolated.
+/js/background-remover/*
   Cross-Origin-Embedder-Policy: credentialless
 
 /vendor/onnxruntime/*
   Cache-Control: public, max-age=31536000, immutable
   Cross-Origin-Resource-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
 
 /vendor/background-removal/*
   Cache-Control: public, max-age=31536000, immutable
