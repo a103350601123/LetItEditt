@@ -306,7 +306,7 @@
 }
 
 .hp-section-head p {
-  color: var(--hp-muted);
+  color: #475569;
   font-size: 1rem;
   line-height: 1.7;
 }
@@ -394,6 +394,16 @@
   font-weight: 800;
   line-height: 1;
   box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+}
+/* Decorative logo letter. Kept in CSS so the link's visible text stays
+ * "LetitEdit" and matches its accessible name "LetitEdit home". The HTML
+ * fallback letter is hidden here so an old cached stylesheet still renders
+ * a visible mark. */
+.hp-brand-mark::before {
+  content: "L";
+}
+.brand-mark-letter {
+  display: none;
 }
 
 .hp-brand-accent {
@@ -1372,7 +1382,7 @@
 
 .hp-steps-note {
   margin-top: 24px;
-  color: var(--hp-muted);
+  color: #475569;
   font-size: 0.85rem;
   text-align: center;
 }
