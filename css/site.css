@@ -98,6 +98,16 @@ button { cursor: pointer; }
   font-weight: 800;
   box-shadow: none;
 }
+/* Decorative logo letter. Kept in CSS so the link's visible text stays
+ * "LetitEdit" and matches its accessible name "LetitEdit home". The HTML
+ * fallback letter is hidden here so an old cached stylesheet still renders
+ * a visible mark. */
+.brand-mark::before {
+  content: "L";
+}
+.brand-mark-letter {
+  display: none;
+}
 .menu-button {
   display: none;
   margin-inline-start: 0;
