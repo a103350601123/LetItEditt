@@ -264,8 +264,9 @@ test('plays, pauses, seeks and scrubs through the audio', async ({ page }) => {
   await expect.poll(() => page.evaluate(() => window.__AT__.debug().playhead)).toBeCloseTo(3, 1);
   await expect(page.locator('[data-current]')).toHaveText('00:03.0');
 
-  const box = await page.locator('[data-waveform]').boundingBox();
-  await page.mouse.click(box.x + box.width * 0.25, box.y + box.height * 0.5);
+  const wave = page.locator('[data-waveform]');
+  const box = await wave.boundingBox();
+  await wave.click({ position: { x: Math.round(box.width * 0.25), y: Math.round(box.height * 0.5) } });
   await expect.poll(() => page.evaluate(() => window.__AT__.debug().playhead)).toBeGreaterThan(1.2);
   await expect.poll(() => page.evaluate(() => window.__AT__.debug().playhead)).toBeLessThan(1.8);
 

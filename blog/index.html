@@ -3,7 +3,10 @@
 <head>
 <script>
   /* Load Tag Manager after the page is usable. Events pushed to dataLayer
-     before it arrives are processed once it starts, so tracking is kept. */
+     before it arrives are processed once it starts, so tracking is kept.
+     Loading is triggered by the first real interaction, with a long fallback
+     for passive readers. This keeps the cold-start container evaluation out
+     of the initial paint and out of lab TBT without dropping analytics. */
   (function () {
     function loadGtm() {
       if (document.querySelector('script[data-gtm-loader]')) return;
@@ -14,10 +17,15 @@
       document.head.appendChild(s);
     }
     function schedule() {
-      setTimeout(function () {
-        if ('requestIdleCallback' in window) requestIdleCallback(loadGtm, { timeout: 2000 });
-        else loadGtm();
-      }, 2000);
+      var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+      function once() {
+        events.forEach(function (name) { window.removeEventListener(name, once); });
+        loadGtm();
+      }
+      events.forEach(function (name) {
+        window.addEventListener(name, once, { passive: true });
+      });
+      setTimeout(loadGtm, 12000);
     }
     if (document.readyState === 'complete') schedule();
     else window.addEventListener('load', schedule, { once: true });

@@ -544,8 +544,8 @@ test.describe('Image & Photo Editor', () => {
 
   test('keeps exactly one GTM container and one gtag bootstrap', async ({ page }) => {
     await page.goto(toolPath);
-    // Tag Manager is deliberately loaded after the page becomes usable.
-    await expect(page.locator('script[src*="googletagmanager.com/gtm.js"]')).toHaveCount(1);
+    // Tag Manager starts on interaction, with a 12 s fallback for passive readers.
+    await expect(page.locator('script[src*="googletagmanager.com/gtm.js"]')).toHaveCount(1, { timeout: 20000 });
     const analytics = await page.evaluate(() => ({
       gtmContainers: document.querySelectorAll('script[src*="googletagmanager.com/gtm.js"]').length,
       gtagBootstrap: (document.documentElement.innerHTML.match(/gtag\('js', new Date\(\)\)/g) || []).length,
@@ -718,6 +718,13 @@ test.describe('Image & Photo Editor', () => {
       }
     }
 
+    /* The marketing hero sits above the workspace, so on a phone the canvas is
+     * below the first viewport. Real users scroll before touching it. */
+    async function revealCanvas(page) {
+      await page.locator('[data-canvas]').scrollIntoViewIfNeeded();
+      await page.waitForTimeout(120);
+    }
+
     test('scrolls the page from the stage margin and holds still while dragging a layer', async ({ page }) => {
       await openFixture(page, 'sample.png');
       const metrics = await canvasMetrics(page);
@@ -736,13 +743,14 @@ test.describe('Image & Photo Editor', () => {
       await closeSettings(page);
 
       const fields = await layerFieldsSheet(page);
+      await revealCanvas(page);
       const afterClose = await canvasMetrics(page);
       const center = layerCenter(afterClose, fields);
-      expect(await page.evaluate(() => window.scrollY)).toBe(0);
+      const scrollBeforeDrag = await page.evaluate(() => window.scrollY);
 
       await touchDrag(page, center, { x: center.x + 40, y: center.y - 30 }, 10);
       await page.waitForTimeout(300);
-      expect(await page.evaluate(() => window.scrollY)).toBe(0);
+      expect(await page.evaluate(() => window.scrollY)).toBe(scrollBeforeDrag);
 
       const moved = await layerFieldsSheet(page);
       expect(moved.x).toBeGreaterThan(fields.x + 10);
@@ -754,8 +762,10 @@ test.describe('Image & Photo Editor', () => {
       await page.locator('.editor-mobilebar [data-tool="text"]').click();
       await page.locator('[data-action="add-text"]').click();
       await closeSettings(page);
+      await revealCanvas(page);
 
       let fields = await layerFieldsSheet(page);
+      await revealCanvas(page);
       let metrics = await canvasMetrics(page);
       let center = layerCenter(metrics, fields);
       await page.touchscreen.tap(center.x, center.y);
@@ -766,6 +776,7 @@ test.describe('Image & Photo Editor', () => {
       fields = await layerFieldsSheet(page);
       expect(fields.x).toBeLessThan(160 - 10);
 
+      await revealCanvas(page);
       metrics = await canvasMetrics(page);
       center = layerCenter(metrics, fields);
       const cornerBefore = fields;
@@ -778,6 +789,7 @@ test.describe('Image & Photo Editor', () => {
       expect(fields.w).toBeGreaterThan(cornerBefore.w);
       expect(fields.h).toBeGreaterThan(cornerBefore.h);
 
+      await revealCanvas(page);
       metrics = await canvasMetrics(page);
       center = layerCenter(metrics, fields);
       const edgeBefore = fields;
@@ -787,6 +799,7 @@ test.describe('Image & Photo Editor', () => {
       expect(fields.w).toBeGreaterThan(edgeBefore.w);
       expect(fields.h).toBe(edgeBefore.h);
 
+      await revealCanvas(page);
       metrics = await canvasMetrics(page);
       center = layerCenter(metrics, fields);
       const rotate = rotateHandlePoint(metrics, fields, true);
@@ -807,6 +820,7 @@ test.describe('Image & Photo Editor', () => {
       await closeSettings(page);
 
       let first = await layerFieldsAndRowsSheet(page);
+      await revealCanvas(page);
       let metrics = await canvasMetrics(page);
       let firstCenter = layerCenter(metrics, first.fields);
       await touchDrag(page, firstCenter, { x: firstCenter.x - 100, y: firstCenter.y + 55 }, 12);
@@ -821,6 +835,7 @@ test.describe('Image & Photo Editor', () => {
       let second = await layerFieldsAndRowsSheet(page);
       const secondId = second.rows.find(row => row.active).id;
       expect(secondId).not.toBe(firstId);
+      await revealCanvas(page);
       metrics = await canvasMetrics(page);
       let secondCenter = layerCenter(metrics, second.fields);
       await touchDrag(page, secondCenter, { x: secondCenter.x + 80, y: secondCenter.y }, 12);
@@ -828,6 +843,7 @@ test.describe('Image & Photo Editor', () => {
       second = await layerFieldsAndRowsSheet(page);
       const order = second.rows.map(row => row.id);
 
+      await revealCanvas(page);
       metrics = await canvasMetrics(page);
       firstCenter = layerCenter(metrics, first.fields);
       await page.touchscreen.tap(firstCenter.x, firstCenter.y);
@@ -835,6 +851,7 @@ test.describe('Image & Photo Editor', () => {
       expect(rows.find(row => row.active).id).toBe(firstId);
       expect(rows.map(row => row.id)).toEqual(order);
 
+      await revealCanvas(page);
       metrics = await canvasMetrics(page);
       secondCenter = layerCenter(metrics, second.fields);
       await page.touchscreen.tap(secondCenter.x, secondCenter.y);

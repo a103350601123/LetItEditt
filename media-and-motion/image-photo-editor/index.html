@@ -3,7 +3,10 @@
 <head>
 <script>
   /* Load Tag Manager after the page is usable. Events pushed to dataLayer
-     before it arrives are processed once it starts, so tracking is kept. */
+     before it arrives are processed once it starts, so tracking is kept.
+     Loading is triggered by the first real interaction, with a long fallback
+     for passive readers. This keeps the cold-start container evaluation out
+     of the initial paint and out of lab TBT without dropping analytics. */
   (function () {
     function loadGtm() {
       if (document.querySelector('script[data-gtm-loader]')) return;
@@ -14,10 +17,15 @@
       document.head.appendChild(s);
     }
     function schedule() {
-      setTimeout(function () {
-        if ('requestIdleCallback' in window) requestIdleCallback(loadGtm, { timeout: 2000 });
-        else loadGtm();
-      }, 2000);
+      var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+      function once() {
+        events.forEach(function (name) { window.removeEventListener(name, once); });
+        loadGtm();
+      }
+      events.forEach(function (name) {
+        window.addEventListener(name, once, { passive: true });
+      });
+      setTimeout(loadGtm, 12000);
     }
     if (document.readyState === 'complete') schedule();
     else window.addEventListener('load', schedule, { once: true });
@@ -51,11 +59,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563EB'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../../css/site.css">
 <link rel="stylesheet" href="../../css/editor.css">
+<link rel="stylesheet" href="../../css/saas.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Image \u0026 Photo Editing","item":"https://letitedit.com/categories/image-photo-editing/"},{"@type":"ListItem","position":4,"name":"Image \u0026 Photo Editor","item":"https://letitedit.com/media-and-motion/image-photo-editor/"}]},{"@type":"SoftwareApplication","name":"Image \u0026 Photo Editor","applicationCategory":"MultimediaApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/image-photo-editor/","description":"Edit photos online: crop, resize, compress, rotate, adjust colours, add text and shapes, apply filters and export. No upload, no account.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Crop, resize and rotate images","Colour adjustments and filters","Text, shapes, drawings and layers","JPG, PNG, WebP, BMP export","Local browser-side processing"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the editor upload my image?","acceptedAnswer":{"@type":"Answer","text":"No. Import, editing and export run in your browser with the Canvas API. Your image is not sent to LetitEdit or a third-party service."}},{"@type":"Question","name":"Which formats can I open?","acceptedAnswer":{"@type":"Answer","text":"JPG, PNG, WebP, GIF, BMP and SVG are handled by the browser. AVIF depends on browser support. TIFF uses a bundled decoder. HEIC/HEIF uses a bundled decoder where the browser cannot open it natively."}},{"@type":"Question","name":"Which formats can I export?","acceptedAnswer":{"@type":"Answer","text":"JPG, PNG, WebP and BMP are always available. AVIF export appears only when the browser provides a working AVIF encoder."}},{"@type":"Question","name":"Can I keep transparency?","acceptedAnswer":{"@type":"Answer","text":"Yes, with PNG or WebP. JPG and BMP do not support transparency, so the editor fills transparent areas with white for those formats."}},{"@type":"Question","name":"Can I guarantee an exact file size?","acceptedAnswer":{"@type":"Answer","text":"No. The editor can target a size for JPG and WebP and will report the real output size, but encoders cannot guarantee an exact byte count."}},{"@type":"Question","name":"Does it correct EXIF rotation?","acceptedAnswer":{"@type":"Answer","text":"Yes. The browser applies the JPEG EXIF orientation while decoding, so photos taken in portrait open the right way up."}},{"@type":"Question","name":"Does background removal use AI?","acceptedAnswer":{"@type":"Answer","text":"No segmentation model is bundled. Background removal is not advertised as working; the editor reports that limitation instead of showing a fake result."}},{"@type":"Question","name":"Can I edit on a phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. The mobile workspace uses a large preview, a bottom tool bar and bottom-sheet controls. The editor is tested from 320px wide and in landscape."}}]}]}
 </script>
 </head>
-<body class="tool-page">
+<body class="tool-page saas-tool">
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="topbar">
   <nav class="nav" aria-label="Primary navigation">
@@ -173,17 +182,42 @@
   <a href="../../categories/image-photo-editing/">Image &amp; Photo Editing</a><span aria-hidden="true">/</span>
   <span aria-current="page">Image &amp; Photo Editor</span>
 </nav>
-<section class="tool-hero">
+<section class="tool-hero saas-hero">
   <div class="container">
-    <span class="eyebrow">Media &amp; Motion · Live tool</span>
+    <div class="tool-hero-copy">
+      <span class="eyebrow">Media &amp; Motion · Live tool</span>
     <h1>Image &amp; Photo Editor</h1>
     <p>Edit, crop, resize, compress and convert images in your browser. Add text, shapes and layers, compare before and after, then download the finished file. Nothing is uploaded.</p>
-    <ul class="tool-hero-points">
+    <ul class="tool-hero-points saas-hero-points">
       <li>Browser-side processing</li>
       <li>No account needed</li>
       <li>JPG, PNG, WebP, BMP export</li>
       <li>Undo, redo and layers</li>
     </ul>
+    </div>
+    <div class="tool-hero-art" aria-hidden="true">
+        <div class="tool-art-window">
+          <div class="tool-art-bar">
+            <span class="tool-art-dots"><i></i><i></i><i></i></span>
+            <span class="tool-art-title">portrait.jpg</span>
+            <span class="tool-art-live">Live tool</span>
+          </div>
+          <div class="tool-art-body">
+            <div class="tool-art-drop">
+              <span class="tool-art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-4.5-4.5L7 20"/></svg></span>
+              <strong>Open an image</strong>
+              <span>Crop, retouch and export locally</span>
+              <span class="tool-art-btn">Open image</span>
+            </div>
+            <div class="tool-art-progress">
+              <span class="tool-art-line"><span style="width:68%"></span></span>
+              <em>Editing on your device</em>
+            </div>
+            <div class="tool-art-foot"><span>No upload</span><span>No account</span><span>Free</span></div>
+          </div>
+        </div>
+        <div class="tool-art-float"><strong>100%</strong><span>local editing</span></div>
+      </div>
   </div>
 </section>
 

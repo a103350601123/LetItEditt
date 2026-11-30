@@ -3,7 +3,10 @@
 <head>
 <script>
   /* Load Tag Manager after the page is usable. Events pushed to dataLayer
-     before it arrives are processed once it starts, so tracking is kept. */
+     before it arrives are processed once it starts, so tracking is kept.
+     Loading is triggered by the first real interaction, with a long fallback
+     for passive readers. This keeps the cold-start container evaluation out
+     of the initial paint and out of lab TBT without dropping analytics. */
   (function () {
     function loadGtm() {
       if (document.querySelector('script[data-gtm-loader]')) return;
@@ -14,10 +17,15 @@
       document.head.appendChild(s);
     }
     function schedule() {
-      setTimeout(function () {
-        if ('requestIdleCallback' in window) requestIdleCallback(loadGtm, { timeout: 2000 });
-        else loadGtm();
-      }, 2000);
+      var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+      function once() {
+        events.forEach(function (name) { window.removeEventListener(name, once); });
+        loadGtm();
+      }
+      events.forEach(function (name) {
+        window.addEventListener(name, once, { passive: true });
+      });
+      setTimeout(loadGtm, 12000);
     }
     if (document.readyState === 'complete') schedule();
     else window.addEventListener('load', schedule, { once: true });
@@ -50,10 +58,11 @@
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563EB'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/saas.css">
 
 
 </head>
-<body>
+<body class="cat-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="topbar">
   <nav class="nav" aria-label="Primary navigation">
@@ -169,8 +178,9 @@
   <a href="../">Home</a><span aria-hidden="true">/</span>
   <span aria-current="page">Categories</span>
 </nav>
-<section class="container page-head">
-  <span class="eyebrow">Category directory</span>
+<section class="container page-head cat-hero cat-hero-directory" dir="ltr">
+      <div class="cat-hero-copy">
+        <span class="eyebrow">Category directory</span>
   <h1>Categories</h1>
   <p>All 28 LetitEdit categories, grouped by discipline. Filter the directory below, or search from any page, to find the right editor quickly.</p>
   <form class="directory-search" role="search" data-directory-form>
@@ -185,7 +195,12 @@
       <a href="#group-technical">Web, Data &amp; Technical <span aria-hidden="true">7</span></a>
   </nav>
   <p class="directory-status" role="status" aria-live="polite" data-directory-status>Showing 28 of 28 categories</p>
-</section>
+        <div class="cat-hero-actions">
+          <a class="btn btn-primary" href="/">Back to home</a>
+          <a class="btn btn-ghost" href="/media-and-motion/video-trimmer/">Open a live tool</a>
+        </div>
+      </div>
+    </section>
 <section class="section section-tight"><div class="container">
   <div class="category-groups category-groups-full">
     <section class="category-group" data-category-group id="group-media">
@@ -366,6 +381,11 @@
     <h3>No category matches that filter</h3>
     <p>Try a broader word such as “photo”, “PDF” or “design”, or clear the filter.</p>
   </div>
+</div></section>
+
+<section class="cat-cta" aria-label="Continue exploring"><div class="container cat-cta-inner">
+  <div><span class="eyebrow">Keep exploring</span><h2>Browse every category</h2><p>Twenty-eight categories, fourteen live tools and a growing library of honest, browser-side editors.</p></div>
+  <div class="cat-cta-actions"><a class="btn btn-primary" href="/">Back to home</a><a class="btn btn-ghost" href="/media-and-motion/image-photo-editor/">Open a live tool</a></div>
 </div></section>
 </main>
 <footer class="site-footer">

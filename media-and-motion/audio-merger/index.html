@@ -3,7 +3,10 @@
 <head>
 <script>
   /* Load Tag Manager after the page is usable. Events pushed to dataLayer
-     before it arrives are processed once it starts, so tracking is kept. */
+     before it arrives are processed once it starts, so tracking is kept.
+     Loading is triggered by the first real interaction, with a long fallback
+     for passive readers. This keeps the cold-start container evaluation out
+     of the initial paint and out of lab TBT without dropping analytics. */
   (function () {
     function loadGtm() {
       if (document.querySelector('script[data-gtm-loader]')) return;
@@ -14,10 +17,15 @@
       document.head.appendChild(s);
     }
     function schedule() {
-      setTimeout(function () {
-        if ('requestIdleCallback' in window) requestIdleCallback(loadGtm, { timeout: 2000 });
-        else loadGtm();
-      }, 2000);
+      var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+      function once() {
+        events.forEach(function (name) { window.removeEventListener(name, once); });
+        loadGtm();
+      }
+      events.forEach(function (name) {
+        window.addEventListener(name, once, { passive: true });
+      });
+      setTimeout(loadGtm, 12000);
     }
     if (document.readyState === 'complete') schedule();
     else window.addEventListener('load', schedule, { once: true });
@@ -51,12 +59,13 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../../css/site.css">
 <link rel="stylesheet" href="../../css/audio-merger.css">
+<link rel="stylesheet" href="../../css/saas.css">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Audio & Music Editing","item":"https://letitedit.com/categories/audio-music-editing/"},{"@type":"ListItem","position":4,"name":"Audio Merger","item":"https://letitedit.com/media-and-motion/audio-merger/"}]},{"@type":"SoftwareApplication","name":"Free Online Audio Merger","applicationCategory":"MultimediaApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/audio-merger/","description":"Combine several audio files in the browser, arrange their order, add silence gaps or equal-power crossfades, adjust track volume, preview the full mix and download a real WAV or MP3 file. Files are processed locally and are not uploaded.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Browser-side audio merging","Multi-file picker and drag-and-drop","Drag-and-drop and keyboard track reordering","Real decoded waveforms for every track","Full-sequence timeline with gap and crossfade regions","Per-pair silence gaps from zero seconds upward","Per-pair equal-power crossfades with custom duration","Per-track volume, mute and reset","Optional RMS level matching","Full-sequence preview and individual track preview","WAV 16-bit PCM output","MP3 output when the local encoder supports the rate and channels","Local processing with no upload"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the audio merger upload my files?","acceptedAnswer":{"@type":"Answer","text":"No. Every file is decoded, arranged, mixed and encoded inside your browser tab. The audio is not sent to LetitEdit or to a third-party service, and no account is required."}},{"@type":"Question","name":"Which audio formats can I merge?","acceptedAnswer":{"@type":"Answer","text":"MP3, WAV, M4A, AAC, OGG, Opus, FLAC and WebM are accepted when this browser can decode them. AIFF may also work. Support depends on the browser and its codecs, so a format that works in one browser may be rejected in another. A file that cannot be decoded is reported clearly."}},{"@type":"Question","name":"Is the merged file lossless?","acceptedAnswer":{"@type":"Answer","text":"WAV output is uncompressed 16-bit PCM, so no additional lossy encoding is applied. The sources are decoded first, mixed at the chosen sample rate and written as new PCM samples. That is not a bit-for-bit container copy, and a source that was already lossy stays lossy in quality. MP3 output is lossy."}},{"@type":"Question","name":"Can I add a gap or a crossfade between tracks?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each boundary between two adjacent tracks has its own transition. A gap inserts silence from zero seconds upward. A crossfade overlaps the end of one track with the start of the next using equal-power sine and cosine fades. The crossfade is capped at half of the shorter track so it cannot run past the audio."}},{"@type":"Question","name":"What does loudness balancing do?","acceptedAnswer":{"@type":"Answer","text":"When enabled, the tool measures the RMS level of each track, uses the median level as a target and applies a gain of no more than 12 dB up or down. It then measures the peak of the finished mix and scales the whole result down only if needed to prevent clipping. This is RMS matching, not LUFS loudness normalization."}},{"@type":"Question","name":"Can I choose the output sample rate and channels?","acceptedAnswer":{"@type":"Answer","text":"Yes. Auto uses the highest source sample rate and keeps mono only when every track is mono; otherwise it outputs stereo. You can also choose a specific rate and mono or stereo output. MP3 is offered only for mono or stereo at 32 kHz, 44.1 kHz or 48 kHz."}},{"@type":"Question","name":"How many files can I merge at once?","acceptedAnswer":{"@type":"Answer","text":"The page accepts up to 20 files, 500 MB per file, 1 GB of input in total and 30 minutes of combined decoded audio. Device memory is the practical limit, especially on phones, so shorter tracks are more reliable."}},{"@type":"Question","name":"Can I reorder tracks without a mouse?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every track has Move up and Move down buttons that work with a keyboard and a screen reader. A drag handle also supports mouse, pen and touch reordering."}},{"@type":"Question","name":"Does the tool work on phones and tablets?","acceptedAnswer":{"@type":"Answer","text":"Yes. The workspace, track list, controls and timeline are responsive, the controls are touch-sized, and the timeline scrolls horizontally when it is wider than the screen. Long files can still exhaust the memory of a phone."}}]}]}
 </script>
 </head>
-<body class="amg-page">
+<body class="amg-page saas-tool">
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="topbar">
   <nav class="nav" aria-label="Primary navigation">
@@ -81,23 +90,49 @@
   <span aria-current="page">Audio Merger</span>
 </nav>
 
-<section class="amg-hero">
+<section class="amg-hero saas-hero">
   <div class="container">
-    <span class="eyebrow">Media &amp; Motion &middot; Audio &amp; Music Editing &middot; Live tool</span>
+    <div class="tool-hero-copy">
+      <span class="eyebrow">Media &amp; Motion &middot; Audio &amp; Music Editing &middot; Live tool</span>
     <h1>Merge Audio Files Online</h1>
     <p>Combine several audio files into one finished track. Arrange the order, add silence gaps or equal-power crossfades, set each track's volume, preview the complete sequence, and download a real WAV or MP3 file. Everything runs in your browser and your audio is never uploaded.</p>
-    <ul class="amg-hero-points">
+    <ul class="amg-hero-points saas-hero-points">
       <li>Runs on your device</li>
       <li>Multi-track arrangement</li>
       <li>Gaps and crossfades</li>
       <li>WAV and MP3 output</li>
     </ul>
+    </div>
+    <div class="tool-hero-art" aria-hidden="true">
+        <div class="tool-art-window">
+          <div class="tool-art-bar">
+            <span class="tool-art-dots"><i></i><i></i><i></i></span>
+            <span class="tool-art-title">tracks.mp3</span>
+            <span class="tool-art-live">Live tool</span>
+          </div>
+          <div class="tool-art-body">
+            <div class="tool-art-drop">
+              <span class="tool-art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h2l2-5 3 12 3-16 3 11 2-2h3"/></svg></span>
+              <strong>Drop your audio here</strong>
+              <span>Add several tracks, then reorder</span>
+              <span class="tool-art-btn">Add audio</span>
+            </div>
+            <div class="tool-art-progress">
+              <span class="tool-art-line"><span style="width:68%"></span></span>
+              <em>Mixing on your device</em>
+            </div>
+            <div class="tool-art-foot"><span>No upload</span><span>No account</span><span>Free</span></div>
+          </div>
+        </div>
+        <div class="tool-art-float"><strong>100%</strong><span>local processing</span></div>
+      </div>
   </div>
 </section>
 
 <section class="amg-section" aria-labelledby="merger-title">
   <div class="container amg-workspace">
     <div class="amg-panel" data-app>
+        <div class="ws-chrome" aria-hidden="true"><span class="ws-chrome-dots"><i></i><i></i><i></i></span><span class="ws-chrome-title">Audio merger workspace</span><span class="ws-chrome-badge">Ready</span></div>
       <div class="amg-panel-head">
         <div>
           <h2 id="merger-title">Build your merged audio</h2>

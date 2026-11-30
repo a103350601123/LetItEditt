@@ -3,7 +3,10 @@
 <head>
 <script>
   /* Load Tag Manager after the page is usable. Events pushed to dataLayer
-     before it arrives are processed once it starts, so tracking is kept. */
+     before it arrives are processed once it starts, so tracking is kept.
+     Loading is triggered by the first real interaction, with a long fallback
+     for passive readers. This keeps the cold-start container evaluation out
+     of the initial paint and out of lab TBT without dropping analytics. */
   (function () {
     function loadGtm() {
       if (document.querySelector('script[data-gtm-loader]')) return;
@@ -14,10 +17,15 @@
       document.head.appendChild(s);
     }
     function schedule() {
-      setTimeout(function () {
-        if ('requestIdleCallback' in window) requestIdleCallback(loadGtm, { timeout: 2000 });
-        else loadGtm();
-      }, 2000);
+      var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+      function once() {
+        events.forEach(function (name) { window.removeEventListener(name, once); });
+        loadGtm();
+      }
+      events.forEach(function (name) {
+        window.addEventListener(name, once, { passive: true });
+      });
+      setTimeout(loadGtm, 12000);
     }
     if (document.readyState === 'complete') schedule();
     else window.addEventListener('load', schedule, { once: true });
@@ -53,12 +61,13 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../../css/site.css">
 <link rel="stylesheet" href="../../css/background-remover.css">
+<link rel="stylesheet" href="../../css/saas.css">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Image & Photo Editing","item":"https://letitedit.com/categories/image-photo-editing/"},{"@type":"ListItem","position":4,"name":"AI Background Remover","item":"https://letitedit.com/media-and-motion/background-remover/"}]},{"@type":"SoftwareApplication","name":"AI Background Remover","applicationCategory":"MultimediaApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/background-remover/","description":"Remove image backgrounds with Cloudflare Images foreground segmentation. Refine hair and edges, add transparent, white, colour, gradient, image or studio backgrounds, and download PNG, JPG or WebP.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Cloudflare AI background removal","Explicit consent before every upload","Transparent PNG and WebP output","White, black, grey, colour and gradient backgrounds","Premium white studio effect with contact shadow and reflection","Erase and restore brushes with undo and redo","Background blur and depth blur","JPG, PNG, WebP and AVIF input where the browser supports it","EXIF orientation respected"]},{"@type":"HowTo","name":"How to remove an image background","step":[{"@type":"HowToStep","name":"Choose an image","text":"Drop a JPG, PNG, WebP or AVIF image into the tool, or use the file picker."},{"@type":"HowToStep","name":"Remove the background","text":"Select Remove background, then confirm the Cloudflare consent dialog. The image is uploaded only after you choose Send to Cloudflare."},{"@type":"HowToStep","name":"Refine and choose a background","text":"Use Erase or Restore for difficult edges, then choose transparent, white, colour, gradient, image or studio white."},{"@type":"HowToStep","name":"Download","text":"Choose PNG, JPG or WebP and download the final image with the background and effects baked in."}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this background remover really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The tool is free to use, needs no account and never asks for payment. Processing uses the Cloudflare Images free monthly allowance; if that allowance runs out, the tool stops and explains why instead of charging you."}},{"@type":"Question","name":"Are my images uploaded?","acceptedAnswer":{"@type":"Answer","text":"The image is uploaded to Cloudflare Images only after you confirm the consent dialog, and the tool asks again for every new image. If you decline, nothing is transmitted. LetitEdit does not store the image or add it to an account."}},{"@type":"Question","name":"Which AI model does the tool use?","acceptedAnswer":{"@type":"Answer","text":"Cloudflare Images performs foreground segmentation with BiRefNet on Cloudflare servers and returns a transparent PNG. No AI model is downloaded to your device."}},{"@type":"Question","name":"Can it keep fine hair and fur?","acceptedAnswer":{"@type":"Answer","text":"The segmentation model produces a soft alpha matte and the editor refines it against the original pixels. Straight hair, curls, beards and most fur edges are handled well. Very fine flyaway hair against a similar colour, motion blur and transparent objects can still need manual cleanup."}},{"@type":"Question","name":"Which formats can I download?","acceptedAnswer":{"@type":"Answer","text":"PNG with transparency, JPG with the selected background, and WebP where the browser supports it. JPG cannot store transparency, so transparent areas are exported on white."}},{"@type":"Question","name":"Does it change the image dimensions?","acceptedAnswer":{"@type":"Answer","text":"The export keeps the original aspect ratio and, for images up to 6000 pixels on the long edge and about 24 megapixels, the original dimensions. Very large images are capped for browser memory safety, so the tool never claims AI upscaling."}},{"@type":"Question","name":"Why does it ask for consent every time?","acceptedAnswer":{"@type":"Answer","text":"Consent is requested for each image so that you always know exactly what will be uploaded. The tool does not remember a previous choice or upload anything silently."}},{"@type":"Question","name":"What are the limitations?","acceptedAnswer":{"@type":"Answer","text":"The model works on one main subject and can struggle with transparent glass, smoke, extremely fine hair, heavy motion blur, very low contrast and busy scenes with several subjects. Manual erase, restore and background controls help, but the tool does not promise perfect results for every photo."}}]}]}
 </script>
 </head>
-<body class="bgr-page">
+<body class="bgr-page saas-tool">
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="topbar">
   <nav class="nav" aria-label="Primary navigation">
@@ -83,18 +92,43 @@
   <span aria-current="page">AI Background Remover</span>
 </nav>
 
-<section class="bgr-hero">
+<section class="bgr-hero saas-hero">
   <div class="container">
-    <span class="eyebrow">Image &amp; Photo · AI tool</span>
+    <div class="tool-hero-copy">
+      <span class="eyebrow">Image &amp; Photo · AI tool</span>
     <h1>AI Background Remover</h1>
     <p class="bgr-hero-lead">Remove the background from an image with Cloudflare AI. The segmentation model returns a soft alpha matte for hair and edges, and the editor lets you add a transparent, white, colour, gradient, image or premium studio background before downloading.</p>
-    <ul class="bgr-hero-points">
+    <ul class="bgr-hero-points saas-hero-points">
       <li>Free, no account</li>
       <li>Cloudflare AI processing</li>
       <li>Explicit consent before any upload</li>
       <li>PNG, JPG and WebP download</li>
     </ul>
     <p class="bgr-hero-note">Every image is processed by Cloudflare Images after you confirm the consent dialog. Nothing is uploaded until you choose Send to Cloudflare.</p>
+    </div>
+    <div class="tool-hero-art" aria-hidden="true">
+        <div class="tool-art-window">
+          <div class="tool-art-bar">
+            <span class="tool-art-dots"><i></i><i></i><i></i></span>
+            <span class="tool-art-title">product.jpg</span>
+            <span class="tool-art-live">Live tool</span>
+          </div>
+          <div class="tool-art-body">
+            <div class="tool-art-drop">
+              <span class="tool-art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-6 7-6s7 2.1 7 6"/></svg></span>
+              <strong>Drop an image here</strong>
+              <span>You confirm before anything is uploaded</span>
+              <span class="tool-art-btn">Choose an image</span>
+            </div>
+            <div class="tool-art-progress">
+              <span class="tool-art-line"><span style="width:68%"></span></span>
+              <em>Cloudflare after consent</em>
+            </div>
+            <div class="tool-art-foot"><span>Consent first</span><span>No account</span><span>Free</span></div>
+          </div>
+        </div>
+        <div class="tool-art-float"><strong>1</strong><span>consent required</span></div>
+      </div>
   </div>
 </section>
 

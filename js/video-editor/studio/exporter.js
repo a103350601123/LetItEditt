@@ -5,8 +5,15 @@
  * progress. The finished blob is read back and measured inside the worker.
  */
 
-import * as MB from '../../../vendor/mediabunny/mediabunny.min.mjs';
 import { dimsForResolution, uid } from '../utils.js';
+
+/* Load the encoder probe only when the export sheet asks for capabilities.
+ * This keeps Mediabunny out of the editor's initial module graph. */
+let MB = null;
+async function mediaBunny() {
+  if (!MB) MB = await import('../../../vendor/mediabunny/mediabunny.min.mjs');
+  return MB;
+}
 
 const QUALITY = {
   high: { label: 'High quality' },
@@ -53,6 +60,7 @@ export class Exporter {
   }
 
   async capabilities(width, height) {
+    const MB = await mediaBunny();
     const dims = {
       width: Math.max(2, Math.round(width / 2) * 2),
       height: Math.max(2, Math.round(height / 2) * 2)

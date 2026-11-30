@@ -3,7 +3,10 @@
 <head>
 <script>
   /* Load Tag Manager after the page is usable. Events pushed to dataLayer
-     before it arrives are processed once it starts, so tracking is kept. */
+     before it arrives are processed once it starts, so tracking is kept.
+     Loading is triggered by the first real interaction, with a long fallback
+     for passive readers. This keeps the cold-start container evaluation out
+     of the initial paint and out of lab TBT without dropping analytics. */
   (function () {
     function loadGtm() {
       if (document.querySelector('script[data-gtm-loader]')) return;
@@ -14,10 +17,15 @@
       document.head.appendChild(s);
     }
     function schedule() {
-      setTimeout(function () {
-        if ('requestIdleCallback' in window) requestIdleCallback(loadGtm, { timeout: 2000 });
-        else loadGtm();
-      }, 2000);
+      var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+      function once() {
+        events.forEach(function (name) { window.removeEventListener(name, once); });
+        loadGtm();
+      }
+      events.forEach(function (name) {
+        window.addEventListener(name, once, { passive: true });
+      });
+      setTimeout(loadGtm, 12000);
     }
     if (document.readyState === 'complete') schedule();
     else window.addEventListener('load', schedule, { once: true });
@@ -51,6 +59,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../../css/site.css">
 <link rel="stylesheet" href="../../css/video-editor.css">
+<link rel="stylesheet" href="../../css/saas.css">
 
 <script type="application/ld+json">
 {
@@ -128,7 +137,7 @@
 }
 </script>
 </head>
-<body class="vc-page se-page">
+<body class="vc-page se-page saas-tool">
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="topbar">
   <nav class="nav" aria-label="Primary navigation">
@@ -153,17 +162,42 @@
   <span aria-current="page">Video Editor</span>
 </nav>
 
-<section class="vc-hero se-hero">
+<section class="vc-hero se-hero saas-hero">
   <div class="container">
-    <span class="eyebrow">Media &amp; Motion · Video Editing · Live tool</span>
+    <div class="tool-hero-copy">
+      <span class="eyebrow">Media &amp; Motion · Video Editing · Live tool</span>
     <h1>Your video. Any moment. One simple edit.</h1>
     <p>Upload a video, choose a moment and make the change you want: text, music, an image, a filter, a transition or motion. The video stays in the centre of the screen, controls stay within thumb reach, and the finished file is exported on your device.</p>
-    <ul class="vc-hero-points">
+    <ul class="vc-hero-points saas-hero-points">
       <li>Touch-first, phone-first layout</li>
       <li>Text, layers, music and motion</li>
       <li>Local autosave, no account</li>
       <li>Real MP4 or WebM export</li>
     </ul>
+    </div>
+    <div class="tool-hero-art" aria-hidden="true">
+        <div class="tool-art-window">
+          <div class="tool-art-bar">
+            <span class="tool-art-dots"><i></i><i></i><i></i></span>
+            <span class="tool-art-title">project.mp4</span>
+            <span class="tool-art-live">Live tool</span>
+          </div>
+          <div class="tool-art-body">
+            <div class="tool-art-drop">
+              <span class="tool-art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m10 9 5 3-5 3z"/></svg></span>
+              <strong>Add your first clip</strong>
+              <span>Text, music, filters and motion</span>
+              <span class="tool-art-btn">Choose video</span>
+            </div>
+            <div class="tool-art-progress">
+              <span class="tool-art-line"><span style="width:68%"></span></span>
+              <em>Editing on your device</em>
+            </div>
+            <div class="tool-art-foot"><span>No upload</span><span>No account</span><span>Free</span></div>
+          </div>
+        </div>
+        <div class="tool-art-float"><strong>100%</strong><span>local editing</span></div>
+      </div>
   </div>
 </section>
 

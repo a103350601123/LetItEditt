@@ -324,7 +324,8 @@ test.describe('sitewide navigation and search', () => {
 
   test('GTM is still loaded once per page', async ({ page }) => {
     await page.goto(infoPath);
-    await expect(page.locator('script[src*="googletagmanager.com/gtm.js"]')).toHaveCount(1);
+    // Tag Manager starts on interaction, with a 12 s fallback for passive readers.
+    await expect(page.locator('script[src*="googletagmanager.com/gtm.js"]')).toHaveCount(1, { timeout: 20000 });
     expect(await page.evaluate(() => Array.isArray(window.dataLayer))).toBe(true);
   });
 });

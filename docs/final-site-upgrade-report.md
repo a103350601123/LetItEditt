@@ -158,12 +158,35 @@ Open Graph and Twitter metadata are present on every page. The homepage and tool
 
 ## 6. Design, categories and internal linking
 
+### 6.1 First pass (2026-11-29)
+
 - **White SaaS presentation:** applied to content pages, the 28 category pages, the category directory and tool marketing sections. The dark video-editor workspace keeps its own identity; the image editor, audio tools and recorder keep their specialised controls.
 - **Category pages:** 25 planned pages have unique copy and honest status; 3 populated pages list real tools. No category claims a tool that does not exist.
 - **Footer:** standardised on every page with Explore, Popular tools, Company (About, Contact, Privacy Policy, Terms of Service) and the bottom legal links. No invented company claims, addresses or testimonials were added.
 - **Internal linking:** homepage → categories → tool pages → related tools. All 14 tool cards point to the correct URL. The search index lists all 14 tools and no removed tool. The link graph has 52 indexable pages, 0 orphans, and the blog post has one inbound link from `/blog/`.
 - **Navigation and search:** header, mobile menu, category directory and search were retested; desktop search buttons have the accessible name “Search”.
 - **Cards:** category and tool cards were checked to open their stated destinations, not placeholders.
+
+### 6.2 Visible redesign pass (2026-11-30)
+
+Production review showed that the first pass had not visibly reached the individual category and tool pages: category heroes were still plain headings over a flat background, tool cards were text rows, and tool pages kept a thin hero and a single text column. The second pass changes the rendered layout, not just colours.
+
+**Shared layer.** `css/saas.css` is loaded after the existing theme and per-tool styles on all 29 category pages (including the directory) and all 14 tool pages, so it can set the new rhythm without rewriting any tool. It adds no dependency, request or font.
+
+**Category pages (29).**
+- A deep navy-to-blue gradient hero with a subtle grid, a category snapshot panel (live tools, planned tools, free/no-account) and two actions. Planned categories say plainly that no tool is published yet.
+- A two-column grid of real tool cards: 48 px gradient icon tile, tool name, description and an explicit “Open tool →” action. Planned categories keep honest coverage cards instead of fake tools.
+- Coverage points became check cards; guide and sidebar cards gained a consistent border, radius and shadow; related categories became bordered rows.
+- A closing CTA band links back to the directory and to a live tool.
+- The directory keeps its search and group jump links inside the new hero and uses the same card treatment.
+
+**Tool pages (14).**
+- A light blue gradient hero with a pill eyebrow, chip-style capability points and a decorative browser/app window that previews the real workflow (drop zone, progress line, privacy facts). The art is `aria-hidden` and hidden below 900 px.
+- Single-page tool panels now sit on a deeper shadow with an internal window chrome strip (“… workspace — Ready”); the dark video-editor and image-editor workspaces keep their own shells.
+- Guide content: headings get an accent bar, ordered how-to lists become numbered step cards, FAQs become bordered panels, and sidebar cards get a top accent.
+- The Video Editor sidebar's related tools and format lists were spaced correctly (they previously ran together: “Video TrimmerMake one quick cut.”).
+
+**Preserved.** All tool JavaScript, URLs, canonicals, structured data, analytics events, headers, the dark editor workspaces and the Cloudflare-only Background Remover flow are unchanged. The new layer is CSS plus hero/workspace wrappers and link labels.
 
 ## 7. Performance
 

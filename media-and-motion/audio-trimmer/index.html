@@ -3,7 +3,10 @@
 <head>
 <script>
   /* Load Tag Manager after the page is usable. Events pushed to dataLayer
-     before it arrives are processed once it starts, so tracking is kept. */
+     before it arrives are processed once it starts, so tracking is kept.
+     Loading is triggered by the first real interaction, with a long fallback
+     for passive readers. This keeps the cold-start container evaluation out
+     of the initial paint and out of lab TBT without dropping analytics. */
   (function () {
     function loadGtm() {
       if (document.querySelector('script[data-gtm-loader]')) return;
@@ -14,10 +17,15 @@
       document.head.appendChild(s);
     }
     function schedule() {
-      setTimeout(function () {
-        if ('requestIdleCallback' in window) requestIdleCallback(loadGtm, { timeout: 2000 });
-        else loadGtm();
-      }, 2000);
+      var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+      function once() {
+        events.forEach(function (name) { window.removeEventListener(name, once); });
+        loadGtm();
+      }
+      events.forEach(function (name) {
+        window.addEventListener(name, once, { passive: true });
+      });
+      setTimeout(loadGtm, 12000);
     }
     if (document.readyState === 'complete') schedule();
     else window.addEventListener('load', schedule, { once: true });
@@ -51,12 +59,13 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../../css/site.css">
 <link rel="stylesheet" href="../../css/audio-trimmer.css">
+<link rel="stylesheet" href="../../css/saas.css">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Audio & Music Editing","item":"https://letitedit.com/categories/audio-music-editing/"},{"@type":"ListItem","position":4,"name":"Audio Trimmer","item":"https://letitedit.com/media-and-motion/audio-trimmer/"}]},{"@type":"SoftwareApplication","name":"Free Online Audio Trimmer","applicationCategory":"MultimediaApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/audio-trimmer/","description":"Trim an audio file in the browser by selecting a start and end time on a waveform. Preview the selection and download a real WAV or MP3 file. Files are processed locally and are not uploaded.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Browser-side audio trimming","Waveform with draggable start and end handles","Exact time inputs","Selection preview and looping","WAV output with source sample rate and channels where supported","MP3 output when the local encoder supports the file","Local processing with no upload"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the audio trimmer upload my file?","acceptedAnswer":{"@type":"Answer","text":"No. The audio is decoded, trimmed and encoded inside your browser tab. It is not sent to LetitEdit or to a third-party service, and no account is required."}},{"@type":"Question","name":"Which audio formats can I trim?","acceptedAnswer":{"@type":"Answer","text":"MP3, WAV, M4A, AAC, OGG, Opus, FLAC and WebM are accepted when this browser can decode them. AIFF may also work. A file the browser cannot decode is rejected with a clear message."}},{"@type":"Question","name":"Does the WAV export keep the original sample rate and channels?","acceptedAnswer":{"@type":"Answer","text":"The tool asks the browser to decode at the source sample rate and writes uncompressed 16-bit PCM with the decoded channel count. The actual rate used is shown before and after export. If the browser cannot decode at that rate, it falls back to its own rate and says so."}},{"@type":"Question","name":"Is MP3 export always available?","acceptedAnswer":{"@type":"Answer","text":"No. MP3 uses a local LAME encoder and is offered only when the encoder starts and the decoded audio is mono or stereo at 32 kHz, 44.1 kHz or 48 kHz. Otherwise the MP3 option is disabled and WAV remains available."}},{"@type":"Question","name":"Is trimming lossless?","acceptedAnswer":{"@type":"Answer","text":"WAV export copies the decoded PCM samples in the selected range into a new 16-bit PCM file, so no additional lossy encoding is applied. MP3 export re-encodes the selection and is lossy, with a short amount of encoder padding."}},{"@type":"Question","name":"Can I remove a middle section and join the rest?","acceptedAnswer":{"@type":"Answer","text":"Not in this version. The Audio Trimmer keeps the selected section and removes everything outside it. Removing a middle section would need a separate join workflow, so the option is not offered."}},{"@type":"Question","name":"Does the tool work on phones and tablets?","acceptedAnswer":{"@type":"Answer","text":"Yes. The layout is responsive and the waveform handles are touch-friendly. Long files can still exhaust the memory of a phone, so shorter clips are the most reliable."}},{"@type":"Question","name":"Is there a file size limit?","acceptedAnswer":{"@type":"Answer","text":"The input limit is 500 MB, but the practical limit is the memory available on your device. Very long files may fail to decode. The page reports the failure instead of producing a broken download."}}]}]}
 </script>
 </head>
-<body class="atr-page">
+<body class="atr-page saas-tool">
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="topbar">
   <nav class="nav" aria-label="Primary navigation">
@@ -81,23 +90,49 @@
   <span aria-current="page">Audio Trimmer</span>
 </nav>
 
-<section class="atr-hero">
+<section class="atr-hero saas-hero">
   <div class="container">
-    <span class="eyebrow">Media &amp; Motion · Audio &amp; Music Editing · Live tool</span>
+    <div class="tool-hero-copy">
+      <span class="eyebrow">Media &amp; Motion · Audio &amp; Music Editing · Live tool</span>
     <h1>Free Online Audio Trimmer</h1>
     <p>Cut an audio file to the exact section you need. Drag the start and end handles on the waveform, type precise times, preview the selection, and download a real trimmed file. Everything runs in your browser and your audio is never uploaded.</p>
-    <ul class="atr-hero-points">
+    <ul class="atr-hero-points saas-hero-points">
       <li>Runs on your device</li>
       <li>Waveform selection</li>
       <li>WAV and MP3 output</li>
       <li>Precise time inputs</li>
     </ul>
+    </div>
+    <div class="tool-hero-art" aria-hidden="true">
+        <div class="tool-art-window">
+          <div class="tool-art-bar">
+            <span class="tool-art-dots"><i></i><i></i><i></i></span>
+            <span class="tool-art-title">track.mp3</span>
+            <span class="tool-art-live">Live tool</span>
+          </div>
+          <div class="tool-art-body">
+            <div class="tool-art-drop">
+              <span class="tool-art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h2l2-5 3 12 3-16 3 11 2-2h3"/></svg></span>
+              <strong>Drop your audio here</strong>
+              <span>MP3, WAV, M4A or OGG</span>
+              <span class="tool-art-btn">Choose audio</span>
+            </div>
+            <div class="tool-art-progress">
+              <span class="tool-art-line"><span style="width:68%"></span></span>
+              <em>Trimming on your device</em>
+            </div>
+            <div class="tool-art-foot"><span>No upload</span><span>No account</span><span>Free</span></div>
+          </div>
+        </div>
+        <div class="tool-art-float"><strong>100%</strong><span>local processing</span></div>
+      </div>
   </div>
 </section>
 
 <section class="atr-section" aria-labelledby="trimmer-title">
   <div class="container atr-workspace">
     <div class="atr-panel" data-app>
+        <div class="ws-chrome" aria-hidden="true"><span class="ws-chrome-dots"><i></i><i></i><i></i></span><span class="ws-chrome-title">Audio trimmer workspace</span><span class="ws-chrome-badge">Ready</span></div>
       <div class="atr-panel-head">
         <h2 id="trimmer-title">Trim your audio</h2>
         <p>Drop a file, choose the section, then export. The original file is not modified or uploaded.</p>

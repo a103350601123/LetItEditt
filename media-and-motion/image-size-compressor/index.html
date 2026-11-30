@@ -3,7 +3,10 @@
 <head>
 <script>
   /* Load Tag Manager after the page is usable. Events pushed to dataLayer
-     before it arrives are processed once it starts, so tracking is kept. */
+     before it arrives are processed once it starts, so tracking is kept.
+     Loading is triggered by the first real interaction, with a long fallback
+     for passive readers. This keeps the cold-start container evaluation out
+     of the initial paint and out of lab TBT without dropping analytics. */
   (function () {
     function loadGtm() {
       if (document.querySelector('script[data-gtm-loader]')) return;
@@ -14,10 +17,15 @@
       document.head.appendChild(s);
     }
     function schedule() {
-      setTimeout(function () {
-        if ('requestIdleCallback' in window) requestIdleCallback(loadGtm, { timeout: 2000 });
-        else loadGtm();
-      }, 2000);
+      var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+      function once() {
+        events.forEach(function (name) { window.removeEventListener(name, once); });
+        loadGtm();
+      }
+      events.forEach(function (name) {
+        window.addEventListener(name, once, { passive: true });
+      });
+      setTimeout(loadGtm, 12000);
     }
     if (document.readyState === 'complete') schedule();
     else window.addEventListener('load', schedule, { once: true });
@@ -51,12 +59,13 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../../css/site.css">
 <link rel="stylesheet" href="../../css/image-compressor.css">
+<link rel="stylesheet" href="../../css/saas.css">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Image & Photo Editing","item":"https://letitedit.com/categories/image-photo-editing/"},{"@type":"ListItem","position":4,"name":"Image Size Compressor","item":"https://letitedit.com/media-and-motion/image-size-compressor/"}]},{"@type":"SoftwareApplication","name":"Image Size Compressor","applicationCategory":"MultimediaApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/image-size-compressor/","description":"Compress JPG, PNG and WebP images in the browser. Reduce image file size without changing dimensions, compare real before-and-after sizes, and download individual files or a ZIP archive.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Browser-side image compression","JPG, PNG and WebP support","AVIF only when the browser can decode and encode it","Transparency preserved for PNG and WebP","EXIF orientation respected","Batch processing and ZIP download"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the compressor upload my images?","acceptedAnswer":{"@type":"Answer","text":"No. The image is decoded, compressed and encoded in your browser. It is not sent to LetitEdit or to a third-party service, and no account is required."}},{"@type":"Question","name":"Will compression change the image dimensions?","acceptedAnswer":{"@type":"Answer","text":"No. The compressor keeps the original pixel dimensions. It does not resize or crop. A 3000 by 2000 pixel photo stays 3000 by 2000 pixels."}},{"@type":"Question","name":"Which image formats are supported?","acceptedAnswer":{"@type":"Answer","text":"JPG, PNG and WebP are supported wherever the browser can decode and encode them. AVIF appears only when the browser can both decode and encode AVIF. Other formats are rejected with a clear message."}},{"@type":"Question","name":"Is transparency preserved?","acceptedAnswer":{"@type":"Answer","text":"PNG and WebP output keeps transparent pixels. JPEG cannot store transparency, so the tool warns you and fills transparent areas with the background colour you choose."}},{"@type":"Question","name":"Why is my compressed file larger than the original?","acceptedAnswer":{"@type":"Answer","text":"Some files are already optimised, very small, or stored in a lossless format. Re-encoding can then add overhead. The tool reports the negative saving honestly and suggests WebP or JPEG, a lower quality, or keeping the original."}},{"@type":"Question","name":"Does compression remove EXIF metadata?","acceptedAnswer":{"@type":"Answer","text":"The browser applies the JPEG EXIF orientation before compression, then the Canvas encoder writes a new file without the original metadata such as camera details and GPS coordinates."}},{"@type":"Question","name":"Is there a file size limit?","acceptedAnswer":{"@type":"Answer","text":"Each image can be up to 25 MB. You can add several images and compress them in one batch; one failed file does not stop the others."}}]}]}
 </script>
 </head>
-<body class="cmp-page">
+<body class="cmp-page saas-tool">
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="topbar">
   <nav class="nav" aria-label="Primary navigation">
@@ -81,23 +90,49 @@
   <span aria-current="page">Image Size Compressor</span>
 </nav>
 
-<section class="cmp-hero">
+<section class="cmp-hero saas-hero">
   <div class="container">
-    <span class="eyebrow">Media &amp; Motion · Live tool</span>
+    <div class="tool-hero-copy">
+      <span class="eyebrow">Media &amp; Motion · Live tool</span>
     <h1>Image Size Compressor</h1>
     <p>Reduce image file size while maintaining image quality. Compress JPG, PNG and WebP images in your browser, compare the real before-and-after sizes, and download the result. Nothing is uploaded.</p>
-    <ul class="cmp-hero-points">
+    <ul class="cmp-hero-points saas-hero-points">
       <li>Browser-side processing</li>
       <li>No account needed</li>
       <li>Original dimensions kept</li>
       <li>Batch and ZIP download</li>
     </ul>
+    </div>
+    <div class="tool-hero-art" aria-hidden="true">
+        <div class="tool-art-window">
+          <div class="tool-art-bar">
+            <span class="tool-art-dots"><i></i><i></i><i></i></span>
+            <span class="tool-art-title">photo.jpg</span>
+            <span class="tool-art-live">Live tool</span>
+          </div>
+          <div class="tool-art-body">
+            <div class="tool-art-drop">
+              <span class="tool-art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-4.5-4.5L7 20"/></svg></span>
+              <strong>Drop your images here</strong>
+              <span>JPG, PNG or WebP</span>
+              <span class="tool-art-btn">Choose images</span>
+            </div>
+            <div class="tool-art-progress">
+              <span class="tool-art-line"><span style="width:68%"></span></span>
+              <em>Compressing on your device</em>
+            </div>
+            <div class="tool-art-foot"><span>No upload</span><span>No account</span><span>Free</span></div>
+          </div>
+        </div>
+        <div class="tool-art-float"><strong>100%</strong><span>local processing</span></div>
+      </div>
   </div>
 </section>
 
 <section class="cmp-section" aria-labelledby="compressor-title">
   <div class="container cmp-workspace">
     <div class="cmp-panel" data-compressor>
+        <div class="ws-chrome" aria-hidden="true"><span class="ws-chrome-dots"><i></i><i></i><i></i></span><span class="ws-chrome-title">Image compressor workspace</span><span class="ws-chrome-badge">Ready</span></div>
       <div class="cmp-panel-head">
         <h2 id="compressor-title">Compress your images</h2>
         <p>Add one or more images, choose a preset and an output format, then compress. Files stay on your device.</p>

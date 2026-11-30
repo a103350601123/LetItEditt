@@ -3,7 +3,10 @@
 <head>
 <script>
   /* Load Tag Manager after the page is usable. Events pushed to dataLayer
-     before it arrives are processed once it starts, so tracking is kept. */
+     before it arrives are processed once it starts, so tracking is kept.
+     Loading is triggered by the first real interaction, with a long fallback
+     for passive readers. This keeps the cold-start container evaluation out
+     of the initial paint and out of lab TBT without dropping analytics. */
   (function () {
     function loadGtm() {
       if (document.querySelector('script[data-gtm-loader]')) return;
@@ -14,10 +17,15 @@
       document.head.appendChild(s);
     }
     function schedule() {
-      setTimeout(function () {
-        if ('requestIdleCallback' in window) requestIdleCallback(loadGtm, { timeout: 2000 });
-        else loadGtm();
-      }, 2000);
+      var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+      function once() {
+        events.forEach(function (name) { window.removeEventListener(name, once); });
+        loadGtm();
+      }
+      events.forEach(function (name) {
+        window.addEventListener(name, once, { passive: true });
+      });
+      setTimeout(loadGtm, 12000);
     }
     if (document.readyState === 'complete') schedule();
     else window.addEventListener('load', schedule, { once: true });
@@ -51,12 +59,13 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../../css/site.css">
 <link rel="stylesheet" href="../../css/video-trimmer.css">
+<link rel="stylesheet" href="../../css/saas.css">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Video Editing","item":"https://letitedit.com/categories/video-editing/"},{"@type":"ListItem","position":4,"name":"Video Trimmer","item":"https://letitedit.com/media-and-motion/video-trimmer/"}]},{"@type":"SoftwareApplication","name":"Free Online Video Trimmer","applicationCategory":"MultimediaApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/video-trimmer/","description":"Trim a video in the browser by selecting a start and end time. Keep or remove the selected section, preview the result and download a real MP4 or WebM file. Files are processed locally and are not uploaded.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Browser-side video trimming","Keep or remove a selected section","Draggable timeline with thumbnails","Exact HH:MM:SS.mmm time inputs","MP4 and WebM output when supported","Local processing with no upload"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the video trimmer upload my video?","acceptedAnswer":{"@type":"Answer","text":"No. The video is decoded, trimmed and re-encoded in your browser. It is not sent to LetitEdit or to a third-party service, and no account is required."}},{"@type":"Question","name":"Which video formats can I trim?","acceptedAnswer":{"@type":"Answer","text":"MP4, M4V, MOV, WebM and MKV are accepted when this browser can decode their video and audio codecs. Unsupported or corrupted files are rejected with a clear message."}},{"@type":"Question","name":"Will the trimmed video keep the original resolution?","acceptedAnswer":{"@type":"Answer","text":"Yes. The tool keeps the original display width, height and aspect ratio. It does not resize, crop or letterbox the video."}},{"@type":"Question","name":"Is trimming lossless or frame-accurate?","acceptedAnswer":{"@type":"Answer","text":"The video is re-encoded, so trimming is not a lossless stream copy. Cuts land on the nearest decoded frame, which is usually within one frame of the requested time. Audio is trimmed at audio-sample boundaries."}},{"@type":"Question","name":"Can I remove a middle section and join the rest?","acceptedAnswer":{"@type":"Answer","text":"Yes. Remove mode drops the selected range and shifts the remaining video and audio together, producing a joined file. The cut points follow the same nearest-frame precision as keep mode."}},{"@type":"Question","name":"Why does my MOV or MKV download as MP4?","acceptedAnswer":{"@type":"Answer","text":"The tool writes MP4 and WebM output. A MOV or MKV input can be decoded and trimmed, but the download uses MP4 or WebM so the file plays reliably in browsers and editors. The page states this before export."}},{"@type":"Question","name":"Does the tool work on phones?","acceptedAnswer":{"@type":"Answer","text":"Yes, the layout is a single column on small screens with touch-friendly timeline handles and large time fields. Actual export speed depends on the phone's decoder and encoder support."}},{"@type":"Question","name":"Is there a file size limit?","acceptedAnswer":{"@type":"Answer","text":"The tool accepts files up to 2 GB, but the practical limit is the memory available on your device. Very large or very long videos may be slow or may fail to load. Short clips are the most reliable."}}]}]}
 </script>
 </head>
-<body class="vtr-page">
+<body class="vtr-page saas-tool">
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="topbar">
   <nav class="nav" aria-label="Primary navigation">
@@ -81,23 +90,49 @@
   <span aria-current="page">Video Trimmer</span>
 </nav>
 
-<section class="vtr-hero">
+<section class="vtr-hero saas-hero">
   <div class="container">
-    <span class="eyebrow">Media &amp; Motion · Video Editing · Live tool</span>
+    <div class="tool-hero-copy">
+      <span class="eyebrow">Media &amp; Motion · Video Editing · Live tool</span>
     <h1>Free Online Video Trimmer</h1>
     <p>Cut a video to the exact section you need. Set a start and end time, preview the selection, and download the real trimmed file. Everything runs in your browser and your video is never uploaded.</p>
-    <ul class="vtr-hero-points">
+    <ul class="vtr-hero-points saas-hero-points">
       <li>Runs on your device</li>
       <li>Keep or remove a section</li>
       <li>MP4 and WebM output</li>
       <li>Precise time inputs</li>
     </ul>
+    </div>
+    <div class="tool-hero-art" aria-hidden="true">
+        <div class="tool-art-window">
+          <div class="tool-art-bar">
+            <span class="tool-art-dots"><i></i><i></i><i></i></span>
+            <span class="tool-art-title">clip.mp4</span>
+            <span class="tool-art-live">Live tool</span>
+          </div>
+          <div class="tool-art-body">
+            <div class="tool-art-drop">
+              <span class="tool-art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m10 9 5 3-5 3z"/></svg></span>
+              <strong>Drop your video here</strong>
+              <span>MP4, WebM, MOV or MKV</span>
+              <span class="tool-art-btn">Choose video</span>
+            </div>
+            <div class="tool-art-progress">
+              <span class="tool-art-line"><span style="width:68%"></span></span>
+              <em>Processing on your device</em>
+            </div>
+            <div class="tool-art-foot"><span>No upload</span><span>No account</span><span>Free</span></div>
+          </div>
+        </div>
+        <div class="tool-art-float"><strong>100%</strong><span>local processing</span></div>
+      </div>
   </div>
 </section>
 
 <section class="vtr-section" aria-labelledby="trimmer-title">
   <div class="container vtr-workspace">
     <div class="vtr-panel" data-app>
+        <div class="ws-chrome" aria-hidden="true"><span class="ws-chrome-dots"><i></i><i></i><i></i></span><span class="ws-chrome-title">Video trimmer workspace</span><span class="ws-chrome-badge">Ready</span></div>
       <div class="vtr-panel-head">
         <h2 id="trimmer-title">Trim your video</h2>
         <p>Drop a video, choose the section, then export. The original file is not modified or uploaded.</p>

@@ -499,6 +499,8 @@ test.describe('AI background remover (Cloudflare only)', () => {
     await page.evaluate(() => window.__bgrTest.setBrush(220, 85));
     await page.locator('.bgr-toolbar [data-tool="erase"]').click();
     await page.evaluate(() => window.scrollTo(0, 0));
+    await page.locator('[data-canvas]').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(120);
     const box = await page.locator('[data-canvas]').boundingBox();
     const centreX = box.x + box.width / 2;
     const centreY = box.y + box.height / 2;

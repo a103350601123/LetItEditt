@@ -1029,8 +1029,9 @@ test('previews tracks and the full sequence with seeks, restart and updated gaps
   expect(await page.evaluate(() => window.__AM__.debug().seqPlayhead)).toBe(0);
   await expect(page.locator('[data-play-status]')).toContainText('reset to the start');
 
-  const box = await page.locator('[data-timeline]').boundingBox();
-  await page.mouse.click(box.x + box.width * 0.25, box.y + box.height * 0.5);
+  const timeline = page.locator('[data-timeline]');
+  const box = await timeline.boundingBox();
+  await timeline.click({ position: { x: Math.round(box.width * 0.25), y: Math.round(box.height * 0.5) } });
   await expect.poll(() => page.evaluate(() => window.__AM__.debug().seqPlayhead)).toBeCloseTo(0.875, 1);
 
   await page.locator('[data-seq-volume]').evaluate((element) => {

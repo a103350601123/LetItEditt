@@ -3,8 +3,16 @@
  * WebCodecs handles the heavy lifting.
  */
 
-import * as MB from '../../vendor/mediabunny/mediabunny.min.mjs';
 import { fileExtension, formatBytes, uid } from './utils.js';
+
+/* Mediabunny is the heaviest dependency on the page. Load it only when the
+ * editor actually opens a file so the first paint and hero canvas are not
+ * blocked by the decoder and muxer module graph. */
+let MB = null;
+async function mediaBunny() {
+  if (!MB) MB = await import('../../vendor/mediabunny/mediabunny.min.mjs');
+  return MB;
+}
 
 export const MAX_FILE_BYTES = 2 * 1024 * 1024 * 1024;
 
@@ -154,6 +162,7 @@ export class MediaLibrary {
   }
 
   async addVideo(file) {
+    const MB = await mediaBunny();
     const input = new MB.Input({ source: new MB.BlobSource(file), formats: MB.ALL_FORMATS });
     let formatName = '';
     let videoTrack = null;
@@ -269,6 +278,7 @@ export class MediaLibrary {
 
   async videoThumbnail(track, duration, width, height) {
     try {
+      const MB = await mediaBunny();
       const scaleWidth = 320;
       const ratio = width > 0 && height > 0 ? width / height : 16 / 9;
       const sink = new MB.CanvasSink(track, {
@@ -289,6 +299,7 @@ export class MediaLibrary {
   }
 
   async addAudio(file) {
+    const MB = await mediaBunny();
     let input = null;
     let duration = 0;
     let sampleRate = null;
@@ -447,6 +458,7 @@ export class MediaLibrary {
   async frameAt(mediaId, sourceTime, maxDimension = 1280) {
     const asset = this.assets.get(mediaId);
     if (!asset || asset.type !== 'video' || !asset.videoTrack) return null;
+    const MB = await mediaBunny();
     const bucket = bucketSize(maxDimension);
     let sink = asset.sinks.get(bucket);
     if (!sink) {
