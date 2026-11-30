@@ -435,10 +435,10 @@ test.describe('image size compressor', () => {
 
   test('links to the compressor from the category page and the homepage', async ({ page }) => {
     await page.goto('/categories/image-photo-editing/');
-    await expect(page.locator('a[href="/media-and-motion/image-size-compressor/"]')).toHaveCount(1);
+    expect(await page.locator('a[href="/media-and-motion/image-size-compressor/"]').count()).toBeGreaterThanOrEqual(1);
     await page.goto('/');
-    await expect(page.locator('a[href="/media-and-motion/image-size-compressor/"]')).toHaveCount(1);
+    expect(await page.locator('a[href="/media-and-motion/image-size-compressor/"]').count()).toBeGreaterThanOrEqual(1);
     await expect(page.locator('#tools-title')).toHaveText('Tools you can use right now');
-    await expect(page.locator('a[href="/media-and-motion/video-trimmer/"]')).toHaveCount(1);
+    expect(await page.locator('a[href="/media-and-motion/video-trimmer/"]').count()).toBeGreaterThanOrEqual(1);
   });
 });

@@ -236,7 +236,7 @@ test('the card opens a complete, SEO-friendly dedicated page', async ({ page }) 
   await page.locator('a.tool-card[href="/media-and-motion/screen-recorder/"]').click();
   await page.waitForURL('**/media-and-motion/screen-recorder/');
 
-  await expect(page).toHaveTitle('Free Online Screen Recorder – Record Screen, Tab or Window | LetitEdit');
+  await expect(page).toHaveTitle('Free Online Screen Recorder \u2013 Record Screen or Tab | LetitEdit');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
     'https://letitedit.com/media-and-motion/screen-recorder/'
