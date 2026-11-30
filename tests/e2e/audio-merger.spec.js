@@ -443,7 +443,7 @@ test('serves a complete, indexable tool page with real SEO structure', async ({ 
   await expect(page).toHaveTitle('Merge Audio Online Free - Combine MP3, WAV & More | LetitEdit');
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     'content',
-    /Merge audio files online for free.*No upload/
+    /Merge audio files free.*No upload/
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',

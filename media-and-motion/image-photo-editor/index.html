@@ -1,7 +1,28 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML"></script>
+<script>
+  /* Load Tag Manager after the page is usable. Events pushed to dataLayer
+     before it arrives are processed once it starts, so tracking is kept. */
+  (function () {
+    function loadGtm() {
+      if (document.querySelector('script[data-gtm-loader]')) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+      s.setAttribute('data-gtm-loader', '');
+      document.head.appendChild(s);
+    }
+    function schedule() {
+      setTimeout(function () {
+        if ('requestIdleCallback' in window) requestIdleCallback(loadGtm, { timeout: 2000 });
+        else loadGtm();
+      }, 2000);
+    }
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+  })();
+</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -46,7 +67,7 @@
       <a href="/faq/">FAQ</a>
     </div>
     <div class="nav-actions">
-      <button class="search-button" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog">
+      <button class="search-button" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog" aria-label="Search">
         <span class="search-button-icon" aria-hidden="true">🔍</span><span class="search-button-label">Search</span>
       </button>
       <button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false">Menu</button>
@@ -145,7 +166,7 @@
     <div class="search-results" id="search-results"></div>
   </div>
 </div>
-<div id="main-content">
+<main id="main-content">
 <nav class="container breadcrumbs" aria-label="Breadcrumb">
   <a href="../../">Home</a><span aria-hidden="true">/</span>
   <a href="../../categories/">Categories</a><span aria-hidden="true">/</span>
@@ -243,9 +264,9 @@
           <button class="editor-tool-button" type="button" data-tool="layers" aria-pressed="false" title="Layers" aria-label="Layers"><svg class="editor-icon" aria-hidden="true"><use href="#ed-icon-layers"></use></svg><span>Layers</span></button>
           <button class="editor-tool-button" type="button" data-tool="export" aria-pressed="false" title="Export" aria-label="Export"><svg class="editor-icon" aria-hidden="true"><use href="#ed-icon-export"></use></svg><span>Export</span></button>
         </aside>
-        <main class="editor-stage" data-stage>
+        <div class="editor-stage" data-stage>
           <div class="editor-canvas-scroll" data-canvas-scroll>
-            <canvas class="editor-canvas" data-canvas aria-label="Image editing preview" tabindex="0"></canvas>
+            <canvas class="editor-canvas" data-canvas role="application" aria-label="Image editing preview" tabindex="0"></canvas>
             <div class="editor-drop-overlay" data-drop-overlay hidden>
               <div><strong>Drop an image to open it</strong><span>JPG, PNG, WebP, GIF, BMP, SVG, TIFF, HEIC or AVIF</span></div>
             </div>
@@ -254,7 +275,7 @@
             <span data-status-left>No image open. Choose a file or drop one here.</span>
             <span data-status-right>Local processing</span>
           </div>
-        </main>
+        </div>
         <div class="editor-panel-resizer" data-panel-resizer hidden aria-hidden="true"></div>
         <aside class="editor-panel" data-panel aria-label="Tool settings">
           <div class="editor-panel-head">
@@ -390,7 +411,7 @@
     </aside>
   </div>
 </section>
-</div>
+</main>
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">

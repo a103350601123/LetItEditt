@@ -1,7 +1,28 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML"></script>
+<script>
+  /* Load Tag Manager after the page is usable. Events pushed to dataLayer
+     before it arrives are processed once it starts, so tracking is kept. */
+  (function () {
+    function loadGtm() {
+      if (document.querySelector('script[data-gtm-loader]')) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+      s.setAttribute('data-gtm-loader', '');
+      document.head.appendChild(s);
+    }
+    function schedule() {
+      setTimeout(function () {
+        if ('requestIdleCallback' in window) requestIdleCallback(loadGtm, { timeout: 2000 });
+        else loadGtm();
+      }, 2000);
+    }
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+  })();
+</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -44,7 +65,7 @@
       <a href="/faq/">FAQ</a>
     </div>
     <div class="nav-actions">
-      <button class="search-button" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog">
+      <button class="search-button" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog" aria-label="Search">
         <span class="search-button-icon" aria-hidden="true">🔍</span><span class="search-button-label">Search</span>
       </button>
       <button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false">Menu</button>
@@ -143,7 +164,7 @@
     <div class="search-results" id="search-results"></div>
   </div>
 </div>
-<div id="main-content">
+<main id="main-content">
 <nav class="container breadcrumbs" aria-label="Breadcrumb">
   <a href="../">Home</a><span aria-hidden="true">/</span>
   <span aria-current="page">Terms of Service</span>
@@ -154,7 +175,7 @@
   <p>These terms govern your use of LetitEdit.com.</p>
 </section>
 <section class="section"><div class="container"><article class="article-card"><h2>Last updated: 21 November 2026</h2><h2>Site content</h2><p>Categories, guides and updates are provided for general information. We may add, change or remove content as the site develops.</p><h2>Future tools</h2><p>Tools will be introduced with their own documented behaviour and limits. Review those instructions before relying on any output.</p><h2>Acceptable use</h2><p>Do not attempt to disrupt the site or use it for unlawful activity.</p><h2>Third-party links</h2><p>Links to third-party resources are provided for convenience. We are not responsible for their content or practices.</p><h2>Contact</h2><p>Questions about these terms can be sent to <a href="mailto:info@letitedit.com">info@letitedit.com</a>.</p></article></div></section>
-</div>
+</main>
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">

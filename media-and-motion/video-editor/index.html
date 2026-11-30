@@ -1,7 +1,28 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML"></script>
+<script>
+  /* Load Tag Manager after the page is usable. Events pushed to dataLayer
+     before it arrives are processed once it starts, so tracking is kept. */
+  (function () {
+    function loadGtm() {
+      if (document.querySelector('script[data-gtm-loader]')) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+      s.setAttribute('data-gtm-loader', '');
+      document.head.appendChild(s);
+    }
+    function schedule() {
+      setTimeout(function () {
+        if ('requestIdleCallback' in window) requestIdleCallback(loadGtm, { timeout: 2000 });
+        else loadGtm();
+      }, 2000);
+    }
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+  })();
+</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -182,7 +203,7 @@
 
       <div class="se-stage" id="se-stage">
         <div class="se-frame" id="se-frame">
-          <canvas id="se-canvas" width="1280" height="720" aria-label="Video preview"></canvas>
+          <canvas id="se-canvas" width="1280" height="720" role="img" aria-label="Video preview"></canvas>
           <div class="se-canvas-overlay" id="se-overlay"></div>
           <div class="se-empty" id="se-empty">
             <div class="se-empty-art" aria-hidden="true">

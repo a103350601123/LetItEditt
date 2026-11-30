@@ -1,7 +1,28 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML"></script>
+<script>
+  /* Load Tag Manager after the page is usable. Events pushed to dataLayer
+     before it arrives are processed once it starts, so tracking is kept. */
+  (function () {
+    function loadGtm() {
+      if (document.querySelector('script[data-gtm-loader]')) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+      s.setAttribute('data-gtm-loader', '');
+      document.head.appendChild(s);
+    }
+    function schedule() {
+      setTimeout(function () {
+        if ('requestIdleCallback' in window) requestIdleCallback(loadGtm, { timeout: 2000 });
+        else loadGtm();
+      }, 2000);
+    }
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+  })();
+</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -54,7 +75,7 @@
   </nav>
 </header>
 
-<div id="main-content">
+<main id="main-content">
 <nav class="container breadcrumbs" aria-label="Breadcrumb">
   <a href="../../">Home</a><span aria-hidden="true">/</span>
   <a href="../../categories/">Categories</a><span aria-hidden="true">/</span>
@@ -92,7 +113,7 @@
       </div>
 
       <div class="bgr-stage" data-stage>
-        <canvas data-canvas width="1200" height="800" aria-label="Background removal preview. Use the toolbar to pan, zoom, erase or restore." data-tool="pan" tabindex="0"></canvas>
+        <canvas data-canvas width="1200" height="800" role="application" aria-label="Background removal preview. Use the toolbar to pan, zoom, erase or restore." data-tool="pan" tabindex="0"></canvas>
         <div class="bgr-empty" data-empty>
           <div class="bgr-dropzone" data-dropzone>
             <span class="bgr-drop-icon" aria-hidden="true">
@@ -350,7 +371,7 @@
     </aside>
   </div>
 </section>
-</div>
+</main>
 
 <footer class="site-footer">
   <div class="container">

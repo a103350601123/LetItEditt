@@ -1,7 +1,28 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML"></script>
+<script>
+  /* Load Tag Manager after the page is usable. Events pushed to dataLayer
+     before it arrives are processed once it starts, so tracking is kept. */
+  (function () {
+    function loadGtm() {
+      if (document.querySelector('script[data-gtm-loader]')) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+      s.setAttribute('data-gtm-loader', '');
+      document.head.appendChild(s);
+    }
+    function schedule() {
+      setTimeout(function () {
+        if ('requestIdleCallback' in window) requestIdleCallback(loadGtm, { timeout: 2000 });
+        else loadGtm();
+      }, 2000);
+    }
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+  })();
+</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -258,7 +279,7 @@
                   <span class="vr-preview-dims" data-output-preview-dims>—</span>
                 </div>
                 <div class="vr-canvas-wrap" data-canvas-wrap>
-                  <canvas data-preview-canvas aria-label="Preview of the resized video frame"></canvas>
+                  <canvas data-preview-canvas role="img" aria-label="Preview of the resized video frame"></canvas>
                 </div>
                 <div class="vr-output-badges">
                   <span class="vr-output-badge" data-preview-mode>Fit · black background</span>

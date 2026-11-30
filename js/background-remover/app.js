@@ -122,7 +122,7 @@ const els = {
   download: $('[data-download]'),
   exportNote: $('[data-export-note]'),
   exportMeta: $('[data-export-meta]'),
-  toolButtons: $$('[data-tool]'),
+  toolButtons: $$('button[data-tool]'),
   studioReset: $('[data-studio-reset]'),
   consentDialog: $('[data-consent-dialog]'),
   consentGo: $('[data-consent-go]')

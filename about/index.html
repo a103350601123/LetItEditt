@@ -1,7 +1,28 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML"></script>
+<script>
+  /* Load Tag Manager after the page is usable. Events pushed to dataLayer
+     before it arrives are processed once it starts, so tracking is kept. */
+  (function () {
+    function loadGtm() {
+      if (document.querySelector('script[data-gtm-loader]')) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+      s.setAttribute('data-gtm-loader', '');
+      document.head.appendChild(s);
+    }
+    function schedule() {
+      setTimeout(function () {
+        if ('requestIdleCallback' in window) requestIdleCallback(loadGtm, { timeout: 2000 });
+        else loadGtm();
+      }, 2000);
+    }
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+  })();
+</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -44,7 +65,7 @@
       <a href="/faq/">FAQ</a>
     </div>
     <div class="nav-actions">
-      <button class="search-button" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog">
+      <button class="search-button" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog" aria-label="Search">
         <span class="search-button-icon" aria-hidden="true">🔍</span><span class="search-button-label">Search</span>
       </button>
       <button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false">Menu</button>
@@ -143,7 +164,7 @@
     <div class="search-results" id="search-results"></div>
   </div>
 </div>
-<div id="main-content">
+<main id="main-content">
 <nav class="container breadcrumbs" aria-label="Breadcrumb">
   <a href="../">Home</a><span aria-hidden="true">/</span>
   <span aria-current="page">A simpler, category-led LetitEdit</span>
@@ -154,7 +175,7 @@
   <p>LetitEdit is being rebuilt around nine clear categories. The site keeps its structure while new browser-side tools are prepared and published one at a time.</p>
 </section>
 <section class="section"><div class="container"><article class="article-card"><h2>Categories first</h2><p>The taxonomy is stable: image, video, audio, documents, writing, design, code, diagrams and utilities. Each category has a permanent page and a clear purpose.</p><h2>Private by design</h2><p>Where a tool can run in the browser, input will stay on your device. Every future tool page will explain exactly what happens to your text or files and will document its limits.</p><h2>Honest publishing</h2><p>No empty workspace, placeholder result or invented article will be presented as finished. New tools will appear only after real functionality, documentation and checks are in place.</p><h2>Contact</h2><p>Questions and corrections are welcome on the <a href="/contact/">Contact page</a>.</p></article></div></section>
-</div>
+</main>
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">

@@ -149,7 +149,7 @@ test('serves a complete, indexable tool page', async ({ page }) => {
     'href',
     'https://letitedit.com/media-and-motion/audio-trimmer/'
   );
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Trim audio in your browser for free/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Trim audio free in your browser/);
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.locator('h1')).toHaveText('Free Online Audio Trimmer');
   await expect(page.locator('nav.breadcrumbs')).toContainText('Audio & Music Editing');

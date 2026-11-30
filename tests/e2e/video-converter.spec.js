@@ -195,7 +195,7 @@ test('serves a complete, indexable converter page', async ({ page }) => {
   const errors = collectErrors(page);
   await openPage(page);
 
-  await expect(page).toHaveTitle('Free Online Video Converter – MP4, WebM, MOV, MKV & MP3 | LetitEdit');
+  await expect(page).toHaveTitle('Free Online Video Converter \u2013 MP4, WebM, MOV, MKV & MP3 | LetitEdit');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
     'https://letitedit.com/media-and-motion/video-converter/'

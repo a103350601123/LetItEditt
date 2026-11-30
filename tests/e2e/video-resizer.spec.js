@@ -133,12 +133,12 @@ test('serves a complete, indexable tool page', async ({ page }) => {
   page.on('pageerror', (error) => pageErrors.push(error.message));
   await openPage(page);
 
-  await expect(page).toHaveTitle('Free Online Video Resizer – Resize Video to Any Resolution | LetitEdit');
+  await expect(page).toHaveTitle('Free Online Video Resizer \u2013 Resize to Any Size | LetitEdit');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
     'https://letitedit.com/media-and-motion/video-resizer/'
   );
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Resize videos online for free/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Resize videos for free/);
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.locator('h1')).toHaveText('Free Online Video Resizer');
   await expect(page.locator('h2').first()).toBeVisible();

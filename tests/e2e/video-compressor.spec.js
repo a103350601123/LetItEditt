@@ -173,7 +173,7 @@ test('serves a complete, indexable tool page', async ({ page }) => {
     'href',
     'https://letitedit.com/media-and-motion/video-compressor/'
   );
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Compress MP4, WebM, MOV, M4V and MKV videos/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Compress MP4, WebM, MOV, M4V and MKV in your browser/);
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.locator('h1')).toHaveText('Free Online Video Compressor');
   expect(await page.locator('h2').count()).toBeGreaterThan(5);

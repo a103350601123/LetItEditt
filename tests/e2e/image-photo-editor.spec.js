@@ -544,6 +544,8 @@ test.describe('Image & Photo Editor', () => {
 
   test('keeps exactly one GTM container and one gtag bootstrap', async ({ page }) => {
     await page.goto(toolPath);
+    // Tag Manager is deliberately loaded after the page becomes usable.
+    await expect(page.locator('script[src*="googletagmanager.com/gtm.js"]')).toHaveCount(1);
     const analytics = await page.evaluate(() => ({
       gtmContainers: document.querySelectorAll('script[src*="googletagmanager.com/gtm.js"]').length,
       gtagBootstrap: (document.documentElement.innerHTML.match(/gtag\('js', new Date\(\)\)/g) || []).length,

@@ -1,7 +1,28 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML"></script>
+<script>
+  /* Load Tag Manager after the page is usable. Events pushed to dataLayer
+     before it arrives are processed once it starts, so tracking is kept. */
+  (function () {
+    function loadGtm() {
+      if (document.querySelector('script[data-gtm-loader]')) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+      s.setAttribute('data-gtm-loader', '');
+      document.head.appendChild(s);
+    }
+    function schedule() {
+      setTimeout(function () {
+        if ('requestIdleCallback' in window) requestIdleCallback(loadGtm, { timeout: 2000 });
+        else loadGtm();
+      }, 2000);
+    }
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+  })();
+</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -44,7 +65,7 @@
       <a href="/faq/">FAQ</a>
     </div>
     <div class="nav-actions">
-      <button class="search-button" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog">
+      <button class="search-button" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog" aria-label="Search">
         <span class="search-button-icon" aria-hidden="true">🔍</span><span class="search-button-label">Search</span>
       </button>
       <button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false">Menu</button>
@@ -143,7 +164,7 @@
     <div class="search-results" id="search-results"></div>
   </div>
 </div>
-<div id="main-content">
+<main id="main-content">
 <nav class="container breadcrumbs" aria-label="Breadcrumb">
   <a href="../">Home</a><span aria-hidden="true">/</span>
   <span aria-current="page">Privacy Policy</span>
@@ -154,7 +175,7 @@
   <p>This policy explains what information LetitEdit collects while you browse the site.</p>
 </section>
 <section class="section"><div class="container"><article class="article-card"><h2>Last updated: 28 November 2026</h2><h2>Content pages</h2><p>Category, blog, news and FAQ pages are static content. They do not ask you to create an account and they do not collect text or files.</p><h2>Browser tools</h2><p>Most LetitEdit tools run entirely in your browser. Files you open in those tools are decoded and processed on your device; they are not uploaded to LetitEdit and are not stored in an account.</p><h2>AI Background Remover</h2><p>The Background Remover uses Cloudflare Images for foreground segmentation. Selecting <strong>Remove background</strong> opens a consent dialog for every image. If you choose <strong>Send to Cloudflare</strong>, that one image is uploaded to Cloudflare Images for foreground segmentation and Cloudflare returns a transparent PNG. LetitEdit does not store the image, does not add it to an account and does not use it for training. Cloudflare's own terms and privacy policy govern its handling of the request. If you decline, the image is not transmitted.</p><p>No AI model is downloaded to your device. The background, shadow, reflection and blur controls run locally on the returned cutout, and LetitEdit does not keep a copy of the uploaded image. If the Cloudflare Images free monthly allowance is exhausted, the tool stops and explains the limit instead of switching to a paid service.</p><h2>Logs and analytics</h2><p>We do not place advertising cookies or cross-site behavioural tracking scripts on these pages. A hosting provider may keep ordinary server access logs such as IP address, browser user agent and requested URL for security and troubleshooting. The site loads Google Tag Manager to manage measurement tags; tags configured in that container may set cookies, and you can block them in your browser or with an extension.</p><h2>Third-party resources</h2><p>Content pages use local styles and system fonts. Tool pages load only the code and assets needed for that tool. The Background Remover downloads its AI model from LetitEdit's read-only model host, and Cloudflare Images only receives an image after you consent.</p><h2>Contact</h2><p>Privacy questions can be sent to <a href="mailto:info@letitedit.com">info@letitedit.com</a>.</p></article></div></section>
-</div>
+</main>
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">

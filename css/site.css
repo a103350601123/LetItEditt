@@ -391,6 +391,7 @@ button { cursor: pointer; }
 .article-card h2 { margin: 32px 0 10px; font-size: 1.42rem; font-weight: 600; letter-spacing: -.015em; }
 .article-card h2:first-child { margin-top: 0; }
 .article-card p { margin: 0 0 18px; color: var(--body); }
+.article-card p a, .article-card li a { text-decoration: underline; text-underline-offset: 2px; }
 .article-card ul { color: var(--body); }
 
 .empty-state { max-width: 620px; padding: 48px 30px; border: 1px dashed var(--border-strong); border-radius: var(--radius); background: var(--surface-alt); text-align: center; }

@@ -293,7 +293,7 @@ test('serves a complete, indexable tool page with real SEO structure', async ({ 
   await expect(page).toHaveTitle('Free Audio Converter - MP3, WAV, FLAC, M4A & OGG | LetitEdit');
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     'content',
-    /Convert audio files in your browser.*No upload/
+    /Convert audio in your browser.*No upload/
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
