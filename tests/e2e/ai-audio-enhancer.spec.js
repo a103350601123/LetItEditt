@@ -393,6 +393,20 @@ test.describe('AI Audio Enhancer', () => {
     }
   });
 
+  test('fits every viewport without horizontal overflow and keeps a skip link', async ({ page }) => {
+    for (const width of [320, 360, 375, 390, 430, 768, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(PAGE);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+      );
+      expect(overflow, `no horizontal overflow at ${width}px`).toBeLessThanOrEqual(1);
+      await expect(page.locator('a.skip-link')).toHaveCount(1);
+      await expect(page.locator('h1')).toBeVisible();
+      await expect(page.locator('[data-browse]')).toBeVisible();
+    }
+  });
+
   test('releases object URLs and the worker when the file is removed', async ({ page }) => {
     await page.addInitScript(() => {
       window.__aeh = { workers: 0, terminated: 0, revoked: [] };
@@ -428,15 +442,25 @@ test.describe('AI Audio Enhancer', () => {
     const afterRun = await page.evaluate(() => ({ ...window.__aeh }));
     expect(afterRun.workers).toBe(1);
     expect(afterRun.terminated).toBeGreaterThanOrEqual(1);
+    expect(afterRun.workers - afterRun.terminated).toBe(0);
+
+    await page.locator('[data-enhance-again]').click();
+    await page.locator('[data-enhance]').click();
+    await waitForState(page, 'completed');
+
+    const afterSecondRun = await page.evaluate(() => ({ ...window.__aeh }));
+    expect(afterSecondRun.workers).toBe(2);
+    expect(afterSecondRun.workers - afterSecondRun.terminated).toBe(0);
+    expect(afterSecondRun.revoked.length).toBeGreaterThanOrEqual(2);
 
     await page.locator('[data-reset]').click();
     await expect(page.locator('[data-app]')).toHaveAttribute('data-state', 'empty');
     await expect(page.locator('[data-editor]')).toBeHidden();
     await expect(page.locator('[data-empty]')).toBeVisible();
-    await expect(page.locator('[data-download]')).not.toHaveAttribute('href', /blob:/);
+    await expect(page.locator('[data-download]')).toBeDisabled();
 
     const afterReset = await page.evaluate(() => ({ ...window.__aeh }));
-    expect(afterReset.revoked.length).toBeGreaterThanOrEqual(2);
+    expect(afterReset.revoked.length).toBeGreaterThanOrEqual(3);
     expect(afterReset.revoked.every((url) => url.startsWith('blob:'))).toBe(true);
   });
 });

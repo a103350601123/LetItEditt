@@ -283,8 +283,6 @@ function init() {
     state.enhancedUrl = '';
     state.result = null;
     els.result.hidden = true;
-    els.download.removeAttribute('href');
-    els.download.removeAttribute('download');
     els.playerNote.textContent = 'Play the original now. The enhanced version becomes available when processing finishes.';
     els.playerNote.hidden = false;
   }
@@ -715,8 +713,7 @@ function init() {
         gainDb: Number(message.gainDb) || 0
       };
 
-      els.download.href = state.enhancedUrl;
-      els.download.download = name;
+      els.download.disabled = false;
       els.download.textContent = `Download ${state.result.formatLabel}`;
 
       const gainText = Number.isFinite(state.result.gainDb) && Math.abs(state.result.gainDb) >= 0.1
@@ -778,6 +775,16 @@ function init() {
     els.enhance.addEventListener('click', startEnhance);
     els.cancel.addEventListener('click', cancelRun);
     els.reset.addEventListener('click', resetAll);
+    els.download.addEventListener('click', () => {
+      if (!state.result) return;
+      const link = document.createElement('a');
+      link.href = state.result.url;
+      link.download = state.result.name;
+      link.rel = 'noopener';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    });
     els.enhanceAgain.addEventListener('click', () => {
       releaseResult();
       resetPlayerSource();
