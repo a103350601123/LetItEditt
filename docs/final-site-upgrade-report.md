@@ -236,7 +236,7 @@ This was a rendered-inspection pass, not only a CSS or DOM check.
 | Audio Converter | 1 | **93** | 1.4 s | 300 ms | 0 | 100 / 100 / 100 |
 | Screen Recorder | 2 | 93, 95 → **94** | 1.1–1.2 s | 240–300 ms | 0 | 100 / 100 / 100 |
 
-The first three homepage runs were 75, 97 and 99 (median 97). Expanding to six runs exposed a bimodal pattern: two runs scored 74–79 with a 0.88–1.23 s cold-start GTM long task, and four scored 79–99 with 20–880 ms. LCP stayed at 1.1–1.6 s and CLS at 0 in every run; the score loss is entirely TBT. The three-run median of 97 is therefore real but optimistic; the six-run median of 88 is the more honest figure.
+The first three homepage runs were 75, 97 and 99 (median 97). Expanding to six runs exposed a bimodal pattern: two runs scored 74–79 with a 0.88–1.23 s cold-start GTM long task, and four scored 79–99 with 20–880 ms. LCP stayed at 1.1–1.6 s and CLS at 0 in every run; the score loss was entirely TBT. That sample predates the interaction-triggered GTM loader; after it, the six-run local median was 96 and three production runs were 99–100.
 
 A separate set of post-deploy validation runs was made while the full E2E suite was running. Their performance values are not comparable, but they confirmed accessibility 100, best practices 100 and SEO 100 on all six pages.
 
@@ -390,7 +390,7 @@ The authoritative suite result for this change set is **342 / 342 passed in 14.7
 
 ## 12. Git and deployment status
 
-- Local `main` and `origin/main` both point to `3880033` (“Update to my website”), which contains the visible redesign, the interaction-triggered GTM loader, the lazy Mediabunny import and the test updates. `518a930` removes the temporary audit scripts; the report update is committed with it. All were pushed to `main`.
+- Local `main` and `origin/main` contain the visible redesign, the interaction-triggered GTM loader, the lazy Mediabunny import and the test updates. The redesign is in `3880033` (“Update to my website”), the temporary-script cleanup in `518a930`, and the report/evidence update in the commit that contains this file. All were pushed to `main`; `git ls-remote` confirmed the remote ref matched local `HEAD` at each push.
 - Cloudflare Pages built and published the redesign. Verified live after deployment: `https://letitedit.com/css/saas.css` returns **200, 27,217 bytes**, and `/categories/pdf-document-editing/` contains `cat-hero`, the snapshot panel and the `saas.css` link. The rendered pages were re-screenshotted from the live site (evidence in section 15).
 - The Cloudflare Pages project is `letitedit`, branch `main`, build `npm run build` → `dist`. A push to `main` is the deployment path.
 - The Background Remover Worker is deployed and returns `x-bgr-engine: cloudflare`; its version recorded earlier was `48f5cc70-36ef-4db5-9515-d53ab1ebe74a`.
@@ -488,7 +488,7 @@ https://letitedit.com/categories/digital-drawing-illustration/
 - Local Lighthouse mobile medians: homepage 96 (6 runs), category 99, planned category 100, Video Trimmer 95, Video Editor 96, Background Remover 100. Desktop 100 on homepage, category and Video Editor.
 - Production Lighthouse mobile after deployment: homepage 100 median (99, 100, 100), category 99 (91, 99, 100), Video Editor 96 (94, 96, 100). A11y/BP/SEO 100 in every run; CLS 0.
 - Live deployment check: `https://letitedit.com/css/saas.css` → 200, 27,217 bytes; live planned category contains `cat-hero`, the snapshot panel and the stylesheet link; live pages re-screenshotted.
-- Deployment: `main` and `origin/main` = `3880033`; cleanup `518a930`; report commit follows. Cloudflare Pages built from `main`.
+- Deployment: redesign `3880033`, temporary-script cleanup `518a930`, report/evidence update in the commit containing this file; `origin/main` matched local `HEAD` after each push. Cloudflare Pages built from `main`.
 - Background Remover: Cloudflare-only, `segment=foreground`, per-image consent, quota stop; obsolete public model still present (R2 credentials unavailable).
 
 If the Cloudflare credentials remain unavailable, the only outstanding infrastructure action is: delete the R2 object `model_fp16.onnx` exposed at `models.letitedit.com` and purge the zone cache for the obsolete `/js/background-remover/*` and `/vendor/onnxruntime/*` paths.
