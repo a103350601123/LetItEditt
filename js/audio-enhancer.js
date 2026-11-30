@@ -283,6 +283,7 @@ function init() {
     state.enhancedUrl = '';
     state.result = null;
     els.result.hidden = true;
+    els.download.disabled = true;
     els.playerNote.textContent = 'Play the original now. The enhanced version becomes available when processing finishes.';
     els.playerNote.hidden = false;
   }
