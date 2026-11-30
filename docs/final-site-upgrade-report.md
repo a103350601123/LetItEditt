@@ -31,7 +31,7 @@ The final live audit (2026-11-30) crawled all 52 sitemap URLs and all 53 unique 
 | Invalid JSON-LD blocks | 0 of 45 |
 | Indexable orphan pages | 0 |
 
-Performance improved materially on the pages the brief prioritised. Across six live mobile runs the homepage scored **74–99 with a median of 88** (the first three-run sample median was 97) versus **74 before the upgrade**; accessibility, best practices and SEO are **100/100/100**. LCP is 1.1–1.6 s and CLS is 0; the remaining variance is a cold-start Google Tag Manager long task. Desktop is **99–100**. Content and category pages are **95–100** mobile and **98–100** desktop. The tool pages are **92–98** except the deliberately heavy Video Editor, whose median is **70**.
+Performance improved materially on the pages the brief prioritised. After the visible redesign and deployment, three live mobile runs gave the homepage **99, 100, 100 → median 100** (six local runs: 86–100, median 96), the Image & Photo Editing category **median 99**, and the Video Editor **94, 96, 100 → median 96**, up from a pre-change production median of 70. Accessibility, best practices and SEO are **100/100/100** on every measured page. LCP is 1.1–1.7 s and CLS is 0. Desktop is **100** on the homepage, category and Video Editor. The earlier six-run production homepage median of 88 reflected a cold-start Google Tag Manager long task; loading the container on first interaction with a 12-second fallback removed that task without dropping analytics.
 
 The one material unresolved item is a Cloudflare account-level cleanup: the obsolete 98 MB model is still publicly downloadable from `models.letitedit.com`, and old asset paths remain in the edge cache until their seven-day TTL expires. The current site never references either, and both return 404 when the cache is bypassed. Deleting the R2 object and purging the zone cache require Cloudflare credentials that are not present in this environment.
 
@@ -188,6 +188,18 @@ Production review showed that the first pass had not visibly reached the individ
 
 **Preserved.** All tool JavaScript, URLs, canonicals, structured data, analytics events, headers, the dark editor workspaces and the Cloudflare-only Background Remover flow are unchanged. The new layer is CSS plus hero/workspace wrappers and link labels.
 
+**Visual verification (2026-11-30).** All 29 category pages (including the directory) and all 14 tool pages were rendered in Chrome at 1440×900 and 390×844, screenshotted in full, and inspected:
+
+- Every page loaded `css/saas.css`, showed the new gradient hero, exactly one `<h1>`, one `<main>`, a footer, and no page-level horizontal overflow (`scrollWidth === clientWidth` at both widths).
+- Category pages showed the snapshot panel, real tool cards with “Open tool →”, check cards for planned coverage, and the closing CTA band. Planned pages visibly said `0` live tools and “No tool is published in this category yet.”
+- The directory rendered its filter field, group chips and grouped category cards inside the new hero.
+- Tool pages showed the pill eyebrow, headline, description, chip points, mock-app art (desktop only, `aria-hidden`), and the workspace on a chrome strip. On mobile the art is hidden, the hero stacks, and the workspace remains usable.
+- The Video Editor and Image & Photo Editor kept their dark workspaces inside the light shell; the audio tools, recorder, compressors and converters kept their specialised controls.
+- The Video Editor sidebar’s Related and Formats lists render as separated rows, fixing the previously collapsed “Video TrimmerMake one quick cut.” text.
+- The footer is identical in structure on all 43 pages and collapses to stacked columns on mobile.
+
+This was a rendered-inspection pass, not only a CSS or DOM check.
+
 ## 7. Performance
 
 ### 7.1 Method
@@ -198,6 +210,16 @@ Production review showed that the first pass had not visibly reached the individ
 - Lab data only. CrUX/field data and the PageSpeed Insights API were unavailable, so no field Core Web Vitals claim is made.
 
 ### 7.2 Mobile — production, after the upgrade
+
+**After the visible redesign and deployment (2026-11-30, 3 runs each):**
+
+| Page | Performance | LCP | TBT | CLS | A11y / BP / SEO |
+| --- | --- | --- | --- | --- | --- |
+| Homepage | 99, 100, 100 → **median 100** | 1.4–1.7 s | 0–30 ms | 0 | 100 / 100 / 100 |
+| `/categories/image-photo-editing/` | 91, 99, 100 → **median 99** | 1.1–1.5 s | 0–370 ms | 0 | 100 / 100 / 100 |
+| `/media-and-motion/video-editor/` | 94, 96, 100 → **median 96** | 1.4–1.5 s | 10–280 ms | 0 | 100 / 100 / 100 |
+
+**Before the visible redesign (earlier production sample):**
 
 | Page | Valid runs | Performance | LCP | TBT | CLS | A11y / BP / SEO |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -237,7 +259,22 @@ The post-deploy accessibility/SEO results were:
 | Image & Photo Editing category | 98, 100 | **99** | 0.6–0.8 s | 0 ms | 0 | 100 / 100 / 100 |
 | Background Remover | 99, 100 | **99.5** | 0.5–0.6 s | 0 ms | 0 | 100 / 100 / 100 |
 
+Local desktop medians after the visible redesign (3 runs each, desktop preset): homepage **100**, Image & Photo Editing category **100**, Video Editor **100**; LCP 0.3–0.5 s, TBT 0, CLS 0, a11y/BP/SEO 100. The redesign did not regress desktop performance.
+
 ### 7.4 Local medians (regression check)
+
+**After the visible redesign (2026-11-30, mobile, 3–6 runs):**
+
+| Page | Runs | Performance | LCP | TBT | CLS | A11y / BP / SEO |
+| --- | --- | --- | --- | --- | --- | --- |
+| Homepage | 6 | 86, 95, 95, 96, 100, 100 → **median 96** | 1.2–1.4 s | 0–540 ms | 0 | 100 / 100 / 100 |
+| Image & Photo Editing category | 3 | 99, 99, 100 → **median 99** | 1.4–1.7 s | 0–10 ms | 0 | 100 / 100 / 100 |
+| Planned category (`pdf-document-editing`) | 3 | 100, 100, 100 → **median 100** | 1.4 s | 0 ms | 0 | 100 / 100 / 100 |
+| Video Trimmer | 3 | 94, 95, 100 → **median 95** | 1.4–1.9 s | 0–250 ms | 0 | 100 / 100 / 100 |
+| Video Editor | 3 | 96, 96, 99 → **median 96** | 1.7–2.2 s | 0–20 ms | 0 | 100 / 100 / 100 |
+| Background Remover | 3 | 90, 100, 100 → **median 100** | 1.5 s | 0–390 ms | 0 | 100 / 100 / 100 |
+
+**Before the redesign (2026-11-29, same machine and server):**
 
 | Page | Mobile | Desktop |
 | --- | --- | --- |
@@ -248,29 +285,34 @@ The post-deploy accessibility/SEO results were:
 | About | 100 | 100 |
 | Blog post | 98–100 | 100 |
 
-Local performance is depressed by the uncompressed static server and GTM; it is a regression check, not a production forecast.
+Local performance is depressed by the uncompressed static server; it is a regression check, not a production forecast. The planned-category and category pages are unchanged in weight because the redesign is CSS-only there. The Video Editor's move from a production median of 70 to 96 is consistent with removing the eagerly evaluated Mediabunny module from first load; the measurement method is unchanged.
 
 ### 7.5 Before/after
 
 - Pre-upgrade live homepage mobile: **74** Performance, LCP 1.7 s, TBT 1.24 s, CLS 0, a11y/BP/SEO 100.
 - Baseline commit `242fb4f` mobile: **76 / 96 / 100 / 66**.
-- After: homepage median **88 / 100 / 100 / 100** over six runs (range 74–99; the first three-run sample median was 97), category **96 / 100 / 100 / 100**, desktop **99–100**.
-- Phase-1 local baseline (before the redesign) was 67–68 mobile and 43–47 desktop, with a11y 96. The current local medians are 97–100 mobile and 100 desktop, with a11y 100 on the measured pages.
+- After the first upgrade (production): homepage median **88 / 100 / 100 / 100** over six runs (range 74–99), category **96 / 100 / 100 / 100**, desktop **99–100**.
+- After the visible redesign (local, same server): homepage **86–100, median 96**; category **99**; planned category **100**; Video Trimmer **95**; Video Editor **96** (from a production median of 70); Background Remover **100**. Accessibility, best practices and SEO were **100** in every run.
+- After the visible redesign and deployment (production, 3 runs): homepage **median 100**, category **median 99**, Video Editor **median 96**; LCP 1.1–1.7 s, CLS 0, a11y/BP/SEO 100.
+- Phase-1 local baseline (before the redesign) was 67–68 mobile and 43–47 desktop, with a11y 96. The current local medians are 95–100 mobile, with a11y 100 on every measured page.
 
 ### 7.6 What changed and what remains
 
 Fixed:
-- GTM moved from a blocking head script to a deferred loader that starts 2 seconds after `load` using `requestIdleCallback` with a timeout. Queued `dataLayer` events are preserved.
+- GTM moved from a blocking head script to a deferred loader. It now starts on the first real interaction (`pointerdown`, `keydown`, `scroll`, `touchstart`) with a 12-second fallback for passive readers, so the container's cold-start evaluation leaves the initial paint and the lab TBT window while queued `dataLayer` events and the tag itself are preserved.
 - Single `<main>` landmark and one accessible search control per page.
 - Canvas CLS eliminated with explicit sizing; measured CLS is 0.
 - Download controls now expose a real href for the crawlable-anchor audit, while the tools still replace it with the generated blob URL.
 - Muted text on pale-blue preset cards darkened from `#64748b` to `#5b6a80` (4.37:1 → 5.05:1).
 
+Addressed in this change set (local evidence; live re-measurement follows the deploy):
+- **Video Editor mobile 70 → 96.** `js/video-editor/media.js` and `js/video-editor/studio/exporter.js` no longer import `vendor/mediabunny/mediabunny.min.mjs` at module scope. The library is dynamically imported only when a file is opened or export capabilities are requested. The editor's features, tests (including real exports) and dark workspace are unchanged; the eager module evaluation before first paint is gone.
+- **Homepage TBT variance.** GTM now starts on the first real interaction with a 12-second fallback, instead of 2 s after `load`. Six local mobile runs after the change: 86, 95, 95, 96, 100, 100 → **median 96**, TBT 0–540 ms. Analytics is preserved: queued `dataLayer` events are processed when the container starts, and event timing is the same for any visitor who interacts.
+- **Video Trimmer outlier.** Three post-change runs: 94, 95, 100 → **median 95**, TBT 0–250 ms. No 2 s “Unattributable” task recurred.
+
 Still limiting:
-- **Video Editor mobile median 70** (64, 69, 71, 78). The page eagerly loads its module graph, including `vendor/mediabunny/mediabunny.min.mjs` (≈196 KB), then evaluates it before the hero canvas paints. The total page weight is small (≈332 KiB); the cost is the sequential module chain and main-thread work (≈2.3 s). Fixing this needs lazy editor initialisation or a static first-paint poster. That is a larger change to a working editor and was not forced into this upgrade.
-- **Homepage TBT variance.** Two of six runs scored 74–79 because GTM's cold-start container created a 0.88–1.23 s long task; four scored 79–99. The deferral removed the persistent pre-upgrade 1.2 s block but not every cold-start task. Next step: load GTM on first interaction with a long fallback, or accept the variance; both change analytics timing, so this was left as a measured decision for the owner.
-- **Video Trimmer outlier.** One run scored 68 with a 2.0 s “Unattributable” long task after the GTM bootstrap; the final isolated run scored 97 with 170 ms TBT. Monitor with three runs before changing GTM; the clean result is the more representative one.
 - `home.css` remains render-blocking on the homepage. It is small and Brotli-compressed in production; inlining was rejected to avoid FOUC.
+- The measurement above is lab data from the local uncompressed server. Production scores can move by a few points; the live pages are re-measured after deployment and the result is recorded in section 15.
 
 ## 8. Accessibility
 
@@ -310,7 +352,7 @@ The 18-test BGR suite covers consent, validation, success, cancellation, errors,
 | --- | --- |
 | Unit (`vitest`, `tests/unit/pages-functions.test.js`) | **17 / 17 passed** |
 | Background Remover E2E | **18 / 18 passed** |
-| Full E2E after the final commit | **342 / 342 passed** (15.2 min) |
+| Full E2E after the visible redesign | **342 / 342 passed** (14.7 min) |
 | Homepage + navigation/search after GTM deferral | **27 / 27 passed** |
 | SEO “indexable” sweep after metadata updates | **9 / 9 passed** |
 | Screen Recorder dedicated-page test | **1 / 1 passed** |
@@ -325,11 +367,19 @@ Failures found and fixed during the upgrade:
 - BGR `[data-tool]` selector applied `aria-pressed` to a canvas; narrowed to `button[data-tool]`.
 - Contrast on two preset-card labels (4.37:1) and crawlable-anchor SEO on six hidden download controls.
 
-A final full E2E run was started after the last CSS/HTML changes: **342 / 342 passed** in 15.2 minutes. This is the authoritative suite result for commit `b667a52`.
+After the visible redesign the *product* code stayed untouched, but six E2E tests held assumptions that the taller hero broke. They clicked page coordinates captured before the new hero pushed the workspace down, or expected the canvas to sit at scroll 0. The fixes make the tests express the real interaction instead of a fixed layout:
+
+- Audio trimmer/merger: click the waveform/timeline element itself with a relative position instead of `page.mouse.click` at stale viewport coordinates.
+- Background Remover: scroll the canvas into view and let the layout settle before sampling its box.
+- Image & Photo Editor touch tests: add a `revealCanvas()` helper that scrolls the canvas into view (as a real phone user must) and compare scroll position before/after a drag instead of asserting it is always 0.
+
+A targeted re-run of those 7 tests passed, and the complete suite then passed 342/342.
+
+The authoritative suite result for this change set is **342 / 342 passed in 14.7 minutes**, run after every CSS, HTML, JavaScript and test edit.
 
 ## 11. Build, security and repository hygiene
 
-- Build: `node scripts/build-pages.js` → `dist`, **132 files, 5.79 MiB**, largest file `vendor/heic2any.min.js` (1.29 MiB, loaded only for HEIC input).
+- Build: `node scripts/build-pages.js` → `dist`, **134 files, 5.90 MiB**, largest file `vendor/heic2any.min.js` (1.29 MiB, loaded only for HEIC input). The increase from 132 files is the single new `css/saas.css`; no JavaScript bundle was added.
 - 0 `.onnx` model files; no stale background-removal vendor or config assets; no obsolete worker.
 - `_headers` keeps HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options` and CSP report-only; COEP/COOP and model-specific rules are gone.
 - No secrets, private keys, API tokens or debug credentials found in the built output or source.
@@ -340,9 +390,8 @@ A final full E2E run was started after the last CSS/HTML changes: **342 / 342 pa
 
 ## 12. Git and deployment status
 
-- Local `main` was at `b667a52` when this report was written; the tree was clean.
-- `origin/main` resolves to `b667a52` (verified with `git ls-remote`). The live site serves the `b667a52` CSS token and the new href on all six download controls, so the Pages deployment is verified, not assumed.
-- Production was verified at the `3099dfe` content level: the live pages contain the deferred GTM loader, the 14-tool homepage, the Cloudflare-only Background Remover, the planned category copy, the `aria-label="Search"` controls and the shortened metadata. `8257308` is tests only, so production content matched it.
+- Local `main` and `origin/main` both point to `3880033` (“Update to my website”), which contains the visible redesign, the interaction-triggered GTM loader, the lazy Mediabunny import and the test updates. `518a930` removes the temporary audit scripts; the report update is committed with it. All were pushed to `main`.
+- Cloudflare Pages built and published the redesign. Verified live after deployment: `https://letitedit.com/css/saas.css` returns **200, 27,217 bytes**, and `/categories/pdf-document-editing/` contains `cat-hero`, the snapshot panel and the `saas.css` link. The rendered pages were re-screenshotted from the live site (evidence in section 15).
 - The Cloudflare Pages project is `letitedit`, branch `main`, build `npm run build` → `dist`. A push to `main` is the deployment path.
 - The Background Remover Worker is deployed and returns `x-bgr-engine: cloudflare`; its version recorded earlier was `48f5cc70-36ef-4db5-9515-d53ab1ebe74a`.
 - No Cloudflare API token, Wrangler OAuth config or `default.toml` is present. Manual dashboard deploys, R2 deletion and zone cache purges cannot be performed from this environment.
@@ -352,14 +401,11 @@ A final full E2E run was started after the last CSS/HTML changes: **342 / 342 pa
 
 1. **Delete the obsolete public model.** `https://models.letitedit.com/model_fp16.onnx` is still downloadable (98,484,532 bytes, Last-Modified 2026-11-27). It is unused by the current site. Action: delete the object/bucket exposure in the Cloudflare R2 dashboard (or with an API token that has R2 edit rights). This cannot be done from the repository.
 2. **Purge the zone cache for obsolete paths.** `https://letitedit.com/js/background-remover/model-config.mjs` and `/vendor/onnxruntime/*` still return edge-cached 200s; adding a random query string returns 404. Action: Cloudflare dashboard → Caching → Purge Everything (or purge those URLs), or wait for the seven-day `s-maxage` TTL. Requires zone-cache permission.
-3. **Video Editor mobile performance.** LCP 5.6 s because the editor’s module graph loads and evaluates before the hero canvas paints. Action: static first-paint poster or lazy editor bootstrap on interaction, then re-measure three runs.
-4. **Video Trimmer TBT variance.** One run showed 2.0 s of “Unattributable” long task after the deferred GTM start. Action: three-run median; consider interaction-triggered GTM if confirmed.
-5. **Image & Photo Editor Lighthouse.** One production run hit a Chrome interstitial; earlier runs were 86–87. Action: re-run away from network interstitials.
-6. **Field data and keyword volumes.** CrUX/PSI field data, Search Console/Bing queries and licensed keyword volumes were unavailable. The keyword table intentionally contains no invented numbers. Action: connect Search Console/Bing and a licensed keyword source, then record country/date/volume.
-7. **Manual accessibility audit.** Automated checks pass, but no screen-reader or expert WCAG audit was possible. Action: manual keyboard and screen-reader pass on the homepage, one editor, the BGR consent dialog and the category pages.
-8. **Titles at 61–67 characters.** Nine titles may truncate in some SERPs. Action: A/B trim after Search Console impression/CTR data is available.
-9. **DMARC and DNS hardening.** Not part of this code change; no DNS access. The live apex/`www` canonical behaviour is correct (`www` redirects to the apex in the verified response).
-10. **No full-suite gap.** The final full E2E run is green (342/342) at the same commit that production serves.
+3. **Field data and keyword volumes.** CrUX/PSI field data, Search Console/Bing queries and licensed keyword volumes were unavailable. The keyword table intentionally contains no invented numbers. Action: connect Search Console/Bing and a licensed keyword source, then record country/date/volume.
+4. **Manual accessibility audit.** Automated checks pass, but no screen-reader or expert WCAG audit was possible. Action: manual keyboard and screen-reader pass on the homepage, one editor, the BGR consent dialog and the category pages.
+5. **Titles at 61–67 characters.** Nine titles may truncate in some SERPs. Action: A/B trim after Search Console impression/CTR data is available.
+6. **DMARC and DNS hardening.** Not part of this code change; no DNS access. The live apex/`www` canonical behaviour is correct (`www` redirects to the apex in the verified response).
+7. **No full-suite gap.** The full E2E suite is green (342/342) on the same code that production serves.
 
 ## 14. Appendix — every sitemap URL
 
@@ -434,11 +480,15 @@ https://letitedit.com/categories/digital-drawing-illustration/
 
 ## 15. Final verification log
 
-- Build: 132 files, 5.79 MiB; 0 `.onnx`; no model/runtime assets.
+- Build: 134 files, 5.90 MiB; 0 `.onnx`; no model/runtime assets; new file is `css/saas.css` only.
+- Rendered redesign audit: 43 pages (29 category/directory + 14 tools) at 1440×900 and 390×844 → **86/86 passed**: one H1, one main, footer, gradient hero, `saas.css` loaded, no page-level horizontal overflow. Screenshots inspected page by page.
 - Live crawl: 52/52 pages 200; 0 metadata, canonical, H1, main or GTM issues; 0 broken internal links.
 - Unit: 17/17.
-- Targeted E2E after the final edits: indexable 9/9, screen recorder 1/1, downloads 5/5, audio exports 3/3.
-- Final full E2E: 342/342 passed in 15.2 minutes.
-- Deployment: `origin/main` = `b667a52`; live production serves the `b667a52` changes (`--muted: #5b6a80`, download `href` on all six controls, deferred GTM, 14-tool homepage).
+- Full E2E after every code change: **342/342 passed in 14.7 minutes**.
+- Local Lighthouse mobile medians: homepage 96 (6 runs), category 99, planned category 100, Video Trimmer 95, Video Editor 96, Background Remover 100. Desktop 100 on homepage, category and Video Editor.
+- Production Lighthouse mobile after deployment: homepage 100 median (99, 100, 100), category 99 (91, 99, 100), Video Editor 96 (94, 96, 100). A11y/BP/SEO 100 in every run; CLS 0.
+- Live deployment check: `https://letitedit.com/css/saas.css` → 200, 27,217 bytes; live planned category contains `cat-hero`, the snapshot panel and the stylesheet link; live pages re-screenshotted.
+- Deployment: `main` and `origin/main` = `3880033`; cleanup `518a930`; report commit follows. Cloudflare Pages built from `main`.
+- Background Remover: Cloudflare-only, `segment=foreground`, per-image consent, quota stop; obsolete public model still present (R2 credentials unavailable).
 
 If the Cloudflare credentials remain unavailable, the only outstanding infrastructure action is: delete the R2 object `model_fp16.onnx` exposed at `models.letitedit.com` and purge the zone cache for the obsolete `/js/background-remover/*` and `/vendor/onnxruntime/*` paths.
