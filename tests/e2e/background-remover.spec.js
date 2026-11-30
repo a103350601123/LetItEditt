@@ -1,7 +1,6 @@
 const { test, expect } = require('@playwright/test');
 const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
-const http = require('node:http');
 const path = require('node:path');
 const zlib = require('node:zlib');
 
@@ -12,69 +11,7 @@ const sharedFixture = (name) => path.join(__dirname, '..', 'fixtures', name);
 const isAnalyticsNoise = (text) => /googletagmanager|google-analytics|gtag|GTM-/i.test(String(text));
 const isRuntimeNoise = (text) =>
   isAnalyticsNoise(text) ||
-  /onnxruntime|wasm streaming compile failed|falling back to ArrayBuffer/i.test(String(text)) ||
   /Failed to load resource|ERR_INTERNET_DISCONNECTED|ERR_NETWORK_CHANGED/i.test(String(text));
-
-const modelPath = path.join(
-  __dirname,
-  '..',
-  '..',
-  'vendor',
-  'background-removal',
-  'model_fp16.onnx'
-);
-const modelConfigModule =
-  'export const MODEL_CONFIG = Object.freeze(' +
-  JSON.stringify({
-    url: 'MODEL_URL',
-    sha256: 'eff9216bb2f9d3f023d9c2b7196845a7485739ab1f231593633e4d2344ffc516',
-    bytes: 98484532,
-    version: 'birefnet-lite-512-fp16-962e679'
-  }) +
-  ');';
-
-let modelServer;
-let modelOrigin;
-
-test.beforeAll(async () => {
-  modelServer = http.createServer((request, response) => {
-    const pathname = new URL(request.url, 'http://127.0.0.1').pathname;
-    const cors = pathname !== '/no-cors/model_fp16.onnx';
-    const headers = {
-      'Content-Type': 'application/octet-stream',
-      'Cache-Control': 'public, max-age=31536000, immutable'
-    };
-    if (cors) headers['Access-Control-Allow-Origin'] = '*';
-    if (pathname === '/model_fp16.onnx' || pathname === '/no-cors/model_fp16.onnx') {
-      headers['Content-Length'] = String(fs.statSync(modelPath).size);
-      response.writeHead(200, headers);
-      fs.createReadStream(modelPath).pipe(response);
-      return;
-    }
-    response.writeHead(404, { ...headers, 'Content-Type': 'text/plain' });
-    response.end('Not found');
-  });
-  await new Promise((resolve, reject) => {
-    modelServer.once('error', reject);
-    modelServer.listen(0, '127.0.0.1', resolve);
-  });
-  modelOrigin = 'http://127.0.0.1:' + modelServer.address().port;
-});
-
-test.afterAll(async () => {
-  if (!modelServer) return;
-  await new Promise((resolve) => modelServer.close(resolve));
-});
-
-async function pointModelAt(context, url) {
-  await context.route('**/js/background-remover/model-config.mjs', (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'text/javascript; charset=utf-8',
-      body: modelConfigModule.replace('MODEL_URL', () => url)
-    })
-  );
-}
 
 async function openTool(page) {
   await page.goto(toolPath);
@@ -87,11 +24,6 @@ async function loadSynthetic(page, options = { width: 900, height: 700 }) {
   expect(loaded).toBe(true);
   await expect(page.locator('[data-empty]')).toBeHidden();
   await expect(page.locator('[data-download]')).toBeEnabled();
-}
-
-/* Simulate a returning visitor whose local model is already cached. */
-async function useLocal(page) {
-  await page.evaluate(() => window.__bgrTest.setLocalAvailable(true));
 }
 
 async function chooseBackground(page, value) {
@@ -222,7 +154,7 @@ function makeMaskPng(size = 96) {
   ]);
 }
 
-test.describe('AI background remover', () => {
+test.describe('AI background remover (Cloudflare only)', () => {
   test('renders unique SEO metadata, structured data and an accessible empty workspace', async ({ page }) => {
     const problems = [];
     page.on('pageerror', (error) => problems.push('pageerror: ' + error.message));
@@ -241,7 +173,7 @@ test.describe('AI background remover', () => {
     );
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       'content',
-      /local AI background remover/
+      /Cloudflare AI/
     );
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
       'content',
@@ -291,8 +223,8 @@ test.describe('AI background remover', () => {
       /image\/jpeg,image\/png,image\/webp,image\/avif/
     );
     await expect(page.locator('input[name="bgr-background"]')).toHaveCount(9);
-    await expect(page.locator('[data-model-note]')).toContainText('94 MB');
-    await expect(page.locator('body')).toContainText('images are processed in this browser tab');
+    await expect(page.locator('[data-model-note]')).toContainText('No model download');
+    await expect(page.locator('body')).toContainText('No AI model is downloaded to your device');
     expect(problems).toEqual([]);
   });
 
@@ -301,7 +233,7 @@ test.describe('AI background remover', () => {
     const card = page.locator(`.tool-card[href="${toolPath}"]`);
     await expect(card).toHaveCount(1);
     await expect(card).toContainText('AI Background Remover');
-    await expect(card).toContainText('local AI model');
+    await expect(card).toContainText('Cloudflare AI');
 
     const entry = await page.evaluate(() => {
       const data = window.LETITEDIT_SEARCH;
@@ -669,252 +601,7 @@ test.describe('AI background remover', () => {
     await expect(page.locator('[data-empty]')).toBeVisible();
   });
 
-  test('cancels a running job without leaving the tool stuck', async ({ page }) => {
-    await openTool(page);
-    await useLocal(page);
-    const problems = [];
-    page.on('pageerror', (error) => problems.push(error.message));
-    await page.locator('[data-file-input]').setInputFiles(fixture('portrait-curls.jpg'));
-    await expect(page.locator('[data-file-meta]')).toContainText('1200 × 1800 px');
-    await page.locator('[data-process]').click();
-    await expect(page.locator('[data-processing]')).toBeVisible();
-    await page.locator('[data-cancel]').click();
-    await expect(page.locator('[data-processing]')).toBeHidden();
-    await expect(page.locator('[data-status]')).toContainText('cancelled');
-    await expect(page.locator('[data-download]')).toBeDisabled();
-    expect(problems).toEqual([]);
-  });
-
-  test('reports a clear, recoverable error when the model cannot load', async ({ page }) => {
-    await page.route('**/vendor/background-removal/model_fp16.onnx', (route) => route.abort());
-    await openTool(page);
-    await useLocal(page);
-    await page.locator('[data-file-input]').setInputFiles(sharedFixture('sample.png'));
-    await expect(page.locator('[data-process]')).toBeEnabled();
-    await page.locator('[data-process]').click();
-    await expect(page.locator('[data-error]')).toBeVisible({ timeout: 60000 });
-    await expect(page.locator('[data-error-text]')).not.toBeEmpty();
-    await expect(page.locator('[data-processing]')).toBeHidden();
-    await expect(page.locator('[data-download]')).toBeDisabled();
-    await expect(page.locator('[data-process]')).toBeEnabled();
-    await expect(page.locator('[data-status]')).toContainText('failed');
-
-    /* The local failure offers Cloudflare as an explicit, consent-gated fallback. */
-    await expect(page.locator('[data-fallback-dialog]')).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(page.locator('[data-fallback-dialog]')).toBeHidden();
-
-    await page.locator('[data-error-close]').click();
-    await page.unroute('**/vendor/background-removal/model_fp16.onnx');
-    await page.locator('[data-file-input]').setInputFiles(fixture('portrait-hair.jpg'));
-    await expect(page.locator('[data-process]')).toBeEnabled();
-  });
-
-  test('removes a real portrait background locally and exports the original size', async ({ page }) => {
-    test.setTimeout(300000);
-    const problems = [];
-    const requests = [];
-    let modelDownloads = 0;
-    page.on('pageerror', (error) => problems.push('pageerror: ' + error.message));
-    page.on('console', (message) => {
-      if (message.type() === 'error' && !isRuntimeNoise(message.text())) {
-        problems.push('console: ' + message.text());
-      }
-    });
-    page.on('request', (request) => {
-      requests.push({ method: request.method(), url: request.url() });
-    });
-    page.on('response', (response) => {
-      if (response.url().endsWith('/vendor/background-removal/model_fp16.onnx')) modelDownloads += 1;
-    });
-
-    await openTool(page);
-    await useLocal(page);
-    await page.locator('[data-file-input]').setInputFiles(fixture('portrait-hair.jpg'));
-    await expect(page.locator('[data-file-meta]')).toContainText('1200 × 1800 px');
-    await page.locator('[data-process]').click();
-    await expect(page.locator('[data-processing]')).toBeVisible();
-    await expect(page.locator('[data-consent-dialog]')).toBeHidden();
-    await expect(page.locator('[data-download]')).toBeEnabled({ timeout: 270000 });
-    await expect(page.locator('[data-processing]')).toBeHidden();
-    await expect(page.locator('[data-model-note]')).toContainText('Local AI ready');
-
-    const state = await page.evaluate(() => window.__bgrTest.getState());
-    expect(state.hasAlpha).toBe(true);
-    expect(state.status).toBe('done');
-    expect(state.coverage).toBeGreaterThan(0.2);
-    expect(state.coverage).toBeLessThan(0.95);
-    expect(['wasm', 'webgpu']).toContain(state.backend);
-
-    const alpha = await page.evaluate(() => ({
-      corner: window.__bgrTest.alphaAt(4, 4),
-      centre: window.__bgrTest.alphaAt(600, 900)
-    }));
-    expect(alpha.corner).toBeLessThan(12);
-    expect(alpha.centre).toBeGreaterThan(180);
-    expect(state.modelVerified).toBe(true);
-    await expect(page.locator('[data-model-note]')).toContainText('SHA-256 verified');
-
-    expect(modelDownloads).toBe(1);
-    const meaningful = requests.filter((request) => !isAnalyticsNoise(request.url));
-    expect(meaningful.filter((request) => ['POST', 'PUT', 'PATCH'].includes(request.method))).toEqual([]);
-    expect(meaningful.every((request) => !/upload|multipart/i.test(request.url))).toBe(true);
-    const modelRequest = meaningful.filter((request) =>
-      request.url.endsWith('/vendor/background-removal/model_fp16.onnx')
-    );
-    expect(modelRequest).toHaveLength(1);
-    expect(modelRequest[0].method).toBe('GET');
-    expect(modelRequest[0].url.startsWith('http://127.0.0.1:4173/')).toBe(true);
-
-    const png = await downloadAndDecode(
-      page,
-      () => page.locator('[data-download]').click(),
-      'image/png',
-      [
-        [4, 4],
-        [600, 900]
-      ]
-    );
-    expect(png.filename).toMatch(/-no-background\.png$/);
-    expect(png.decoded.width).toBe(1200);
-    expect(png.decoded.height).toBe(1800);
-    expect(png.decoded.pixels[0][3]).toBeLessThan(12);
-    expect(png.decoded.pixels[1][3]).toBeGreaterThan(180);
-
-    await chooseBackground(page, 'studio');
-    const studio = await scenePixels(page, [[6, 6]]);
-    expect(studio.pixels[0].slice(0, 3)).toEqual([255, 255, 255]);
-    expect(problems).toEqual([]);
-  });
-
-  test('downloads and verifies the model from a configured cross-origin host', async ({
-    page,
-    context
-  }) => {
-    test.setTimeout(300000);
-    const modelUrl = modelOrigin + '/model_fp16.onnx';
-    await pointModelAt(context, modelUrl);
-    const requests = [];
-    page.on('request', (request) => requests.push(request.url()));
-
-    await openTool(page);
-    await useLocal(page);
-    await page.locator('[data-file-input]').setInputFiles(fixture('portrait-hair.jpg'));
-    await expect(page.locator('[data-process]')).toBeEnabled();
-    await page.locator('[data-process]').click();
-    await expect(page.locator('[data-download]')).toBeEnabled({ timeout: 270000 });
-    await expect(page.locator('[data-processing]')).toBeHidden();
-
-    const state = await page.evaluate(() => window.__bgrTest.getState());
-    expect(state.status).toBe('done');
-    expect(state.modelVerified).toBe(true);
-    expect(['wasm', 'webgpu']).toContain(state.backend);
-    expect(requests.filter((url) => url === modelUrl)).toHaveLength(1);
-    await expect(page.locator('[data-model-note]')).toContainText('SHA-256 verified');
-  });
-
-  test('explains a cross-origin model host that does not allow CORS', async ({ page, context }) => {
-    const modelUrl = modelOrigin + '/no-cors/model_fp16.onnx';
-    await pointModelAt(context, modelUrl);
-    await openTool(page);
-    await useLocal(page);
-    await page.locator('[data-file-input]').setInputFiles(sharedFixture('sample.png'));
-    await page.locator('[data-process]').click();
-    await expect(page.locator('[data-error]')).toBeVisible({ timeout: 60000 });
-    await expect(page.locator('[data-error-text]')).toContainText(/CORS|could not be reached/i);
-    await expect(page.locator('[data-processing]')).toBeHidden();
-    await expect(page.locator('[data-process]')).toBeEnabled();
-    await expect(page.locator('[data-fallback-dialog]')).toBeVisible();
-    await page.keyboard.press('Escape');
-  });
-
-  test('rejects a corrupted model and retries the download once', async ({ page, context }) => {
-    const badConfig =
-      'export const MODEL_CONFIG = Object.freeze(' +
-      JSON.stringify({
-        url: '/test-model.onnx',
-        sha256: '0000000000000000000000000000000000000000000000000000000000000000',
-        bytes: 16,
-        version: 'test-invalid'
-      }) +
-      ');';
-    await context.route('**/js/background-remover/model-config.mjs', (route) =>
-      route.fulfill({ status: 200, contentType: 'text/javascript', body: badConfig })
-    );
-    let requests = 0;
-    await context.route('**/test-model.onnx', (route) => {
-      requests += 1;
-      return route.fulfill({
-        status: 200,
-        contentType: 'application/octet-stream',
-        body: Buffer.alloc(16, 7)
-      });
-    });
-
-    await openTool(page);
-    await useLocal(page);
-    await page.locator('[data-file-input]').setInputFiles(sharedFixture('sample.png'));
-    await page.locator('[data-process]').click();
-    await expect(page.locator('[data-error]')).toBeVisible({ timeout: 60000 });
-    await expect(page.locator('[data-error-text]')).toContainText(/SHA-256 integrity/i);
-    expect(requests).toBe(2);
-    await expect(page.locator('[data-processing]')).toBeHidden();
-    await expect(page.locator('[data-process]')).toBeEnabled();
-    await page.keyboard.press('Escape');
-  });
-
-  test('ignores and deletes a corrupted model already stored in Cache Storage', async ({
-    page,
-    context
-  }) => {
-    const badConfig =
-      'export const MODEL_CONFIG = Object.freeze(' +
-      JSON.stringify({
-        url: '/test-cached-model.onnx',
-        sha256: '0000000000000000000000000000000000000000000000000000000000000000',
-        bytes: 16,
-        version: 'test-invalid'
-      }) +
-      ');';
-    await context.route('**/js/background-remover/model-config.mjs', (route) =>
-      route.fulfill({ status: 200, contentType: 'text/javascript', body: badConfig })
-    );
-    let requests = 0;
-    await context.route('**/test-cached-model.onnx', (route) => {
-      requests += 1;
-      return route.fulfill({
-        status: 200,
-        contentType: 'application/octet-stream',
-        body: Buffer.alloc(16, 7)
-      });
-    });
-
-    await openTool(page);
-    /* Seed the cache with the wrong bytes under the configured model URL. */
-    await page.evaluate(async () => {
-      const cache = await caches.open('letitedit-bgr-model-v1');
-      await cache.put(
-        new URL('/test-cached-model.onnx', location.href).href,
-        new Response(new Uint8Array(16).fill(1), {
-          headers: { 'content-type': 'application/octet-stream' }
-        })
-      );
-    });
-    await useLocal(page);
-    await page.locator('[data-file-input]').setInputFiles(sharedFixture('sample.png'));
-    await page.locator('[data-process]').click();
-    await expect(page.locator('[data-error]')).toBeVisible({ timeout: 60000 });
-    await expect(page.locator('[data-error-text]')).toContainText(/SHA-256 integrity/i);
-    expect(requests).toBe(2);
-    const stillCached = await page.evaluate(async () => {
-      const cache = await caches.open('letitedit-bgr-model-v1');
-      return !!(await cache.match(new URL('/test-cached-model.onnx', location.href).href));
-    });
-    expect(stillCached).toBe(false);
-    await page.keyboard.press('Escape');
-  });
-
-  test('asks for consent on a first visit and does not upload when declined', async ({ page }) => {
+  test('asks for consent for every upload and never uploads when declined', async ({ page }) => {
     let posts = 0;
     await page.route('**/api/background-removal', (route) => {
       posts += 1;
@@ -933,16 +620,20 @@ test.describe('AI background remover', () => {
     expect(posts).toBe(0);
   });
 
-  test('processes a first image through Cloudflare after consent', async ({ page }) => {
+  test('processes an image through Cloudflare after consent and makes no model requests', async ({ page }) => {
     test.setTimeout(60000);
     const png = makeMaskPng();
     const requests = [];
+    const modelRequests = [];
     await page.route('**/api/background-removal', (route) => {
       requests.push(route.request().method());
       return route.fulfill({ status: 200, contentType: 'image/png', body: png });
     });
-    /* Do not download the 94 MB model during this cloud-path test. */
-    await page.route('**/vendor/background-removal/model_fp16.onnx', (route) => route.abort());
+    page.on('request', (request) => {
+      if (/onnx|model_fp16|models\.letitedit\.com|vendor\/background-removal/i.test(request.url())) {
+        modelRequests.push(request.url());
+      }
+    });
 
     await openTool(page);
     await page.locator('[data-file-input]').setInputFiles(sharedFixture('sample.png'));
@@ -958,7 +649,49 @@ test.describe('AI background remover', () => {
     expect(state.hasAlpha).toBe(true);
     expect(state.status).toBe('done');
     expect(requests).toEqual(['POST']);
+    expect(modelRequests).toEqual([]);
     await expect(page.locator('[data-model-note]')).toContainText(/Cloudflare/i);
+  });
+
+  test('cancels an in-flight Cloudflare request without leaving the tool stuck', async ({ page }) => {
+    await page.route('**/api/background-removal', async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 5000));
+      return route.fulfill({ status: 200, contentType: 'image/png', body: makeMaskPng() });
+    });
+    const problems = [];
+    page.on('pageerror', (error) => problems.push(error.message));
+    await openTool(page);
+    await page.locator('[data-file-input]').setInputFiles(fixture('portrait-curls.jpg'));
+    await expect(page.locator('[data-file-meta]')).toContainText('1200 × 1800 px');
+    await page.locator('[data-process]').click();
+    await page.locator('[data-consent-go]').click();
+    await expect(page.locator('[data-processing]')).toBeVisible();
+    await page.locator('[data-cancel]').click();
+    await expect(page.locator('[data-processing]')).toBeHidden();
+    await expect(page.locator('[data-status]')).toContainText('cancelled');
+    await expect(page.locator('[data-download]')).toBeDisabled();
+    await expect(page.locator('[data-process]')).toBeEnabled();
+    expect(problems).toEqual([]);
+  });
+
+  test('reports a recoverable error when Cloudflare processing fails', async ({ page }) => {
+    await page.route('**/api/background-removal', (route) =>
+      route.fulfill({
+        status: 500,
+        contentType: 'application/json',
+        body: JSON.stringify({ error: 'processing', message: 'Cloudflare could not process this image.' })
+      })
+    );
+    await openTool(page);
+    await page.locator('[data-file-input]').setInputFiles(sharedFixture('sample.png'));
+    await page.locator('[data-process]').click();
+    await page.locator('[data-consent-go]').click();
+    await expect(page.locator('[data-error]')).toBeVisible({ timeout: 30000 });
+    await expect(page.locator('[data-error-text]')).toContainText('Cloudflare could not process this image');
+    await expect(page.locator('[data-processing]')).toBeHidden();
+    await expect(page.locator('[data-download]')).toBeDisabled();
+    await expect(page.locator('[data-process]')).toBeEnabled();
+    await expect(page.locator('[data-status]')).toContainText('failed');
   });
 
   test('handles an exhausted Cloudflare Images free allowance without charging', async ({ page }) => {
@@ -979,9 +712,8 @@ test.describe('AI background remover', () => {
     await page.locator('[data-consent-go]').click();
     await expect(page.locator('[data-error]')).toBeVisible();
     await expect(page.locator('[data-error-text]')).toContainText('free allowance');
-    await expect(page.locator('[data-fallback-dialog]')).toBeVisible();
-    await expect(page.locator('[data-fallback-dialog]')).toContainText('No charge was made');
-    await page.keyboard.press('Escape');
+    await expect(page.locator('[data-error-text]')).toContainText('No charge was made');
+    await expect(page.locator('[data-status]')).toContainText('free monthly allowance');
     await expect(page.locator('[data-download]')).toBeDisabled();
   });
 
@@ -993,7 +725,6 @@ test.describe('AI background remover', () => {
       posts += 1;
       return route.fulfill({ status: 200, contentType: 'image/png', body: png });
     });
-    await page.route('**/vendor/background-removal/model_fp16.onnx', (route) => route.abort());
 
     await openTool(page);
     await page.locator('[data-file-input]').setInputFiles(sharedFixture('sample.png'));
@@ -1037,16 +768,11 @@ test.describe('AI background remover', () => {
     expect(posts).toBe(0);
   });
 
-  test('builds a Cloudflare Pages output with no file over 25 MiB', async () => {
+  test('builds a Cloudflare Pages output with no model assets or cross-origin isolation', async () => {
     test.setTimeout(120000);
     const root = path.join(__dirname, '..', '..');
     execFileSync(process.execPath, [path.join(root, 'scripts', 'build-pages.js')], {
       cwd: root,
-      env: {
-        ...process.env,
-        BGR_MODEL_URL:
-          'https://models.example.invalid/birefnet/962e67969ec6acec9c19fab76acee4f5e22e990c/model_fp16.onnx'
-      },
       stdio: 'pipe'
     });
     const output = path.join(root, 'dist');
@@ -1061,15 +787,13 @@ test.describe('AI background remover', () => {
     walk(output);
     expect(files.length).toBeGreaterThan(100);
     expect(files.filter((file) => file.size > 25 * 1024 * 1024)).toEqual([]);
-    expect(fs.existsSync(path.join(output, 'vendor', 'background-removal', 'model_fp16.onnx'))).toBe(
+    expect(files.filter((file) => /\.onnx$/i.test(file.full))).toEqual([]);
+    expect(fs.existsSync(path.join(output, 'vendor', 'background-removal'))).toBe(false);
+    expect(fs.existsSync(path.join(output, 'vendor', 'onnxruntime'))).toBe(false);
+    expect(fs.existsSync(path.join(output, 'js', 'background-remover', 'model-config.mjs'))).toBe(
       false
     );
-    const config = fs.readFileSync(
-      path.join(output, 'js', 'background-remover', 'model-config.mjs'),
-      'utf8'
-    );
-    expect(config).toContain('models.example.invalid');
-    expect(config).toContain('eff9216bb2f9d3f023d9c2b7196845a7485739ab1f231593633e4d2344ffc516');
+    expect(fs.existsSync(path.join(output, 'js', 'background-remover', 'worker.js'))).toBe(false);
 
     /* Worker code, Pages Functions and Wrangler config must stay out of the
      * static output. Pages reads `functions/` from the project root instead. */
@@ -1079,23 +803,8 @@ test.describe('AI background remover', () => {
     expect(fs.existsSync(path.join(output, '.env'))).toBe(false);
 
     const headers = fs.readFileSync(path.join(output, '_headers'), 'utf8');
-    expect(headers).toContain('Cross-Origin-Embedder-Policy: credentialless');
+    expect(headers).not.toMatch(/Cross-Origin-Embedder-Policy/i);
+    expect(headers).not.toMatch(/Cross-Origin-Opener-Policy/i);
     expect(headers).toContain('Content-Security-Policy-Report-Only');
-  });
-
-  test('serves the model and runtime licences with the vendored assets', async ({ page, request }) => {
-    await openTool(page);
-    const model = path.join(__dirname, '..', '..', 'vendor', 'background-removal', 'model_fp16.onnx');
-    const runtime = path.join(__dirname, '..', '..', 'vendor', 'onnxruntime', 'ort.wasm.min.mjs');
-    expect(fs.statSync(model).size).toBe(98484532);
-    expect(fs.statSync(runtime).size).toBeGreaterThan(10000);
-
-    const readme = await request.get('/vendor/background-removal/README.md');
-    expect(readme.status()).toBe(200);
-    expect(await readme.text()).toContain('MIT');
-
-    const licence = await request.get('/vendor/onnxruntime/LICENSE');
-    expect(licence.status()).toBe(200);
-    expect(await licence.text()).toContain('MIT License');
   });
 });

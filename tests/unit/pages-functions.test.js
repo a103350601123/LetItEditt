@@ -210,7 +210,7 @@ describe('Cloudflare Images Worker', () => {
   });
 });
 
-describe('_headers cross-origin isolation rules', () => {
+describe('_headers cloud-only background remover rules', () => {
   const text = readFileSync(new URL('../../_headers', import.meta.url), 'utf8');
   const rules = new Map();
   let current = null;
@@ -228,25 +228,18 @@ describe('_headers cross-origin isolation rules', () => {
   const headerValues = (path, name) =>
     (rules.get(path) || []).filter(([key]) => key === name).map(([, value]) => value);
 
-  it('sends exactly one COEP and COOP value on the remover document', () => {
+  it('does not require cross-origin isolation on the remover document', () => {
     const pattern = '/media-and-motion/background-remover/*';
     const matching = [...rules.keys()].filter((key) => key === pattern);
-    expect(matching).toHaveLength(1);
-    expect(headerValues(pattern, 'cross-origin-embedder-policy')).toEqual(['credentialless']);
-    expect(headerValues(pattern, 'cross-origin-opener-policy')).toEqual(['same-origin']);
+    expect(matching).toHaveLength(0);
+    expect(headerValues('/*', 'cross-origin-embedder-policy')).toEqual([]);
+    expect(headerValues('/*', 'cross-origin-opener-policy')).toEqual([]);
   });
 
-  it('gives the worker script its own COEP so Chrome can start it', () => {
-    expect(headerValues('/js/background-remover/*', 'cross-origin-embedder-policy')).toEqual([
-      'credentialless'
-    ]);
-  });
-
-  it('keeps the ONNX runtime isolated and immutable', () => {
-    const values = headerValues('/vendor/onnxruntime/*', 'cross-origin-embedder-policy');
-    expect(values).toEqual(['credentialless']);
-    expect(headerValues('/vendor/onnxruntime/*', 'cross-origin-resource-policy')).toEqual([
-      'same-origin'
-    ]);
+  it('has no ONNX runtime or local model rules', () => {
+    const patterns = [...rules.keys()].join('\n');
+    expect(patterns).not.toMatch(/onnxruntime/i);
+    expect(patterns).not.toMatch(/background-removal\//i);
+    expect(headerValues('/vendor/onnxruntime/*', 'cross-origin-embedder-policy')).toEqual([]);
   });
 });

@@ -1,15 +1,11 @@
 import { $, $$, clamp, createCanvas, formatBytes, formatMegapixels, downloadBlob, safeCanvasBlob, baseName } from './util.js';
 import { computeBounds, renderScene } from './render.js';
-import { MODEL_CONFIG } from './model-config.mjs';
 
 const MAX_FILE_BYTES = 25 * 1024 * 1024;
 const MAX_EXPORT_DIM = 6000;
 const MAX_EXPORT_PIXELS = 24 * 1000 * 1000;
 const PREVIEW_MAX = 1800;
-const MODEL_SIZE = 512;
-const MODEL_CACHE_NAME = 'letitedit-bgr-model-v1';
 const CLOUD_ENDPOINT = '/api/background-removal';
-const MODEL_KEY = new URL(MODEL_CONFIG.url, location.href).href;
 
 const state = {
   fileName: 'image',
@@ -48,20 +44,7 @@ const state = {
   },
   status: 'empty',
   compare: false,
-  model: 'idle',
-  modelVerified: false,
-  backend: 'wasm',
-  threads: 1,
-  localAvailable: false,
-  cacheChecked: false,
-  modelPreparing: false,
-  modelPrepared: false,
-  modelPrepCancelled: false,
-  warmupSent: false,
-  sessionReady: false,
-  jobId: 0,
-  activeJobId: 0,
-  worker: null,
+  backend: 'cloudflare',
   processing: false,
   cancelRequested: false,
   consentPending: false,
@@ -93,7 +76,6 @@ const els = {
   process: $('[data-process]'),
   newImage: $('[data-new-image]'),
   controls: $$('[data-controls]'),
-  modelNote: $('[data-model-note]'),
   error: $('[data-error]'),
   errorText: $('[data-error-text]'),
   errorClose: $('[data-error-close]'),
@@ -143,17 +125,7 @@ const els = {
   toolButtons: $$('[data-tool]'),
   studioReset: $('[data-studio-reset]'),
   consentDialog: $('[data-consent-dialog]'),
-  consentGo: $('[data-consent-go]'),
-  fallbackDialog: $('[data-fallback-dialog]'),
-  fallbackTitle: $('[data-fallback-title]'),
-  fallbackText: $('[data-fallback-text]'),
-  fallbackLocal: $('[data-fallback-local]'),
-  fallbackCloud: $('[data-fallback-cloud]'),
-  modelPrep: $('[data-model-prep]'),
-  modelPrepBar: $('[data-model-prep-bar]'),
-  modelPrepText: $('[data-model-prep-text]'),
-  modelPrepDetail: $('[data-model-prep-detail]'),
-  modelPrepCancel: $('[data-model-prep-cancel]')
+  consentGo: $('[data-consent-go]')
 };
 
 let renderQueued = false;
@@ -215,118 +187,6 @@ function showProcessing(show) {
   if (show) clearError();
 }
 
-function updateModelNote() {
-  if (!els.modelNote) return;
-  if (state.model === 'ready') {
-    const verification = state.modelVerified ? ' SHA-256 verified.' : '';
-    els.modelNote.textContent =
-      (state.backend === 'webgpu'
-        ? 'Local AI ready — WebGPU acceleration is active.'
-        : 'Local AI ready — CPU (WASM) processing' +
-          (state.threads > 1 ? ' with ' + state.threads + ' threads.' : ' is active.')) +
-      ' Images are processed on this device.' +
-      verification;
-  } else if (state.model === 'loading') {
-    els.modelNote.textContent = 'Loading the local AI model on this device. The first local run downloads about 94 MB.';
-  } else if (state.model === 'error') {
-    els.modelNote.textContent = 'The local AI model could not be loaded. You can retry, or use Cloudflare processing with consent.';
-  } else if (state.localAvailable) {
-    els.modelNote.textContent =
-      'Local AI is available on this device. Images are processed privately in your browser and are not uploaded.';
-  } else {
-    els.modelNote.textContent =
-      'First use is processed by Cloudflare Images with your consent. The 94 MB local model is then prepared for faster, private processing on later visits.';
-  }
-}
-
-function setModelPrep(visible, percent, title, detail) {
-  if (els.modelPrep) els.modelPrep.hidden = !visible;
-  if (els.modelPrepBar) {
-    const value = clamp(percent || 0, 0, 100);
-    els.modelPrepBar.style.width = value.toFixed(1) + '%';
-    const track = els.modelPrepBar.parentElement;
-    if (track) track.setAttribute('aria-valuenow', String(Math.round(value)));
-  }
-  if (title && els.modelPrepText) els.modelPrepText.textContent = title;
-  if (detail && els.modelPrepDetail) els.modelPrepDetail.textContent = detail;
-}
-
-async function checkCachedModel() {
-  if (typeof caches === 'undefined') {
-    state.cacheChecked = true;
-    return false;
-  }
-  try {
-    const cache = await caches.open(MODEL_CACHE_NAME);
-    const hit = await cache.match(MODEL_KEY);
-    state.localAvailable = !!hit;
-  } catch (error) {
-    state.localAvailable = false;
-  }
-  state.cacheChecked = true;
-  updateModelNote();
-  return state.localAvailable;
-}
-
-function connectionSuitableForModel() {
-  const connection =
-    navigator.connection || navigator.mozConnection || navigator.webkitConnection || null;
-  if (connection) {
-    if (connection.saveData) return false;
-    if (/^(slow-2g|2g)$/.test(connection.effectiveType || '')) return false;
-  }
-  if (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory < 4) return false;
-  return true;
-}
-
-async function storageSuitableForModel() {
-  if (!navigator.storage || !navigator.storage.estimate) return true;
-  try {
-    const estimate = await navigator.storage.estimate();
-    const quota = Number(estimate.quota) || 0;
-    const usage = Number(estimate.usage) || 0;
-    if (quota && quota - usage < 160 * 1024 * 1024) return false;
-  } catch (error) {
-    /* If the estimate is unavailable, continue with the browser's own quota handling. */
-  }
-  return true;
-}
-
-async function maybePrepareModel() {
-  if (state.localAvailable || state.modelPreparing || state.modelPrepared || state.modelPrepCancelled) return;
-  if (state.processing) return;
-  if (!connectionSuitableForModel()) {
-    setModelPrep(
-      false,
-      0,
-      '',
-      'The local model was not downloaded because this connection or device is set to save data.'
-    );
-    return;
-  }
-  if (!(await storageSuitableForModel())) return;
-  state.modelPreparing = true;
-  setModelPrep(
-    true,
-    0,
-    'Preparing the local AI model…',
-    'For faster, private processing next time. You can keep working.'
-  );
-  if (navigator.storage && navigator.storage.persist) {
-    navigator.storage.persist().catch(() => {});
-  }
-  const worker = ensureWorker();
-  worker.postMessage({ type: 'prepare-model' });
-}
-
-function cancelModelPreparation() {
-  if (!state.modelPreparing) return;
-  state.modelPrepCancelled = true;
-  if (state.worker) state.worker.postMessage({ type: 'cancel-prepare' });
-  setModelPrep(false, 0, '', '');
-  setStatus('Local model preparation cancelled. Your current result is unaffected.');
-}
-
 function askConsent() {
   if (!els.consentDialog) return Promise.resolve(false);
   return new Promise((resolve) => {
@@ -343,50 +203,6 @@ function askConsent() {
       if (els.consentGo) els.consentGo.focus();
     } else {
       finish(window.confirm('Send this image to Cloudflare for background removal?'));
-    }
-  });
-}
-
-function askLocalFallback(reason) {
-  if (!els.fallbackDialog) return Promise.resolve(false);
-  if (els.fallbackCloud) els.fallbackCloud.hidden = true;
-  if (els.fallbackTitle) els.fallbackTitle.textContent = 'Process on this device instead?';
-  return new Promise((resolve) => {
-    const dialog = els.fallbackDialog;
-    if (els.fallbackText && reason) els.fallbackText.textContent = reason;
-    const onClose = () => {
-      dialog.removeEventListener('close', onClose);
-      resolve(dialog.returnValue === 'local');
-    };
-    dialog.returnValue = 'cancel';
-    dialog.addEventListener('close', onClose);
-    if (typeof dialog.showModal === 'function') {
-      dialog.showModal();
-      if (els.fallbackLocal) els.fallbackLocal.focus();
-    } else {
-      resolve(window.confirm('Process this image on your device instead? The first run downloads about 94 MB.'));
-    }
-  });
-}
-
-function askCloudFallback(reason) {
-  if (!els.fallbackDialog) return Promise.resolve(false);
-  if (els.fallbackCloud) els.fallbackCloud.hidden = false;
-  if (els.fallbackTitle) els.fallbackTitle.textContent = 'Send this image to Cloudflare?';
-  return new Promise((resolve) => {
-    const dialog = els.fallbackDialog;
-    if (els.fallbackText && reason) els.fallbackText.textContent = reason;
-    const onClose = () => {
-      dialog.removeEventListener('close', onClose);
-      resolve(dialog.returnValue === 'cloud');
-    };
-    dialog.returnValue = 'cancel';
-    dialog.addEventListener('close', onClose);
-    if (typeof dialog.showModal === 'function') {
-      dialog.showModal();
-      if (els.fallbackCloud) els.fallbackCloud.focus();
-    } else {
-      resolve(window.confirm('Send this image to Cloudflare for processing?'));
     }
   });
 }
@@ -724,204 +540,6 @@ async function loadFile(file) {
   }
 }
 
-function preprocess(source) {
-  const canvas = createCanvas(MODEL_SIZE, MODEL_SIZE);
-  const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  const scale = Math.min(MODEL_SIZE / source.width, MODEL_SIZE / source.height);
-  const drawWidth = Math.max(1, Math.round(source.width * scale));
-  const drawHeight = Math.max(1, Math.round(source.height * scale));
-  const offsetX = Math.floor((MODEL_SIZE - drawWidth) / 2);
-  const offsetY = Math.floor((MODEL_SIZE - drawHeight) / 2);
-  /* Letterbox instead of stretching: the model always receives 512 x 512, but
-   * the image keeps its true aspect ratio and the mask is cropped back. */
-  ctx.fillStyle = '#808080';
-  ctx.fillRect(0, 0, MODEL_SIZE, MODEL_SIZE);
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(source, offsetX, offsetY, drawWidth, drawHeight);
-  const data = ctx.getImageData(0, 0, MODEL_SIZE, MODEL_SIZE).data;
-  const pixelCount = MODEL_SIZE * MODEL_SIZE;
-  const tensor = new Float32Array(3 * pixelCount);
-  const mean = [0.485, 0.456, 0.406];
-  const std = [0.229, 0.224, 0.225];
-  for (let i = 0; i < pixelCount; i++) {
-    const offset = i * 4;
-    tensor[i] = (data[offset] / 255 - mean[0]) / std[0];
-    tensor[pixelCount + i] = (data[offset + 1] / 255 - mean[1]) / std[1];
-    tensor[pixelCount * 2 + i] = (data[offset + 2] / 255 - mean[2]) / std[2];
-  }
-  return {
-    tensor,
-    rect: { x: offsetX, y: offsetY, w: drawWidth, h: drawHeight }
-  };
-}
-
-function ensureWorker() {
-  if (state.worker) return state.worker;
-  const worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
-  worker.onmessage = (event) => handleWorkerMessage(event.data || {});
-  worker.onerror = (event) => {
-    if (state.worker === worker) state.worker = null;
-    try {
-      worker.terminate();
-    } catch (error) {
-      /* ignore */
-    }
-    showProcessing(false);
-    state.model = 'error';
-    state.modelVerified = false;
-    state.localAvailable = false;
-    updateModelNote();
-    showError(event.message || 'The local AI worker stopped unexpectedly. Try again.');
-    setStatus('Processing failed.');
-  };
-  state.worker = worker;
-  return worker;
-}
-
-function handleWorkerMessage(message) {
-  if (message.type === 'model-progress') {
-    if (state.modelPreparing) {
-      const percent = message.total ? message.loaded / message.total : 0;
-      setModelPrep(
-        true,
-        percent * 100,
-        'Preparing the local AI model… ' + Math.round(percent * 100) + '%',
-        formatBytes(message.loaded) + ' of ' + formatBytes(message.total) + ' · for faster private processing next time'
-      );
-      return;
-    }
-    state.model = 'loading';
-    updateModelNote();
-    const percent = message.total ? message.loaded / message.total : 0;
-    setProgress(
-      4 + percent * 56,
-      'Downloading the AI model… ' +
-        Math.round(percent * 100) +
-        '% (' +
-        formatBytes(message.loaded) +
-        ' of ' +
-        formatBytes(message.total) +
-        ')'
-    );
-    return;
-  }
-  if (message.type === 'model-stage') {
-    if (message.stage === 'cache-hit') {
-      state.localAvailable = true;
-      updateModelNote();
-    } else if (message.stage === 'cache-invalid') {
-      state.localAvailable = false;
-      updateModelNote();
-    } else if (message.stage === 'initialise') {
-      if (!state.modelPreparing) setProgress(64, 'Preparing the AI model on this device…');
-    } else if (message.stage === 'fallback') {
-      if (!state.modelPreparing) setProgress(64, 'WebGPU was unavailable. Switching to the CPU fallback…');
-    } else if (message.stage === 'download') {
-      if (!state.modelPreparing) {
-        state.model = 'loading';
-        state.modelVerified = false;
-        updateModelNote();
-        setProgress(6, 'Downloading the AI model…');
-      }
-    } else if (message.stage === 'verify') {
-      if (!state.modelPreparing) setProgress(61, 'Verifying the AI model SHA-256 integrity…');
-    } else if (message.stage === 'retry') {
-      if (!state.modelPreparing) setProgress(5, 'The cached model was incomplete. Retrying the download…');
-    } else if (message.stage === 'cache-write-failed') {
-      if (!state.modelPreparing) setProgress(66, 'The model is ready, but this browser could not keep a copy.');
-    }
-    return;
-  }
-  if (message.type === 'model-ready') {
-    state.model = 'ready';
-    state.modelVerified = message.verified === true;
-    state.backend = message.backend || 'wasm';
-    state.threads = message.threads || 1;
-    state.sessionReady = true;
-    state.localAvailable = true;
-    updateModelNote();
-    if (!state.modelPreparing) setProgress(70, 'AI model ready. Running segmentation…');
-    return;
-  }
-  if (message.type === 'model-cached') {
-    state.modelPreparing = false;
-    state.modelPrepared = true;
-    state.localAvailable = true;
-    setModelPrep(false, 100, '', '');
-    updateModelNote();
-    setStatus('Local AI is ready for faster, private processing next time.');
-    return;
-  }
-  if (message.type === 'model-prep-cancelled') {
-    state.modelPreparing = false;
-    setModelPrep(false, 0, '', '');
-    setStatus('Local model preparation cancelled.');
-    return;
-  }
-  if (message.type === 'model-prep-error') {
-    state.modelPreparing = false;
-    setModelPrep(
-      false,
-      0,
-      '',
-      'The local model could not be prepared. Cloudflare processing is still available with consent.'
-    );
-    return;
-  }
-  if (message.type === 'warmup-ready') {
-    state.sessionReady = true;
-    return;
-  }
-  if (message.type === 'cancelled') {
-    if (!state.modelPreparing && !state.sessionReady) {
-      state.model = 'idle';
-      updateModelNote();
-    }
-    return;
-  }
-  if (message.type === 'warmup-error') {
-    state.sessionReady = false;
-    if (message.code === 'model-integrity') state.localAvailable = false;
-    updateModelNote();
-    return;
-  }
-  if (message.type === 'processing') {
-    if (message.stage === 'inference') {
-      setIndeterminate('Running AI segmentation…');
-      setStatus('Running AI segmentation on this device…');
-    } else if (message.stage === 'refine') {
-      setIndeterminate('Refining hair, edges and colour spill…');
-      setStatus('Refining edges…');
-    }
-    return;
-  }
-  if (message.type === 'result') {
-    if (message.id !== state.jobId) return;
-    applyResult(message);
-    return;
-  }
-  if (message.type === 'error') {
-    if (message.id && message.id !== state.jobId) return;
-    state.model = 'error';
-    state.modelVerified = false;
-    if (message.code === 'model-integrity') state.localAvailable = false;
-    updateModelNote();
-    showProcessing(false);
-    showError(message.message || 'The AI model could not process this image.');
-    setStatus('Processing failed.');
-    if (state.previewSource && state.alpha === null) {
-      offerCloud(
-        'Local processing failed. You can send this image to Cloudflare Images instead, or cancel and try again.'
-      );
-    } else if (state.previewSource) {
-      offerCloud(
-        'Local processing failed. Send this image to Cloudflare Images instead? Your image is only uploaded if you choose Send to Cloudflare.'
-      );
-    }
-  }
-}
-
 function commitResult({ width, height, alpha, cleanSource, backend, engine }) {
   state.alpha = alpha instanceof Uint8Array ? alpha : new Uint8Array(alpha);
   state.aiAlpha = state.alpha.slice();
@@ -934,7 +552,7 @@ function commitResult({ width, height, alpha, cleanSource, backend, engine }) {
   state.historyIndex = 0;
   state.status = 'done';
   state.backend = backend || state.backend;
-  state.lastEngine = engine || 'local';
+  state.lastEngine = engine || 'cloud';
   updateHistoryButtons();
   showProcessing(false);
   setProgress(100, 'Background removed.');
@@ -1012,11 +630,6 @@ async function processImage() {
   state.consentPending = true;
   try {
     clearError();
-    if (!state.cacheChecked) await checkCachedModel();
-    if (state.localAvailable) {
-      processLocal();
-      return;
-    }
     const consent = await askConsent();
     if (!consent) {
       setStatus('Cloud processing cancelled. Your image was not uploaded.');
@@ -1026,34 +639,6 @@ async function processImage() {
   } finally {
     state.consentPending = false;
   }
-}
-
-function processLocal() {
-  if (!state.previewSource || state.processing) return;
-  clearError();
-  showProcessing(true);
-  state.jobId += 1;
-  const id = state.jobId;
-  state.activeJobId = id;
-  state.cancelRequested = false;
-  setProgress(2, 'Preparing the AI model…');
-  setStatus('Preparing the local AI model…');
-  const { tensor, rect } = preprocess(state.previewSource);
-  const ctx = state.previewSource.getContext('2d', { willReadFrequently: true });
-  const imageData = ctx.getImageData(0, 0, state.previewSource.width, state.previewSource.height);
-  const worker = ensureWorker();
-  worker.postMessage(
-    {
-      type: 'process',
-      id,
-      width: state.previewSource.width,
-      height: state.previewSource.height,
-      tensor: tensor.buffer,
-      rect,
-      rgba: imageData.data.buffer
-    },
-    [tensor.buffer, imageData.data.buffer]
-  );
 }
 
 async function processWithCloud() {
@@ -1104,8 +689,7 @@ async function processWithCloud() {
     }
     const out = await response.blob();
     await applyCloudResult(out);
-    setStatus('Background removed with Cloudflare Images. Preparing the local model for next time…');
-    maybePrepareModel();
+    setStatus('Background removed with Cloudflare Images. Choose a background, refine the edges or download.');
   } catch (error) {
     if (error && error.name === 'AbortError') {
       showProcessing(false);
@@ -1118,46 +702,20 @@ async function processWithCloud() {
       showError(
         'The monthly Cloudflare Images free allowance has been used up. No charge was made and no paid fallback was attempted.'
       );
-      offerLocal(
-        'The Cloudflare Images free allowance is used up. No charge was made. Process this image on your device instead?'
-      );
+      setStatus('Cloudflare processing is unavailable until the free monthly allowance resets.');
       return;
     }
     showError(error.message || 'Cloudflare processing failed.');
-    offerLocal(
-      'Cloudflare processing did not complete. Process this image on your device instead? The first local run downloads about 94 MB.'
-    );
+    setStatus('Processing failed. The image was not changed.');
   } finally {
     state.cloudAbort = null;
   }
 }
 
-async function offerLocal(reason) {
-  const accepted = await askLocalFallback(reason);
-  if (!accepted) {
-    setStatus('Processing cancelled. Your image was not changed.');
-    return;
-  }
-  processLocal();
-}
-
-async function offerCloud(reason) {
-  const accepted = await askCloudFallback(reason);
-  if (!accepted) {
-    setStatus('Processing cancelled. Your image was not uploaded.');
-    return;
-  }
-  await processWithCloud();
-}
-
 function cancelProcessing() {
   if (!state.processing) return;
   state.cancelRequested = true;
-  state.jobId += 1;
   if (state.cloudAbort) state.cloudAbort.abort();
-  if (state.worker && state.activeJobId) {
-    state.worker.postMessage({ type: 'cancel', id: state.activeJobId });
-  }
   showProcessing(false);
   setProgress(0, 'Processing cancelled.');
   setStatus('Processing cancelled. The image is unchanged.');
@@ -1474,8 +1032,7 @@ function bindEvents() {
   }
   if (els.process) els.process.addEventListener('click', processImage);
   if (els.cancel) els.cancel.addEventListener('click', cancelProcessing);
-  if (els.modelPrepCancel) els.modelPrepCancel.addEventListener('click', cancelModelPreparation);
-  if (els.compare) {
+    if (els.compare) {
     els.compare.addEventListener('click', () => {
       if (!state.alpha) return;
       state.compare = !state.compare;
@@ -1759,9 +1316,6 @@ function bindEvents() {
     });
   });
   if (els.stage) resizeObserver.observe(els.stage);
-  window.addEventListener('beforeunload', () => {
-    if (state.worker) state.worker.terminate();
-  });
 }
 
 function installTestHooks() {
@@ -1977,36 +1531,12 @@ function installTestHooks() {
         historyLength: state.history.length,
         hasAlpha: !!state.alpha,
         backend: state.backend,
-        threads: state.threads,
-        model: state.model,
-        modelVerified: state.modelVerified,
-        localAvailable: state.localAvailable,
-        cacheChecked: state.cacheChecked,
-        modelPreparing: state.modelPreparing,
-        modelPrepared: state.modelPrepared,
-        sessionReady: state.sessionReady,
         lastEngine: state.lastEngine,
         processing: state.processing,
         compare: state.compare,
         studio: { ...state.studio },
         brush: { ...state.brush }
       };
-    },
-    setLocalAvailable(value) {
-      state.localAvailable = !!value;
-      state.cacheChecked = true;
-      updateModelNote();
-      return state.localAvailable;
-    },
-    async clearModelCache() {
-      if (typeof caches === 'undefined') return false;
-      try {
-        await caches.delete(MODEL_CACHE_NAME);
-        state.localAvailable = false;
-        return true;
-      } catch (error) {
-        return false;
-      }
     },
     alphaAt(x, y) {
       if (!state.maskCanvas) return null;
@@ -2034,7 +1564,6 @@ function installTestHooks() {
 
 function init() {
   bindEvents();
-  updateModelNote();
   updateBackgroundPanels();
   updateExportControls();
   updateHistoryButtons();
@@ -2043,9 +1572,6 @@ function init() {
   resizeDisplayCanvas();
   renderDisplay();
   installTestHooks();
-  /* A cheap cache lookup only: no model bytes are read and no worker is
-   * created until the visitor actually uses the tool. */
-  checkCachedModel();
 }
 
 init();
