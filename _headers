@@ -9,11 +9,6 @@
 # SharedArrayBuffer or an ONNX runtime. COOP/COEP were removed to keep the page
 # compatible with third-party analytics and normal browser caching.
 
-# The GTCRN speech model is versioned by content: a new build gets a new
-# release, so the WASM and wrapper can be cached for a year.
-/vendor/gtcrn/*
-  Cache-Control: public, max-age=31536000, immutable
-
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
