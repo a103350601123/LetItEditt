@@ -165,6 +165,62 @@ test.describe('AI image upscaler', () => {
     await expect(page.locator('[data-bg-field]')).toBeHidden();
   });
 
+  test('keeps transparency in the downloaded PNG', async ({ page }) => {
+    test.setTimeout(120000);
+    await openTool(page);
+
+    const dataUrl = await page.evaluate(() => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 24;
+      canvas.height = 24;
+      const context = canvas.getContext('2d');
+      context.clearRect(0, 0, 24, 24);
+      context.fillStyle = '#e11d48';
+      context.fillRect(12, 0, 12, 24);
+      return canvas.toDataURL('image/png');
+    });
+
+    await page.locator('[data-file-input]').setInputFiles({
+      name: 'alpha.png',
+      mimeType: 'image/png',
+      buffer: Buffer.from(dataUrl.split(',')[1], 'base64')
+    });
+    await expect(page.locator('[data-source-note]')).toContainText('Transparency detected');
+
+    await page.locator('[data-start]').click();
+    await expect(page.locator('[data-result]')).toBeVisible({ timeout: 90000 });
+    await expect(page.locator('[data-stat-size]')).toHaveText('48 × 48');
+
+    const pending = page.waitForEvent('download');
+    await page.locator('[data-download]').click();
+    const download = await pending;
+    const png = fs.readFileSync(await download.path());
+
+    const pixels = await page.evaluate(async (base64) => {
+      const image = new Image();
+      image.src = 'data:image/png;base64,' + base64;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      const context = canvas.getContext('2d');
+      context.drawImage(image, 0, 0);
+      const pixel = (x, y) => Array.from(context.getImageData(x, y, 1, 1).data);
+      return {
+        width: image.naturalWidth,
+        height: image.naturalHeight,
+        transparent: pixel(2, 2),
+        opaque: pixel(45, 2)
+      };
+    }, png.toString('base64'));
+
+    expect(pixels.width).toBe(48);
+    expect(pixels.height).toBe(48);
+    expect(pixels.transparent[3]).toBe(0);
+    expect(pixels.opaque[3]).toBe(255);
+    expect(pixels.opaque[0]).toBeGreaterThan(120);
+  });
+
   test('fits every target viewport without horizontal overflow', async ({ page }) => {
     for (const width of [360, 390, 768, 1280]) {
       await page.setViewportSize({ width, height: 900 });

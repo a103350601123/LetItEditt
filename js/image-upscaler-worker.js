@@ -288,7 +288,7 @@ function alphaMap(rgba, width, height, outW, outH, scale, out) {
       const fx = fxs[x];
       const top = alpha[row0 + x0] * (1 - fx) + alpha[row0 + x1] * fx;
       const bottom = alpha[row1 + x0] * (1 - fx) + alpha[row1 + x1] * fx;
-      out[(outRow + x) * 4 + 3] = top * (1 - fy) + bottom * fy;
+      out[outRow + x] = top * (1 - fy) + bottom * fy;
     }
   }
 }
