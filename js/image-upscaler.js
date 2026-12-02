@@ -533,7 +533,7 @@ import { analyzeAlpha, validateInput } from './image-upscaler-core.js';
       label = message.total > 1
         ? 'Downloading the AI model… ' + Math.round((message.done / message.total) * 100) + '%'
         : 'Downloading the AI model…';
-      note = 'The model and runtime are about 19 MB in total. Your browser caches them after the first run.';
+      note = 'The model and runtime are about 17 MB in total. Your browser caches them after the first run.';
     } else if (message.phase === 'runtime') {
       label = 'Starting the AI runtime…';
       note = 'This happens on the first run only. The runtime is cached afterwards.';

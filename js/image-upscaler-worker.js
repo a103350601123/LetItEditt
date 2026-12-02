@@ -20,7 +20,7 @@ import {
 } from './image-upscaler-core.js';
 
 const MODEL_URL = new URL(
-  '../vendor/ai/realesr-general-x4v3/realesr-general-x4v3.onnx',
+  '../vendor/ai/4xlsdircompactv2/4xLSDIRCompactv2.onnx',
   import.meta.url
 ).href;
 const RUNTIME_PATH = new URL(
@@ -71,7 +71,7 @@ function friendlyError(error) {
     return 'The browser ran out of memory for this image. Try 2× or a smaller image.';
   }
   if (/fetch|network|wasm|webassembly|backend|session/i.test(message)) {
-    return 'The AI runtime could not start. The first run downloads about 19 MB; check your connection, reload the page and try again.';
+    return 'The AI runtime could not start. The first run downloads about 17 MB; check your connection, reload the page and try again.';
   }
   return 'The image could not be upscaled. Try a smaller image or reload the page.';
 }

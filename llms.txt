@@ -9,7 +9,7 @@ Canonical site: https://letitedit.com/
 - [Image & Photo Editor](https://letitedit.com/media-and-motion/image-photo-editor/): Crop, resize, rotate, adjust colour, add text or shapes, apply filters and export images.
 - [Image Size Compressor](https://letitedit.com/media-and-motion/image-size-compressor/): Reduce JPG, PNG and WebP file sizes while keeping dimensions and transparency.
 - [AI Background Remover](https://letitedit.com/media-and-motion/background-remover/): Remove backgrounds with Cloudflare Images after consent for each upload; refine edges and export PNG, JPG or WebP. No model download.
-- [AI Image Upscaler](https://letitedit.com/media-and-motion/image-upscaler/): Enlarge JPG, PNG and WebP images 2× or 4× with a local Real-ESRGAN model, compare before and after, and keep transparency. No upload.
+- [AI Image Upscaler](https://letitedit.com/media-and-motion/image-upscaler/): Enlarge JPG, PNG and WebP images 2× or 4× with a local 4xLSDIRCompactv2 model, compare before and after, and keep transparency. No upload.
 - [Video Editor](https://letitedit.com/media-and-motion/video-editor/): Trim, add text, music, filters and motion, then export MP4 or WebM.
 - [Video Trimmer](https://letitedit.com/media-and-motion/video-trimmer/): Cut or remove an exact section of a video and download the result.
 - [Video Merger](https://letitedit.com/media-and-motion/video-merger/): Combine clips, reorder them and choose output settings.

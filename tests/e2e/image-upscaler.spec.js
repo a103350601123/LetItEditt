@@ -107,7 +107,7 @@ test.describe('AI image upscaler', () => {
     const card = page.locator(`.tool-card[href="${toolPath}"]`);
     await expect(card).toHaveCount(1);
     await expect(card).toContainText('AI Image Upscaler');
-    await expect(card).toContainText('local Real-ESRGAN model');
+    await expect(card).toContainText('local 4xLSDIRCompactv2 model');
     await expect(
       page.locator('.cat-hero-stat').filter({ hasText: 'Live tools' })
     ).toContainText('1');
@@ -354,7 +354,7 @@ test.describe('AI image upscaler', () => {
     await expect(page.locator('[data-after]')).toHaveAttribute('src', /^blob:/);
     await expect(page.locator('[data-download]')).toHaveText('Download PNG');
 
-    expect(aiRequests.some((url) => url.endsWith('realesr-general-x4v3.onnx'))).toBe(true);
+    expect(aiRequests.some((url) => url.endsWith('4xLSDIRCompactv2.onnx'))).toBe(true);
     expect(aiRequests.some((url) => url.endsWith('.wasm'))).toBe(true);
     expect(badResponses).toEqual([]);
     expect(pageErrors).toEqual([]);
