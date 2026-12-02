@@ -3,9 +3,9 @@
  * Usage:
  *   npm run build
  *
- * The Background Remover now uses Cloudflare Images only. No AI model or
- * ONNX runtime is shipped to the browser, so this build copies the static
- * site without injecting a model URL.
+ * The Background Remover uses Cloudflare Images only. The AI Image Upscaler
+ * ships a same-origin model and ONNX Runtime Web WASM build under vendor/ai/,
+ * both below the 25 MiB per-file cap. No model URL is injected at build time.
  */
 
 'use strict';
@@ -44,9 +44,9 @@ const SKIP_FILES = new Set([
   'wrangler.json'
 ]);
 
-/* Local inference assets are obsolete now that every image is processed by
- * Cloudflare Images. Keep them out of the Pages output even if a copy remains
- * in the working tree. */
+/* Obsolete local inference assets from earlier experiments. The upscaler's
+ * assets live under vendor/ai/ and are intentionally copied. Keep old paths
+ * out of the Pages output even if a copy remains in the working tree. */
 const SKIP_PATHS = new Set(['vendor/onnxruntime', 'vendor/background-removal']);
 
 function fail(message) {
@@ -121,7 +121,7 @@ function main() {
 
   for (const stale of ['vendor/onnxruntime', 'vendor/background-removal']) {
     if (fs.existsSync(path.join(OUT, stale))) {
-      fail(stale + ' should not be copied into dist now that inference is cloud-only.');
+      fail(stale + ' is an obsolete inference path and should not be copied into dist.');
     }
   }
 
