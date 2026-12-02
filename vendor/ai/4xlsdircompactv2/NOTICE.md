@@ -20,10 +20,10 @@ locally in the browser. No image data is uploaded.
 - Vendored ONNX SHA-256:
   `f9f36ab2191279a6b15bf26cf8e41c88edf5d4c2d01692d3040f4dc82d1a6823`
 
-The ONNX weights were checked against the published fp16 safetensors. Every
-tensor matches within fp16 rounding (per-tensor cosine similarity 0.9999998),
-so the browser model is the author's `4xLSDIRCompactv2` weights in a different
-container. The published ONNX graph also contains a 4× residual skip of the
+The ONNX weights were checked against the published fp16 safetensors. All 53
+tensors match within fp16 rounding; the worst per-tensor cosine similarity is
+0.9999994, so the browser model is the author's `4xLSDIRCompactv2` weights in a
+different container. The published ONNX graph also contains a 4× residual skip of the
 input, which is part of that export. No weights were retrained, fine-tuned or
 quantised.
 
