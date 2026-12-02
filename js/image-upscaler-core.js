@@ -5,8 +5,8 @@
  * worker easier to audit and lets the limits be tested without a browser.
  */
 
-export const TILE = 128;
-export const MARGIN = 16;
+export const TILE = 192;
+export const MARGIN = 24;
 export const MAX_INPUT_PIXELS = 1200000;
 export const MAX_INPUT_DIMENSION = 2400;
 export const MAX_OUTPUT_PIXELS = 20000000;
