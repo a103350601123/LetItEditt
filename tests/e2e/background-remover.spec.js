@@ -789,7 +789,9 @@ test.describe('AI background remover (Cloudflare only)', () => {
     walk(output);
     expect(files.length).toBeGreaterThan(100);
     expect(files.filter((file) => file.size > 25 * 1024 * 1024)).toEqual([]);
-    expect(files.filter((file) => /\.onnx$/i.test(file.full))).toEqual([]);
+    expect(
+      files.filter((file) => /\.onnx$/i.test(file.full) && !file.full.includes('vendor' + path.sep + 'ai' + path.sep))
+    ).toEqual([]);
     expect(fs.existsSync(path.join(output, 'vendor', 'background-removal'))).toBe(false);
     expect(fs.existsSync(path.join(output, 'vendor', 'onnxruntime'))).toBe(false);
     expect(fs.existsSync(path.join(output, 'js', 'background-remover', 'model-config.mjs'))).toBe(

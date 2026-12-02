@@ -861,6 +861,22 @@ import { analyzeAlpha, validateInput } from './image-upscaler-core.js';
       revoke(state.previewUrl);
       revoke(state.resultUrl);
     });
+
+    var menuButton = $('.menu-button');
+    var primaryLinks = $('#primary-links');
+    if (menuButton && primaryLinks) {
+      menuButton.addEventListener('click', function () {
+        var open = primaryLinks.classList.toggle('is-open');
+        menuButton.setAttribute('aria-expanded', String(open));
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && primaryLinks.classList.contains('is-open')) {
+          primaryLinks.classList.remove('is-open');
+          menuButton.setAttribute('aria-expanded', 'false');
+          menuButton.focus();
+        }
+      });
+    }
   }
 
   function init() {

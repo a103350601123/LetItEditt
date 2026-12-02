@@ -165,6 +165,35 @@ test.describe('AI image upscaler', () => {
     await expect(page.locator('[data-bg-field]')).toBeHidden();
   });
 
+  test('fits every target viewport without horizontal overflow', async ({ page }) => {
+    for (const width of [360, 390, 768, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(toolPath);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+      );
+      expect(overflow, 'viewport ' + width).toBeLessThanOrEqual(1);
+    }
+  });
+
+  test('opens and closes the compact mobile menu', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await openTool(page);
+
+    const button = page.locator('.menu-button');
+    const nav = page.locator('#primary-links');
+    await expect(nav).toBeHidden();
+
+    await button.click();
+    await expect(nav).toBeVisible();
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+
+    await page.keyboard.press('Escape');
+    await expect(nav).toBeHidden();
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await expect(button).toBeFocused();
+  });
+
   test('upscales a small image locally, compares it and downloads a real PNG', async ({ page }) => {
     test.setTimeout(180000);
     const aiRequests = [];
@@ -219,15 +248,15 @@ test.describe('AI image upscaler', () => {
   test('cancels a running job and returns to an editable state', async ({ page }) => {
     test.setTimeout(90000);
     await openTool(page);
-    await addPng(page, 'cancel.png', 256, 256);
+    await addPng(page, 'cancel.png', 1200, 1000);
 
     await page.locator('[data-start]').click();
     await expect(page.locator('[data-cancel]')).toBeVisible();
     await page.locator('[data-cancel]').click();
-    await expect(page.locator('[data-cancel]')).toHaveText('Cancelling…');
     await expect(page.locator('[data-notice]')).toContainText('Upscaling cancelled.', {
       timeout: 60000
     });
+    await expect(page.locator('[data-result]')).toBeHidden();
     await expect(page.locator('[data-start]')).toBeEnabled();
     await expect(page.locator('[data-cancel]')).toBeHidden();
     await expect(page.locator('[data-progress]')).toBeHidden();

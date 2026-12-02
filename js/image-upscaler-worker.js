@@ -6,7 +6,7 @@
  *
  * Pipeline:
  *   1. fetch the model once (with byte progress) and create an ORT session
- *   2. split the image into 128 px core tiles with an 8 px real-image margin
+ *   2. split the image into 128 px core tiles with a 16 px real-image margin
  *   3. run each tile through the 4x model and blend overlapping outputs
  *   4. upscale the alpha channel separately and encode-ready RGBA is returned
  */

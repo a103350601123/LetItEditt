@@ -6,7 +6,7 @@
  */
 
 export const TILE = 128;
-export const MARGIN = 8;
+export const MARGIN = 16;
 export const MAX_INPUT_PIXELS = 1200000;
 export const MAX_INPUT_DIMENSION = 2400;
 export const MAX_OUTPUT_PIXELS = 20000000;
