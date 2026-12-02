@@ -5,6 +5,10 @@
  * worker easier to audit and lets the limits be tested without a browser.
  */
 
+/* TILE is the non-overlapping core; MARGIN is real image context given to the
+ * model on each side. The model has a ~18 px receptive-field edge effect, so a
+ * 24 px margin keeps the core clean and makes the crossfade between tiles
+ * invisible on smooth backgrounds. */
 export const TILE = 192;
 export const MARGIN = 24;
 export const MAX_INPUT_PIXELS = 1200000;

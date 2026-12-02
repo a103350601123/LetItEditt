@@ -102,6 +102,49 @@ test.describe('AI image upscaler', () => {
     expect(aiRequests).toEqual([]);
   });
 
+  test('is listed once in the AI category, search index, sitemap and search dialog', async ({ page, request }) => {
+    await page.goto('/categories/ai-image-enhancement-restoration/');
+    const card = page.locator(`.tool-card[href="${toolPath}"]`);
+    await expect(card).toHaveCount(1);
+    await expect(card).toContainText('AI Image Upscaler');
+    await expect(card).toContainText('local Real-ESRGAN model');
+    await expect(
+      page.locator('.cat-hero-stat').filter({ hasText: 'Live tools' })
+    ).toContainText('1');
+
+    const entry = await page.evaluate(() => {
+      const data = window.LETITEDIT_SEARCH;
+      return {
+        matches: data.tools.filter((tool) => tool.path === '/media-and-motion/image-upscaler/'),
+        total: data.tools.length
+      };
+    });
+    expect(entry.matches).toHaveLength(1);
+    expect(entry.matches[0].name).toBe('AI Image Upscaler');
+    expect(entry.matches[0].keywords).toEqual(
+      expect.arrayContaining(['ai image upscaler', 'upscale image', '2x', '4x'])
+    );
+    expect(entry.total).toBe(15);
+
+    const sitemap = await request.get('/sitemap.xml');
+    expect(sitemap.status()).toBe(200);
+    expect(await sitemap.text()).toContain(
+      '<loc>https://letitedit.com/media-and-motion/image-upscaler/</loc>'
+    );
+
+    await page.locator('.topbar [data-search-open]').first().click();
+    await page.locator('#site-search').fill('upscale image');
+    const result = page
+      .locator('#search-results .search-result-title')
+      .filter({ hasText: 'AI Image Upscaler' });
+    await expect(result).toBeVisible();
+    await page
+      .locator('#search-results .search-result-link')
+      .filter({ hasText: 'AI Image Upscaler' })
+      .click();
+    await expect(page).toHaveURL(/\/media-and-motion\/image-upscaler\/$/);
+  });
+
   test('rejects unsupported, oversized and over-limit files with clear messages', async ({ page }) => {
     await openTool(page);
 
@@ -165,7 +208,7 @@ test.describe('AI image upscaler', () => {
     await expect(page.locator('[data-bg-field]')).toBeHidden();
   });
 
-  test('keeps transparency in the downloaded PNG', async ({ page }) => {
+  test('keeps transparency in PNG and fills JPEG backgrounds', async ({ page }) => {
     test.setTimeout(120000);
     await openTool(page);
 
@@ -219,6 +262,37 @@ test.describe('AI image upscaler', () => {
     expect(pixels.transparent[3]).toBe(0);
     expect(pixels.opaque[3]).toBe(255);
     expect(pixels.opaque[0]).toBeGreaterThan(120);
+
+    await page.locator('[data-format]').selectOption('image/jpeg');
+    await expect(page.locator('[data-bg-field]')).toBeVisible();
+    await page.locator('[data-start]').click();
+    await expect(page.locator('[data-result]')).toBeVisible({ timeout: 90000 });
+    await expect(page.locator('[data-stat-format]')).toHaveText('JPEG');
+
+    const pendingJpeg = page.waitForEvent('download');
+    await page.locator('[data-download]').click();
+    const jpegDownload = await pendingJpeg;
+    const jpeg = fs.readFileSync(await jpegDownload.path());
+    expect(jpeg.subarray(0, 2).toString('hex')).toBe('ffd8');
+
+    const jpegPixels = await page.evaluate(async (base64) => {
+      const image = new Image();
+      image.src = 'data:image/jpeg;base64,' + base64;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      const context = canvas.getContext('2d');
+      context.drawImage(image, 0, 0);
+      const pixel = (x, y) => Array.from(context.getImageData(x, y, 1, 1).data);
+      return {
+        transparentArea: pixel(4, 4),
+        opaqueArea: pixel(44, 4)
+      };
+    }, jpeg.toString('base64'));
+
+    expect(jpegPixels.transparentArea.slice(0, 3).every((value) => value >= 245)).toBe(true);
+    expect(jpegPixels.opaqueArea[0]).toBeGreaterThan(120);
   });
 
   test('fits every target viewport without horizontal overflow', async ({ page }) => {
