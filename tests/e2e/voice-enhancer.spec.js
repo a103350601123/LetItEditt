@@ -27,6 +27,30 @@ function parseWav(bytes) {
   };
 }
 
+function buildWav({ seconds, sampleRate = 8000, channels = 1 }) {
+  const frames = Math.round(seconds * sampleRate);
+  const dataBytes = frames * channels * 2;
+  const buffer = Buffer.alloc(44 + dataBytes);
+  buffer.write('RIFF', 0, 'ascii');
+  buffer.writeUInt32LE(36 + dataBytes, 4);
+  buffer.write('WAVE', 8, 'ascii');
+  buffer.write('fmt ', 12, 'ascii');
+  buffer.writeUInt32LE(16, 16);
+  buffer.writeUInt16LE(1, 20);
+  buffer.writeUInt16LE(channels, 22);
+  buffer.writeUInt32LE(sampleRate, 24);
+  buffer.writeUInt32LE(sampleRate * channels * 2, 28);
+  buffer.writeUInt16LE(channels * 2, 32);
+  buffer.writeUInt16LE(16, 34);
+  buffer.write('data', 36, 'ascii');
+  buffer.writeUInt32LE(dataBytes, 40);
+  return buffer;
+}
+
+async function upload(page, name, buffer, mimeType = 'audio/wav') {
+  await page.setInputFiles('[data-file-input]', { name, mimeType, buffer });
+}
+
 test.describe('AI voice enhancer', () => {
   test('publishes unique metadata, one H1 and valid structured data', async ({ page }) => {
     await page.goto(PAGE);
@@ -123,6 +147,191 @@ test.describe('AI voice enhancer', () => {
     await expect(page.locator('[data-file-input]')).toBeDisabled();
   });
 
+  test('disables upload when OfflineAudioContext is missing', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'OfflineAudioContext', { value: undefined, configurable: true });
+      Object.defineProperty(window, 'webkitOfflineAudioContext', {
+        value: undefined,
+        configurable: true
+      });
+    });
+    await page.goto(PAGE);
+
+    await expect(page.locator('[data-support]')).toHaveAttribute('data-tone', 'error');
+    await expect(page.locator('[data-support-text]')).toContainText('OfflineAudioContext');
+    await expect(page.locator('[data-browse]')).toBeDisabled();
+    await expect(page.locator('[data-file-input]')).toBeDisabled();
+  });
+
+  test('disables upload when offline AudioWorklet is missing', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(OfflineAudioContext.prototype, 'audioWorklet', {
+        value: undefined,
+        configurable: true
+      });
+    });
+    await page.goto(PAGE);
+
+    await expect(page.locator('[data-support]')).toHaveAttribute('data-tone', 'error');
+    await expect(page.locator('[data-support-text]')).toContainText('offline AudioWorklet');
+    await expect(page.locator('[data-browse]')).toBeDisabled();
+    await expect(page.locator('[data-file-input]')).toBeDisabled();
+  });
+
+  test('disables upload when audioWorklet.addModule is missing', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(OfflineAudioContext.prototype, 'audioWorklet', {
+        configurable: true,
+        get() {
+          return {};
+        }
+      });
+    });
+    await page.goto(PAGE);
+
+    await expect(page.locator('[data-support]')).toHaveAttribute('data-tone', 'error');
+    await expect(page.locator('[data-support-text]')).toContainText('audioWorklet.addModule');
+    await expect(page.locator('[data-browse]')).toBeDisabled();
+    await expect(page.locator('[data-file-input]')).toBeDisabled();
+  });
+
+  test('shows a friendly worklet-initialization error and allows retry', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(OfflineAudioContext.prototype, 'audioWorklet', {
+        configurable: true,
+        get() {
+          return {
+            addModule: () => Promise.reject(new Error('simulated worklet initialization failure'))
+          };
+        }
+      });
+    });
+    await page.goto(PAGE);
+    await upload(page, 'short.wav', buildWav({ seconds: 1 }));
+
+    await expect(page.locator('[data-editor]')).toBeVisible({ timeout: 30000 });
+    await page.click('[data-enhance]');
+    await expect(page.locator('[data-error]')).toBeVisible({ timeout: 30000 });
+    await expect(page.locator('[data-error]')).toContainText('could not start in this browser');
+    await expect(page.locator('[data-error]')).not.toContainText('simulated worklet');
+    await expect(page.locator('[data-enhance]')).toBeEnabled();
+
+    await page.click('[data-enhance]');
+    await expect(page.locator('[data-error]')).toContainText('could not start in this browser');
+  });
+
+  test('recovers from a model download failure and retries successfully', async ({ page }) => {
+    let attempts = 0;
+    await page.route('**/vendor/rnnoise/*.wasm', async (route) => {
+      attempts += 1;
+      if (attempts === 1) await route.abort();
+      else await route.continue();
+    });
+    await page.goto(PAGE);
+    await upload(page, 'short.wav', buildWav({ seconds: 1 }));
+
+    await expect(page.locator('[data-editor]')).toBeVisible({ timeout: 30000 });
+    await page.click('[data-enhance]');
+    await expect(page.locator('[data-error]')).toBeVisible({ timeout: 30000 });
+    await expect(page.locator('[data-error]')).toContainText('could not be downloaded');
+    await expect(page.locator('[data-enhance]')).toBeEnabled();
+
+    await page.click('[data-enhance]');
+    await expect(page.locator('[data-result]')).toBeVisible({ timeout: 60000 });
+    await expect(page.locator('[data-error]')).toBeHidden();
+    expect(attempts).toBeGreaterThanOrEqual(2);
+  });
+
+  test('rejects audio longer than 10 minutes before decoding it', async ({ page }) => {
+    await page.addInitScript(() => {
+      window.__decodeRates = [];
+      const original = OfflineAudioContext.prototype.decodeAudioData;
+      OfflineAudioContext.prototype.decodeAudioData = function (...args) {
+        window.__decodeRates.push(this.sampleRate);
+        return original.apply(this, args);
+      };
+    });
+    await page.goto(PAGE);
+    await upload(page, 'eleven-minutes.wav', buildWav({ seconds: 11 * 60 }));
+
+    await expect(page.locator('[data-error]')).toBeVisible({ timeout: 30000 });
+    await expect(page.locator('[data-error]')).toContainText('longer than the 10-minute limit');
+    expect(await page.evaluate(() => window.__decodeRates)).toEqual([]);
+    await expect(page.locator('[data-browse]')).toBeEnabled();
+    await expect(page.locator('[data-dropzone]')).toBeVisible();
+
+    await upload(page, 'short.wav', buildWav({ seconds: 1 }));
+    await expect(page.locator('[data-editor]')).toBeVisible({ timeout: 30000 });
+    await expect(page.locator('[data-error]')).toBeHidden();
+  });
+
+  test('rejects a small file whose decoded memory exceeds the budget before the 48 kHz decode', async ({
+    page
+  }) => {
+    await page.addInitScript(() => {
+      window.__decodeRates = [];
+      const original = OfflineAudioContext.prototype.decodeAudioData;
+      OfflineAudioContext.prototype.decodeAudioData = function (...args) {
+        window.__decodeRates.push(this.sampleRate);
+        return original.apply(this, args);
+      };
+    });
+    await page.goto(PAGE);
+    /* 28.8 MB on disk, but ten minutes of 3-channel audio becomes far more
+     * Float32 PCM at 48 kHz. The compressed-size limit alone would miss it. */
+    await upload(page, 'wide.wav', buildWav({ seconds: 10 * 60, channels: 3 }));
+
+    await expect(page.locator('[data-error]')).toBeVisible({ timeout: 30000 });
+    await expect(page.locator('[data-error]')).toContainText('working memory');
+    await expect(page.locator('[data-error]')).toContainText('safety budget');
+    expect(await page.evaluate(() => window.__decodeRates)).toEqual([8000]);
+    await expect(page.locator('[data-browse]')).toBeEnabled();
+  });
+
+  test('accepts an exactly 10-minute mono file that fits the memory budget', async ({ page }) => {
+    await page.goto(PAGE);
+    await upload(page, 'ten-minutes-mono.wav', buildWav({ seconds: 10 * 60 }));
+
+    await expect(page.locator('[data-editor]')).toBeVisible({ timeout: 60000 });
+    await expect(page.locator('[data-error]')).toBeHidden();
+    await expect(page.locator('[data-file-meta]')).toContainText('10:00.0');
+    await page.click('[data-remove]');
+    await expect(page.locator('[data-dropzone]')).toBeVisible();
+    await expect(page.locator('[data-browse]')).toBeEnabled();
+  });
+
+  test('preserves stereo input and writes a 48 kHz stereo WAV', async ({ page }) => {
+    await page.goto(PAGE);
+    await upload(page, 'stereo.wav', buildWav({ seconds: 1.5, sampleRate: 44100, channels: 2 }));
+
+    await expect(page.locator('[data-editor]')).toBeVisible({ timeout: 30000 });
+    await page.click('[data-enhance]');
+    await expect(page.locator('[data-result]')).toBeVisible({ timeout: 60000 });
+    await expect(page.locator('[data-result-channels]')).toHaveText('Stereo');
+    await expect(page.locator('[data-result-rate]')).toHaveText('48,000 Hz');
+
+    const inspected = await page.evaluate(async () => {
+      const href = document.querySelector('[data-download]').getAttribute('href');
+      const bytes = new Uint8Array(await (await fetch(href)).arrayBuffer());
+      const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+      const channels = view.getUint16(22, true);
+      const sampleRate = view.getUint32(24, true);
+      const bits = view.getUint16(34, true);
+      const dataBytes = view.getUint32(40, true);
+      return {
+        channels,
+        sampleRate,
+        bits,
+        duration: dataBytes / (channels * (bits / 8)) / sampleRate
+      };
+    });
+    expect(inspected.channels).toBe(2);
+    expect(inspected.sampleRate).toBe(48000);
+    expect(inspected.bits).toBe(16);
+    expect(inspected.duration).toBeGreaterThan(1.4);
+    expect(inspected.duration).toBeLessThan(1.6);
+  });
+
   test('rejects a non-audio file with a readable error', async ({ page }) => {
     await page.goto(PAGE);
     await page.setInputFiles('[data-file-input]', {
@@ -192,11 +401,22 @@ test.describe('AI voice enhancer', () => {
     expect(inspected.duration).toBeGreaterThan(11);
     expect(inspected.duration).toBeLessThan(12);
 
+    await page.evaluate(() => {
+      document.querySelector('[data-audio]').currentTime = 1.1;
+    });
     await page.click('[data-ab-enhanced]');
     await expect(page.locator('[data-ab-enhanced]')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('[data-ab-status]')).toContainText('enhanced');
+    await page.waitForFunction(() => {
+      const audio = document.querySelector('[data-audio]');
+      return audio.readyState >= 1 && Math.abs(audio.currentTime - 1.1) < 0.2;
+    });
     await page.click('[data-ab-original]');
     await expect(page.locator('[data-ab-original]')).toHaveAttribute('aria-pressed', 'true');
+    await page.waitForFunction(() => {
+      const audio = document.querySelector('[data-audio]');
+      return audio.readyState >= 1 && Math.abs(audio.currentTime - 1.1) < 0.2;
+    });
 
     await page.click('[data-another]');
     await expect(page.locator('[data-result]')).toBeVisible();

@@ -18,6 +18,17 @@ const SAMPLE_RATE = 48000;
 const MODEL_DELAY = 992;
 const MAX_BYTES = 200 * 1024 * 1024;
 const MAX_SECONDS = 10 * 60;
+/* The duration check runs before the 48 kHz decode. A low-rate decode is used
+ * only to learn the channel count and verify duration; it is not the render. */
+const PREFLIGHT_RATE = 8000;
+/* If the browser cannot expose media metadata, only small files are inspected
+ * with the low-rate decoder. Larger files are rejected conservatively. */
+const PREFLIGHT_FALLBACK_BYTES = 8 * 1024 * 1024;
+/* Conservative working-set limit for one tab. It covers decoded PCM, the
+ * render buffer, WAV bytes, the output blob, the source file and overhead. */
+const MEMORY_BUDGET_BYTES = 768 * 1024 * 1024;
+const MEMORY_OVERHEAD_BYTES = 64 * 1024 * 1024;
+const METADATA_TIMEOUT_MS = 8000;
 const WORKLET_URL = '/vendor/rnnoise/rnnoise-worklet.js';
 const WASM_URL = '/vendor/rnnoise/rnnoise.wasm';
 const WASM_SIMD_URL = '/vendor/rnnoise/rnnoise_simd.wasm';
@@ -97,6 +108,78 @@ function channelLabel(count) {
   return count + ' channels';
 }
 
+function userError(message) {
+  const error = new Error(message);
+  error.userFacing = true;
+  return error;
+}
+
+function durationError() {
+  return userError(
+    'That recording is longer than the 10-minute limit. Trim it to 10 minutes or less and try again.'
+  );
+}
+
+function decodeError() {
+  return userError(
+    'This audio could not be decoded. It may be corrupted or use a codec this browser does not support. Try a WAV or MP3 file.'
+  );
+}
+
+function modelDownloadError() {
+  return userError(
+    'The speech model could not be downloaded. Check your connection and try again.'
+  );
+}
+
+function modelStartError() {
+  return userError(
+    'The speech model could not start in this browser. Reload the page and try again. If it keeps failing, use a current desktop browser.'
+  );
+}
+
+function memoryError(estimate) {
+  return userError(
+    'This recording needs about ' +
+      formatBytes(estimate.total) +
+      ' of working memory, which is above the ' +
+      formatBytes(MEMORY_BUDGET_BYTES) +
+      ' safety budget. Try a shorter clip or a mono recording.'
+  );
+}
+
+/* Estimate the largest simultaneous working set before the 48 kHz decode.
+ * It intentionally assumes the source file is still resident and adds a fixed
+ * allowance for browser/JS overhead. This is a guard, not a memory guarantee.
+ * decodeAudioData resamples into the 48 kHz decode buffer, so no extra
+ * resample buffer is assumed; the render term also covers the fallback
+ * resample pass. */
+function estimateMemory(duration, channels, fileSize) {
+  const frames = Math.max(1, Math.ceil(duration * SAMPLE_RATE));
+  const sourceChannels = Math.max(1, Math.round(Number(channels) || 2));
+  const outputChannels = Math.min(2, sourceChannels);
+  const decoded = frames * sourceChannels * 4;
+  const downmix = sourceChannels > 2 ? frames * 2 * 4 : 0;
+  const render = (frames + MODEL_DELAY) * outputChannels * 4;
+  const wav = frames * outputChannels * 2 + 44;
+  const blob = wav;
+  const source = Math.max(0, Number(fileSize) || 0);
+  const total = decoded + downmix + render + wav + blob + source + MEMORY_OVERHEAD_BYTES;
+  return {
+    frames,
+    sourceChannels,
+    outputChannels,
+    decoded,
+    downmix,
+    render,
+    wav,
+    blob,
+    source,
+    overhead: MEMORY_OVERHEAD_BYTES,
+    total
+  };
+}
+
 function isAudioFile(file) {
   if (!file) return false;
   if (file.type && file.type.startsWith('audio/')) return true;
@@ -170,11 +253,65 @@ function supportsSimd() {
 /* Support                                                            */
 /* ------------------------------------------------------------------ */
 
+function getOfflineCtor() {
+  if (typeof OfflineAudioContext === 'function') return OfflineAudioContext;
+  if (typeof webkitOfflineAudioContext === 'function') return webkitOfflineAudioContext;
+  return null;
+}
+
 function detectSupport() {
-  const offline = typeof OfflineAudioContext === 'function' || typeof webkitOfflineAudioContext === 'function';
-  const worklet = typeof AudioWorkletNode === 'function';
-  const wasm = typeof WebAssembly === 'object' && typeof WebAssembly.instantiate === 'function';
-  return { offline, worklet, wasm, ok: offline && worklet && wasm };
+  const Ctor = getOfflineCtor();
+  const offline = Boolean(Ctor);
+  let audioWorklet = false;
+  let addModule = false;
+  let decode = false;
+
+  if (Ctor) {
+    let context = null;
+    try {
+      context = new Ctor(1, 1, SAMPLE_RATE);
+      audioWorklet = Boolean(context.audioWorklet);
+      addModule = Boolean(
+        context.audioWorklet && typeof context.audioWorklet.addModule === 'function'
+      );
+      decode = typeof context.decodeAudioData === 'function';
+    } catch (error) {
+      /* A context that cannot be constructed is not usable. */
+    } finally {
+      if (context && typeof context.close === 'function') {
+        try {
+          context.close();
+        } catch (error) {
+          /* Offline contexts may not expose close(). */
+        }
+      }
+    }
+  }
+
+  const workletNode = typeof AudioWorkletNode === 'function';
+  const wasm =
+    typeof WebAssembly === 'object' &&
+    typeof WebAssembly.instantiate === 'function' &&
+    typeof WebAssembly.validate === 'function';
+  const blobs =
+    typeof Blob === 'function' &&
+    typeof URL !== 'undefined' &&
+    typeof URL.createObjectURL === 'function' &&
+    typeof URL.revokeObjectURL === 'function' &&
+    typeof Blob.prototype.arrayBuffer === 'function';
+  const buffers = typeof ArrayBuffer === 'function' && typeof DataView === 'function';
+
+  return {
+    offline,
+    audioWorklet,
+    addModule,
+    workletNode,
+    wasm,
+    blobs,
+    buffers,
+    decode,
+    ok: offline && audioWorklet && addModule && workletNode && wasm && blobs && buffers && decode
+  };
 }
 
 function updateSupport() {
@@ -185,13 +322,18 @@ function updateSupport() {
   if (!support.ok) {
     const missing = [];
     if (!support.offline) missing.push('OfflineAudioContext');
-    if (!support.worklet) missing.push('AudioWorklet');
+    if (support.offline && !support.audioWorklet) missing.push('offline AudioWorklet');
+    if (support.audioWorklet && !support.addModule) missing.push('audioWorklet.addModule');
+    if (!support.workletNode) missing.push('AudioWorkletNode');
     if (!support.wasm) missing.push('WebAssembly');
+    if (support.offline && !support.decode) missing.push('decodeAudioData');
+    if (!support.blobs) missing.push('Blob URL or Blob.arrayBuffer');
+    if (!support.buffers) missing.push('ArrayBuffer/DataView');
     dom.support.dataset.tone = 'error';
     dom.supportText.textContent =
-      'This browser cannot run the local speech model because it is missing ' +
+      'This browser cannot run the local speech model because it is missing: ' +
       missing.join(', ') +
-      '. Use a current version of Chrome, Edge or Firefox. Safari 14.1 or newer may work; try a short clip first.';
+      '. Use a browser with offline AudioWorklet, WebAssembly and Blob URL support. This release has only been verified in current desktop Chrome.';
     dom.drop.classList.add('is-disabled');
     dom.browse.disabled = true;
     dom.fileInput.disabled = true;
@@ -213,18 +355,34 @@ function updateSupport() {
 /* ------------------------------------------------------------------ */
 
 function makeContext(channels, frames, rate) {
-  const Ctor = typeof OfflineAudioContext === 'function' ? OfflineAudioContext : webkitOfflineAudioContext;
+  const Ctor = getOfflineCtor();
+  if (!Ctor) throw userError('OfflineAudioContext is not available in this browser.');
   return new Ctor(channels, frames, rate);
 }
 
 async function decodeFile(file) {
-  const bytes = await file.arrayBuffer();
-  const decodeContext = makeContext(1, SAMPLE_RATE, SAMPLE_RATE);
-  const decoded = await decodeContext.decodeAudioData(bytes);
+  let bytes;
+  try {
+    bytes = await file.arrayBuffer();
+  } catch (error) {
+    throw userError('This file could not be read. Try choosing it again.');
+  }
 
+  let decoded;
+  try {
+    const decodeContext = makeContext(1, 1, SAMPLE_RATE);
+    decoded = await decodeContext.decodeAudioData(bytes);
+  } catch (error) {
+    throw decodeError();
+  }
+
+  if (!decoded || !decoded.length) throw decodeError();
   if (decoded.sampleRate !== SAMPLE_RATE) {
-    const resampled = await resampleBuffer(decoded);
-    return resampled;
+    try {
+      return await resampleBuffer(decoded);
+    } catch (error) {
+      throw decodeError();
+    }
   }
   return decoded;
 }
@@ -271,6 +429,103 @@ function downmixToStereo(buffer) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Preflight                                                          */
+/* ------------------------------------------------------------------ */
+
+function readMediaDuration(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const audio = document.createElement('audio');
+    let settled = false;
+    let timer = 0;
+
+    const cleanup = () => {
+      clearTimeout(timer);
+      audio.removeEventListener('loadedmetadata', onLoaded);
+      audio.removeEventListener('error', onError);
+      audio.removeAttribute('src');
+      try {
+        audio.load();
+      } catch (error) {
+        /* The temporary element is being discarded. */
+      }
+      URL.revokeObjectURL(url);
+    };
+
+    const finish = (ok, value) => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      if (ok) resolve(value);
+      else reject(value);
+    };
+
+    const onLoaded = () => {
+      const duration = Number(audio.duration);
+      if (Number.isFinite(duration) && duration > 0) finish(true, duration);
+      else finish(false, new Error('Duration is unavailable.'));
+    };
+
+    const onError = () => finish(false, new Error('Duration is unavailable.'));
+
+    audio.preload = 'metadata';
+    audio.addEventListener('loadedmetadata', onLoaded, { once: true });
+    audio.addEventListener('error', onError, { once: true });
+    timer = setTimeout(() => finish(false, new Error('Duration timed out.')), METADATA_TIMEOUT_MS);
+    audio.src = url;
+  });
+}
+
+async function inspectFile(file) {
+  let metadataDuration = null;
+  try {
+    metadataDuration = await readMediaDuration(file);
+  } catch (error) {
+    metadataDuration = null;
+  }
+
+  if (metadataDuration !== null) {
+    if (metadataDuration > MAX_SECONDS) throw durationError();
+  } else if (file.size > PREFLIGHT_FALLBACK_BYTES) {
+    throw userError(
+      'The duration of this file could not be checked safely before processing. Try a shorter MP3, WAV or M4A file, or a smaller file.'
+    );
+  }
+
+  let bytes;
+  try {
+    bytes = await file.arrayBuffer();
+  } catch (error) {
+    throw userError('This file could not be read. Try choosing it again.');
+  }
+
+  let buffer;
+  try {
+    const context = makeContext(1, 1, PREFLIGHT_RATE);
+    buffer = await context.decodeAudioData(bytes);
+  } catch (error) {
+    throw decodeError();
+  }
+
+  if (!buffer || !Number.isFinite(buffer.duration) || buffer.duration <= 0) {
+    throw decodeError();
+  }
+
+  const duration = buffer.duration;
+  const channels = buffer.numberOfChannels;
+  if (duration > MAX_SECONDS) throw durationError();
+
+  const estimate = estimateMemory(duration, channels, file.size);
+  if (estimate.total > MEMORY_BUDGET_BYTES) throw memoryError(estimate);
+
+  /* Drop the low-rate copy before the 48 kHz decode. */
+  buffer = null;
+  bytes = null;
+
+  return { duration, channels, estimate };
+}
+
+/* ------------------------------------------------------------------ */
 /* File loading                                                       */
 /* ------------------------------------------------------------------ */
 
@@ -292,13 +547,15 @@ async function loadFile(file) {
   clearError();
   const hadFile = Boolean(state.originalBuffer);
   dom.audio.pause();
-  setLoading(true, 'Reading audio…');
+  setLoading(true, 'Checking the recording…');
 
   try {
+    /* Read metadata and a low-rate decode before the 48 kHz decode. This
+     * rejects over-length or over-budget files before the expensive pass. */
+    await inspectFile(file);
+    setLoading(true, 'Reading audio…');
     const decoded = await decodeFile(file);
-    if (decoded.duration > MAX_SECONDS) {
-      throw new Error('That recording is longer than 10 minutes. Try a shorter clip, or trim it with the Audio Trimmer first.');
-    }
+    if (decoded.duration > MAX_SECONDS) throw durationError();
     const buffer = downmixToStereo(decoded);
     releaseUrls();
     state.file = file;
@@ -327,14 +584,14 @@ async function loadFile(file) {
     dom.enhance.disabled = false;
   } catch (error) {
     setLoading(false);
-    /* Keep a previously loaded recording usable if a new decode fails. */
+    /* Keep a previously loaded recording usable if a new file is rejected. */
     dom.editor.hidden = !hadFile;
     dom.drop.hidden = hadFile;
     updateSupport();
     showError(
-      error && error.message
+      error && error.userFacing
         ? error.message
-        : 'That audio could not be decoded. Try a WAV or MP3 file, or play it in this browser first.'
+        : 'That audio could not be processed. Try a WAV or MP3 file, or reload the page.'
     );
   }
 }
@@ -354,12 +611,12 @@ function loadWasmBinary() {
     const url = supportsSimd() ? WASM_SIMD_URL : WASM_URL;
     state.wasmPromise = fetch(url, { cache: 'force-cache' })
       .then((response) => {
-        if (!response.ok) throw new Error('The speech model could not be downloaded. Check your connection and try again.');
+        if (!response.ok) throw modelDownloadError();
         return response.arrayBuffer();
       })
       .catch((error) => {
         state.wasmPromise = null;
-        throw error;
+        throw error && error.userFacing ? error : modelDownloadError();
       });
   }
   return state.wasmPromise;
@@ -369,7 +626,11 @@ function waitForReady(node) {
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => {
       node.port.removeEventListener('message', onMessage);
-      reject(new Error('The speech model did not start in time. Reload the page or try a shorter clip.'));
+      reject(
+        userError(
+          'The speech model did not start in time. Reload the page and try again, or use a shorter clip.'
+        )
+      );
     }, 20000);
 
     function onMessage(event) {
@@ -398,29 +659,47 @@ async function enhance() {
   dom.abEnhanced.disabled = true;
   clearError();
 
+  let context = null;
+  let node = null;
+  let source = null;
+
   try {
     setStage('Loading the speech model…', 0.08, false);
     const wasmBinary = await loadWasmBinary();
 
     const channels = state.originalBuffer.numberOfChannels;
     const frames = state.originalBuffer.length;
-    const context = makeContext(channels, frames + MODEL_DELAY, SAMPLE_RATE);
+    context = makeContext(channels, frames + MODEL_DELAY, SAMPLE_RATE);
 
     setStage('Starting the speech model…', 0.16, false);
-    await context.audioWorklet.addModule(WORKLET_URL);
+    try {
+      await context.audioWorklet.addModule(WORKLET_URL);
+    } catch (error) {
+      throw modelStartError();
+    }
 
-    const source = context.createBufferSource();
+    source = context.createBufferSource();
     source.buffer = state.originalBuffer;
-    const node = new AudioWorkletNode(context, '@sapphi-red/web-noise-suppressor/rnnoise', {
-      processorOptions: { maxChannels: channels, wasmBinary }
-    });
+    try {
+      node = new AudioWorkletNode(context, '@sapphi-red/web-noise-suppressor/rnnoise', {
+        processorOptions: { maxChannels: channels, wasmBinary }
+      });
+    } catch (error) {
+      throw modelStartError();
+    }
     source.connect(node).connect(context.destination);
     source.start(0);
 
     await waitForReady(node);
     setStage('Enhancing speech…', 0.28, false);
-    const rendered = await context.startRendering();
-    node.port.postMessage('destroy');
+    let rendered;
+    try {
+      rendered = await context.startRendering();
+    } catch (error) {
+      throw userError(
+        'The speech enhancement did not finish. Try a shorter clip or reload the page.'
+      );
+    }
 
     setStage('Writing the enhanced WAV…', 0.82, true);
     const outputChannels = [];
@@ -446,11 +725,38 @@ async function enhance() {
   } catch (error) {
     setStage('', 0, false);
     showError(
-      error && error.message
+      error && error.userFacing
         ? error.message
         : 'The speech enhancement failed. Try a shorter clip or reload the page.'
     );
   } finally {
+    if (node) {
+      try {
+        node.port.postMessage('destroy');
+      } catch (error) {
+        /* The worklet may already be gone. */
+      }
+      try {
+        node.disconnect();
+      } catch (error) {
+        /* Already disconnected. */
+      }
+    }
+    if (source) {
+      try {
+        source.disconnect();
+      } catch (error) {
+        /* Already disconnected. */
+      }
+    }
+    if (context && typeof context.close === 'function') {
+      try {
+        context.close();
+      } catch (error) {
+        /* Offline contexts may not expose close(). */
+      }
+    }
+
     state.processing = false;
     dom.enhance.disabled = !state.originalBuffer;
     dom.change.disabled = false;
