@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<script>
+  /* Load Tag Manager after the page is usable. */
+  (function () {
+    function loadGtm() {
+      if (document.querySelector('script[data-gtm-loader]')) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+      s.setAttribute('data-gtm-loader', '');
+      document.head.appendChild(s);
+    }
+    function schedule() {
+      var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+      function once() {
+        events.forEach(function (name) { window.removeEventListener(name, once); });
+        loadGtm();
+      }
+      events.forEach(function (name) {
+        window.addEventListener(name, once, { passive: true });
+      });
+      setTimeout(loadGtm, 12000);
+    }
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+  })();
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Image to Video Generator - Photos to Video Online | LetitEdit</title>
+<meta name="description" content="Turn photos into a video with music in your browser. Choose a Reels, TikTok, Shorts or YouTube size, add motion and transitions, then export a real MP4 or WebM file.">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://letitedit.com/media-and-motion/image-to-video/">
+<meta property="og:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LetitEdit - free browser tools for images, video and audio">
+<meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+<meta name="twitter:image:alt" content="LetitEdit - free browser tools for images, video and audio">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Image to Video Generator - Photos to Video Online | LetitEdit">
+<meta property="og:description" content="Choose a social size, add photos and music, shape the motion and transitions, and export a real MP4 or WebM file. Nothing is uploaded.">
+<meta property="og:url" content="https://letitedit.com/media-and-motion/image-to-video/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Image to Video Generator - Photos to Video Online | LetitEdit">
+<meta name="twitter:description" content="Turn photos into a real video with music, motion and transitions. Runs locally in your browser with no upload and no account.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/saas.css">
+<link rel="stylesheet" href="../../css/image-to-video.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://letitedit.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Categories", "item": "https://letitedit.com/categories/" },
+        { "@type": "ListItem", "position": 3, "name": "Video Editing", "item": "https://letitedit.com/categories/video-editing/" },
+        { "@type": "ListItem", "position": 4, "name": "Image to Video Generator", "item": "https://letitedit.com/media-and-motion/image-to-video/" }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "LetitEdit Image to Video Generator",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any modern browser with WebCodecs for export",
+      "url": "https://letitedit.com/media-and-motion/image-to-video/",
+      "description": "Turn photos into a video with music, motion and transitions. Choose a social size, edit a photo timeline and export a real MP4 or WebM file entirely in the browser.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Eight social size presets plus custom width and height",
+        "Multiple photo import with drag-and-drop, reordering and individual removal",
+        "Individual photo timing and apply-duration-to-all",
+        "Zoom, pan and Ken Burns motion with fill or fit framing",
+        "Fade, crossfade, slide, zoom and wipe transitions",
+        "Music import with volume, fades and looping",
+        "Real MP4 (H.264 + AAC) or WebM (VP9 + Opus) export with progress and cancel",
+        "No upload, no account and no watermark"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does this image to video generator upload my photos?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Photos and music are read from your device, decoded in the browser tab and rendered by a local canvas. Export runs in a Web Worker on your machine. Nothing is sent to LetitEdit or a third party, and no account is required." }
+        },
+        {
+          "@type": "Question",
+          "name": "How many photos can I add?",
+          "acceptedAnswer": { "@type": "Answer", "text": "There is no five- or ten-photo limit. You can add dozens of photos, and the editor supports at least 50 where device memory allows. Very large projects are limited by browser memory, so the editor warns you before a project becomes difficult to preview or export." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I add music to the photo video?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, in browsers that expose WebCodecs audio encoding (current Chrome, Edge, or Safari 26 and later). Import an MP3, WAV, M4A, AAC, OGG or FLAC track, set its volume and fade in or out, and choose whether it loops to fit the video. The music is decoded and mixed locally during export. Older Safari versions export the video without a music track, and the export panel says so before you start." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which video sizes are included?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The presets cover Instagram Reels, TikTok, YouTube Shorts and Instagram Stories at 1080 by 1920, Instagram feed portrait at 1080 by 1350, square posts at 1080 by 1080, and YouTube or Facebook landscape video at 1920 by 1080. A custom size accepts any even dimensions from 64 to 4096 pixels." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I change the size after adding photos?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Changing the canvas keeps every photo, duration, motion choice, transition and music setting. The preview updates to the new aspect ratio and the export uses the new dimensions." }
+        },
+        {
+          "@type": "Question",
+          "name": "What export formats are produced?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The exporter writes a real MP4 file with H.264 video and AAC audio, or a WebM file with VP9 video and Opus audio. Export needs WebCodecs encoding, available in current Chrome and Edge. If a browser cannot encode a format, the export panel says so instead of showing fake progress." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="saas-tool itv-page">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="topbar">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+    <div class="nav-links" id="primary-links">
+      <a href="/categories/">Categories</a>
+      <a href="/blog/">Blog</a>
+      <a href="/news/">News</a>
+      <a href="/faq/">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="menu-button" type="button" aria-controls="primary-links" aria-expanded="false">Menu</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content">
+<nav class="container breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../">Home</a><span aria-hidden="true">/</span>
+  <a href="../../categories/">Categories</a><span aria-hidden="true">/</span>
+  <a href="../../categories/video-editing/">Video Editing</a><span aria-hidden="true">/</span>
+  <span aria-current="page">Image to Video Generator</span>
+</nav>
+
+<section class="saas-hero itv-hero">
+  <div class="container">
+    <div class="tool-hero-copy">
+      <span class="eyebrow">Media &amp; Motion &middot; Video Editing &middot; Live tool</span>
+      <h1>Turn photos into a video with music.</h1>
+      <p>Choose a size, add your photos, then shape the timing, motion and transitions. Add a music track and export a real MP4 or WebM file. Everything happens in your browser, so your photos never leave your device.</p>
+      <ul class="saas-hero-points">
+        <li>8 social sizes + custom</li>
+        <li>Ken Burns motion</li>
+        <li>Five transitions</li>
+        <li>Music and real export</li>
+      </ul>
+    </div>
+    <div class="tool-hero-art itv-hero-art" aria-hidden="true">
+      <div class="tool-art-window">
+        <div class="tool-art-bar">
+          <span class="tool-art-dots"><i></i><i></i><i></i></span>
+          <span class="tool-art-title">photo-story.mp4</span>
+          <span class="tool-art-live">Live tool</span>
+        </div>
+        <div class="tool-art-body">
+          <div class="itv-art-stage">
+            <div class="itv-art-photo itv-art-photo-a"><span>01</span></div>
+            <div class="itv-art-photo itv-art-photo-b"><span>02</span></div>
+            <div class="itv-art-photo itv-art-photo-c"><span>03</span></div>
+            <div class="itv-art-play">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+            </div>
+          </div>
+          <div class="itv-art-timeline">
+            <span style="--w:22%"></span><span style="--w:31%"></span><span style="--w:18%"></span><span style="--w:29%"></span>
+          </div>
+          <div class="tool-art-progress">
+            <span class="tool-art-line"><span style="width:64%"></span></span>
+            <em>Rendering on your device</em>
+          </div>
+          <div class="tool-art-foot"><span>Photos in</span><span>Motion</span><span>Music</span><span>Video out</span></div>
+        </div>
+      </div>
+      <div class="tool-art-float"><strong>0 uploads</strong><span>your files stay local</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="itv-workspace" aria-labelledby="itv-start-title">
+  <div class="container">
+    <div class="itv-app" id="itv-app">
+      <section class="itv-start" id="itv-start">
+        <div class="itv-start-head">
+          <span class="itv-kicker">Step 1 &middot; Choose a canvas</span>
+          <h2 id="itv-start-title">What size video would you like to create?</h2>
+          <p>Pick the place you plan to publish. The canvas sets the shape of the preview and the exact export dimensions. You can change it later without losing your photos or timing.</p>
+        </div>
+
+        <div class="itv-preset-grid" id="itv-start-grid">
+          <button class="itv-preset" type="button" data-preset="reels" style="--ratio:0.5625">
+            <span class="itv-preset-preview"><span class="itv-preset-shape"><span>9:16</span></span></span>
+            <span class="itv-preset-copy">
+              <span class="itv-preset-name">Instagram Reels <em>Recommended</em></span>
+              <span class="itv-preset-size">1080 × 1920 &middot; 9:16</span>
+              <small>Full-screen vertical video with music</small>
+            </span>
+            <span class="itv-preset-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="itv-preset" type="button" data-preset="tiktok" style="--ratio:0.5625">
+            <span class="itv-preset-preview"><span class="itv-preset-shape"><span>9:16</span></span></span>
+            <span class="itv-preset-copy">
+              <span class="itv-preset-name">TikTok Video</span>
+              <span class="itv-preset-size">1080 × 1920 &middot; 9:16</span>
+              <small>Vertical short video for TikTok</small>
+            </span>
+            <span class="itv-preset-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="itv-preset" type="button" data-preset="shorts" style="--ratio:0.5625">
+            <span class="itv-preset-preview"><span class="itv-preset-shape"><span>9:16</span></span></span>
+            <span class="itv-preset-copy">
+              <span class="itv-preset-name">YouTube Shorts</span>
+              <span class="itv-preset-size">1080 × 1920 &middot; 9:16</span>
+              <small>Vertical short video for YouTube</small>
+            </span>
+            <span class="itv-preset-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="itv-preset" type="button" data-preset="story" style="--ratio:0.5625">
+            <span class="itv-preset-preview"><span class="itv-preset-shape"><span>9:16</span></span></span>
+            <span class="itv-preset-copy">
+              <span class="itv-preset-name">Instagram Story</span>
+              <span class="itv-preset-size">1080 × 1920 &middot; 9:16</span>
+              <small>Full-screen story with photo motion</small>
+            </span>
+            <span class="itv-preset-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="itv-preset" type="button" data-preset="feed-portrait" style="--ratio:0.8">
+            <span class="itv-preset-preview"><span class="itv-preset-shape"><span>4:5</span></span></span>
+            <span class="itv-preset-copy">
+              <span class="itv-preset-name">Instagram Feed Portrait</span>
+              <span class="itv-preset-size">1080 × 1350 &middot; 4:5</span>
+              <small>Portrait feed post with extra height</small>
+            </span>
+            <span class="itv-preset-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="itv-preset" type="button" data-preset="square" style="--ratio:1">
+            <span class="itv-preset-preview"><span class="itv-preset-shape"><span>1:1</span></span></span>
+            <span class="itv-preset-copy">
+              <span class="itv-preset-name">Instagram Square Post</span>
+              <span class="itv-preset-size">1080 × 1080 &middot; 1:1</span>
+              <small>Square feed post for any platform</small>
+            </span>
+            <span class="itv-preset-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="itv-preset" type="button" data-preset="youtube" style="--ratio:1.7778">
+            <span class="itv-preset-preview"><span class="itv-preset-shape"><span>16:9</span></span></span>
+            <span class="itv-preset-copy">
+              <span class="itv-preset-name">YouTube Video</span>
+              <span class="itv-preset-size">1920 × 1080 &middot; 16:9</span>
+              <small>Landscape video for YouTube</small>
+            </span>
+            <span class="itv-preset-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="itv-preset" type="button" data-preset="facebook" style="--ratio:1.7778">
+            <span class="itv-preset-preview"><span class="itv-preset-shape"><span>16:9</span></span></span>
+            <span class="itv-preset-copy">
+              <span class="itv-preset-name">Facebook Landscape</span>
+              <span class="itv-preset-size">1920 × 1080 &middot; 16:9</span>
+              <small>Landscape video for Facebook</small>
+            </span>
+            <span class="itv-preset-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <div class="itv-preset itv-preset-custom">
+            <span class="itv-preset-preview"><span class="itv-preset-shape"><span>1:1</span></span></span>
+            <span class="itv-preset-copy">
+              <span class="itv-preset-name">Custom Size</span>
+              <span class="itv-preset-size">Your own dimensions</span>
+              <small>Any even size from 64 to 4096 pixels</small>
+            </span>
+            <div class="itv-custom-fields">
+              <label>Width<input id="itv-start-width" type="number" min="64" max="4096" step="2" value="1080" inputmode="numeric" aria-label="Custom video width"></label>
+              <span aria-hidden="true">×</span>
+              <label>Height<input id="itv-start-height" type="number" min="64" max="4096" step="2" value="1350" inputmode="numeric" aria-label="Custom video height"></label>
+            </div>
+            <button class="itv-btn itv-btn-primary itv-custom-apply" id="itv-start-custom-apply" type="button">Use custom size</button>
+            <p class="itv-inline-error" id="itv-start-custom-error" hidden></p>
+          </div>
+        </div>
+
+        <div class="itv-start-foot">
+          <span><strong>Local by design.</strong> Photos and music are decoded on this device.</span>
+          <span>No account &middot; No watermark &middot; Free</span>
+        </div>
+      </section>
+
+      <div class="itv-shell" id="itv-shell" hidden>
+        <header class="itv-topbar">
+          <a class="itv-back" href="/categories/video-editing/" aria-label="Back to Video Editing" title="Back to Video Editing">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="itv-project">
+            <label class="itv-sr-only" for="itv-project-name">Project name</label>
+            <input id="itv-project-name" type="text" maxlength="80" value="My photo video" autocomplete="off" spellcheck="false">
+            <span class="itv-status" id="itv-status" role="status" aria-live="polite">Local project</span>
+          </div>
+          <div class="itv-top-actions">
+            <button class="itv-size-chip" id="itv-size-label" type="button" aria-label="Change video size" title="Change video size">1080 × 1920</button>
+            <button class="itv-btn itv-btn-primary" id="itv-export-open" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 14v5h14v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Export</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="itv-main">
+          <div class="itv-stage-column">
+            <div class="itv-stage">
+              <div class="itv-preview-wrap" id="itv-preview-wrap">
+                <canvas class="itv-canvas" id="itv-canvas" width="506" height="900" role="img" aria-label="Video preview at 1080 by 1920 pixels"></canvas>
+                <div class="itv-preview-empty" id="itv-preview-empty">
+                  <span class="itv-empty-icon" aria-hidden="true">
+                    <svg viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="28" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="15" cy="19" r="3" fill="currentColor"/><path d="m8 33 9-9 7 7 5-5 9 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M33 6v7M29.5 9.5h7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                  </span>
+                  <h3>Your photos become the video</h3>
+                  <p>Add the first photos, then set the order, timing, motion and music. The preview updates as you work.</p>
+                  <button class="itv-btn itv-btn-primary" type="button" data-add-photos>Add your photos</button>
+                  <small>JPG, PNG, WebP, AVIF, GIF or BMP</small>
+                </div>
+                <span class="itv-preview-badge" id="itv-preview-badge" hidden></span>
+              </div>
+            </div>
+
+            <div class="itv-transport" aria-label="Playback controls">
+              <button class="itv-play" id="itv-play" type="button" aria-label="Play preview" title="Play (Space)">
+                <svg class="itv-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+                <svg class="itv-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM14 5h4v14h-4z" fill="currentColor"/></svg>
+              </button>
+              <div class="itv-time-readout">
+                <span id="itv-time">0:00.0</span>
+                <span aria-hidden="true">/</span>
+                <span id="itv-duration">0:00.0</span>
+              </div>
+              <input class="itv-seek" id="itv-seek" type="range" min="0" max="0" step="0.05" value="0" aria-label="Video position" disabled>
+              <button class="itv-icon-btn" id="itv-mute" type="button" aria-label="Mute preview music" aria-pressed="false" title="Mute preview music">
+                <svg class="itv-icon-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <svg class="itv-icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9l5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+              </button>
+              <button class="itv-icon-btn" id="itv-fullscreen" type="button" aria-label="Full screen preview" title="Full screen">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <aside class="itv-sidebar" id="itv-sidebar" aria-label="Editing panels">
+            <div class="itv-side-head">
+              <div class="itv-side-tabs" role="tablist" aria-label="Editor panels">
+                <button type="button" data-tab="photos" role="tab" aria-selected="true" aria-controls="itv-panel-photos">Photos</button>
+                <button type="button" data-tab="motion" role="tab" aria-selected="false" aria-controls="itv-panel-motion">Motion</button>
+                <button type="button" data-tab="transition" role="tab" aria-selected="false" aria-controls="itv-panel-transition">Transition</button>
+                <button type="button" data-tab="music" role="tab" aria-selected="false" aria-controls="itv-panel-music">Music</button>
+                <button type="button" data-tab="size" role="tab" aria-selected="false" aria-controls="itv-panel-size">Size</button>
+              </div>
+              <button class="itv-side-close" id="itv-side-close" type="button" aria-label="Close editing panel">×</button>
+            </div>
+
+            <div class="itv-panels">
+              <section class="itv-panel" id="itv-panel-photos" data-panel-view="photos" role="tabpanel">
+                <h3>Photos</h3>
+                <p class="itv-panel-intro">Add as many photos as the project needs. There is no five- or ten-photo limit.</p>
+                <div class="itv-drop" id="itv-photo-drop">
+                  <span class="itv-drop-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="10" r="1.6" fill="currentColor"/><path d="m4 17 5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                  </span>
+                  <strong>Drop photos here</strong>
+                  <span>or choose files from your device</span>
+                  <button class="itv-btn itv-btn-secondary" type="button" data-add-photos>Choose photos</button>
+                  <small>JPG, PNG, WebP, AVIF, GIF or BMP &middot; up to 120 MB each</small>
+                </div>
+                <dl class="itv-stats">
+                  <div><dt>Photos</dt><dd id="itv-photo-stat-count">0</dd></div>
+                  <div><dt>Video length</dt><dd id="itv-photo-stat-total">0:00.0</dd></div>
+                  <div><dt>Preview memory</dt><dd id="itv-photo-stat-memory">0 KB</dd></div>
+                </dl>
+                <p class="itv-memory-note" id="itv-memory-note" hidden></p>
+                <div class="itv-photo-grid" id="itv-photo-grid" aria-label="Uploaded photos"></div>
+                <button class="itv-btn itv-btn-ghost itv-danger itv-full-btn" id="itv-clear-photos" type="button">Clear all photos</button>
+                <div class="itv-tip"><strong>Tip:</strong> drag a thumbnail in the timeline to reorder it. The first photo starts the video.</div>
+              </section>
+
+              <section class="itv-panel" id="itv-panel-motion" data-panel-view="motion" role="tabpanel" hidden>
+                <h3>Motion &amp; timing</h3>
+                <div class="itv-selected">
+                  <img id="itv-selected-thumb" alt="">
+                  <div><strong id="itv-selected-name">No photo selected</strong><span>Tap a photo in the timeline</span></div>
+                </div>
+                <p class="itv-empty-small" id="itv-no-selection">Add photos and select one to control its duration, movement and framing.</p>
+                <div id="itv-selected-controls">
+                  <div class="itv-field">
+                    <label for="itv-duration-number">Duration for this photo</label>
+                    <div class="itv-duration-row">
+                      <input id="itv-duration-range" type="range" min="0.5" max="20" step="0.1" value="3" aria-label="Selected photo duration">
+                      <input id="itv-duration-number" type="number" min="0.5" max="20" step="0.1" value="3" inputmode="decimal" aria-label="Selected photo duration in seconds">
+                      <span>sec</span>
+                    </div>
+                  </div>
+                  <button class="itv-btn itv-btn-secondary itv-full-btn" id="itv-apply-duration" type="button">Apply duration to all photos</button>
+
+                  <h4>Motion</h4>
+                  <div class="itv-option-grid itv-motion-grid" id="itv-motion-grid"></div>
+                  <button class="itv-btn itv-btn-secondary itv-full-btn" id="itv-apply-motion" type="button">Apply motion and framing to all</button>
+
+                  <h4>Framing</h4>
+                  <div class="itv-segmented" id="itv-fit-group" role="group" aria-label="Photo framing">
+                    <button type="button" data-fit="cover" aria-pressed="true"><strong>Fill frame</strong><span>Crop to cover the canvas</span></button>
+                    <button type="button" data-fit="contain" aria-pressed="false"><strong>Fit whole photo</strong><span>Keep the full image visible</span></button>
+                  </div>
+                  <p class="itv-note" id="itv-fit-note" hidden>Fit whole photo keeps the entire image visible, so motion is paused for this photo. Choose Fill frame to use motion.</p>
+
+                  <h4>Order</h4>
+                  <div class="itv-order-actions">
+                    <button class="itv-btn itv-btn-ghost" id="itv-move-left" type="button">Move earlier</button>
+                    <button class="itv-btn itv-btn-ghost" id="itv-move-right" type="button">Move later</button>
+                  </div>
+                  <button class="itv-btn itv-btn-ghost itv-danger itv-full-btn" id="itv-remove-photo" type="button">Remove this photo</button>
+                </div>
+              </section>
+
+              <section class="itv-panel" id="itv-panel-transition" data-panel-view="transition" role="tabpanel" hidden>
+                <h3>Transitions</h3>
+                <p class="itv-panel-intro">The same transition is used at every boundary. Very short photos automatically get a shorter overlap.</p>
+                <div class="itv-option-grid" id="itv-transition-grid"></div>
+                <div class="itv-field">
+                  <label for="itv-transition-duration">Transition length</label>
+                  <div class="itv-duration-row">
+                    <input id="itv-transition-range" type="range" min="0" max="2.5" step="0.1" value="0.6" aria-label="Transition length">
+                    <input id="itv-transition-duration" type="number" min="0" max="2.5" step="0.1" value="0.6" inputmode="decimal" aria-label="Transition length in seconds">
+                    <span>sec</span>
+                  </div>
+                </div>
+                <p class="itv-note" id="itv-transition-note"></p>
+              </section>
+
+              <section class="itv-panel" id="itv-panel-music" data-panel-view="music" role="tabpanel" hidden>
+                <h3>Music</h3>
+                <p class="itv-panel-intro">Add one track, set its level and fade it in or out. When your browser supports audio encoding, the music is mixed into the exported file on this device.</p>
+                <div class="itv-drop itv-drop-compact" id="itv-music-drop">
+                  <span class="itv-drop-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/></svg>
+                  </span>
+                  <strong>Drop music here</strong>
+                  <span>MP3, WAV, M4A, AAC, OGG or FLAC</span>
+                  <button class="itv-btn itv-btn-secondary" type="button" data-add-music>Choose music</button>
+                </div>
+                <p class="itv-empty-small" id="itv-music-empty">No music yet. A photo video can also be exported silently.</p>
+                <div class="itv-music-card" id="itv-music-card" hidden>
+                  <div class="itv-music-head">
+                    <span class="itv-music-icon" aria-hidden="true">♪</span>
+                    <div><strong id="itv-music-name">Music</strong><span id="itv-music-meta"></span></div>
+                  </div>
+                  <div class="itv-field">
+                    <label for="itv-music-volume">Volume <span id="itv-music-volume-label">80%</span></label>
+                    <input id="itv-music-volume" type="range" min="0" max="100" step="1" value="80" aria-label="Music volume">
+                  </div>
+                  <div class="itv-two-fields">
+                    <label>Fade in <span class="itv-input-suffix"><input id="itv-music-fade-in" type="number" min="0" max="10" step="0.1" value="0.5" inputmode="decimal"> sec</span></label>
+                    <label>Fade out <span class="itv-input-suffix"><input id="itv-music-fade-out" type="number" min="0" max="10" step="0.1" value="1" inputmode="decimal"> sec</span></label>
+                  </div>
+                  <label class="itv-check"><input id="itv-music-loop" type="checkbox" checked> Loop the track to fit the video</label>
+                  <div class="itv-row-buttons">
+                    <button class="itv-btn itv-btn-ghost" id="itv-replace-music" type="button">Replace track</button>
+                    <button class="itv-btn itv-btn-ghost itv-danger" id="itv-remove-music" type="button">Remove</button>
+                  </div>
+                </div>
+                <p class="itv-note">Music export needs WebCodecs audio encoding: current Chrome, Edge, or Safari 26 and later. Older Safari versions export the video without sound. Music is decoded locally. Use audio you have the right to publish.</p>
+              </section>
+
+              <section class="itv-panel" id="itv-panel-size" data-panel-view="size" role="tabpanel" hidden>
+                <h3>Video size</h3>
+                <p class="itv-panel-intro">Changing the canvas keeps every photo, duration, motion choice, transition and music setting.</p>
+                <div class="itv-current-size"><span>Current canvas</span><strong id="itv-size-current">1080 × 1920 · 9:16</strong></div>
+                <div class="itv-size-list" id="itv-size-list"></div>
+                <div class="itv-custom-size">
+                  <h4>Custom size</h4>
+                  <div class="itv-custom-fields">
+                    <label>Width<input id="itv-custom-width" type="number" min="64" max="4096" step="2" value="1080" inputmode="numeric" aria-label="Custom video width"></label>
+                    <span aria-hidden="true">×</span>
+                    <label>Height<input id="itv-custom-height" type="number" min="64" max="4096" step="2" value="1920" inputmode="numeric" aria-label="Custom video height"></label>
+                  </div>
+                  <button class="itv-btn itv-btn-secondary itv-full-btn" id="itv-custom-apply" type="button">Apply custom size</button>
+                  <p class="itv-inline-error" id="itv-custom-error" hidden></p>
+                </div>
+              </section>
+            </div>
+          </aside>
+        </div>
+
+        <div class="itv-backdrop" id="itv-backdrop" hidden></div>
+
+        <section class="itv-timeline" aria-labelledby="itv-timeline-title">
+          <header class="itv-timeline-head">
+            <div>
+              <h3 id="itv-timeline-title">Photo timeline</h3>
+              <p><span id="itv-photo-count">0 photos</span> · <span id="itv-total-duration">0:00.0</span> total</p>
+            </div>
+            <button class="itv-btn itv-btn-secondary" type="button" data-add-photos>Add photos</button>
+          </header>
+          <div class="itv-track" id="itv-track">
+            <div class="itv-timeline-empty" id="itv-timeline-empty">
+              <span>Your photo timeline is empty.</span>
+              <button class="itv-text-button" type="button" data-add-photos>Add photos to begin →</button>
+            </div>
+            <div class="itv-clips" id="itv-clips"></div>
+          </div>
+          <p class="itv-timeline-hint">Drag a thumbnail to reorder. Select one to change its duration, motion or framing.</p>
+        </section>
+
+        <nav class="itv-mobile-tools" id="itv-mobile-tools" aria-label="Editor panels">
+          <button type="button" data-tab="photos" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 17 5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <span>Photos</span>
+          </button>
+          <button type="button" data-tab="motion" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>Motion</span>
+          </button>
+          <button type="button" data-tab="transition" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7v10H4zM13 7h7v10h-7z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 12h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span>Transition</span>
+          </button>
+          <button type="button" data-tab="music" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/></svg>
+            <span>Music</span>
+          </button>
+          <button type="button" data-tab="size" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Size</span>
+          </button>
+        </nav>
+
+        <div class="itv-toasts" id="itv-toasts" role="status" aria-live="polite"></div>
+        <input id="itv-photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif,image/bmp" multiple hidden>
+        <input id="itv-music-input" type="file" accept="audio/mpeg,audio/wav,audio/x-wav,audio/mp4,audio/aac,audio/ogg,audio/flac,audio/*" hidden>
+        <audio id="itv-audio" preload="metadata" hidden></audio>
+      </div>
+    </div>
+
+    <p class="itv-privacy"><span aria-hidden="true">●</span> Your photos and music are decoded, edited and encoded in this browser. Nothing is uploaded and no account is needed.</p>
+  </div>
+</section>
+
+<section class="itv-guide">
+  <div class="container itv-guide-grid">
+    <article class="itv-article">
+      <h2>How the image to video generator works</h2>
+      <p>The editor treats each photo as a short clip. You choose how long it stays on screen, how the frame moves, and how it hands over to the next photo. The preview and the export use the same renderer, so the motion you approve is the motion in the file.</p>
+      <ol class="itv-steps">
+        <li><strong>Choose the canvas.</strong> Pick Reels, TikTok, Shorts, a feed post, YouTube or a custom size. This sets the exact output dimensions and the shape of the preview.</li>
+        <li><strong>Add photos.</strong> Drop several files at once or choose them from your phone. Thumbnails appear in the timeline in the order you added them.</li>
+        <li><strong>Shape the story.</strong> Select a photo to set its duration, motion and framing. Drag thumbnails to reorder, or use the move buttons for precise changes.</li>
+        <li><strong>Choose a transition.</strong> Fade through black, crossfade, slide, zoom or wipe. The overlap is shortened automatically when a photo is very short.</li>
+        <li><strong>Add music.</strong> Import a track, set the volume and fades, and decide whether it loops to fit the video.</li>
+        <li><strong>Export.</strong> Render a real MP4 or WebM file with progress and a cancel button. The file is created on your device.</li>
+      </ol>
+
+      <h2>Photo timing that stays understandable</h2>
+      <p>Every photo has its own duration, shown on its timeline card. The total length updates as you edit. “Apply duration to all” is useful for a steady slideshow; individual timing is better when one photo needs a beat longer. Transitions overlap the end of one photo and the start of the next, so the total is the sum of the clips minus those overlaps. The editor shows the real total, not an estimate.</p>
+
+      <h2>Motion and framing without guesswork</h2>
+      <p>Still, zoom in, zoom out, pan left, pan right, pan up, pan down and Ken Burns are all available. Fill frame crops the photo to cover the canvas, which suits full-screen vertical video. Fit whole photo keeps the complete image visible and adds background space when the aspect ratios differ. Motion is applied around the centre of the frame and never depends on CSS animation, so the exported frames match the preview.</p>
+
+      <h2>Transitions that work at every boundary</h2>
+      <p>Fade dips through black. Crossfade blends the two photos directly. Slide pushes the next photo in from the right. Zoom pulls the outgoing photo back while the incoming one settles. Wipe reveals the next photo across the frame. One transition setting is used at every boundary to keep the result coherent, and the overlap is clamped to half of the shorter neighbouring photo so nothing is skipped.</p>
+
+      <h2>Music, privacy and export limits</h2>
+      <p>Music is decoded with the browser’s audio engine, resampled to 48 kHz and mixed into the exported file with volume and fades. Nothing is uploaded. Export uses WebCodecs through Mediabunny: MP4 uses H.264 video and AAC audio, while WebM uses VP9 and Opus. Current Chrome and Edge provide audio encoding; Safari 26 and later do too. Older Safari versions can export the video but not the music track, and the export panel explicitly says the music will be omitted. Long, high-resolution projects are limited by device memory, and the editor reports a failed export rather than pretending a file was created.</p>
+
+      <h2>Designed for a phone and a desktop</h2>
+      <p>On a phone, the preview stays large, the transport sits directly underneath, and the editing controls open as a bottom sheet with thumb-sized targets. The timeline scrolls horizontally instead of squeezing every photo into the width of the screen. On a desktop, the inspector becomes a permanent side panel beside a larger preview, with the full timeline underneath. Changing between the two layouts does not change the project.</p>
+
+      <h2>Frequently asked questions</h2>
+      <details class="itv-faq" open>
+        <summary>Is there a watermark or a photo limit?</summary>
+        <p>No watermark and no five- or ten-photo limit. You can add dozens of photos, and at least 50 where the device has enough memory. Very large projects show a warning before preview or export becomes difficult.</p>
+      </details>
+      <details class="itv-faq">
+        <summary>Can I change the video size after adding photos?</summary>
+        <p>Yes. Open the Size panel and choose another preset or enter custom dimensions. Photos, durations, motion, transitions and music are preserved.</p>
+      </details>
+      <details class="itv-faq">
+        <summary>What happens if my photo is a different shape?</summary>
+        <p>Fill frame crops it to cover the canvas. Fit whole photo keeps the entire image visible and adds background space. You can set this per photo and apply the choice to every photo at once.</p>
+      </details>
+      <details class="itv-faq">
+        <summary>Does the music have to be exactly the same length as the video?</summary>
+        <p>No. Leave looping on to repeat the track for the full video, or turn it off to let the music end early. Fade in and fade out are applied on top of the chosen volume.</p>
+      </details>
+      <details class="itv-faq">
+        <summary>Why is MP4 export unavailable in my browser?</summary>
+        <p>MP4 export needs H.264 encoding through WebCodecs. If the browser does not expose it, the export panel offers WebM when available and explains the limitation. Editing and preview still work.</p>
+      </details>
+    </article>
+
+    <aside class="itv-aside">
+      <div class="article-card">
+        <h2>At a glance</h2>
+        <dl class="itv-facts">
+          <div><dt>Input</dt><dd>JPG, PNG, WebP, AVIF, GIF, BMP</dd></div>
+          <div><dt>Music</dt><dd>MP3, WAV, M4A, AAC, OGG, FLAC</dd></div>
+          <div><dt>Sizes</dt><dd>8 presets + custom</dd></div>
+          <div><dt>Motion</dt><dd>8 choices including Ken Burns</dd></div>
+          <div><dt>Transitions</dt><dd>Fade, crossfade, slide, zoom, wipe</dd></div>
+          <div><dt>Output</dt><dd>MP4 H.264 / WebM VP9</dd></div>
+          <div><dt>Processing</dt><dd>100% in this browser</dd></div>
+          <div><dt>Account</dt><dd>Not required</dd></div>
+        </dl>
+      </div>
+      <div class="article-card">
+        <h2>Related tools</h2>
+        <ul class="itv-related">
+          <li><a href="../video-editor/">Video Editor</a><span>Add text, layers and keyframes.</span></li>
+          <li><a href="../video-trimmer/">Video Trimmer</a><span>Cut an exact section.</span></li>
+          <li><a href="../video-resizer/">Video Resizer</a><span>Change a video’s resolution.</span></li>
+          <li><a href="../video-compressor/">Video Compressor</a><span>Make the finished file smaller.</span></li>
+          <li><a href="../../categories/video-editing/">Video Editing tools</a><span>Browse the category.</span></li>
+        </ul>
+      </div>
+      <div class="article-card">
+        <h2>Good to know</h2>
+        <ul class="itv-list">
+          <li>Preview bitmaps are scaled to keep memory use sensible.</li>
+          <li>Original photo files are kept for export.</li>
+          <li>Transition overlap shortens automatically for short photos.</li>
+          <li>Export needs WebCodecs; current Chrome and Edge include it.</li>
+          <li>Nothing is uploaded or stored on a server.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+
+<div class="itv-modal" id="itv-export-modal" hidden>
+  <div class="itv-modal-backdrop" data-close-export></div>
+  <div class="itv-export-dialog" id="itv-export-dialog" role="dialog" aria-modal="true" aria-labelledby="itv-export-title">
+    <header class="itv-export-head">
+      <div>
+        <span class="itv-kicker">Local export</span>
+        <h2 id="itv-export-title">Export your video</h2>
+      </div>
+      <button class="itv-side-close" id="itv-export-close" type="button" aria-label="Close export dialog">×</button>
+    </header>
+    <p class="itv-export-summary" id="itv-export-summary"></p>
+
+    <fieldset class="itv-format-fieldset">
+      <legend>Format</legend>
+      <label class="itv-format-option">
+        <input type="radio" name="itv-format" value="mp4" checked>
+        <span><strong>MP4</strong><small>H.264 video, best for social platforms</small><em class="itv-format-status">Checking…</em></span>
+      </label>
+      <label class="itv-format-option">
+        <input type="radio" name="itv-format" value="webm">
+        <span><strong>WebM</strong><small>VP9 video with Opus audio</small><em class="itv-format-status">Checking…</em></span>
+      </label>
+    </fieldset>
+
+    <div class="itv-export-row">
+      <label>Quality
+        <select id="itv-export-quality">
+          <option value="high">High</option>
+          <option value="balanced" selected>Balanced</option>
+          <option value="small">Smaller file</option>
+        </select>
+      </label>
+      <label>Frame rate
+        <select id="itv-export-fps">
+          <option value="24">24 fps</option>
+          <option value="30" selected>30 fps</option>
+          <option value="60">60 fps</option>
+        </select>
+      </label>
+    </div>
+
+    <p class="itv-note" id="itv-export-support">Checking which encoders this browser provides…</p>
+    <p class="itv-warning" id="itv-export-warning" hidden></p>
+
+    <div class="itv-progress-block" id="itv-export-progress" hidden>
+      <div class="itv-progress-track"><span id="itv-progress-bar"></span></div>
+      <p id="itv-progress-label">Preparing…</p>
+    </div>
+
+    <p class="itv-inline-error" id="itv-export-error" hidden></p>
+
+    <div class="itv-result" id="itv-export-result" hidden>
+      <a class="itv-btn itv-btn-primary" id="itv-download" href="#" download>Download video</a>
+      <p id="itv-export-meta"></p>
+    </div>
+
+    <div class="itv-export-actions">
+      <button class="itv-btn itv-btn-ghost" id="itv-export-cancel" type="button" hidden>Cancel export</button>
+      <button class="itv-btn itv-btn-primary" id="itv-export-start" type="button" disabled>Checking browser…</button>
+    </div>
+    <p class="itv-export-foot">Export runs in this tab. Keep it open until the download appears.</p>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+        <p>A category-led home for guides, updates and carefully built browser-side tools. The tool library is being rebuilt one focused release at a time.</p>
+        <a class="footer-contact" href="mailto:info@letitedit.com">info@letitedit.com</a>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/categories/">Categories</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/news/">News</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Popular tools</h3>
+        <ul>
+          <li><a href="/media-and-motion/image-photo-editor/">Image &amp; Photo Editor</a></li>
+          <li><a href="/media-and-motion/background-remover/">AI Background Remover</a></li>
+          <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
+          <li><a href="/media-and-motion/video-editor/">Video Editor</a></li>
+          <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
+          <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
+          <li><a href="/media-and-motion/screen-recorder/">Screen Recorder</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Trust &amp; policies</h3>
+        <ul>
+          <li><a href="/about/">About LetitEdit</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-categories">
+      <h3>All categories</h3>
+      <ul class="footer-category-list">
+        <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
+        <li><a href="/categories/video-editing/">Video Editing</a></li>
+        <li><a href="/categories/audio-music-editing/">Audio &amp; Music Editing</a></li>
+        <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
+        <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
+        <li><a href="/categories/graphic-design-creative-editing/">Graphic Design &amp; Creative Editing</a></li>
+        <li><a href="/categories/web-code-editing/">Web &amp; Code Editing</a></li>
+        <li><a href="/categories/diagram-presentation-productivity-design/">Diagram, Presentation &amp; Productivity Design</a></li>
+        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
+        <li><a href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></li>
+        <li><a href="/categories/ai-image-enhancement-restoration/">AI Image Enhancement &amp; Restoration</a></li>
+        <li><a href="/categories/3d-design-model-editing/">3D Design &amp; Model Editing</a></li>
+        <li><a href="/categories/animation-motion-graphics/">Animation &amp; Motion Graphics</a></li>
+        <li><a href="/categories/font-typography-editing/">Font &amp; Typography Editing</a></li>
+        <li><a href="/categories/color-gradient-tools/">Color &amp; Gradient Tools</a></li>
+        <li><a href="/categories/logo-branding-tools/">Logo &amp; Branding Tools</a></li>
+        <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a></li>
+        <li><a href="/categories/screenshot-screen-image-editing/">Screenshot &amp; Screen Image Editing</a></li>
+        <li><a href="/categories/data-visualization-infographic-editing/">Data Visualization &amp; Infographic Editing</a></li>
+        <li><a href="/categories/ebook-publishing-tools/">eBook &amp; Publishing Tools</a></li>
+        <li><a href="/categories/email-newsletter-design/">Email &amp; Newsletter Design</a></li>
+        <li><a href="/categories/sound-effects-voice-design/">Sound Effects &amp; Voice Design</a></li>
+        <li><a href="/categories/cad-technical-drawing/">CAD &amp; Technical Drawing</a></li>
+        <li><a href="/categories/signature-document-annotation/">Signature &amp; Document Annotation</a></li>
+        <li><a href="/categories/ui-ux-website-design-tools/">UI/UX &amp; Website Design Tools</a></li>
+        <li><a href="/categories/print-marketing-material-design/">Print &amp; Marketing Material Design</a></li>
+        <li><a href="/categories/metadata-file-information-editing/">Metadata &amp; File Information Editing</a></li>
+        <li><a href="/categories/digital-drawing-illustration/">Digital Drawing &amp; Illustration</a></li>
+      </ul>
+      <a class="footer-all-categories" href="/categories/">Browse all 28 categories →</a>
+    </div>
+    <div class="footer-promise">
+      <span aria-hidden="true">●</span>
+      <p><strong>Privacy by design.</strong> The editor decodes, edits and encodes on your device, reports measured export metadata and explains its limits.</p>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> LetitEdit.com</span>
+      <span>Built for privacy, accuracy and plain-English tooling.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../js/site.js"></script>
+<script type="module" src="../../js/image-to-video/app.js"></script>
+</body>
+</html>

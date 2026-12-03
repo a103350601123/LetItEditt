@@ -228,7 +228,7 @@ test('is registered as a separate card in the Video Editing category', async ({ 
   await expect(card.locator('svg')).toBeVisible();
 
   const otherTools = await page.locator('.tool-card-list a.tool-card').count();
-  expect(otherTools).toBe(8);
+  expect(otherTools).toBe(9);
 });
 
 test('the card opens a complete, SEO-friendly dedicated page', async ({ page }) => {
