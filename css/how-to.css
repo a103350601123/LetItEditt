@@ -1,0 +1,360 @@
+/* How-to landing pages.
+ *
+ * These pages target specific file tasks ("compress a JPG to 100 KB",
+ * "trim an MP3", "resize for TikTok"). They reuse the site's design tokens
+ * and add only the layout needed for a guide + tool CTA.
+ */
+
+.howto-hero {
+  padding-block: 56px 40px;
+  background: linear-gradient(180deg, var(--surface-alt) 0%, var(--surface) 100%);
+  border-bottom: 1px solid var(--border);
+}
+
+.howto-hero h1 {
+  max-width: 860px;
+  margin: 12px 0 14px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.howto-lede {
+  max-width: 780px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+
+.howto-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* site.css defines .btn but only scopes the primary/ghost variants to the
+ * category templates, so the how-to pages need their own. */
+.howto-page .btn-primary {
+  background: #2563eb;
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.22);
+}
+
+.howto-page .btn-primary:hover {
+  background: #1d4ed8;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.28);
+}
+
+.howto-page .btn-ghost {
+  background: transparent;
+  border-color: var(--border-strong, #cbd5e1);
+  color: var(--ink, #0f172a);
+}
+
+.howto-page .btn-ghost:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.howto-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.howto-points li {
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--body);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.howto-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 28px;
+  align-items: start;
+}
+
+.howto-main,
+.howto-side {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+.howto-side {
+  position: sticky;
+  top: 88px;
+}
+
+.howto-main .info-card h2,
+.howto-side .info-card h2 {
+  font-size: 1.18rem;
+}
+
+.howto-steps {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: howto-step;
+  display: grid;
+  gap: 16px;
+}
+
+.howto-steps li {
+  position: relative;
+  padding-left: 46px;
+  counter-increment: howto-step;
+}
+
+.howto-steps li::before {
+  content: counter(howto-step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.howto-steps strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-family: var(--font-head);
+}
+
+.howto-steps p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.howto-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 18px 0 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--border);
+}
+
+.howto-specs > div {
+  padding: 12px 14px;
+  background: var(--surface);
+}
+
+.howto-specs dt {
+  margin: 0 0 3px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.howto-specs dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.howto-faq {
+  border-top: 1px solid var(--border);
+  padding: 14px 0;
+}
+
+.howto-faq:first-of-type {
+  margin-top: 12px;
+}
+
+.howto-faq summary {
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.howto-faq summary::marker {
+  color: var(--primary);
+}
+
+.howto-faq p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.howto-cta-card {
+  background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+  border-color: #bfdbfe;
+}
+
+.howto-tool-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  font-size: 1.4rem;
+}
+
+.howto-note {
+  margin-top: 10px !important;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.howto-tool-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.howto-tool-link:hover {
+  text-decoration: none;
+}
+
+.howto-trust {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.howto-trust li {
+  display: flex;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.howto-trust span {
+  flex: 0 0 auto;
+  color: #166534;
+  font-weight: 700;
+}
+
+/* Hub ------------------------------------------------------------------ */
+
+.howto-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.howto-card {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.howto-card:hover {
+  transform: translateY(-2px);
+  border-color: #93c5fd;
+  box-shadow: var(--shadow);
+  text-decoration: none;
+}
+
+.howto-card-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  font-size: 1.25rem;
+}
+
+.howto-card-body {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.howto-card-kicker {
+  color: var(--primary);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.howto-card-title {
+  color: var(--ink);
+  font-family: var(--font-head);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.howto-card-desc {
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 960px) {
+  .howto-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .howto-side {
+    position: static;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .howto-hero {
+    padding-block: 40px 32px;
+  }
+
+  .howto-specs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .howto-actions .btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}

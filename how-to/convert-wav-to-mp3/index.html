@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <script>
+    (function () {
+      function loadGtm() {
+        if (document.querySelector('script[data-gtm-loader]')) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+        s.setAttribute('data-gtm-loader', '');
+        document.head.appendChild(s);
+      }
+      function schedule() {
+        var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+        function once() {
+          events.forEach(function (name) { window.removeEventListener(name, once); });
+          loadGtm();
+        }
+        events.forEach(function (name) {
+          window.addEventListener(name, once, { passive: true });
+        });
+        setTimeout(loadGtm, 12000);
+      }
+      if (document.readyState === 'complete') schedule();
+      else window.addEventListener('load', schedule, { once: true });
+    })();
+  </script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Convert WAV to MP3 Online — Free, No Upload | LetitEdit</title>
+  <meta name="description" content="Convert WAV files to MP3 in your browser. Choose a bitrate, convert several files at once and download smaller audio without uploading your recordings.">
+  <meta name="theme-color" content="#2563EB">
+  <link rel="canonical" href="https://letitedit.com/how-to/convert-wav-to-mp3/">
+  <meta property="og:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LetitEdit — free browser tools for images, video and audio">
+  <meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+  <meta name="twitter:image:alt" content="LetitEdit — free browser tools for images, video and audio">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Convert WAV to MP3 Online — Free, No Upload | LetitEdit">
+  <meta property="og:description" content="Convert WAV files to MP3 in your browser. Choose a bitrate, convert several files at once and download smaller audio without uploading your recordings.">
+  <meta property="og:url" content="https://letitedit.com/how-to/convert-wav-to-mp3/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/saas.css">
+  <link rel="stylesheet" href="/css/how-to.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"How-to guides","item":"https://letitedit.com/how-to/"},{"@type":"ListItem","position":3,"name":"Convert WAV to MP3","item":"https://letitedit.com/how-to/convert-wav-to-mp3/"}]},{"@type":"HowTo","name":"Convert WAV to MP3","description":"Convert WAV files to MP3 in your browser. Choose a bitrate, convert several files at once and download smaller audio without uploading your recordings.","totalTime":"PT5M","tool":[{"@type":"HowToTool","name":"Audio Converter"}],"step":[{"@type":"HowToStep","position":1,"name":"Add your WAV files","text":"Queue up to 20 files. Each file can be up to 500 MB, with a 1 GB total and a 30-minute per-file limit."},{"@type":"HowToStep","position":2,"name":"Choose MP3 as the output","text":"The converter also supports WAV, FLAC, M4A/AAC, OGG/Opus and AIFF, so you can use the same page for other conversions."},{"@type":"HowToStep","position":3,"name":"Pick a bitrate","text":"128 kbps for speech, 192 kbps for general listening, 256–320 kbps for music you care about. A higher bitrate makes a larger file."},{"@type":"HowToStep","position":4,"name":"Set the sample rate and channels","text":"Keep the source rate unless you have a reason to change it. Mono halves the size and is fine for a single voice."},{"@type":"HowToStep","position":5,"name":"Convert and download","text":"Each finished file gets its own download. Listen to the first few seconds and check that the duration matches the original."}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does converting WAV to MP3 lose quality?","acceptedAnswer":{"@type":"Answer","text":"Yes. MP3 is lossy. The loss is usually inaudible for speech at 128 kbps and for most music at 192 kbps or higher, but it is not reversible."}},{"@type":"Question","name":"Are metadata and cover art preserved?","acceptedAnswer":{"@type":"Answer","text":"Do not rely on it. Tags and artwork handling varies by browser and encoder. Keep the original if metadata matters."}},{"@type":"Question","name":"Can I convert several WAV files at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add up to 20 files, choose MP3 and convert them in one batch."}},{"@type":"Question","name":"Is the audio uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The files are decoded and encoded in your browser; nothing is sent to LetitEdit."}}]}]}</script>
+</head>
+<body class="howto-page">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="topbar">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+    <div class="nav-links" id="primary-links">
+      <a href="/categories/">Categories</a>
+      <a href="/how-to/" aria-current="page">How-to</a>
+      <a href="/blog/">Blog</a>
+      <a href="/news/">News</a>
+      <a href="/faq/">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="menu-button" type="button" aria-controls="primary-links" aria-expanded="false">Menu</button>
+    </div>
+  </nav>
+</header>
+<main id="main-content">
+  <nav class="container breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a><span aria-hidden="true">/</span>
+    <a href="/how-to/">How-to guides</a><span aria-hidden="true">/</span>
+    <span aria-current="page">Convert WAV to MP3</span>
+  </nav>
+
+  <section class="howto-hero">
+    <div class="container">
+      <span class="eyebrow" style="color:#2563eb">Audio conversion</span>
+      <h1>Convert WAV to MP3</h1>
+      <p class="howto-lede">WAV is excellent for editing and terrible for sharing. Converting to MP3 makes a recording smaller enough to email, upload or play on almost any device — and the conversion can run locally.</p>
+      <div class="howto-actions">
+        <a class="btn btn-primary" href="/media-and-motion/audio-converter/" data-track="guide_tool_click" data-track-guide="convert-wav-to-mp3" data-track-tool="/media-and-motion/audio-converter/">Open the Audio Converter</a>
+        <a class="btn btn-secondary" href="/how-to/">All how-to guides</a>
+      </div>
+      <ul class="howto-points"><li>Batch conversion</li><li>Up to 320 kbps</li><li>Local processing</li><li>No account</li></ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container howto-layout">
+      <div class="howto-main">
+        <div class="info-card">
+          <h2>What to expect</h2>
+          <p>A stereo WAV at 44.1 kHz takes about 10 MB per minute. An MP3 at 192 kbps takes roughly 1.4 MB per minute, which is why MP3 is still the default for email, podcasts and voice notes.</p>
+        <p>Choose the bitrate based on the content: 128 kbps is fine for speech, 192–256 kbps suits most music, and 320 kbps is the practical maximum for MP3. Going higher does not add detail that MP3 can store.</p>
+        </div>
+
+        <div class="info-card">
+          <h2>Step by step</h2>
+          <ol class="howto-steps">
+          <li><strong>Add your WAV files</strong><p>Queue up to 20 files. Each file can be up to 500 MB, with a 1 GB total and a 30-minute per-file limit.</p></li>
+          <li><strong>Choose MP3 as the output</strong><p>The converter also supports WAV, FLAC, M4A/AAC, OGG/Opus and AIFF, so you can use the same page for other conversions.</p></li>
+          <li><strong>Pick a bitrate</strong><p>128 kbps for speech, 192 kbps for general listening, 256–320 kbps for music you care about. A higher bitrate makes a larger file.</p></li>
+          <li><strong>Set the sample rate and channels</strong><p>Keep the source rate unless you have a reason to change it. Mono halves the size and is fine for a single voice.</p></li>
+          <li><strong>Convert and download</strong><p>Each finished file gets its own download. Listen to the first few seconds and check that the duration matches the original.</p></li>
+          </ol>
+        </div>
+
+        <div class="info-card">
+          <h2>What the tool supports</h2>
+          <dl class="howto-specs">
+          <div><dt>Batch</dt><dd>Up to 20 files</dd></div>
+          <div><dt>Per file</dt><dd>500 MB</dd></div>
+          <div><dt>Total input</dt><dd>1 GB</dd></div>
+          <div><dt>Duration</dt><dd>30 minutes per file</dd></div>
+          <div><dt>MP3 bitrate</dt><dd>Up to 320 kbps</dd></div>
+          <div><dt>Processing</dt><dd>In your browser</dd></div>
+          </dl>
+        </div>
+
+        <div class="info-card">
+          <h2>Practical tips</h2>
+          <ul>
+          <li>Keep the WAV master. MP3 is a delivery format, not an archive format.</li>
+          <li>For spoken word, mono at 96–128 kbps is often indistinguishable from a larger stereo file.</li>
+          <li>If a file is rejected, check that the browser can play it first; unsupported codecs cannot be decoded.</li>
+          <li>Batch conversions use one set of output settings, so group similar files together.</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h2>Frequently asked questions</h2>
+        <details class="howto-faq"><summary>Does converting WAV to MP3 lose quality?</summary><p>Yes. MP3 is lossy. The loss is usually inaudible for speech at 128 kbps and for most music at 192 kbps or higher, but it is not reversible.</p></details>
+        <details class="howto-faq"><summary>Are metadata and cover art preserved?</summary><p>Do not rely on it. Tags and artwork handling varies by browser and encoder. Keep the original if metadata matters.</p></details>
+        <details class="howto-faq"><summary>Can I convert several WAV files at once?</summary><p>Yes. Add up to 20 files, choose MP3 and convert them in one batch.</p></details>
+        <details class="howto-faq"><summary>Is the audio uploaded?</summary><p>No. The files are decoded and encoded in your browser; nothing is sent to LetitEdit.</p></details>
+        </div>
+      </div>
+
+      <aside class="howto-side">
+        <div class="info-card howto-cta-card">
+          <span class="howto-tool-icon" aria-hidden="true">🔄</span>
+          <h2>Audio Converter</h2>
+          <p>Convert MP3, WAV, FLAC, M4A/AAC, OGG/Opus and AIFF with bitrate and sample-rate controls.</p>
+          <a class="btn btn-primary" href="/media-and-motion/audio-converter/" data-track="guide_tool_click" data-track-guide="convert-wav-to-mp3" data-track-tool="/media-and-motion/audio-converter/">Open the tool</a>
+          <p class="howto-note">Conversion runs on your device. Free, no account.</p>
+        </div>
+
+        <div class="info-card">
+          <h2>Related guides</h2>
+          <ul class="related-list">
+          <li><a href="/how-to/trim-mp3-online/" data-track="guide_related_click" data-track-guide="convert-wav-to-mp3"><span class="related-icon" aria-hidden="true">✂️</span><span>Trim an MP3 online</span></a></li>
+          <li><a href="/how-to/merge-audio-files-online/" data-track="guide_related_click" data-track-guide="convert-wav-to-mp3"><span class="related-icon" aria-hidden="true">🔗</span><span>Merge audio files online</span></a></li>
+          <li><a href="/media-and-motion/audio-converter/" data-track="guide_related_click" data-track-guide="convert-wav-to-mp3"><span class="related-icon" aria-hidden="true">🔄</span><span>Open the Audio Converter</span></a></li>
+          </ul>
+          <p><a class="text-link" href="/how-to/">Browse all how-to guides →</a></p>
+        </div>
+
+        <div class="info-card">
+          <h2>Category</h2>
+          <p><a class="howto-tool-link" href="/categories/audio-music-editing/">Audio &amp; Music Editing →</a></p>
+          <ul class="howto-trust">
+            <li><span>✓</span><span>Free to use, no account required</span></li>
+            <li><span>✓</span><span>Limits documented on the tool page</span></li>
+            <li><span>✓</span><span>Conversion runs on your device.</span></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="cat-cta" aria-label="Try the tool">
+    <div class="container cat-cta-inner">
+      <div><span class="eyebrow">Ready when you are</span><h2>Open the Audio Converter.</h2><p>Free, browser-based and documented. No account, no installation.</p></div>
+      <div class="cat-cta-actions"><a class="btn btn-primary" href="/media-and-motion/audio-converter/" data-track="guide_tool_click" data-track-guide="convert-wav-to-mp3" data-track-tool="/media-and-motion/audio-converter/">Open the tool</a><a class="btn btn-ghost" href="/how-to/">More guides</a></div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+        <p>A category-led home for guides, updates and carefully built browser-side tools. Every live tool documents its formats, limits and privacy behaviour.</p>
+        <a class="footer-contact" href="mailto:info@letitedit.com">info@letitedit.com</a>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/how-to/">How-to guides</a></li>
+          <li><a href="/categories/">Categories</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Popular tools</h3>
+        <ul>
+          <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
+          <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
+          <li><a href="/media-and-motion/audio-merger/">Audio Merger</a></li>
+          <li><a href="/media-and-motion/voice-enhancer/">AI Voice Enhancer</a></li>
+          <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
+          <li><a href="/media-and-motion/video-compressor/">Video Compressor</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Trust &amp; policies</h3>
+        <ul>
+          <li><a href="/about/">About LetitEdit</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> LetitEdit.com</span>
+      <span>Built for privacy, accuracy and plain-English tooling.</span>
+    </div>
+  </div>
+</footer>
+<script src="/js/search-index.js"></script>
+<script src="/js/site.js"></script>
+</body>
+</html>

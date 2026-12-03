@@ -2,9 +2,10 @@
   "name": "letitedit",
   "version": "1.0.0",
   "private": true,
-  "description": "LetitEdit — category pages, guides and site updates. The tool library is being rebuilt.",
+  "description": "LetitEdit — free browser tools for images, video and audio, with practical how-to guides.",
   "scripts": {
-    "build": "npm run build:pages",
+    "build": "npm run build:growth && npm run build:pages",
+    "build:growth": "node scripts/build-growth-pages.js",
     "build:pages": "node scripts/build-pages.js",
     "test": "vitest run",
     "test:watch": "vitest",

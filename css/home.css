@@ -1906,3 +1906,101 @@
     transform: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+ * How-to guide cards
+ * ----------------------------------------------------------------------- */
+
+.hp-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.hp-guide-card {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 20px;
+  border: 1px solid var(--hp-border);
+  border-radius: 16px;
+  background: var(--hp-white);
+  box-shadow: var(--hp-shadow-sm);
+  color: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.hp-guide-card:hover {
+  transform: translateY(-2px);
+  border-color: #93c5fd;
+  box-shadow: var(--hp-shadow);
+  text-decoration: none;
+}
+
+.hp-guide-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: var(--hp-pale);
+  color: var(--hp-primary);
+}
+
+.hp-guide-icon .hp-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.hp-guide-body {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.hp-guide-kicker {
+  color: var(--hp-primary);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hp-guide-title {
+  color: var(--hp-navy);
+  font-family: var(--hp-font);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.hp-guide-desc {
+  color: var(--hp-muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.hp-guide-arrow {
+  flex: 0 0 auto;
+  margin-top: 4px;
+  color: var(--hp-primary);
+  transition: transform 0.2s ease;
+}
+
+.hp-guide-card:hover .hp-guide-arrow {
+  transform: translateX(3px);
+}
+
+@media (max-width: 980px) {
+  .hp-guide-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .hp-guide-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

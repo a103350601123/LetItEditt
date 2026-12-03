@@ -415,3 +415,21 @@
     });
   });
 })();
+
+/* ---------- Growth-page analytics ----------
+ * Pushes a GA4-ready event when a tracked link is clicked. GTM can map these
+ * names to GA4 events without changing the pages. */
+(function () {
+  'use strict';
+  document.addEventListener('click', function (event) {
+    var node = event.target && event.target.closest ? event.target.closest('[data-track]') : null;
+    if (!node) return;
+    window.dataLayer = window.dataLayer || [];
+    var payload = { event: node.getAttribute('data-track') };
+    ['guide', 'tool', 'placement'].forEach(function (key) {
+      var value = node.getAttribute('data-track-' + key);
+      if (value) payload[key] = value;
+    });
+    window.dataLayer.push(payload);
+  });
+})();

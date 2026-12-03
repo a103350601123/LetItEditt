@@ -1,62 +1,51 @@
 # LetitEdit
 
-> LetitEdit is a free, browser-based tool site for editing images, video, audio and screen recordings. The 16 published tools need no account. Most process files entirely in the browser; the AI Background Remover sends each image to Cloudflare Images only after explicit consent for that upload. The site also publishes 28 category pages covering image, video, audio, PDF, design, document and web topics.
+> LetitEdit is a free, browser-based tool site for editing images, video, audio and screen recordings. The 16 published tools need no account. Most process files entirely in the browser; the AI Background Remover sends one image to Cloudflare Images only after explicit consent. The site also publishes 3 live category hubs. Roadmap categories are noindexed until a tool ships.
 
 Canonical site: https://letitedit.com/
 
 ## Live tools
 
-- [Image & Photo Editor](https://letitedit.com/media-and-motion/image-photo-editor/): Crop, resize, rotate, adjust colour, add text or shapes, apply filters and export images.
-- [Image Size Compressor](https://letitedit.com/media-and-motion/image-size-compressor/): Reduce JPG, PNG and WebP file sizes while keeping dimensions and transparency.
-- [AI Background Remover](https://letitedit.com/media-and-motion/background-remover/): Remove backgrounds with Cloudflare Images after consent for each upload; refine edges and export PNG, JPG or WebP. No model download.
-- [Video Editor](https://letitedit.com/media-and-motion/video-editor/): Trim, add text, music, filters and motion, then export MP4 or WebM.
-- [Video Trimmer](https://letitedit.com/media-and-motion/video-trimmer/): Cut or remove an exact section of a video and download the result.
-- [Video Merger](https://letitedit.com/media-and-motion/video-merger/): Combine clips, reorder them and choose output settings.
-- [Video Cropper](https://letitedit.com/media-and-motion/video-cropper/): Crop to custom areas or ready-made aspect ratios for social platforms.
-- [Video Resizer](https://letitedit.com/media-and-motion/video-resizer/): Resize to 4K, 1080p, 720p or a custom resolution.
-- [Video Compressor](https://letitedit.com/media-and-motion/video-compressor/): Shrink MP4, WebM, MOV, M4V and MKV files with presets or a target size.
-- [Video Converter](https://letitedit.com/media-and-motion/video-converter/): Convert video to MP4, WebM, MOV or MKV, or extract MP3 audio.
-- [Image to Video Generator](https://letitedit.com/media-and-motion/image-to-video/): Turn photos into a video with music, motion and transitions, then export MP4 or WebM.
-- [Audio Trimmer](https://letitedit.com/media-and-motion/audio-trimmer/): Cut audio precisely on the waveform and export WAV or MP3.
-- [Audio Merger](https://letitedit.com/media-and-motion/audio-merger/): Join tracks, reorder them and add gaps or crossfades.
-- [Audio Converter](https://letitedit.com/media-and-motion/audio-converter/): Convert MP3, WAV, FLAC, M4A/AAC, OGG/Opus and AIFF with batch support.
-- [AI Voice Enhancer](https://letitedit.com/media-and-motion/voice-enhancer/): Reduce background noise and clarify spoken audio with the RNNoise neural network running locally in the browser; compare original and enhanced audio and download a 48 kHz WAV.
-- [Screen Recorder](https://letitedit.com/media-and-motion/screen-recorder/): Record a screen, tab or window with microphone, system audio and webcam overlay.
+- [AI Voice Enhancer](https://letitedit.com/media-and-motion/voice-enhancer/): Reduce background noise and clarify spoken audio with the RNNoise neural network running locally in the browser. Compare the original and enhanced recording, then download a 48 kHz WAV. No upload and no account.
+- [Audio Converter](https://letitedit.com/media-and-motion/audio-converter/): Convert audio files in your browser: MP3, WAV, FLAC, M4A/AAC, OGG/Opus and AIFF. Batch convert, choose bitrate and sample rate, and download real files. Consent before upload.
+- [Audio Merger](https://letitedit.com/media-and-motion/audio-merger/): Merge audio files online for free. Combine MP3, WAV, M4A, AAC, OGG or FLAC tracks in your browser, reorder them, add gaps or equal-power crossfades, and download a real WAV or MP3 file. Consent before upload.
+- [Audio Trimmer](https://letitedit.com/media-and-motion/audio-trimmer/): Trim audio in your browser for free. Drag start and end handles on the waveform, preview the selection and download a real trimmed WAV or MP3 file. No upload, no account.
+- [Image & Photo Editor](https://letitedit.com/media-and-motion/image-photo-editor/): Edit photos online with LetitEdit. Crop, resize, compress, rotate, adjust colours, add text and shapes, apply filters, and export images in popular formats.
+- [Image Size Compressor](https://letitedit.com/media-and-motion/image-size-compressor/): Compress JPG, PNG and WebP images in your browser. Reduce file size, keep dimensions and transparency, and download results free — no upload.
+- [AI Background Remover](https://letitedit.com/media-and-motion/background-remover/): Remove image backgrounds with Cloudflare AI. Keep hair detail, add transparent, white, colour or studio backgrounds, refine edges and download PNG, JPG or WebP. Consent before upload.
+- [Image to Video Generator](https://letitedit.com/media-and-motion/image-to-video/): Turn photos into a video with music in your browser. Choose a Reels, TikTok, Shorts, feed, square or YouTube size, set photo timing, motion and transitions, add music, and export a real MP4 or WebM file locally. No upload.
+- [Screen Recorder](https://letitedit.com/media-and-motion/screen-recorder/): Record your screen, browser tab or application window in your browser. Add microphone or system audio and a webcam overlay, pause and resume, then preview and download the recording. Consent before upload.
+- [Video Compressor](https://letitedit.com/media-and-motion/video-compressor/): Compress MP4, WebM, MOV, M4V and MKV videos in your browser. Choose High, Balanced or Smallest File, set a target bitrate or file size, resize, keep the audio and download a genuinely re-encoded MP4 or WebM file. Consent before upload.
+- [Video Converter](https://letitedit.com/media-and-motion/video-converter/): Convert video to MP4, WebM, MOV or MKV, or extract MP3 audio in your browser. Choose codec, resolution, quality and audio settings, then download a genuinely re-encoded file. No upload, no account.
+- [Video Cropper](https://letitedit.com/media-and-motion/video-cropper/): Crop videos online for free. Select custom crop areas or use aspect ratio presets for YouTube, Instagram and TikTok. Preview and download your cropped video.
+- [Video Editor](https://letitedit.com/media-and-motion/video-editor/): A simple, touch-first video editor in your browser. Upload a video, pick a moment, add text, music, filters or motion, then export a real MP4 or WebM. Files never leave your device.
+- [Video Merger](https://letitedit.com/media-and-motion/video-merger/): Merge multiple videos online for free. Upload, reorder and combine video clips into one file with adjustable output settings. No installation required.
+- [Video Resizer](https://letitedit.com/media-and-motion/video-resizer/): Resize videos online for free. Change a video to 4K, 1440p, 1080p, 720p, 480p or a custom resolution with fit or fill, keep the audio and download a real MP4 or WebM file. Processing stays in your browser.
+- [Video Trimmer](https://letitedit.com/media-and-motion/video-trimmer/): Trim videos online for free. Select exact start and end times, preview your video and download the trimmed result. No installation required.
 
-## Categories
+## Live categories
 
-- [Image & Photo Editing](https://letitedit.com/categories/image-photo-editing/): Cropping, resizing, compressing, retouching and exporting photos.
-- [Video Editing](https://letitedit.com/categories/video-editing/): Trimming, merging, cropping, resizing, compressing and converting video.
-- [Audio & Music Editing](https://letitedit.com/categories/audio-music-editing/): Trimming, merging, converting and enhancing audio files.
-- [PDF & Document Editing](https://letitedit.com/categories/pdf-document-editing/): PDF and document editing topics.
-- [Text & Writing Editing](https://letitedit.com/categories/text-writing-editing/): Text cleanup, writing and Unicode-aware editing.
-- [Graphic Design & Creative Editing](https://letitedit.com/categories/graphic-design-creative-editing/): Creative layouts, graphics and design projects.
-- [Web & Code Editing](https://letitedit.com/categories/web-code-editing/): Web, code and developer-focused editing topics.
-- [Diagram, Presentation & Productivity Design](https://letitedit.com/categories/diagram-presentation-productivity-design/): Diagrams, presentations and planning layouts.
-- [QR, Barcode & Utility Design](https://letitedit.com/categories/qr-barcode-utility-design/): QR codes, barcodes and small utility design.
-- [Face & Portrait Editing](https://letitedit.com/categories/face-portrait-editing/): Portrait retouching, lighting and background topics.
-- [AI Image Enhancement & Restoration](https://letitedit.com/categories/ai-image-enhancement-restoration/): Upscaling, restoration, sharpening and photo repair.
-- [3D Design & Model Editing](https://letitedit.com/categories/3d-design-model-editing/): 3D model viewing, conversion and optimisation.
-- [Animation & Motion Graphics](https://letitedit.com/categories/animation-motion-graphics/): GIF, motion, SVG and frame-by-frame animation.
-- [Font & Typography Editing](https://letitedit.com/categories/font-typography-editing/): Font preview, pairing, conversion and typography.
-- [Color & Gradient Tools](https://letitedit.com/categories/color-gradient-tools/): Colour pickers, palettes, gradients and contrast.
-- [Logo & Branding Tools](https://letitedit.com/categories/logo-branding-tools/): Logos, favicons, watermarks and brand kits.
-- [Social Media Design Tools](https://letitedit.com/categories/social-media-design-tools/): Posts, stories, banners and social profiles.
-- [Screenshot & Screen Image Editing](https://letitedit.com/categories/screenshot-screen-image-editing/): Screenshot annotation, redaction and device frames.
-- [Data Visualization & Infographic Editing](https://letitedit.com/categories/data-visualization-infographic-editing/): Charts, graphs, timelines and infographics.
-- [eBook & Publishing Tools](https://letitedit.com/categories/ebook-publishing-tools/): eBook editing, EPUB conversion and publishing.
-- [Email & Newsletter Design](https://letitedit.com/categories/email-newsletter-design/): Email templates, newsletters and responsive previews.
-- [Sound Effects & Voice Design](https://letitedit.com/categories/sound-effects-voice-design/): Sound effects, voice, pitch and audio visualisation.
-- [CAD & Technical Drawing](https://letitedit.com/categories/cad-technical-drawing/): CAD viewing, DXF, measurement and technical drawing.
-- [Signature & Document Annotation](https://letitedit.com/categories/signature-document-annotation/): Digital signatures, stamps and document markup.
-- [UI/UX & Website Design Tools](https://letitedit.com/categories/ui-ux-website-design-tools/): Wireframes, mockups, CSS and responsive design.
-- [Print & Marketing Material Design](https://letitedit.com/categories/print-marketing-material-design/): Flyers, posters, brochures and print layouts.
-- [Metadata & File Information Editing](https://letitedit.com/categories/metadata-file-information-editing/): EXIF, media tags and file property details.
-- [Digital Drawing & Illustration](https://letitedit.com/categories/digital-drawing-illustration/): Drawing, vector, pixel art and illustration.
+- [Image & Photo Editing](https://letitedit.com/categories/image-photo-editing/): Compress, edit, resize and clean up images in your browser. Photo editing, image compression and AI background removal, with documented limits and consent before upload.
+- [Video Editing](https://letitedit.com/categories/video-editing/): Explore LetitEdit video editing tools. Trim a video in your browser, keep or remove a section, and download a real MP4 or WebM file without uploading it.
+- [Audio & Music Editing](https://letitedit.com/categories/audio-music-editing/): Trim, merge and convert audio in your browser. Cut a waveform, join tracks with gaps or crossfades, or convert to MP3, WAV, FLAC, M4A, OGG or AIFF. Consent before upload.
+
+## How-to guides
+
+- [Compress a JPG to 100 KB](https://letitedit.com/how-to/compress-jpg-to-100kb/): A 100 KB ceiling is common on application forms, email attachments and web uploads. This guide shows how to get close with the free LetitEdit image compressor, and what to do when lowering quality is not enough.
+- [Compress an Image to 200 KB](https://letitedit.com/how-to/compress-image-to-200kb/): A 200 KB limit is more forgiving than 100 KB and leaves room for a photo that still looks sharp. Here is a repeatable way to hit it with the free browser-based compressor.
+- [Trim an MP3 Online](https://letitedit.com/how-to/trim-mp3-online/): Cut a ringtone, remove silence from a voice note or pull a clip out of a longer recording. The Audio Trimmer works on the waveform and keeps the file in your browser.
+- [Merge Audio Files Online](https://letitedit.com/how-to/merge-audio-files-online/): Combine an intro, an interview and an outro, or join a set of voice notes into one file. The Audio Merger keeps the tracks on your device and gives you control over order, gaps and fades.
+- [Convert WAV to MP3](https://letitedit.com/how-to/convert-wav-to-mp3/): WAV is excellent for editing and terrible for sharing. Converting to MP3 makes a recording smaller enough to email, upload or play on almost any device — and the conversion can run locally.
+- [Enhance a Voice Recording](https://letitedit.com/how-to/enhance-voice-recording/): A noisy interview, a voice note from a café or a meeting recorded on a laptop can often be made easier to hear. The AI Voice Enhancer uses a compact neural model locally, so the recording never leaves your device.
+- [Trim a Video Online](https://letitedit.com/how-to/trim-video-online/): Remove a slow intro, cut a mistake or pull one moment out of a long recording. The Video Trimmer uses exact start and end times and keeps the file on your device.
+- [Resize a Video for TikTok](https://letitedit.com/how-to/resize-video-for-tiktok/): TikTok is a vertical platform. A landscape clip will be letterboxed or cropped by the app unless you prepare a 9:16 version. The Video Resizer can do that locally, with a choice between fit and fill.
+- [Remove the Background From a Logo](https://letitedit.com/how-to/remove-background-from-logo/): A logo with a white box around it is hard to place on a website, a slide or a product mockup. This guide shows how to cut it out and export a transparent PNG, and where the AI approach still struggles.
+- [Compress a Video for WhatsApp](https://letitedit.com/how-to/compress-video-for-whatsapp/): WhatsApp rejects or heavily re-compresses large videos. A smaller, correctly sized MP4 is more likely to arrive intact. The Video Compressor can shrink it locally, with a target size or a quality preset.
 
 ## Site pages
 
-- [All categories](https://letitedit.com/categories/): Directory of the 28 category pages.
+- [All categories](https://letitedit.com/categories/): Directory of the category pages.
+- [How-to guides](https://letitedit.com/how-to/): Practical task guides for images, audio and video.
 - [About LetitEdit](https://letitedit.com/about/): How the site is organised and how the tools are built.
 - [FAQ](https://letitedit.com/faq/): Answers about accounts, file handling and tool availability.
 - [Blog](https://letitedit.com/blog/): Notes about privacy, browser-side processing and releases.
@@ -68,6 +57,6 @@ Canonical site: https://letitedit.com/
 ## Notes
 
 - Tool pages document their own formats, limits and processing behaviour.
-- All 28 categories are published; 16 tools are live. New tools are added when they are ready.
+- 16 tools are live across 3 categories. Roadmap categories remain public for navigation but are not indexed until they contain a live tool.
 - XML sitemap: https://letitedit.com/sitemap.xml
 - Robots policy: https://letitedit.com/robots.txt

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <script>
+    (function () {
+      function loadGtm() {
+        if (document.querySelector('script[data-gtm-loader]')) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+        s.setAttribute('data-gtm-loader', '');
+        document.head.appendChild(s);
+      }
+      function schedule() {
+        var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+        function once() {
+          events.forEach(function (name) { window.removeEventListener(name, once); });
+          loadGtm();
+        }
+        events.forEach(function (name) {
+          window.addEventListener(name, once, { passive: true });
+        });
+        setTimeout(loadGtm, 12000);
+      }
+      if (document.readyState === 'complete') schedule();
+      else window.addEventListener('load', schedule, { once: true });
+    })();
+  </script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How-to Guides for Images, Audio &amp; Video | LetitEdit</title>
+  <meta name="description" content="Practical guides for compressing, trimming, converting and resizing images, audio and video in your browser. Each guide links to a free tool with no upload.">
+  <meta name="theme-color" content="#2563EB">
+  <link rel="canonical" href="https://letitedit.com/how-to/">
+  <meta property="og:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LetitEdit — free browser tools for images, video and audio">
+  <meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+  <meta name="twitter:image:alt" content="LetitEdit — free browser tools for images, video and audio">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How-to Guides for Images, Audio &amp; Video | LetitEdit">
+  <meta property="og:description" content="Practical guides for compressing, trimming, converting and resizing images, audio and video in your browser. Each guide links to a free tool with no upload.">
+  <meta property="og:url" content="https://letitedit.com/how-to/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/saas.css">
+  <link rel="stylesheet" href="/css/how-to.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"How-to guides","item":"https://letitedit.com/how-to/"}]},{"@type":"CollectionPage","name":"How-to guides for real file tasks","description":"Practical guides for compressing, trimming, converting and resizing images, audio and video in your browser.","url":"https://letitedit.com/how-to/"},{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Compress a JPG to 100 KB","url":"https://letitedit.com/how-to/compress-jpg-to-100kb/"},{"@type":"ListItem","position":2,"name":"Compress an Image to 200 KB","url":"https://letitedit.com/how-to/compress-image-to-200kb/"},{"@type":"ListItem","position":3,"name":"Trim an MP3 Online","url":"https://letitedit.com/how-to/trim-mp3-online/"},{"@type":"ListItem","position":4,"name":"Merge Audio Files Online","url":"https://letitedit.com/how-to/merge-audio-files-online/"},{"@type":"ListItem","position":5,"name":"Convert WAV to MP3","url":"https://letitedit.com/how-to/convert-wav-to-mp3/"},{"@type":"ListItem","position":6,"name":"Enhance a Voice Recording","url":"https://letitedit.com/how-to/enhance-voice-recording/"},{"@type":"ListItem","position":7,"name":"Trim a Video Online","url":"https://letitedit.com/how-to/trim-video-online/"},{"@type":"ListItem","position":8,"name":"Resize a Video for TikTok","url":"https://letitedit.com/how-to/resize-video-for-tiktok/"},{"@type":"ListItem","position":9,"name":"Remove the Background From a Logo","url":"https://letitedit.com/how-to/remove-background-from-logo/"},{"@type":"ListItem","position":10,"name":"Compress a Video for WhatsApp","url":"https://letitedit.com/how-to/compress-video-for-whatsapp/"}]}]}</script>
+</head>
+<body class="howto-page">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="topbar">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+    <div class="nav-links" id="primary-links">
+      <a href="/categories/">Categories</a>
+      <a href="/how-to/" aria-current="page">How-to</a>
+      <a href="/blog/">Blog</a>
+      <a href="/news/">News</a>
+      <a href="/faq/">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="menu-button" type="button" aria-controls="primary-links" aria-expanded="false">Menu</button>
+    </div>
+  </nav>
+</header>
+<main id="main-content">
+  <nav class="container breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a><span aria-hidden="true">/</span>
+    <span aria-current="page">How-to guides</span>
+  </nav>
+
+  <section class="howto-hero">
+    <div class="container">
+      <span class="eyebrow" style="color:#2563eb">How-to guides</span>
+      <h1>How-to guides for real file tasks</h1>
+      <p class="howto-lede">Short, practical guides for the jobs people actually search for: compressing a photo to a form limit, trimming a voice note, merging tracks, resizing for TikTok or shrinking a video for chat. Each guide opens the free browser tool that does the work.</p>
+      <ul class="howto-points"><li>No account</li><li>Documented limits</li><li>Most tools run locally</li><li>Free to use</li></ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="howto-main">
+      <div class="info-card">
+          <h2>Image &amp; Photo Editing</h2>
+          <div class="howto-hub-grid">
+        <a class="howto-card" href="/how-to/compress-jpg-to-100kb/" data-track="guide_card_click" data-track-guide="compress-jpg-to-100kb">
+          <span class="howto-card-icon" aria-hidden="true">🗜️</span>
+          <span class="howto-card-body">
+            <span class="howto-card-kicker">Image compression</span>
+            <span class="howto-card-title">Compress a JPG to 100 KB</span>
+            <span class="howto-card-desc">A 100 KB ceiling is common on application forms, email attachments and web uploads.</span>
+          </span>
+        </a>
+        <a class="howto-card" href="/how-to/compress-image-to-200kb/" data-track="guide_card_click" data-track-guide="compress-image-to-200kb">
+          <span class="howto-card-icon" aria-hidden="true">🗜️</span>
+          <span class="howto-card-body">
+            <span class="howto-card-kicker">Image compression</span>
+            <span class="howto-card-title">Compress an Image to 200 KB</span>
+            <span class="howto-card-desc">A 200 KB limit is more forgiving than 100 KB and leaves room for a photo that still looks sharp.</span>
+          </span>
+        </a>
+        <a class="howto-card" href="/how-to/remove-background-from-logo/" data-track="guide_card_click" data-track-guide="remove-background-from-logo">
+          <span class="howto-card-icon" aria-hidden="true">✂️</span>
+          <span class="howto-card-body">
+            <span class="howto-card-kicker">Background removal</span>
+            <span class="howto-card-title">Remove the Background From a Logo</span>
+            <span class="howto-card-desc">A logo with a white box around it is hard to place on a website, a slide or a product mockup.</span>
+          </span>
+        </a>
+          </div>
+        </div>
+      <div class="info-card">
+          <h2>Audio &amp; Music Editing</h2>
+          <div class="howto-hub-grid">
+        <a class="howto-card" href="/how-to/trim-mp3-online/" data-track="guide_card_click" data-track-guide="trim-mp3-online">
+          <span class="howto-card-icon" aria-hidden="true">✂️</span>
+          <span class="howto-card-body">
+            <span class="howto-card-kicker">Audio editing</span>
+            <span class="howto-card-title">Trim an MP3 Online</span>
+            <span class="howto-card-desc">Cut a ringtone, remove silence from a voice note or pull a clip out of a longer recording.</span>
+          </span>
+        </a>
+        <a class="howto-card" href="/how-to/merge-audio-files-online/" data-track="guide_card_click" data-track-guide="merge-audio-files-online">
+          <span class="howto-card-icon" aria-hidden="true">🔗</span>
+          <span class="howto-card-body">
+            <span class="howto-card-kicker">Audio editing</span>
+            <span class="howto-card-title">Merge Audio Files Online</span>
+            <span class="howto-card-desc">Combine an intro, an interview and an outro, or join a set of voice notes into one file.</span>
+          </span>
+        </a>
+        <a class="howto-card" href="/how-to/convert-wav-to-mp3/" data-track="guide_card_click" data-track-guide="convert-wav-to-mp3">
+          <span class="howto-card-icon" aria-hidden="true">🔄</span>
+          <span class="howto-card-body">
+            <span class="howto-card-kicker">Audio conversion</span>
+            <span class="howto-card-title">Convert WAV to MP3</span>
+            <span class="howto-card-desc">WAV is excellent for editing and terrible for sharing.</span>
+          </span>
+        </a>
+        <a class="howto-card" href="/how-to/enhance-voice-recording/" data-track="guide_card_click" data-track-guide="enhance-voice-recording">
+          <span class="howto-card-icon" aria-hidden="true">🎙️</span>
+          <span class="howto-card-body">
+            <span class="howto-card-kicker">Voice cleanup</span>
+            <span class="howto-card-title">Enhance a Voice Recording</span>
+            <span class="howto-card-desc">A noisy interview, a voice note from a café or a meeting recorded on a laptop can often be made easier to hear.</span>
+          </span>
+        </a>
+          </div>
+        </div>
+      <div class="info-card">
+          <h2>Video Editing</h2>
+          <div class="howto-hub-grid">
+        <a class="howto-card" href="/how-to/trim-video-online/" data-track="guide_card_click" data-track-guide="trim-video-online">
+          <span class="howto-card-icon" aria-hidden="true">✂️</span>
+          <span class="howto-card-body">
+            <span class="howto-card-kicker">Video editing</span>
+            <span class="howto-card-title">Trim a Video Online</span>
+            <span class="howto-card-desc">Remove a slow intro, cut a mistake or pull one moment out of a long recording.</span>
+          </span>
+        </a>
+        <a class="howto-card" href="/how-to/resize-video-for-tiktok/" data-track="guide_card_click" data-track-guide="resize-video-for-tiktok">
+          <span class="howto-card-icon" aria-hidden="true">📐</span>
+          <span class="howto-card-body">
+            <span class="howto-card-kicker">Video resizing</span>
+            <span class="howto-card-title">Resize a Video for TikTok</span>
+            <span class="howto-card-desc">TikTok is a vertical platform.</span>
+          </span>
+        </a>
+        <a class="howto-card" href="/how-to/compress-video-for-whatsapp/" data-track="guide_card_click" data-track-guide="compress-video-for-whatsapp">
+          <span class="howto-card-icon" aria-hidden="true">📉</span>
+          <span class="howto-card-body">
+            <span class="howto-card-kicker">Video compression</span>
+            <span class="howto-card-title">Compress a Video for WhatsApp</span>
+            <span class="howto-card-desc">WhatsApp rejects or heavily re-compresses large videos.</span>
+          </span>
+        </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cat-cta" aria-label="Browse tools">
+    <div class="container cat-cta-inner">
+      <div><span class="eyebrow">Prefer the tool?</span><h2>Browse all 16 live tools.</h2><p>Every tool page documents formats, limits and how files are handled.</p></div>
+      <div class="cat-cta-actions"><a class="btn btn-primary" href="/categories/">Browse categories</a><a class="btn btn-ghost" href="/">Home</a></div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+        <p>A category-led home for guides, updates and carefully built browser-side tools. Every live tool documents its formats, limits and privacy behaviour.</p>
+        <a class="footer-contact" href="mailto:info@letitedit.com">info@letitedit.com</a>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/how-to/">How-to guides</a></li>
+          <li><a href="/categories/">Categories</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Popular tools</h3>
+        <ul>
+          <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
+          <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
+          <li><a href="/media-and-motion/audio-merger/">Audio Merger</a></li>
+          <li><a href="/media-and-motion/voice-enhancer/">AI Voice Enhancer</a></li>
+          <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
+          <li><a href="/media-and-motion/video-compressor/">Video Compressor</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Trust &amp; policies</h3>
+        <ul>
+          <li><a href="/about/">About LetitEdit</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> LetitEdit.com</span>
+      <span>Built for privacy, accuracy and plain-English tooling.</span>
+    </div>
+  </div>
+</footer>
+<script src="/js/search-index.js"></script>
+<script src="/js/site.js"></script>
+</body>
+</html>

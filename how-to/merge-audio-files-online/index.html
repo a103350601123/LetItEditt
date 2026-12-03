@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <script>
+    (function () {
+      function loadGtm() {
+        if (document.querySelector('script[data-gtm-loader]')) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+        s.setAttribute('data-gtm-loader', '');
+        document.head.appendChild(s);
+      }
+      function schedule() {
+        var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+        function once() {
+          events.forEach(function (name) { window.removeEventListener(name, once); });
+          loadGtm();
+        }
+        events.forEach(function (name) {
+          window.addEventListener(name, once, { passive: true });
+        });
+        setTimeout(loadGtm, 12000);
+      }
+      if (document.readyState === 'complete') schedule();
+      else window.addEventListener('load', schedule, { once: true });
+    })();
+  </script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Merge Audio Files Online — Join MP3 &amp; WAV | LetitEdit</title>
+  <meta name="description" content="Join MP3, WAV, M4A or FLAC tracks in your browser. Reorder clips, add gaps or crossfades, match levels and export one merged WAV or MP3 file.">
+  <meta name="theme-color" content="#2563EB">
+  <link rel="canonical" href="https://letitedit.com/how-to/merge-audio-files-online/">
+  <meta property="og:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LetitEdit — free browser tools for images, video and audio">
+  <meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+  <meta name="twitter:image:alt" content="LetitEdit — free browser tools for images, video and audio">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Merge Audio Files Online — Join MP3 &amp; WAV | LetitEdit">
+  <meta property="og:description" content="Join MP3, WAV, M4A or FLAC tracks in your browser. Reorder clips, add gaps or crossfades, match levels and export one merged WAV or MP3 file.">
+  <meta property="og:url" content="https://letitedit.com/how-to/merge-audio-files-online/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/saas.css">
+  <link rel="stylesheet" href="/css/how-to.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"How-to guides","item":"https://letitedit.com/how-to/"},{"@type":"ListItem","position":3,"name":"Merge Audio Files Online","item":"https://letitedit.com/how-to/merge-audio-files-online/"}]},{"@type":"HowTo","name":"Merge Audio Files Online","description":"Join MP3, WAV, M4A or FLAC tracks in your browser. Reorder clips, add gaps or crossfades, match levels and export one merged WAV or MP3 file.","totalTime":"PT5M","tool":[{"@type":"HowToTool","name":"Audio Merger"}],"step":[{"@type":"HowToStep","position":1,"name":"Add the tracks","text":"Drop in MP3, WAV, AIFF, FLAC, M4A/AAC, OGG/Opus or WebM files. The list shows each track’s format and duration."},{"@type":"HowToStep","position":2,"name":"Put them in the right order","text":"Drag the rows to reorder. This is the sequence that will be written to the output, so check it before exporting."},{"@type":"HowToStep","position":3,"name":"Choose a gap or a crossfade","text":"A short gap works for speech and chapters. An equal-power crossfade works better for music; 0.5–2 seconds is a good starting range."},{"@type":"HowToStep","position":4,"name":"Match the levels if needed","text":"RMS matching nudges quiet tracks toward the median and limits the change to 12 dB. It is a practical leveller, not a full loudness normaliser."},{"@type":"HowToStep","position":5,"name":"Export WAV or MP3","text":"Use WAV for editing and archiving. Use MP3 for a smaller share file. Check the joins in a player before publishing."}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I merge different formats?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each track is decoded first, so MP3, WAV, FLAC, M4A, OGG and WebM can be combined in one project when the browser supports them."}},{"@type":"Question","name":"Does merging reduce quality?","acceptedAnswer":{"@type":"Answer","text":"The decode and mix are done at the project’s working rate. A WAV export avoids a final lossy encode; an MP3 export adds one."}},{"@type":"Question","name":"Can I add silence between tracks?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose a gap instead of a crossfade and set the length you want."}},{"@type":"Question","name":"What happens if I exceed the limits?","acceptedAnswer":{"@type":"Answer","text":"The page stops before processing and explains which limit was hit. Split the project into smaller merges if you need more than 30 minutes."}}]}]}</script>
+</head>
+<body class="howto-page">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="topbar">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+    <div class="nav-links" id="primary-links">
+      <a href="/categories/">Categories</a>
+      <a href="/how-to/" aria-current="page">How-to</a>
+      <a href="/blog/">Blog</a>
+      <a href="/news/">News</a>
+      <a href="/faq/">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="menu-button" type="button" aria-controls="primary-links" aria-expanded="false">Menu</button>
+    </div>
+  </nav>
+</header>
+<main id="main-content">
+  <nav class="container breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a><span aria-hidden="true">/</span>
+    <a href="/how-to/">How-to guides</a><span aria-hidden="true">/</span>
+    <span aria-current="page">Merge Audio Files Online</span>
+  </nav>
+
+  <section class="howto-hero">
+    <div class="container">
+      <span class="eyebrow" style="color:#2563eb">Audio editing</span>
+      <h1>Merge Audio Files Online</h1>
+      <p class="howto-lede">Combine an intro, an interview and an outro, or join a set of voice notes into one file. The Audio Merger keeps the tracks on your device and gives you control over order, gaps and fades.</p>
+      <div class="howto-actions">
+        <a class="btn btn-primary" href="/media-and-motion/audio-merger/" data-track="guide_tool_click" data-track-guide="merge-audio-files-online" data-track-tool="/media-and-motion/audio-merger/">Open the Audio Merger</a>
+        <a class="btn btn-secondary" href="/how-to/">All how-to guides</a>
+      </div>
+      <ul class="howto-points"><li>Up to 20 tracks</li><li>Gaps and crossfades</li><li>Level matching</li><li>WAV or MP3 output</li></ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container howto-layout">
+      <div class="howto-main">
+        <div class="info-card">
+          <h2>What to expect</h2>
+          <p>Merging is different from trimming: the goal is a clean sequence, not a single cut. The order, the space between tracks and the relative volume all affect whether the result sounds intentional.</p>
+        <p>The merger accepts up to 20 files, 500 MB per file, 1 GB of total input and 30 minutes of combined decoded audio. Those are safety limits; a long stereo project can still run out of memory on a small device.</p>
+        </div>
+
+        <div class="info-card">
+          <h2>Step by step</h2>
+          <ol class="howto-steps">
+          <li><strong>Add the tracks</strong><p>Drop in MP3, WAV, AIFF, FLAC, M4A/AAC, OGG/Opus or WebM files. The list shows each track’s format and duration.</p></li>
+          <li><strong>Put them in the right order</strong><p>Drag the rows to reorder. This is the sequence that will be written to the output, so check it before exporting.</p></li>
+          <li><strong>Choose a gap or a crossfade</strong><p>A short gap works for speech and chapters. An equal-power crossfade works better for music; 0.5–2 seconds is a good starting range.</p></li>
+          <li><strong>Match the levels if needed</strong><p>RMS matching nudges quiet tracks toward the median and limits the change to 12 dB. It is a practical leveller, not a full loudness normaliser.</p></li>
+          <li><strong>Export WAV or MP3</strong><p>Use WAV for editing and archiving. Use MP3 for a smaller share file. Check the joins in a player before publishing.</p></li>
+          </ol>
+        </div>
+
+        <div class="info-card">
+          <h2>What the tool supports</h2>
+          <dl class="howto-specs">
+          <div><dt>Tracks</dt><dd>Up to 20</dd></div>
+          <div><dt>Per file</dt><dd>500 MB</dd></div>
+          <div><dt>Total input</dt><dd>1 GB</dd></div>
+          <div><dt>Combined length</dt><dd>30 minutes decoded</dd></div>
+          <div><dt>Formats</dt><dd>MP3, WAV, AIFF, FLAC, M4A/AAC, OGG/Opus, WebM</dd></div>
+          <div><dt>Output</dt><dd>WAV or MP3</dd></div>
+          </dl>
+        </div>
+
+        <div class="info-card">
+          <h2>Practical tips</h2>
+          <ul>
+          <li>Use the same sample rate for every track when you can; it avoids unnecessary conversion.</li>
+          <li>For speech, a 0.3–0.8 second gap sounds natural. For music, try a one-second crossfade.</li>
+          <li>If one track is much quieter, fix it before merging rather than relying on RMS matching alone.</li>
+          <li>Export WAV if the merged file will be edited again; every MP3 export adds another lossy generation.</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h2>Frequently asked questions</h2>
+        <details class="howto-faq"><summary>Can I merge different formats?</summary><p>Yes. Each track is decoded first, so MP3, WAV, FLAC, M4A, OGG and WebM can be combined in one project when the browser supports them.</p></details>
+        <details class="howto-faq"><summary>Does merging reduce quality?</summary><p>The decode and mix are done at the project’s working rate. A WAV export avoids a final lossy encode; an MP3 export adds one.</p></details>
+        <details class="howto-faq"><summary>Can I add silence between tracks?</summary><p>Yes. Choose a gap instead of a crossfade and set the length you want.</p></details>
+        <details class="howto-faq"><summary>What happens if I exceed the limits?</summary><p>The page stops before processing and explains which limit was hit. Split the project into smaller merges if you need more than 30 minutes.</p></details>
+        </div>
+      </div>
+
+      <aside class="howto-side">
+        <div class="info-card howto-cta-card">
+          <span class="howto-tool-icon" aria-hidden="true">🔗</span>
+          <h2>Audio Merger</h2>
+          <p>Add tracks, reorder them, choose gaps or equal-power crossfades and export one merged file.</p>
+          <a class="btn btn-primary" href="/media-and-motion/audio-merger/" data-track="guide_tool_click" data-track-guide="merge-audio-files-online" data-track-tool="/media-and-motion/audio-merger/">Open the tool</a>
+          <p class="howto-note">Merging happens on your device. Free, no account.</p>
+        </div>
+
+        <div class="info-card">
+          <h2>Related guides</h2>
+          <ul class="related-list">
+          <li><a href="/how-to/trim-mp3-online/" data-track="guide_related_click" data-track-guide="merge-audio-files-online"><span class="related-icon" aria-hidden="true">✂️</span><span>Trim an MP3 online</span></a></li>
+          <li><a href="/how-to/convert-wav-to-mp3/" data-track="guide_related_click" data-track-guide="merge-audio-files-online"><span class="related-icon" aria-hidden="true">🔄</span><span>Convert WAV to MP3</span></a></li>
+          <li><a href="/how-to/enhance-voice-recording/" data-track="guide_related_click" data-track-guide="merge-audio-files-online"><span class="related-icon" aria-hidden="true">🎙️</span><span>Enhance a voice recording</span></a></li>
+          </ul>
+          <p><a class="text-link" href="/how-to/">Browse all how-to guides →</a></p>
+        </div>
+
+        <div class="info-card">
+          <h2>Category</h2>
+          <p><a class="howto-tool-link" href="/categories/audio-music-editing/">Audio &amp; Music Editing →</a></p>
+          <ul class="howto-trust">
+            <li><span>✓</span><span>Free to use, no account required</span></li>
+            <li><span>✓</span><span>Limits documented on the tool page</span></li>
+            <li><span>✓</span><span>Merging happens on your device.</span></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="cat-cta" aria-label="Try the tool">
+    <div class="container cat-cta-inner">
+      <div><span class="eyebrow">Ready when you are</span><h2>Open the Audio Merger.</h2><p>Free, browser-based and documented. No account, no installation.</p></div>
+      <div class="cat-cta-actions"><a class="btn btn-primary" href="/media-and-motion/audio-merger/" data-track="guide_tool_click" data-track-guide="merge-audio-files-online" data-track-tool="/media-and-motion/audio-merger/">Open the tool</a><a class="btn btn-ghost" href="/how-to/">More guides</a></div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+        <p>A category-led home for guides, updates and carefully built browser-side tools. Every live tool documents its formats, limits and privacy behaviour.</p>
+        <a class="footer-contact" href="mailto:info@letitedit.com">info@letitedit.com</a>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/how-to/">How-to guides</a></li>
+          <li><a href="/categories/">Categories</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Popular tools</h3>
+        <ul>
+          <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
+          <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
+          <li><a href="/media-and-motion/audio-merger/">Audio Merger</a></li>
+          <li><a href="/media-and-motion/voice-enhancer/">AI Voice Enhancer</a></li>
+          <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
+          <li><a href="/media-and-motion/video-compressor/">Video Compressor</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Trust &amp; policies</h3>
+        <ul>
+          <li><a href="/about/">About LetitEdit</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> LetitEdit.com</span>
+      <span>Built for privacy, accuracy and plain-English tooling.</span>
+    </div>
+  </div>
+</footer>
+<script src="/js/search-index.js"></script>
+<script src="/js/site.js"></script>
+</body>
+</html>

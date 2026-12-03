@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <script>
+    (function () {
+      function loadGtm() {
+        if (document.querySelector('script[data-gtm-loader]')) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+        s.setAttribute('data-gtm-loader', '');
+        document.head.appendChild(s);
+      }
+      function schedule() {
+        var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+        function once() {
+          events.forEach(function (name) { window.removeEventListener(name, once); });
+          loadGtm();
+        }
+        events.forEach(function (name) {
+          window.addEventListener(name, once, { passive: true });
+        });
+        setTimeout(loadGtm, 12000);
+      }
+      if (document.readyState === 'complete') schedule();
+      else window.addEventListener('load', schedule, { once: true });
+    })();
+  </script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trim a Video Online — Cut MP4 Without Uploading | LetitEdit</title>
+  <meta name="description" content="Trim an MP4, WebM, MOV or MKV video in your browser. Set exact start and end times, preview the clip and download the result without uploading the file.">
+  <meta name="theme-color" content="#2563EB">
+  <link rel="canonical" href="https://letitedit.com/how-to/trim-video-online/">
+  <meta property="og:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LetitEdit — free browser tools for images, video and audio">
+  <meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+  <meta name="twitter:image:alt" content="LetitEdit — free browser tools for images, video and audio">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Trim a Video Online — Cut MP4 Without Uploading | LetitEdit">
+  <meta property="og:description" content="Trim an MP4, WebM, MOV or MKV video in your browser. Set exact start and end times, preview the clip and download the result without uploading the file.">
+  <meta property="og:url" content="https://letitedit.com/how-to/trim-video-online/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/saas.css">
+  <link rel="stylesheet" href="/css/how-to.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"How-to guides","item":"https://letitedit.com/how-to/"},{"@type":"ListItem","position":3,"name":"Trim a Video Online","item":"https://letitedit.com/how-to/trim-video-online/"}]},{"@type":"HowTo","name":"Trim a Video Online","description":"Trim an MP4, WebM, MOV or MKV video in your browser. Set exact start and end times, preview the clip and download the result without uploading the file.","totalTime":"PT5M","tool":[{"@type":"HowToTool","name":"Video Trimmer"}],"step":[{"@type":"HowToStep","position":1,"name":"Add the video","text":"MP4, WebM, MOV, M4V and MKV are accepted up to 2 GB. Long 4K files can still exceed device memory, so shorter clips are safer."},{"@type":"HowToStep","position":2,"name":"Enter the start and end times","text":"Type the times or use the handles. The page shows the selected duration so you can confirm the clip length before exporting."},{"@type":"HowToStep","position":3,"name":"Preview the selection","text":"Play the highlighted region and check the first and last seconds. A small handle at each end avoids clipped words or frames."},{"@type":"HowToStep","position":4,"name":"Choose MP4 or WebM","text":"MP4 (H.264/AAC) is the most compatible choice. WebM (VP9/Opus) is useful for the web and open formats."},{"@type":"HowToStep","position":5,"name":"Download and check sync","text":"Play the exported file in a different player. Confirm that the audio starts and ends where you expect."}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does trimming re-encode the video?","acceptedAnswer":{"@type":"Answer","text":"Yes. The selected section is decoded and encoded again, which is why the output is a real playable file rather than a playlist or a pointer."}},{"@type":"Question","name":"Will the audio stay in sync?","acceptedAnswer":{"@type":"Answer","text":"The trimmer preserves timestamps and re-encodes the audio with the clip. Check the exported file in a second player to be sure."}},{"@type":"Question","name":"Can I trim a 4K video on a phone?","acceptedAnswer":{"@type":"Answer","text":"It may work for short clips, but 4K decoding uses a lot of memory. A desktop browser is more reliable for long or high-resolution files."}},{"@type":"Question","name":"Is the video uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The file is read and processed in the browser tab."}}]}]}</script>
+</head>
+<body class="howto-page">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="topbar">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+    <div class="nav-links" id="primary-links">
+      <a href="/categories/">Categories</a>
+      <a href="/how-to/" aria-current="page">How-to</a>
+      <a href="/blog/">Blog</a>
+      <a href="/news/">News</a>
+      <a href="/faq/">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="menu-button" type="button" aria-controls="primary-links" aria-expanded="false">Menu</button>
+    </div>
+  </nav>
+</header>
+<main id="main-content">
+  <nav class="container breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a><span aria-hidden="true">/</span>
+    <a href="/how-to/">How-to guides</a><span aria-hidden="true">/</span>
+    <span aria-current="page">Trim a Video Online</span>
+  </nav>
+
+  <section class="howto-hero">
+    <div class="container">
+      <span class="eyebrow" style="color:#2563eb">Video editing</span>
+      <h1>Trim a Video Online</h1>
+      <p class="howto-lede">Remove a slow intro, cut a mistake or pull one moment out of a long recording. The Video Trimmer uses exact start and end times and keeps the file on your device.</p>
+      <div class="howto-actions">
+        <a class="btn btn-primary" href="/media-and-motion/video-trimmer/" data-track="guide_tool_click" data-track-guide="trim-video-online" data-track-tool="/media-and-motion/video-trimmer/">Open the Video Trimmer</a>
+        <a class="btn btn-secondary" href="/how-to/">All how-to guides</a>
+      </div>
+      <ul class="howto-points"><li>Exact start and end</li><li>MP4 and WebM output</li><li>Local processing</li><li>Up to 2 GB</li></ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container howto-layout">
+      <div class="howto-main">
+        <div class="info-card">
+          <h2>What to expect</h2>
+          <p>Trimming looks simple until the cut lands on the wrong frame or the audio drifts. The Video Trimmer works from decoded frames, so the result stays in sync and the boundary is close to the time you enter.</p>
+        <p>The cut lands on the nearest decoded frame: about 33 milliseconds at 30 fps and 17 milliseconds at 60 fps. That is precise enough for most edits, but it is not a frame-exact professional cutting room.</p>
+        </div>
+
+        <div class="info-card">
+          <h2>Step by step</h2>
+          <ol class="howto-steps">
+          <li><strong>Add the video</strong><p>MP4, WebM, MOV, M4V and MKV are accepted up to 2 GB. Long 4K files can still exceed device memory, so shorter clips are safer.</p></li>
+          <li><strong>Enter the start and end times</strong><p>Type the times or use the handles. The page shows the selected duration so you can confirm the clip length before exporting.</p></li>
+          <li><strong>Preview the selection</strong><p>Play the highlighted region and check the first and last seconds. A small handle at each end avoids clipped words or frames.</p></li>
+          <li><strong>Choose MP4 or WebM</strong><p>MP4 (H.264/AAC) is the most compatible choice. WebM (VP9/Opus) is useful for the web and open formats.</p></li>
+          <li><strong>Download and check sync</strong><p>Play the exported file in a different player. Confirm that the audio starts and ends where you expect.</p></li>
+          </ol>
+        </div>
+
+        <div class="info-card">
+          <h2>What the tool supports</h2>
+          <dl class="howto-specs">
+          <div><dt>Input</dt><dd>MP4, WebM, MOV, M4V, MKV</dd></div>
+          <div><dt>Max input</dt><dd>2 GB</dd></div>
+          <div><dt>Cut precision</dt><dd>Nearest decoded frame</dd></div>
+          <div><dt>Output</dt><dd>MP4 or WebM</dd></div>
+          <div><dt>Audio</dt><dd>Preserved and re-encoded with the clip</dd></div>
+          <div><dt>Processing</dt><dd>In your browser</dd></div>
+          </dl>
+        </div>
+
+        <div class="info-card">
+          <h2>Practical tips</h2>
+          <ul>
+          <li>Leave 0.2–0.5 seconds of handle at each end; it is easier to trim again than to recover a clipped syllable.</li>
+          <li>Trim before compressing or resizing. A shorter clip processes faster and loses less quality.</li>
+          <li>If the source is variable frame rate, check the result carefully; time codes can behave differently.</li>
+          <li>Export MP4 for social platforms and WebM when you need a smaller open-format file for the web.</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h2>Frequently asked questions</h2>
+        <details class="howto-faq"><summary>Does trimming re-encode the video?</summary><p>Yes. The selected section is decoded and encoded again, which is why the output is a real playable file rather than a playlist or a pointer.</p></details>
+        <details class="howto-faq"><summary>Will the audio stay in sync?</summary><p>The trimmer preserves timestamps and re-encodes the audio with the clip. Check the exported file in a second player to be sure.</p></details>
+        <details class="howto-faq"><summary>Can I trim a 4K video on a phone?</summary><p>It may work for short clips, but 4K decoding uses a lot of memory. A desktop browser is more reliable for long or high-resolution files.</p></details>
+        <details class="howto-faq"><summary>Is the video uploaded?</summary><p>No. The file is read and processed in the browser tab.</p></details>
+        </div>
+      </div>
+
+      <aside class="howto-side">
+        <div class="info-card howto-cta-card">
+          <span class="howto-tool-icon" aria-hidden="true">✂️</span>
+          <h2>Video Trimmer</h2>
+          <p>Set a start and end time, preview the selection and download a genuinely trimmed video.</p>
+          <a class="btn btn-primary" href="/media-and-motion/video-trimmer/" data-track="guide_tool_click" data-track-guide="trim-video-online" data-track-tool="/media-and-motion/video-trimmer/">Open the tool</a>
+          <p class="howto-note">The video is decoded and re-encoded on your device. Free, no account.</p>
+        </div>
+
+        <div class="info-card">
+          <h2>Related guides</h2>
+          <ul class="related-list">
+          <li><a href="/how-to/compress-video-for-whatsapp/" data-track="guide_related_click" data-track-guide="trim-video-online"><span class="related-icon" aria-hidden="true">📉</span><span>Compress a video for WhatsApp</span></a></li>
+          <li><a href="/how-to/resize-video-for-tiktok/" data-track="guide_related_click" data-track-guide="trim-video-online"><span class="related-icon" aria-hidden="true">📐</span><span>Resize a video for TikTok</span></a></li>
+          <li><a href="/media-and-motion/video-trimmer/" data-track="guide_related_click" data-track-guide="trim-video-online"><span class="related-icon" aria-hidden="true">✂️</span><span>Open the Video Trimmer</span></a></li>
+          </ul>
+          <p><a class="text-link" href="/how-to/">Browse all how-to guides →</a></p>
+        </div>
+
+        <div class="info-card">
+          <h2>Category</h2>
+          <p><a class="howto-tool-link" href="/categories/video-editing/">Video Editing →</a></p>
+          <ul class="howto-trust">
+            <li><span>✓</span><span>Free to use, no account required</span></li>
+            <li><span>✓</span><span>Limits documented on the tool page</span></li>
+            <li><span>✓</span><span>The video is decoded and re-encoded on your device.</span></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="cat-cta" aria-label="Try the tool">
+    <div class="container cat-cta-inner">
+      <div><span class="eyebrow">Ready when you are</span><h2>Open the Video Trimmer.</h2><p>Free, browser-based and documented. No account, no installation.</p></div>
+      <div class="cat-cta-actions"><a class="btn btn-primary" href="/media-and-motion/video-trimmer/" data-track="guide_tool_click" data-track-guide="trim-video-online" data-track-tool="/media-and-motion/video-trimmer/">Open the tool</a><a class="btn btn-ghost" href="/how-to/">More guides</a></div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+        <p>A category-led home for guides, updates and carefully built browser-side tools. Every live tool documents its formats, limits and privacy behaviour.</p>
+        <a class="footer-contact" href="mailto:info@letitedit.com">info@letitedit.com</a>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/how-to/">How-to guides</a></li>
+          <li><a href="/categories/">Categories</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Popular tools</h3>
+        <ul>
+          <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
+          <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
+          <li><a href="/media-and-motion/audio-merger/">Audio Merger</a></li>
+          <li><a href="/media-and-motion/voice-enhancer/">AI Voice Enhancer</a></li>
+          <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
+          <li><a href="/media-and-motion/video-compressor/">Video Compressor</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Trust &amp; policies</h3>
+        <ul>
+          <li><a href="/about/">About LetitEdit</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> LetitEdit.com</span>
+      <span>Built for privacy, accuracy and plain-English tooling.</span>
+    </div>
+  </div>
+</footer>
+<script src="/js/search-index.js"></script>
+<script src="/js/site.js"></script>
+</body>
+</html>
