@@ -247,7 +247,7 @@ test.describe('AI background remover (Cloudflare only)', () => {
     expect(entry.matches[0].keywords).toEqual(
       expect.arrayContaining(['background remover', 'remove background from image'])
     );
-    expect(entry.total).toBe(15);
+    expect(entry.total).toBe(14);
 
     const sitemap = await request.get('/sitemap.xml');
     expect(sitemap.status()).toBe(200);
@@ -789,9 +789,7 @@ test.describe('AI background remover (Cloudflare only)', () => {
     walk(output);
     expect(files.length).toBeGreaterThan(100);
     expect(files.filter((file) => file.size > 25 * 1024 * 1024)).toEqual([]);
-    expect(
-      files.filter((file) => /\.onnx$/i.test(file.full) && !file.full.includes('vendor' + path.sep + 'ai' + path.sep))
-    ).toEqual([]);
+    expect(files.filter((file) => /\.onnx$/i.test(file.full))).toEqual([]);
     expect(fs.existsSync(path.join(output, 'vendor', 'background-removal'))).toBe(false);
     expect(fs.existsSync(path.join(output, 'vendor', 'onnxruntime'))).toBe(false);
     expect(fs.existsSync(path.join(output, 'js', 'background-remover', 'model-config.mjs'))).toBe(

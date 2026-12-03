@@ -239,6 +239,7 @@ describe('_headers cloud-only background remover rules', () => {
   it('has no ONNX runtime or local model rules', () => {
     const patterns = [...rules.keys()].join('\n');
     expect(patterns).not.toMatch(/onnxruntime/i);
+    expect(patterns).not.toMatch(/vendor\/ai/i);
     expect(patterns).not.toMatch(/background-removal\//i);
     expect(headerValues('/vendor/onnxruntime/*', 'cross-origin-embedder-policy')).toEqual([]);
   });

@@ -3,9 +3,8 @@
  * Usage:
  *   npm run build
  *
- * The Background Remover uses Cloudflare Images only. The AI Image Upscaler
- * ships a same-origin model and ONNX Runtime Web WASM build under vendor/ai/,
- * both below the 25 MiB per-file cap. No model URL is injected at build time.
+ * The Background Remover uses Cloudflare Images only. No model URL is injected
+ * at build time.
  */
 
 'use strict';
@@ -44,9 +43,8 @@ const SKIP_FILES = new Set([
   'wrangler.json'
 ]);
 
-/* Obsolete local inference assets from earlier experiments. The upscaler's
- * assets live under vendor/ai/ and are intentionally copied. Keep old paths
- * out of the Pages output even if a copy remains in the working tree. */
+/* Obsolete local inference assets from earlier experiments. Keep old paths out
+ * of the Pages output even if a copy remains in the working tree. */
 const SKIP_PATHS = new Set(['vendor/onnxruntime', 'vendor/background-removal']);
 
 function fail(message) {
