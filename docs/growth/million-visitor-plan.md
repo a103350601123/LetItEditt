@@ -81,6 +81,10 @@ Links are still the strongest ranking signal you can influence. Free tools are l
 
 One good original asset can earn more links than 100 generic pages.
 
+**Execution kit:** `docs/seo/backlink-kit.md` has 119 prioritised targets, the
+submission copy, outreach templates and an eight-week cadence. It exists so you
+can earn links honestly; it is deliberately not a bulk-link drop.
+
 ### Engine C — Distribution
 
 SEO is slow. Distribution is immediate, spiky and repeatable. Every launch should have a distribution plan before the page is published.

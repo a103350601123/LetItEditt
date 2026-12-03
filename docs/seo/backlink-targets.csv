@@ -1,0 +1,120 @@
+priority,platform,url,category,action,link_type,effort,status,notes
+P1,GitHub,https://github.com,Owned profile,Org profile + public repo for local processing,nofollow,low,todo,"Consistent name, logo and site URL"
+P1,LinkedIn,https://www.linkedin.com,Owned profile,Company page + founder profile,nofollow,low,todo,Add website to both
+P1,X,https://x.com,Owned profile,Profile + pinned launch post,nofollow,low,todo,"Post demos, not just links"
+P2,Mastodon,https://mastodon.social,Owned profile,Profile + launch post,nofollow,low,todo,Privacy-friendly audience
+P2,Bluesky,https://bsky.app,Owned profile,Profile + launch post,nofollow,low,todo,Creator and dev audience
+P1,YouTube,https://www.youtube.com,Owned profile,3 short tool demos,nofollow,high,todo,Demos are reusable on every channel
+P1,Product Hunt,https://www.producthunt.com,Launch,Launch page + launch day,nofollow,high,todo,"Prepare GIF, copy and replies"
+P1,Indie Hackers,https://www.indiehackers.com,Owned profile,Product page + build-in-public post,nofollow,low,todo,Share real numbers
+P2,Crunchbase,https://www.crunchbase.com,Owned profile,Company profile,nofollow,low,todo,Use the same description
+P3,Wellfound,https://wellfound.com,Owned profile,Company profile,nofollow,low,todo,Optional
+P2,Peerlist,https://peerlist.io,Owned profile,Project launch,nofollow,low,todo,Design/dev audience
+P1,Dev.to,https://dev.to,Owned profile,Technical article,nofollow,medium,todo,Canonical to the blog post
+P2,Hashnode,https://hashnode.com,Owned profile,Technical article,nofollow,medium,todo,Canonical to the blog post
+P2,Medium,https://medium.com,Owned profile,Republished article,nofollow,medium,todo,Use canonical link
+P2,Substack,https://substack.com,Owned profile,Newsletter,nofollow,medium,todo,Republish with permission
+P2,Dribbble,https://dribbble.com,Owned profile,UI shots,nofollow,low,todo,Link in profile
+P2,Behance,https://www.behance.net,Owned profile,Case study,nofollow,medium,todo,Show before/after
+P3,Pinterest,https://www.pinterest.com,Owned profile,Tool pins,nofollow,low,todo,Useful for how-to guides
+P3,Tumblr,https://www.tumblr.com,Owned profile,Short posts,nofollow,low,todo,Optional
+P3,About.me,https://about.me,Owned profile,Founder profile,nofollow,low,todo,Optional
+P1,AlternativeTo,https://alternativeto.net,Tool directory,Add as alternative to named tools,nofollow,medium,todo,Pick 3 real competitors
+P1,SaaSHub,https://www.saashub.com,Tool directory,Submit product,nofollow,low,todo,Free listing
+P2,Slant,https://www.slant.co,Tool directory,Add to best-tool questions,nofollow,medium,todo,Answer honestly
+P2,ToolFinder,https://toolfinder.co,Tool directory,Submit tool,nofollow,low,todo,
+P2,Startup Stash,https://startupstash.com,Tool directory,Submit,nofollow,medium,todo,
+P2,BetaList,https://betalist.com,Launch directory,Submit,nofollow,medium,todo,Launch only once
+P3,Launching Next,https://www.launchingnext.com,Launch directory,Submit,nofollow,low,todo,
+P3,Side Projectors,https://www.sideprojectors.com,Launch directory,Submit,nofollow,low,todo,
+P2,Uneed,https://www.uneed.best,Launch directory,Launch,nofollow,low,todo,
+P3,MicroLaunch,https://microlaunch.net,Launch directory,Launch,nofollow,low,todo,
+P3,Fazier,https://fazier.com,Launch directory,Launch,nofollow,low,todo,
+P3,Tiny Startups,https://www.tinystartups.com,Launch directory,Launch,nofollow,low,todo,
+P2,OpenAlternative,https://openalternative.co,Tool directory,Submit free/open alternative,nofollow,low,todo,Open-source angle
+P3,StackShare,https://stackshare.io,Tool directory,Add tool,nofollow,low,todo,
+P3,SourceForge,https://sourceforge.net,Tool directory,List only if open source,nofollow,medium,todo,Do not force it
+P3,SaaSworthy,https://www.saasworthy.com,Tool directory,Listing,nofollow,low,todo,
+P3,Crozdesk,https://crozdesk.com,Tool directory,Listing,nofollow,low,todo,
+P3,GoodFirms,https://www.goodfirms.co,Tool directory,Listing,nofollow,medium,todo,May require verification
+P1,There's An AI For That,https://theresanaiforthat.com,AI directory,Submit the voice enhancer,nofollow,low,todo,Best fit for AI tool
+P2,Futurepedia,https://www.futurepedia.io,AI directory,Submit,nofollow,medium,todo,May have paid tiers
+P2,TopAI.tools,https://topai.tools,AI directory,Submit,nofollow,low,todo,
+P3,AI Scout,https://aiscout.net,AI directory,Submit,nofollow,low,todo,
+P3,Toolify,https://www.toolify.ai,AI directory,Submit,nofollow,medium,todo,
+P3,AI Tool Directory,https://aitoolsdirectory.com,AI directory,Submit,nofollow,low,todo,
+P3,Creator tool roundups,https://letitedit.com/how-to/,Outreach,Pitch inclusion in 10 roundups,editorial,medium,todo,Find current posts first
+P1,PrivacyTools,https://www.privacytools.io,Privacy list,Suggest a tool,editorial,medium,todo,No-upload angle
+P2,Privacy Guides,https://www.privacyguides.org,Privacy list,Community suggestion,nofollow,medium,todo,Follow their criteria
+P1,Awesome Privacy,https://github.com/pluja/awesome-privacy,GitHub list,Pull request,follow,high,todo,Read contribution rules
+P2,Awesome Selfhosted,https://github.com/awesome-selfhosted/awesome-selfhosted,GitHub list,Pull request only if self-hostable,follow,high,todo,Not applicable if cloud-only
+P2,Free for Dev,https://github.com/ripienaar/free-for-dev,GitHub list,Pull request,follow,high,todo,Free tier required
+P2,European Alternatives,https://european-alternatives.eu,Privacy list,Suggest,editorial,low,todo,Only if relevant
+P3,Switching Software,https://switching.software,Privacy list,Suggest,editorial,low,todo,
+P3,Restore Privacy,https://restoreprivacy.com,Privacy list,Resource pitch,editorial,medium,todo,
+P2,G2,https://www.g2.com,Review site,Vendor listing,nofollow,high,todo,Needs a real product profile
+P2,Capterra,https://www.capterra.com,Review site,Vendor listing,nofollow,medium,todo,
+P3,GetApp,https://www.getapp.com,Review site,Listing,nofollow,medium,todo,
+P3,Software Advice,https://www.softwareadvice.com,Review site,Listing,nofollow,medium,todo,
+P3,TrustRadius,https://www.trustradius.com,Review site,Listing,nofollow,medium,todo,
+P3,PeerSpot,https://www.peerspot.com,Review site,Listing,nofollow,medium,todo,
+P1,r/webdev,https://www.reddit.com/r/webdev/,Community,Answer WebCodecs/local-processing questions,nofollow,medium,todo,Read self-promo rules
+P1,r/SideProject,https://www.reddit.com/r/SideProject/,Community,Build-in-public launch,nofollow,low,todo,
+P1,r/privacy,https://www.reddit.com/r/privacy/,Community,No-upload tool discussion,nofollow,medium,todo,No drive-by links
+P1,r/podcasting,https://www.reddit.com/r/podcasting/,Community,Voice cleanup and audio merge answers,nofollow,medium,todo,
+P1,r/VideoEditing,https://www.reddit.com/r/VideoEditing/,Community,Trim/compress/resize answers,nofollow,medium,todo,
+P2,r/audioengineering,https://www.reddit.com/r/audioengineering/,Community,Format and level questions,nofollow,medium,todo,
+P2,r/editing,https://www.reddit.com/r/editing/,Community,Workflow questions,nofollow,medium,todo,
+P2,r/InternetIsBeautiful,https://www.reddit.com/r/InternetIsBeautiful/,Community,One genuinely useful tool,nofollow,low,todo,High removal risk if spammy
+P2,r/freesoftware,https://www.reddit.com/r/freesoftware/,Community,Free/no-account tools,nofollow,medium,todo,
+P2,r/opensource,https://www.reddit.com/r/opensource/,Community,Only open-source components,nofollow,medium,todo,
+P3,r/selfhosted,https://www.reddit.com/r/selfhosted/,Community,Only self-hostable work,nofollow,medium,todo,
+P3,r/photography,https://www.reddit.com/r/photography/,Community,Compression and export,nofollow,medium,todo,
+P3,r/videography,https://www.reddit.com/r/videography/,Community,Delivery formats,nofollow,medium,todo,
+P3,r/NewTubers,https://www.reddit.com/r/NewTubers/,Community,Thumbnails and shorts,nofollow,medium,todo,
+P3,r/socialmedia,https://www.reddit.com/r/socialmedia/,Community,Aspect ratios and sizes,nofollow,medium,todo,
+P3,r/startups,https://www.reddit.com/r/startups/,Community,Distribution lessons,nofollow,medium,todo,
+P3,r/alphaandbetausers,https://www.reddit.com/r/alphaandbetausers/,Community,Early feedback,nofollow,low,todo,
+P1,Hacker News,https://news.ycombinator.com,Community,Show HN: local-first voice enhancer,nofollow,high,todo,"Weekday morning, US time"
+P3,Lobsters,https://lobste.rs,Community,Technical angle only,nofollow,medium,todo,Needs an invite
+P2,Indie Hackers community,https://www.indiehackers.com,Community,Milestones and numbers,nofollow,medium,todo,
+P1,Featured,https://featured.com,Expert quotes,Answer journalist requests,editorial,medium,todo,Real expertise only
+P2,Qwoted,https://www.qwoted.com,Expert quotes,Answer requests,editorial,medium,todo,
+P3,SourceBottle,https://www.sourcebottle.com,Expert quotes,Answer requests,editorial,medium,todo,
+P3,Help a B2B Writer,https://www.helpab2bwriter.com,Expert quotes,Answer requests,editorial,medium,todo,
+P1,Roundup pitches,https://letitedit.com/how-to/,Outreach,Pitch 5 relevant roundups per week,editorial,medium,todo,Track every pitch
+P1,Resource page pitches,https://letitedit.com/how-to/,Outreach,University/library/teacher free-tool lists,editorial,medium,todo,Find the page owner
+P2,Podcast pitches,https://letitedit.com/how-to/,Outreach,"Creator, privacy and indie shows",editorial,high,todo,"Offer a demo, not a press release"
+P2,Newsletter pitches,https://letitedit.com/how-to/,Outreach,Creator economy and podcasting,editorial,medium,todo,
+P2,Guest posts,https://letitedit.com/how-to/,Outreach,Write one original post per month,editorial,high,todo,No paid links
+P2,Broken-link building,https://letitedit.com/how-to/,Outreach,Replace dead tool links,editorial,medium,todo,Verify the link is dead
+P3,Comparison inclusions,https://letitedit.com/how-to/,Outreach,Local vs cloud tool comparisons,editorial,medium,todo,
+P3,Directory audits,https://letitedit.com/how-to/,Outreach,Find new relevant directories monthly,editorial,low,todo,
+P1,Image compression test,https://letitedit.com/how-to/compress-jpg-to-100kb/,Data asset,20 photos at 5 quality levels,editorial,high,todo,Publish raw numbers
+P1,Audio size table,https://letitedit.com/how-to/convert-wav-to-mp3/,Data asset,One minute at every bitrate,editorial,medium,todo,Make it citable
+P2,Video bitrate table,https://letitedit.com/how-to/compress-video-for-whatsapp/,Data asset,Resolutions vs bitrate vs export time,editorial,high,todo,
+P2,RNNoise samples,https://letitedit.com/how-to/enhance-voice-recording/,Data asset,Five noise types before/after,editorial,medium,todo,Playable clips
+P2,TikTok safe-area template,https://letitedit.com/how-to/resize-video-for-tiktok/,Data asset,Downloadable PNG overlay,editorial,low,todo,
+P3,Open-source helper,https://github.com,Data asset,Small WASM/RNNoise helper,follow,high,todo,README links back
+P3,Embeddable preset widget,https://letitedit.com/how-to/compress-jpg-to-100kb/,Data asset,"""Compress to 100 KB"" embed",editorial,high,todo,Attribution link
+P3,Methodology page,https://letitedit.com/about/,Data asset,How tests and limits are measured,editorial,low,todo,Builds trust
+P3,Flipboard,https://flipboard.com,Social bookmark,Magazine of guides,nofollow,low,todo,
+P3,Diigo,https://www.diigo.com,Social bookmark,Bookmark guides,nofollow,low,todo,
+P3,Raindrop.io,https://raindrop.io,Social bookmark,Public collection,nofollow,low,todo,
+P3,Scoop.it,https://www.scoop.it,Social bookmark,Topic curation,nofollow,low,todo,
+P3,Pearltrees,https://www.pearltrees.com,Social bookmark,Collection,nofollow,low,todo,
+P3,Mix,https://mix.com,Social bookmark,Save guides,nofollow,low,todo,
+P3,Pocket,https://getpocket.com,Social bookmark,Save guides,nofollow,low,todo,
+P3,Feedly,https://feedly.com,Social bookmark,Share boards,nofollow,low,todo,
+P3,Gravatar,https://gravatar.com,Owned profile,Profile,nofollow,low,todo,
+P3,Linktree,https://linktr.ee,Owned profile,Profile,nofollow,low,todo,
+P2,TechSoup,https://www.techsoup.org,Nonprofit resource,Suggest free tools,editorial,medium,todo,Nonprofit audience
+P3,University library guides,https://letitedit.com/how-to/,Education,Pitch 5 free-tool libguides,editorial,medium,todo,Find the subject librarian
+P3,Teacher resource lists,https://letitedit.com/how-to/,Education,Pitch 5 classroom tool lists,editorial,medium,todo,
+P3,Student tool roundups,https://letitedit.com/how-to/,Education,Pitch 5 study-tool posts,editorial,medium,todo,
+P3,Digital literacy guides,https://letitedit.com/how-to/,Education,Pitch inclusion,editorial,medium,todo,
+P3,Public library pages,https://letitedit.com/how-to/,Education,Suggest a resource,editorial,medium,todo,
+P3,Google Business Profile,https://business.google.com,Local,Only if you have a real business address,nofollow,medium,todo,Do not fake a location
+P3,Bing Places,https://www.bingplaces.com,Local,Same as above,nofollow,medium,todo,
+P3,F6S,https://www.f6s.com,Startup profile,Company profile,nofollow,low,todo,
+P3,StartupRanking,https://www.startupranking.com,Startup profile,Company profile,nofollow,low,todo,Optional
