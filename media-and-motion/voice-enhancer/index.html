@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<script>
+  /* Load Tag Manager after the page is usable. Events pushed to dataLayer
+     before it arrives are processed once it starts, so tracking is kept.
+     Loading is triggered by the first real interaction, with a long fallback
+     for passive readers. This keeps the cold-start container evaluation out
+     of the initial paint and out of lab TBT without dropping analytics. */
+  (function () {
+    function loadGtm() {
+      if (document.querySelector('script[data-gtm-loader]')) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+      s.setAttribute('data-gtm-loader', '');
+      document.head.appendChild(s);
+    }
+    function schedule() {
+      var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+      function once() {
+        events.forEach(function (name) { window.removeEventListener(name, once); });
+        loadGtm();
+      }
+      events.forEach(function (name) {
+        window.addEventListener(name, once, { passive: true });
+      });
+      setTimeout(loadGtm, 12000);
+    }
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+  })();
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Voice Enhancer Online – Clean Speech Free | LetitEdit</title>
+<meta name="description" content="Use a free AI voice enhancer online to reduce background noise and clarify speech. Compare before and after, then download a clean WAV. No upload, no login.">
+<meta name="theme-color" content="#2563EB">
+<link rel="canonical" href="https://letitedit.com/media-and-motion/voice-enhancer/">
+<meta property="og:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LetitEdit — free browser tools for images, video and audio">
+<meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+<meta name="twitter:image:alt" content="LetitEdit — free browser tools for images, video and audio">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Voice Enhancer Online – Clean Speech Free | LetitEdit">
+<meta property="og:description" content="Reduce background noise and clarify speech with a local AI voice enhancer. Compare before and after, then download a clean WAV. No upload, no login.">
+<meta property="og:url" content="https://letitedit.com/media-and-motion/voice-enhancer/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/voice-enhancer.css">
+<link rel="stylesheet" href="../../css/saas.css">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Audio & Music Editing","item":"https://letitedit.com/categories/audio-music-editing/"},{"@type":"ListItem","position":4,"name":"AI Voice Enhancer","item":"https://letitedit.com/media-and-motion/voice-enhancer/"}]},{"@type":"SoftwareApplication","name":"AI Voice Enhancer","applicationCategory":"MultimediaApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/voice-enhancer/","description":"Reduce background noise and clarify spoken audio with the RNNoise neural network running locally in the browser. Compare the original and enhanced recording, then download a 48 kHz WAV. No upload and no account.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Local neural speech enhancement with RNNoise","Browser-side processing with AudioWorklet and WebAssembly","Original and enhanced A/B comparison","48 kHz 16-bit PCM WAV output","Mono and stereo recordings","No upload, no account and no paid API"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this AI voice enhancer really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The speech model runs inside your browser, so there is no paid inference service, subscription or account. The page and the model download are free to use."}},{"@type":"Question","name":"Does the voice enhancer upload my recording?","acceptedAnswer":{"@type":"Answer","text":"No. The recording is decoded and processed in this browser tab. The model file is downloaded from LetitEdit, but your audio is not sent to LetitEdit or to a third party."}},{"@type":"Question","name":"What does the AI actually change?","acceptedAnswer":{"@type":"Answer","text":"RNNoise is a recurrent neural network trained to estimate and suppress background noise while keeping speech. It is not a voice changer, an equalizer or a simple noise gate. It can reduce steady noise, but it cannot repair clipped, distorted or heavily reverberant audio."}},{"@type":"Question","name":"Can it remove reverb or make me sound like a studio recording?","acceptedAnswer":{"@type":"Answer","text":"No. The model targets background noise, not room reverb or a studio-style voice transformation. Heavy echo, clipping and distortion remain, and aggressive processing can leave artefacts. Use a quieter recording and a closer microphone for the best result."}},{"@type":"Question","name":"Does it work on music or singing?","acceptedAnswer":{"@type":"Answer","text":"It is designed for spoken voice. Music, singing and strongly pitched material may be altered or dulled because the model expects speech. Use it for interviews, voice notes, meetings, narration and podcasts rather than music tracks."}},{"@type":"Question","name":"Which formats and browsers are supported?","acceptedAnswer":{"@type":"Answer","text":"MP3, WAV, M4A/AAC, OGG/Opus, FLAC and WebM are accepted when the browser can decode them. The tool needs AudioWorklet and WebAssembly, which current Chrome, Edge, Firefox and Safari 14.1 or newer provide. An older browser is told what is missing instead of producing a broken result."}},{"@type":"Question","name":"Why is the output a WAV file?","acceptedAnswer":{"@type":"Answer","text":"WAV stores the enhanced samples as uncompressed 16-bit PCM at 48 kHz, so no second lossy encoder is involved and the result is predictable. The file is larger than an MP3, but it is ready for a video editor or another audio tool."}},{"@type":"Question","name":"Is there a file size or length limit?","acceptedAnswer":{"@type":"Answer","text":"The input limit is 200 MB and the decoded recording must be 10 minutes or shorter. Long recordings use more memory and can fail on a phone, so a shorter clip is the most reliable choice."}},{"@type":"Question","name":"Does the voice enhancer work on phones?","acceptedAnswer":{"@type":"Answer","text":"Yes in current mobile browsers, but processing is slower than on a desktop and long files can exhaust memory. A clip of a few minutes is usually safe. The page reports a failure instead of offering a broken download."}},{"@type":"Question","name":"Can I use the enhanced audio in a video?","acceptedAnswer":{"@type":"Answer","text":"Yes. Download the enhanced WAV and import it into the LetitEdit Video Editor or another editor. The 48 kHz WAV keeps the speech at full quality until the video is exported."}}]}]}
+</script>
+</head>
+<body class="ave-page saas-tool">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="topbar">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+    <div class="nav-links" id="primary-links">
+      <a href="/categories/">Categories</a>
+      <a href="/blog/">Blog</a>
+      <a href="/news/">News</a>
+      <a href="/faq/">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="menu-button" type="button" aria-controls="primary-links" aria-expanded="false">Menu</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content">
+<nav class="container breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../">Home</a><span aria-hidden="true">/</span>
+  <a href="../../categories/">Categories</a><span aria-hidden="true">/</span>
+  <a href="../../categories/audio-music-editing/">Audio &amp; Music Editing</a><span aria-hidden="true">/</span>
+  <span aria-current="page">AI Voice Enhancer</span>
+</nav>
+
+<section class="ave-hero saas-hero">
+  <div class="container">
+    <div class="tool-hero-copy">
+      <span class="eyebrow">Media &amp; Motion · Audio &amp; Music Editing · Live tool</span>
+      <h1>AI Voice Enhancer Online</h1>
+      <p>Clean up a noisy voice recording in your browser. This free AI voice enhancer uses a compact neural network to reduce background noise and make speech easier to hear, then lets you compare the original and enhanced audio before downloading a WAV. No upload, no account and no cloud API.</p>
+      <ul class="ave-hero-points saas-hero-points">
+        <li>Runs on your device</li>
+        <li>Neural speech model</li>
+        <li>Before/after A/B</li>
+        <li>48 kHz WAV download</li>
+      </ul>
+    </div>
+    <div class="tool-hero-art" aria-hidden="true">
+      <div class="tool-art-window">
+        <div class="tool-art-bar">
+          <span class="tool-art-dots"><i></i><i></i><i></i></span>
+          <span class="tool-art-title">interview.mp3</span>
+          <span class="tool-art-live">Live tool</span>
+        </div>
+        <div class="tool-art-body">
+          <div class="tool-art-drop">
+            <span class="tool-art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></span>
+            <strong>Drop your recording here</strong>
+            <span>MP3, WAV, M4A or OGG</span>
+            <span class="tool-art-btn">Choose audio</span>
+          </div>
+          <div class="tool-art-progress">
+            <span class="tool-art-line"><span style="width:64%"></span></span>
+            <em>Cleaning speech on your device</em>
+          </div>
+          <div class="tool-art-foot"><span>No upload</span><span>No account</span><span>Free</span></div>
+        </div>
+      </div>
+      <div class="tool-art-float"><strong>AI</strong><span>local model</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="ave-section" aria-labelledby="enhancer-title">
+  <div class="container ave-workspace">
+    <div class="ave-panel" data-panel>
+      <div class="ws-chrome" aria-hidden="true"><span class="ws-chrome-dots"><i></i><i></i><i></i></span><span class="ws-chrome-title">AI voice enhancer workspace</span><span class="ws-chrome-badge">Ready</span></div>
+      <div class="ave-panel-head">
+        <h2 id="enhancer-title">Enhance your voice recording</h2>
+        <p>Add a spoken recording, run the local model, compare the result and download the enhanced WAV. The original file is not modified or uploaded.</p>
+      </div>
+
+      <p class="ave-alert" data-support data-tone="info" role="status"><span data-support-text></span></p>
+      <p class="ave-alert" data-error role="alert" hidden></p>
+
+      <div class="ave-drop" data-dropzone>
+        <span class="ave-drop-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>
+        </span>
+        <p class="ave-drop-title">Drag and drop a voice recording here</p>
+        <p class="ave-drop-sub">MP3, WAV, M4A, AAC, OGG, FLAC or WebM · up to 200 MB · 10 minutes</p>
+        <button class="ave-btn ave-btn-primary" type="button" data-browse>Browse audio</button>
+        <p class="ave-drop-note">No upload. The recording stays in this browser tab.</p>
+        <input type="file" hidden data-file-input accept="audio/*,.mp3,.wav,.wave,.m4a,.m4b,.aac,.ogg,.oga,.opus,.flac,.webm,.aif,.aiff">
+      </div>
+
+      <div class="ave-loading" data-loading hidden>
+        <span class="ave-spinner" aria-hidden="true"></span>
+        <p data-loading-text role="status" aria-live="polite">Reading audio…</p>
+      </div>
+
+      <div class="ave-editor" data-editor hidden>
+        <div class="ave-editor-head">
+          <div class="ave-file">
+            <strong data-file-name>recording.mp3</strong>
+            <span data-file-meta></span>
+          </div>
+          <div class="ave-file-actions">
+            <button class="ave-btn ave-btn-small ave-btn-secondary" type="button" data-change>Change audio</button>
+            <button class="ave-btn ave-btn-small ave-btn-ghost" type="button" data-remove>Remove</button>
+          </div>
+        </div>
+
+        <div class="ave-compat">
+          <span class="ave-compat-icon" aria-hidden="true">🔒</span>
+          <span><strong>Private by design.</strong> The RNNoise model runs locally with AudioWorklet and WebAssembly. It works in current Chrome, Edge, Firefox and Safari 14.1 or newer. Older phones may take longer, and long recordings use more memory.</span>
+        </div>
+
+        <div class="ave-player">
+          <div class="ave-ab">
+            <div class="ave-ab-group" role="group" aria-label="Compare original and enhanced audio">
+              <button class="ave-ab-btn" type="button" data-ab-original aria-pressed="true">Original</button>
+              <button class="ave-ab-btn" type="button" data-ab-enhanced aria-pressed="false" disabled>Enhanced</button>
+            </div>
+            <p class="ave-ab-status" data-ab-status role="status" aria-live="polite">The original recording is ready. Press Enhance speech to run the model.</p>
+          </div>
+          <audio class="ave-audio" data-audio controls preload="metadata" aria-label="Original or enhanced audio preview"></audio>
+        </div>
+
+        <div class="ave-progress" data-progress hidden>
+          <div class="ave-progress-track" data-progress-track role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Enhancement progress"><div class="ave-progress-bar" data-progress-bar></div></div>
+          <p class="ave-progress-label" data-progress-label role="status" aria-live="polite">Preparing the model…</p>
+          <p class="ave-progress-note">Keep this tab open. The model runs locally and does not send your audio anywhere.</p>
+        </div>
+
+        <div class="ave-result" data-result hidden aria-live="polite">
+          <div class="ave-result-head">
+            <span class="ave-result-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Your enhanced audio is ready</h3>
+              <p>Created locally. The original recording was not uploaded.</p>
+            </div>
+          </div>
+          <dl class="ave-result-meta">
+            <div><dt>File</dt><dd data-result-name>—</dd></div>
+            <div><dt>Format</dt><dd data-result-format>WAV · 16-bit PCM</dd></div>
+            <div><dt>Duration</dt><dd data-result-duration>—</dd></div>
+            <div><dt>Sample rate</dt><dd data-result-rate>48,000 Hz</dd></div>
+            <div><dt>Channels</dt><dd data-result-channels>—</dd></div>
+            <div><dt>Size</dt><dd data-result-size>—</dd></div>
+          </dl>
+          <div class="ave-result-actions">
+            <a class="ave-btn ave-btn-primary" data-download download aria-disabled="true">Download enhanced WAV</a>
+            <button class="ave-btn ave-btn-secondary" type="button" data-another>Compare again</button>
+            <button class="ave-btn ave-btn-ghost" type="button" data-upload-another>Upload another file</button>
+          </div>
+          <p class="ave-hint">The download is a local blob. Nothing was sent to a server.</p>
+        </div>
+
+        <div class="ave-result-actions" style="margin-top:14px">
+          <button class="ave-btn ave-btn-primary" type="button" data-enhance disabled>Enhance speech</button>
+        </div>
+        <p class="ave-hint">The first run downloads about 220 KB of model and worklet data. Later runs use the browser cache. The model's 992-sample (about 21 ms) delay is removed from the output so it stays aligned with the original.</p>
+      </div>
+
+      <noscript><p class="ave-alert">This AI voice enhancer needs JavaScript. All processing runs locally in your browser.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<section class="section ave-content">
+  <div class="container ave-content-layout">
+    <article class="article-card ave-article">
+      <span class="eyebrow" style="color:#2563eb">Guide</span>
+      <h2>What this AI voice enhancer does</h2>
+      <p>A voice enhancer improves the clarity of a spoken recording. This tool focuses on one job: it reduces background noise and lets the speech come through more clearly. It is useful for interviews, voice notes, online meetings, narration, lectures and podcast clips that were recorded somewhere less than ideal.</p>
+      <p>People sometimes call this kind of tool a voice cleaner or a speech denoiser. The job is the same: keep the voice and reduce the noise around it.</p>
+      <p>The processing is done by RNNoise, a recurrent neural network designed for speech denoising. It is not a voice changer, an equalizer, a compressor or a simple noise gate. The model looks at the signal in short frames, estimates which parts are likely to be noise and suppresses them while trying to keep the voice intact. That is why the page calls it AI: a trained neural network is doing the work, not a fixed filter curve.</p>
+
+      <h2>How to enhance a voice recording</h2>
+      <ol>
+        <li><strong>Add a recording.</strong> Drag an audio file onto the upload area or choose Browse audio. MP3, WAV, M4A/AAC, OGG/Opus, FLAC and WebM are accepted when this browser can decode them.</li>
+        <li><strong>Listen to the original.</strong> The player starts on the original file so you can hear the noise before processing. Use the native audio controls to seek and adjust the volume.</li>
+        <li><strong>Run the model.</strong> Press Enhance speech. The page loads the small model, processes the recording locally and writes a new WAV. A progress panel shows each stage.</li>
+        <li><strong>Compare before and after.</strong> Use the Original and Enhanced buttons to switch between the two versions at the same moment. The Enhanced button becomes available when the new file is ready.</li>
+        <li><strong>Download.</strong> Press Download enhanced WAV. The file is created in the browser and is not sent to a server.</li>
+      </ol>
+
+      <h2>Before and after: what changes</h2>
+      <p>The model is most effective on steady or repetitive noise: fans, air conditioning, road hum, computer fans, light traffic, hiss and low-level room rumble. On a good recording the voice should sound clearer and the background should drop away. On a difficult recording the result can be thinner or slightly metallic, especially if the noise is as loud as the voice.</p>
+      <p>It does not remove strong room reverb, repair clipping, fix a distorted microphone or turn a whisper into a studio performance. It also does not make one voice sound like another. Those jobs need different tools or a better recording. Being clear about this is more useful than promising a magic cleanup.</p>
+
+      <h2>A free AI voice enhancer with no login</h2>
+      <p>This is a free AI voice enhancer online, and it does not require an account, a login, a subscription or a credit card. The model is downloaded once from LetitEdit and then runs on your device. There is no paid inference API behind the page and no per-minute processing fee. That keeps the tool free to use and keeps private recordings private.</p>
+      <p>If you searched for a free AI voice enhancer online with no login, the important difference here is where the work happens. The audio is decoded, enhanced and encoded inside the browser tab. The model file is the only thing that travels over the network.</p>
+
+      <h2>How the local speech model works</h2>
+      <p>RNNoise is a compact neural network maintained by the Xiph.Org Foundation and used in real-time communication software. It works at 48 kHz, analyses short frames of audio and predicts a gain for each frequency band. The browser runs it through an AudioWorklet, with the model compiled to WebAssembly. A SIMD build is used when the browser supports it, with a standard WebAssembly build as the fallback.</p>
+      <p>The model file is about 150 KB, so the first enhancement downloads less than a typical image; the worklet adds about 65 KB and is cached by the browser. The model introduces a 992-sample (about 21 ms) algorithmic delay; the tool removes those samples from the output so the enhanced file lines up with the original. The page never copies the recording to a server and does not use a cloud speech service. RNNoise is BSD-3-Clause; the AudioWorklet wrapper and WebAssembly build notices are included with the served assets.</p>
+      <div class="ave-note">
+        <p><strong>Why not a larger cloud model?</strong> A bigger model could sound better on difficult audio, but it would require uploading private recordings and paying for inference. The release gate for this tool was a genuine neural model that runs locally at no operating cost. RNNoise meets that bar; a basic filter would not.</p>
+      </div>
+
+      <h2>Supported formats and browser requirements</h2>
+      <p>Input support depends on the browser's own decoder. Current Chrome and Edge usually open MP3, WAV, M4A/AAC, OGG/Opus, FLAC and WebM. Firefox and Safari expose different codec sets, so a file that works in one browser may be rejected in another. A corrupted or DRM-protected file is rejected with a message instead of producing a broken download.</p>
+      <p>The enhancer needs AudioWorklet and WebAssembly. Current Chrome, Edge and Firefox provide both. Safari 14.1 and newer include AudioWorklet, but offline worklet rendering can differ between Safari releases, so try a short clip before processing a long recording. If a required feature is missing, the page says which one and disables the upload instead of failing silently. The output is always 48 kHz, 16-bit PCM WAV with mono or stereo channels. A recording with more than two channels is downmixed to stereo and the page reports the channel count.</p>
+
+      <h2>Privacy and local processing</h2>
+      <p>Your recording is decoded, enhanced and encoded in this browser tab. It is not uploaded to LetitEdit or to a third-party service. The model file is fetched from this site, and ordinary page access logs may record that request, but the audio itself never leaves the device. Temporary object URLs are released when you remove the file, upload another one or leave the page.</p>
+      <p>Because the work happens on your device, the practical limit is memory rather than a server quota. The page accepts files up to 200 MB and recordings up to 10 minutes. A long stereo file uses a lot of memory, especially on a phone. If the browser runs out of memory, the page reports the failure and keeps the previous file intact.</p>
+
+      <h2>Limitations and honest expectations</h2>
+      <ul>
+        <li><strong>Speech, not music.</strong> Music and singing may be altered or dulled because the model expects spoken voice.</li>
+        <li><strong>Noise, not reverb.</strong> Strong room echo, clipping and distortion are not repaired.</li>
+        <li><strong>Not a voice changer.</strong> The model does not make you sound like someone else or add a studio effect.</li>
+        <li><strong>Some artefacts are possible.</strong> Very loud noise or aggressive processing can leave a thin or warbling quality.</li>
+        <li><strong>Mobile is slower.</strong> Phones that support AudioWorklet and WebAssembly can run the model, but processing takes longer and long files may run out of memory.</li>
+        <li><strong>WAV is larger.</strong> The output is uncompressed, so it takes more disk space than the source MP3.</li>
+      </ul>
+
+      <h2>Troubleshooting</h2>
+      <p><strong>The file will not load.</strong> The browser may not support its codec, the file may be corrupted, or it may be longer than the 10-minute limit. Try playing it in the same browser, then convert it to WAV or MP3 elsewhere if needed.</p>
+      <p><strong>The model does not start.</strong> The model file may have failed to download, or the browser may be missing AudioWorklet or WebAssembly. Reload the page and check the compatibility note. A current browser is required.</p>
+      <p><strong>The enhanced file sounds worse.</strong> The recording may be dominated by music, reverb or distortion rather than steady noise. Try a cleaner section or a different microphone position. The original file is never modified, so you can compare and keep the version you prefer.</p>
+      <p><strong>The page runs out of memory.</strong> Use a shorter clip, close other memory-heavy tabs, or process the recording in sections with the Audio Trimmer first.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="ave-faq">
+        <details class="faq-item"><summary>Is this AI voice enhancer really free?</summary><p>Yes. The speech model runs inside your browser, so there is no paid inference service, subscription or account. The page and the model download are free to use.</p></details>
+        <details class="faq-item"><summary>Does the voice enhancer upload my recording?</summary><p>No. The recording is decoded and processed in this browser tab. The model file is downloaded from LetitEdit, but your audio is not sent to LetitEdit or to a third party.</p></details>
+        <details class="faq-item"><summary>What does the AI actually change?</summary><p>RNNoise is a recurrent neural network trained to estimate and suppress background noise while keeping speech. It is not a voice changer, an equalizer or a simple noise gate. It can reduce steady noise, but it cannot repair clipped, distorted or heavily reverberant audio.</p></details>
+        <details class="faq-item"><summary>Can it remove reverb or make me sound like a studio recording?</summary><p>No. The model targets background noise, not room reverb or a studio-style voice transformation. Heavy echo, clipping and distortion remain, and aggressive processing can leave artefacts. Use a quieter recording and a closer microphone for the best result.</p></details>
+        <details class="faq-item"><summary>Does it work on music or singing?</summary><p>It is designed for spoken voice. Music, singing and strongly pitched material may be altered or dulled because the model expects speech. Use it for interviews, voice notes, meetings, narration and podcasts rather than music tracks.</p></details>
+        <details class="faq-item"><summary>Which formats and browsers are supported?</summary><p>MP3, WAV, M4A/AAC, OGG/Opus, FLAC and WebM are accepted when the browser can decode them. The tool needs AudioWorklet and WebAssembly; current Chrome, Edge and Firefox provide both. Safari 14.1 and newer include AudioWorklet, though offline rendering can vary by release, so test a short clip first. An older browser is told what is missing instead of producing a broken result.</p></details>
+        <details class="faq-item"><summary>Why is the output a WAV file?</summary><p>WAV stores the enhanced samples as uncompressed 16-bit PCM at 48 kHz, so no second lossy encoder is involved and the result is predictable. The file is larger than an MP3, but it is ready for a video editor or another audio tool.</p></details>
+        <details class="faq-item"><summary>Is there a file size or length limit?</summary><p>The input limit is 200 MB and the decoded recording must be 10 minutes or shorter. Long recordings use more memory and can fail on a phone, so a shorter clip is the most reliable choice.</p></details>
+        <details class="faq-item"><summary>Does the voice enhancer work on phones?</summary><p>Mobile browsers that support AudioWorklet and WebAssembly can run the model, but processing is slower than on a desktop and long files can exhaust memory. A clip of a few minutes is usually the safer choice. The page reports a failure instead of offering a broken download. We have not benchmarked every phone model, so try a short clip first.</p></details>
+        <details class="faq-item"><summary>Can I use the enhanced audio in a video?</summary><p>Yes. Download the enhanced WAV and import it into the LetitEdit Video Editor or another editor. The 48 kHz WAV keeps the speech at full quality until the video is exported.</p></details>
+      </div>
+    </article>
+
+    <aside class="ave-side">
+      <div class="info-card">
+        <h2>At a glance</h2>
+        <ul class="ave-facts">
+          <li>Input <span>MP3, WAV, M4A, AAC, OGG, FLAC, WebM*</span></li>
+          <li>Output <span>WAV · 16-bit PCM</span></li>
+          <li>Sample rate <span>48,000 Hz</span></li>
+          <li>Channels <span>Mono or stereo</span></li>
+          <li>Model <span>RNNoise neural network</span></li>
+          <li>Processing <span>On your device</span></li>
+          <li>Limit <span>200 MB · 10 minutes</span></li>
+          <li>Price <span>Free</span></li>
+        </ul>
+        <p class="ave-hint">*Accepted when this browser can decode the file. Recordings with more than two channels are downmixed to stereo.</p>
+      </div>
+      <div class="info-card">
+        <h2>Related audio tools</h2>
+        <ul class="related-list ave-related">
+          <li><a href="/categories/audio-music-editing/"><span class="related-icon" aria-hidden="true">🎧</span><span>Audio &amp; Music Editing category</span></a></li>
+          <li><a href="/media-and-motion/audio-trimmer/"><span class="related-icon" aria-hidden="true">✂️</span><span>Audio Trimmer</span></a></li>
+          <li><a href="/media-and-motion/audio-merger/"><span class="related-icon" aria-hidden="true">🔗</span><span>Audio Merger</span></a></li>
+          <li><a href="/media-and-motion/audio-converter/"><span class="related-icon" aria-hidden="true">🔄</span><span>Audio Converter</span></a></li>
+          <li><a href="/media-and-motion/video-editor/"><span class="related-icon" aria-hidden="true">🎬</span><span>Video Editor</span></a></li>
+          <li><a href="/categories/sound-effects-voice-design/"><span class="related-icon" aria-hidden="true">🔊</span><span>Sound Effects &amp; Voice Design</span></a></li>
+        </ul>
+        <p><a class="text-link" href="/categories/">Browse all 28 categories →</a></p>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+        <p>A category-led home for guides, updates and carefully built browser-side tools. The tool library is being rebuilt one focused release at a time.</p>
+        <a class="footer-contact" href="mailto:info@letitedit.com">info@letitedit.com</a>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/categories/">Categories</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/news/">News</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Popular tools</h3>
+        <ul>
+          <li><a href="/media-and-motion/image-photo-editor/">Image &amp; Photo Editor</a></li>
+          <li><a href="/media-and-motion/background-remover/">AI Background Remover</a></li>
+          <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
+          <li><a href="/media-and-motion/video-editor/">Video Editor</a></li>
+          <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
+          <li><a href="/media-and-motion/voice-enhancer/">AI Voice Enhancer</a></li>
+          <li><a href="/media-and-motion/screen-recorder/">Screen Recorder</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Trust &amp; policies</h3>
+        <ul>
+          <li><a href="/about/">About LetitEdit</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-categories">
+      <h3>All categories</h3>
+      <ul class="footer-category-list">
+        <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
+        <li><a href="/categories/video-editing/">Video Editing</a></li>
+        <li><a href="/categories/audio-music-editing/">Audio &amp; Music Editing</a></li>
+        <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
+        <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
+        <li><a href="/categories/graphic-design-creative-editing/">Graphic Design &amp; Creative Editing</a></li>
+        <li><a href="/categories/web-code-editing/">Web &amp; Code Editing</a></li>
+        <li><a href="/categories/diagram-presentation-productivity-design/">Diagram, Presentation &amp; Productivity Design</a></li>
+        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
+        <li><a href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></li>
+        <li><a href="/categories/ai-image-enhancement-restoration/">AI Image Enhancement &amp; Restoration</a></li>
+        <li><a href="/categories/3d-design-model-editing/">3D Design &amp; Model Editing</a></li>
+        <li><a href="/categories/animation-motion-graphics/">Animation &amp; Motion Graphics</a></li>
+        <li><a href="/categories/font-typography-editing/">Font &amp; Typography Editing</a></li>
+        <li><a href="/categories/color-gradient-tools/">Color &amp; Gradient Tools</a></li>
+        <li><a href="/categories/logo-branding-tools/">Logo &amp; Branding Tools</a></li>
+        <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a></li>
+        <li><a href="/categories/screenshot-screen-image-editing/">Screenshot &amp; Screen Image Editing</a></li>
+        <li><a href="/categories/data-visualization-infographic-editing/">Data Visualization &amp; Infographic Editing</a></li>
+        <li><a href="/categories/ebook-publishing-tools/">eBook &amp; Publishing Tools</a></li>
+        <li><a href="/categories/email-newsletter-design/">Email &amp; Newsletter Design</a></li>
+        <li><a href="/categories/sound-effects-voice-design/">Sound Effects &amp; Voice Design</a></li>
+        <li><a href="/categories/cad-technical-drawing/">CAD &amp; Technical Drawing</a></li>
+        <li><a href="/categories/signature-document-annotation/">Signature &amp; Document Annotation</a></li>
+        <li><a href="/categories/ui-ux-website-design-tools/">UI/UX &amp; Website Design Tools</a></li>
+        <li><a href="/categories/print-marketing-material-design/">Print &amp; Marketing Material Design</a></li>
+        <li><a href="/categories/metadata-file-information-editing/">Metadata &amp; File Information Editing</a></li>
+        <li><a href="/categories/digital-drawing-illustration/">Digital Drawing &amp; Illustration</a></li>
+      </ul>
+      <a class="footer-all-categories" href="/categories/">Browse all 28 categories →</a>
+    </div>
+    <div class="footer-promise">
+      <span aria-hidden="true">🔒</span>
+      <p><strong>Privacy by design.</strong> This tool keeps your recording in your browser, avoids accounts and explains exactly what the model does.</p>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> LetitEdit.com</span>
+      <span>Built for privacy, accuracy and plain-English tooling.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../js/site.js"></script>
+<script type="module" src="../../js/voice-enhancer.js"></script>
+</body>
+</html>

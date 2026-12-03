@@ -1,0 +1,484 @@
+/* LetitEdit AI Voice Enhancer
+   Tool-specific styles. Loaded after site.css and saas.css, so the shared
+   header, hero, article and FAQ treatments stay in one place. */
+
+.ave-page {
+  --ave-blue: #2563eb;
+  --ave-blue-dark: #1d4ed8;
+  --ave-blue-light: #60a5fa;
+  --ave-pale: #eff6ff;
+  --ave-ink: #0f172a;
+  --ave-body: #334155;
+  --ave-muted: #64748b;
+  --ave-border: #e2e8f0;
+  --ave-white: #ffffff;
+  --ave-danger: #b91c1c;
+  --ave-danger-soft: #fef2f2;
+  --ave-success: #047857;
+  --ave-success-soft: #f0fdf4;
+}
+
+/* ---------- Hero ---------- */
+.ave-hero {
+  background: linear-gradient(180deg, #f8fbff 0%, var(--ave-pale) 100%);
+  border-bottom: 1px solid var(--ave-border);
+}
+.ave-hero .eyebrow { color: var(--ave-blue); }
+.ave-hero h1 {
+  margin: 0 0 12px;
+  color: var(--ave-ink);
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -.03em;
+}
+.ave-hero p {
+  max-width: 700px;
+  margin: 0;
+  color: var(--ave-body);
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+.ave-hero-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ave-body);
+  font-size: .86rem;
+  font-weight: 600;
+}
+.ave-hero-points li { display: inline-flex; align-items: center; gap: 7px; }
+.ave-hero-points li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ave-blue);
+}
+
+/* ---------- Workspace ---------- */
+.ave-section { padding: 28px 0 10px; }
+.ave-workspace { width: min(1120px, 100%); margin-inline: auto; min-width: 0; }
+
+.ave-panel {
+  min-width: 0;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--ave-border);
+  border-radius: 16px;
+  background: var(--ave-white);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, .07);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.ave-panel.is-dragover {
+  border-color: var(--ave-blue-light);
+  box-shadow: 0 0 0 3px #bfdbfe, 0 18px 40px rgba(15, 23, 42, .07);
+}
+.ave-panel-head { margin-bottom: 18px; }
+.ave-panel-head h2 {
+  margin: 0 0 4px;
+  color: var(--ave-ink);
+  font-size: 1.28rem;
+  letter-spacing: -.015em;
+}
+.ave-panel-head p { margin: 0; color: var(--ave-muted); font-size: .92rem; }
+
+/* Drop zone */
+.ave-drop {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: clamp(26px, 5vw, 46px) 18px;
+  border: 2px dashed #bfdbfe;
+  border-radius: 14px;
+  background: #f8fbff;
+  text-align: center;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.ave-drop.is-dragover {
+  border-color: var(--ave-blue);
+  background: var(--ave-pale);
+}
+.ave-drop.is-disabled { opacity: .65; }
+.ave-drop-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--ave-pale);
+  color: var(--ave-blue);
+}
+.ave-drop-icon svg { width: 28px; height: 28px; }
+.ave-drop-title {
+  margin: 2px 0 0;
+  color: var(--ave-ink);
+  font-weight: 700;
+  font-size: 1.04rem;
+}
+.ave-drop-sub { margin: 0; color: var(--ave-muted); font-size: .85rem; }
+.ave-drop-note { margin: 4px 0 0; color: var(--ave-muted); font-size: .78rem; }
+
+/* Buttons */
+.ave-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 11px 20px;
+  border: 1px solid var(--ave-border);
+  border-radius: 10px;
+  background: var(--ave-white);
+  color: var(--ave-ink);
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.ave-btn:hover { border-color: var(--ave-blue-light); color: var(--ave-blue-dark); text-decoration: none; }
+.ave-btn:focus-visible { outline: 2px solid var(--ave-blue-light); outline-offset: 2px; }
+.ave-btn-primary {
+  border-color: var(--ave-blue);
+  background: var(--ave-blue);
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(37, 99, 235, .22);
+}
+.ave-btn-primary:hover { border-color: var(--ave-blue-dark); background: var(--ave-blue-dark); color: #fff; }
+.ave-btn-secondary { border-color: #bfdbfe; background: var(--ave-pale); color: var(--ave-blue-dark); }
+.ave-btn-secondary:hover { border-color: var(--ave-blue-light); background: #dbeafe; color: var(--ave-blue-dark); }
+.ave-btn-ghost { background: transparent; color: var(--ave-muted); }
+.ave-btn-ghost:hover { color: var(--ave-ink); background: #f8fafc; }
+.ave-btn-small { min-height: 38px; padding: 8px 14px; font-size: .82rem; }
+.ave-btn[disabled], .ave-btn[aria-disabled="true"] {
+  opacity: .5;
+  cursor: not-allowed;
+  box-shadow: none;
+  pointer-events: none;
+}
+.ave-btn[disabled]:hover { border-color: var(--ave-border); color: var(--ave-ink); }
+.ave-btn-primary[disabled]:hover { border-color: var(--ave-blue); background: var(--ave-blue); color: #fff; }
+
+/* Alerts and loading */
+.ave-alert {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  background: var(--ave-danger-soft);
+  color: #991b1b;
+  font-size: .9rem;
+  overflow-wrap: anywhere;
+}
+.ave-alert[data-tone="info"] {
+  border-color: #bfdbfe;
+  background: var(--ave-pale);
+  color: #1e40af;
+}
+.ave-alert[data-tone="success"] {
+  border-color: #bbf7d0;
+  background: var(--ave-success-soft);
+  color: var(--ave-success);
+}
+.ave-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 140px;
+  padding: 24px;
+  color: var(--ave-muted);
+  text-align: center;
+}
+.ave-loading p { margin: 0; }
+.ave-spinner {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #bfdbfe;
+  border-top-color: var(--ave-blue);
+  border-radius: 50%;
+  animation: ave-spin .8s linear infinite;
+  flex: 0 0 auto;
+}
+@keyframes ave-spin { to { transform: rotate(360deg); } }
+
+/* ---------- Editor header ---------- */
+.ave-editor { min-width: 0; }
+.ave-editor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.ave-file { min-width: 0; }
+.ave-file strong {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--ave-ink);
+  font-size: .98rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ave-file span {
+  display: block;
+  margin-top: 2px;
+  color: var(--ave-muted);
+  font-size: .78rem;
+  overflow-wrap: anywhere;
+}
+.ave-file-actions { display: flex; gap: 8px; flex: 0 0 auto; }
+
+/* Compatibility note */
+.ave-compat {
+  display: flex;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 11px 13px;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  background: var(--ave-pale);
+  color: #1e40af;
+  font-size: .82rem;
+  line-height: 1.5;
+}
+.ave-compat strong { display: block; color: #1e3a8a; }
+.ave-compat-icon { flex: 0 0 auto; font-size: 1rem; line-height: 1.4; }
+
+/* ---------- Player and A/B comparison ---------- */
+.ave-player {
+  border: 1px solid var(--ave-border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f8fafc;
+}
+.ave-ab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 12px 0;
+}
+.ave-ab-group {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--ave-border);
+  border-radius: 10px;
+  background: var(--ave-white);
+}
+.ave-ab-btn {
+  min-height: 36px;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ave-muted);
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ave-ab-btn[aria-pressed="true"] {
+  background: var(--ave-blue);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, .22);
+}
+.ave-ab-btn:focus-visible { outline: 2px solid var(--ave-blue-light); outline-offset: 2px; }
+.ave-ab-btn[disabled] { opacity: .45; cursor: not-allowed; }
+.ave-ab-status { margin: 0; color: var(--ave-muted); font-size: .78rem; }
+.ave-audio {
+  display: block;
+  width: 100%;
+  margin: 8px 0 0;
+  padding: 0 12px 12px;
+  box-sizing: border-box;
+}
+
+/* ---------- Progress ---------- */
+.ave-progress {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--ave-border);
+  border-radius: 12px;
+  background: #f8fafc;
+}
+.ave-progress-track {
+  position: relative;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #dbeafe;
+}
+.ave-progress-bar {
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--ave-blue), var(--ave-blue-light));
+  transition: width .2s ease;
+}
+.ave-progress.is-indeterminate .ave-progress-bar {
+  width: 40%;
+  animation: ave-indeterminate 1.1s ease-in-out infinite;
+}
+@keyframes ave-indeterminate {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(260%); }
+}
+.ave-progress-label {
+  margin: 9px 0 0;
+  color: var(--ave-body);
+  font-size: .84rem;
+}
+.ave-progress-note { margin: 5px 0 0; color: var(--ave-muted); font-size: .76rem; }
+
+/* ---------- Result ---------- */
+.ave-result {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid #bbf7d0;
+  border-radius: 14px;
+  background: var(--ave-success-soft);
+}
+.ave-result-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.ave-result-check {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: var(--ave-success);
+  font-weight: 800;
+  flex: 0 0 auto;
+}
+.ave-result-head h3 {
+  margin: 0;
+  color: #065f46;
+  font-size: 1.02rem;
+}
+.ave-result-head p { margin: 2px 0 0; color: #047857; font-size: .82rem; }
+.ave-result-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 12px;
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+  background: #fff;
+}
+.ave-result-meta div { min-width: 0; }
+.ave-result-meta dt {
+  color: var(--ave-muted);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.ave-result-meta dd {
+  margin: 2px 0 0;
+  color: var(--ave-ink);
+  font-size: .86rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.ave-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ave-hint { margin: 8px 0 0; color: var(--ave-muted); font-size: .76rem; line-height: 1.5; }
+
+/* ---------- Content ---------- */
+.ave-content { padding: 34px 0 10px; }
+.ave-content-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(260px, .75fr);
+  gap: clamp(20px, 3vw, 34px);
+  align-items: start;
+}
+.ave-article { min-width: 0; }
+.ave-article h2 { margin-top: 1.8em; }
+.ave-article h2:first-child { margin-top: 0; }
+.ave-article p, .ave-article li { line-height: 1.7; }
+.ave-article .ave-note {
+  margin: 18px 0;
+  padding: 14px 16px;
+  border-left: 4px solid var(--ave-blue);
+  border-radius: 0 10px 10px 0;
+  background: var(--ave-pale);
+  color: #1e3a8a;
+  font-size: .9rem;
+}
+.ave-article .ave-note p { margin: 0; }
+.ave-article .ave-note p + p { margin-top: 8px; }
+.ave-side { min-width: 0; }
+.ave-facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: .86rem;
+}
+.ave-facts li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--ave-border);
+}
+.ave-facts li:last-child { border-bottom: 0; }
+.ave-facts li span:last-child { color: var(--ave-muted); text-align: right; }
+.ave-related { margin: 0; padding: 0; list-style: none; }
+.ave-related li + li { margin-top: 8px; }
+.ave-related a { display: inline-flex; gap: 8px; align-items: center; }
+.ave-faq { margin-top: 14px; }
+.ave-faq details {
+  margin: 0 0 8px;
+  border: 1px solid var(--ave-border);
+  border-radius: 10px;
+  background: #fff;
+}
+.ave-faq summary {
+  padding: 12px 14px;
+  color: var(--ave-ink);
+  font-weight: 700;
+  font-size: .9rem;
+  cursor: pointer;
+}
+.ave-faq details[open] summary { border-bottom: 1px solid var(--ave-border); }
+.ave-faq details p { margin: 0; padding: 12px 14px; color: var(--ave-body); font-size: .88rem; line-height: 1.6; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .ave-content-layout { grid-template-columns: minmax(0, 1fr); }
+  .ave-side { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+}
+@media (max-width: 640px) {
+  .ave-hero h1 { font-size: clamp(1.85rem, 9vw, 2.4rem); }
+  .ave-editor-head { flex-direction: column; align-items: stretch; }
+  .ave-file-actions { justify-content: flex-start; }
+  .ave-ab { align-items: stretch; }
+  .ave-ab-group { width: 100%; }
+  .ave-ab-btn { flex: 1 1 0; }
+  .ave-result-actions .ave-btn { flex: 1 1 100%; }
+  .ave-facts li { flex-direction: column; gap: 2px; }
+  .ave-facts li span:last-child { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ave-spinner, .ave-progress.is-indeterminate .ave-progress-bar { animation: none; }
+  .ave-progress.is-indeterminate .ave-progress-bar { width: 100%; opacity: .55; }
+  .ave-btn, .ave-panel, .ave-progress-bar { transition: none; }
+}

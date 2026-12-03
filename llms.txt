@@ -1,6 +1,6 @@
 # LetitEdit
 
-> LetitEdit is a free, browser-based tool site for editing images, video, audio and screen recordings. The 15 published tools need no account. Most process files entirely in the browser; the AI Background Remover sends each image to Cloudflare Images only after explicit consent for that upload. The site also publishes 28 category pages covering image, video, audio, PDF, design, document and web topics.
+> LetitEdit is a free, browser-based tool site for editing images, video, audio and screen recordings. The 16 published tools need no account. Most process files entirely in the browser; the AI Background Remover sends each image to Cloudflare Images only after explicit consent for that upload. The site also publishes 28 category pages covering image, video, audio, PDF, design, document and web topics.
 
 Canonical site: https://letitedit.com/
 
@@ -20,13 +20,14 @@ Canonical site: https://letitedit.com/
 - [Audio Trimmer](https://letitedit.com/media-and-motion/audio-trimmer/): Cut audio precisely on the waveform and export WAV or MP3.
 - [Audio Merger](https://letitedit.com/media-and-motion/audio-merger/): Join tracks, reorder them and add gaps or crossfades.
 - [Audio Converter](https://letitedit.com/media-and-motion/audio-converter/): Convert MP3, WAV, FLAC, M4A/AAC, OGG/Opus and AIFF with batch support.
+- [AI Voice Enhancer](https://letitedit.com/media-and-motion/voice-enhancer/): Reduce background noise and clarify spoken audio with the RNNoise neural network running locally in the browser; compare original and enhanced audio and download a 48 kHz WAV.
 - [Screen Recorder](https://letitedit.com/media-and-motion/screen-recorder/): Record a screen, tab or window with microphone, system audio and webcam overlay.
 
 ## Categories
 
 - [Image & Photo Editing](https://letitedit.com/categories/image-photo-editing/): Cropping, resizing, compressing, retouching and exporting photos.
 - [Video Editing](https://letitedit.com/categories/video-editing/): Trimming, merging, cropping, resizing, compressing and converting video.
-- [Audio & Music Editing](https://letitedit.com/categories/audio-music-editing/): Trimming, merging and converting audio files.
+- [Audio & Music Editing](https://letitedit.com/categories/audio-music-editing/): Trimming, merging, converting and enhancing audio files.
 - [PDF & Document Editing](https://letitedit.com/categories/pdf-document-editing/): PDF and document editing topics.
 - [Text & Writing Editing](https://letitedit.com/categories/text-writing-editing/): Text cleanup, writing and Unicode-aware editing.
 - [Graphic Design & Creative Editing](https://letitedit.com/categories/graphic-design-creative-editing/): Creative layouts, graphics and design projects.
@@ -67,6 +68,6 @@ Canonical site: https://letitedit.com/
 ## Notes
 
 - Tool pages document their own formats, limits and processing behaviour.
-- All 28 categories are published; 15 tools are live. New tools are added when they are ready.
+- All 28 categories are published; 16 tools are live. New tools are added when they are ready.
 - XML sitemap: https://letitedit.com/sitemap.xml
 - Robots policy: https://letitedit.com/robots.txt
