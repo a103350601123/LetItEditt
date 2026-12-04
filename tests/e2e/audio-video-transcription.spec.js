@@ -88,32 +88,46 @@ test.describe('AI audio and video transcription', () => {
     await expect(page.locator('.avt-faq details')).toHaveCount(faq.mainEntity.length);
   });
 
-  test('shows six real Whisper models with sizes and English-only gating', async ({ page }) => {
+  test('asks for language and quality without exposing model IDs', async ({ page }) => {
     await page.goto(PAGE);
 
-    const model = page.locator('[data-model]');
-    await expect(model.locator('option')).toHaveCount(6);
-    await expect(model.locator('option[value="tiny.en"]')).toHaveText(/Tiny · English · 41 MB/);
-    await expect(model.locator('option[value="tiny"]')).toHaveText(/Tiny · multilingual · 42 MB/);
-    await expect(model.locator('option[value="base.en"]')).toHaveText(/Base · English · 75 MB/);
-    await expect(model.locator('option[value="base"]')).toHaveText(/Base · multilingual · 76 MB/);
-    await expect(model.locator('option[value="small.en"]')).toHaveText(/Small · English · 240 MB/);
-    await expect(model.locator('option[value="small"]')).toHaveText(/Small · multilingual · 240 MB/);
+    const body = await page.locator('body').innerText();
+    expect(body).not.toMatch(/Xenova|\.onnx|ONNX Runtime|Whisper Tiny|Whisper Base|Whisper Small/);
 
-    await model.selectOption('base.en');
-    await expect(page.locator('[data-language]')).toHaveValue('en');
-    await expect(page.locator('[data-language] option[value="auto"]')).toBeDisabled();
-    await expect(page.locator('[data-language] option[value="fr"]')).toBeDisabled();
-    await expect(page.locator('[data-language-note]')).toContainText('English-only model');
+    await expect(page.locator('[data-family]')).toHaveCount(2);
+    await expect(page.locator('[data-family][value="en"]')).toBeChecked();
+    await expect(page.locator('[data-language-step]')).toBeHidden();
+
+    await expect(page.locator('[data-quality]')).toHaveCount(3);
+    await expect(page.locator('[data-quality-size="fast"]')).toHaveText('41 MB');
+    await expect(page.locator('[data-quality-size="balanced"]')).toHaveText('75 MB');
+    await expect(page.locator('[data-quality-size="accurate"]')).toHaveText('240 MB');
     await expect(page.locator('[data-model-meta]')).toContainText('English only');
-    await expect(page.locator('[data-consent-detail]')).toContainText('Xenova/whisper-base.en');
-    await expect(page.locator('[data-consent-detail]')).toContainText('never uploaded');
+    await expect(page.locator('[data-model-meta]')).toContainText('Balanced');
+    await expect(page.locator('[data-cache-status]')).toContainText('Not prepared yet');
 
-    await model.selectOption('tiny');
-    await expect(page.locator('[data-language] option[value="auto"]')).toBeEnabled();
-    await expect(page.locator('[data-language] option[value="fr"]')).toBeEnabled();
-    await expect(page.locator('[data-language-note]')).toContainText('Auto-detect');
-    await expect(page.locator('[data-consent-detail]')).toContainText('99 languages');
+    await expect(page.locator('.avt-privacy-text')).toContainText('stays on your device');
+    await expect(page.locator('[data-consent-row]')).toBeVisible();
+    await expect(page.locator('[data-load-model]')).toBeDisabled();
+    await page.check('[data-consent]');
+    await expect(page.locator('[data-load-model]')).toBeEnabled();
+
+    await page.check('[data-family][value="multi"]');
+    await expect(page.locator('[data-language-step]')).toBeVisible();
+    await expect(page.locator('[data-language]')).toHaveValue('auto');
+    await expect(page.locator('[data-quality-size="fast"]')).toHaveText('42 MB');
+    await expect(page.locator('[data-quality-size="balanced"]')).toHaveText('76 MB');
+    await expect(page.locator('[data-quality-size="accurate"]')).toHaveText('240 MB');
+    await expect(page.locator('[data-model-meta]')).toContainText('99 languages');
+    await expect(page.locator('[data-family-badge]')).toHaveText('Multilingual');
+
+    await page.selectOption('[data-language]', 'fr');
+    await expect(page.locator('[data-language-note]')).toContainText('Manual language');
+
+    await page.check('[data-quality][value="accurate"]');
+    await expect(page.locator('[data-consent]')).not.toBeChecked();
+    await expect(page.locator('[data-load-model]')).toBeDisabled();
+    await expect(page.locator('[data-model-meta]')).toContainText('240 MB');
   });
 
   test('accepts audio and video files, rejects text files and reports queue state', async ({ page }) => {
@@ -155,7 +169,8 @@ test.describe('AI audio and video transcription', () => {
     expect(modelRequests).toHaveLength(0);
     expect(requests.filter((request) => !['GET', 'HEAD'].includes(request.method))).toHaveLength(0);
     expect(requests.some((request) => /speech-source\.wav/i.test(request.url))).toBe(false);
-    await expect(page.locator('[data-cache-status]')).toContainText('Not cached');
+    await expect(page.locator('[data-cache-status]')).toContainText('Not prepared yet');
+    await expect(page.locator('[data-load-model]')).toBeDisabled();
   });
 
   test('transcribes a real WAV locally, exports TXT/SRT/VTT and cancels safely', async ({ page }) => {
@@ -164,11 +179,21 @@ test.describe('AI audio and video transcription', () => {
     const requests = collectRequests(page);
 
     await page.goto(PAGE);
-    await page.selectOption('[data-model]', 'tiny');
+    await page.check('[data-quality][value="fast"]');
+    await page.check('[data-consent]');
     await page.click('[data-load-model]');
 
+    await expect(page.locator('[data-overlay]')).toBeVisible();
+    await expect(page.locator('[data-overlay-language]')).toHaveText('English only');
+    await expect(page.locator('[data-overlay-quality]')).toHaveText('Fast');
+    await expect(page.locator('[data-overlay-size]')).toContainText('41 MB');
+    await expect(page.locator('[data-overlay-status]')).toContainText(
+      /Downloading|Starting|Download complete|Preparing/
+    );
+
     await expect(page.locator('[data-status-title]')).toHaveText('Model ready', { timeout: 300000 });
-    await expect(page.locator('[data-cache-status]')).toContainText('Loaded in this tab');
+    await expect(page.locator('[data-overlay]')).toBeHidden();
+    await expect(page.locator('[data-cache-status]')).toContainText('Ready in this tab');
     await expect(page.locator('[data-load-model]')).toBeDisabled();
 
     await page.setInputFiles('[data-file-input]', SPEECH);
@@ -179,7 +204,7 @@ test.describe('AI audio and video transcription', () => {
     await expect(page.locator('[data-status-title]')).toHaveText(/Transcript ready|Queue finished/);
     await expect(page.locator('[data-result-meta]')).toContainText('word timestamps');
     await expect(page.locator('[data-result-language]')).toHaveText('English');
-    await expect(page.locator('[data-result-meta]')).toContainText('detected');
+    await expect(page.locator('[data-result-meta]')).toContainText('selected');
 
     const transcript = (await page.locator('[data-segments] textarea').all())
       .map(async (field) => field.inputValue());
@@ -227,6 +252,17 @@ test.describe('AI audio and video transcription', () => {
     ]);
     expect(fs.readFileSync(await editedDownload.path(), 'utf8')).toContain('Edited first segment.');
 
+    /* Switch to the multilingual path and verify real language detection. */
+    await page.check('[data-family][value="multi"]');
+    await expect(page.locator('[data-language]')).toHaveValue('auto');
+    await expect(page.locator('[data-consent]')).not.toBeChecked();
+    await page.check('[data-consent]');
+    await page.click('[data-load-model]');
+    await expect(page.locator('[data-overlay]')).toBeVisible();
+    await expect(page.locator('[data-overlay-language]')).toHaveText('Detect automatically');
+    await expect(page.locator('[data-overlay-size]')).toContainText('42 MB');
+    await expect(page.locator('[data-status-title]')).toHaveText('Model ready', { timeout: 300000 });
+
     /* Extract and transcribe the audio track of a real MP4 without re-encoding it. */
     await page.setInputFiles('[data-file-input]', VIDEO);
     await expect(page.locator('[data-queue-list] li')).toHaveCount(2);
@@ -235,6 +271,7 @@ test.describe('AI audio and video transcription', () => {
       timeout: 300000
     });
     await expect(page.locator('[data-result-meta]')).toContainText('0:04');
+    await expect(page.locator('[data-result-meta]')).toContainText('detected');
     await expect(page.locator('[data-result-meta]')).toContainText(
       /word timestamps|segment timestamps|no timestamps/
     );
@@ -254,7 +291,7 @@ test.describe('AI audio and video transcription', () => {
     await expect(page.locator('[data-queue-list] .avt-chip[data-status="canceled"]')).toHaveCount(1);
 
     /* The cache probe should still report the model as cached, not redownload it. */
-    await expect(page.locator('[data-cache-status]')).toContainText('Cached in this browser', {
+    await expect(page.locator('[data-cache-status]')).toContainText('Prepared in this browser', {
       timeout: 30000
     });
 
@@ -274,7 +311,8 @@ test.describe('AI audio and video transcription', () => {
 
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('[data-dropzone]')).toBeVisible();
-    await expect(page.locator('[data-model]')).toBeVisible();
+    await expect(page.locator('[data-family][value="en"]')).toBeVisible();
+    await expect(page.locator('[data-quality][value="balanced"]')).toBeVisible();
     await expect(page.locator('[data-load-model]')).toBeVisible();
     await expect(page.locator('.avt-layout')).toHaveCSS('grid-template-columns', /.+/);
 
@@ -282,6 +320,33 @@ test.describe('AI audio and video transcription', () => {
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth
     );
     expect(overflow).toBeLessThanOrEqual(1);
+  });
+
+  test('shows a clear error when a model download fails', async ({ page }) => {
+    test.setTimeout(120000);
+    await page.route('**/*', (route) => {
+      const hostname = new URL(route.request().url()).hostname;
+      if (hostname === 'huggingface.co' || hostname.endsWith('.huggingface.co') || hostname.endsWith('.hf.co')) {
+        return route.abort();
+      }
+      return route.continue();
+    });
+
+    await page.goto(PAGE);
+    await page.check('[data-consent]');
+    await page.click('[data-load-model]');
+
+    await expect(page.locator('[data-overlay]')).toBeVisible();
+    await expect(page.locator('[data-overlay-error]')).toBeVisible({ timeout: 90000 });
+    await expect(page.locator('[data-overlay-error]')).toContainText(
+      /could not be downloaded|Failed to fetch|connection/i
+    );
+    await expect(page.locator('[data-overlay-retry]')).toBeVisible();
+    await expect(page.locator('[data-overlay-close]')).toBeVisible();
+
+    await page.click('[data-overlay-close]');
+    await expect(page.locator('[data-overlay]')).toBeHidden();
+    await expect(page.locator('[data-status-title]')).toHaveText('Model failed to load');
   });
 
   test('appears in the category and search results', async ({ page, request }) => {

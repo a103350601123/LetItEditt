@@ -25,66 +25,57 @@
     'preprocessor_config.json'
   ];
 
+  var QUALITIES = [
+    { key: 'fast', label: 'Fast', note: 'Quickest draft' },
+    { key: 'balanced', label: 'Balanced', note: 'Recommended' },
+    { key: 'accurate', label: 'Most accurate', note: 'Slowest, largest' }
+  ];
+
+  /* The visitor chooses a language family and a quality level. The technical
+   * model is an implementation detail: the matching English or multilingual
+   * Whisper build is selected here and never shown in the interface. */
   var MODELS = [
     {
       key: 'tiny.en',
       id: 'Xenova/whisper-tiny.en',
-      name: 'Whisper Tiny English',
-      short: 'Tiny · English',
-      multilingual: false,
-      bytes: 42985755,
-      speed: 'Fastest',
-      description: 'Smallest and fastest. English only. A good first try for clear speech.'
+      family: 'en',
+      quality: 'fast',
+      bytes: 42985755
     },
     {
       key: 'tiny',
       id: 'Xenova/whisper-tiny',
-      name: 'Whisper Tiny',
-      short: 'Tiny · multilingual',
-      multilingual: true,
-      bytes: 43622127,
-      speed: 'Fastest',
-      description: 'Smallest multilingual model. Supports 99 languages and automatic detection.'
+      family: 'multi',
+      quality: 'fast',
+      bytes: 43622127
     },
     {
       key: 'base.en',
       id: 'Xenova/whisper-base.en',
-      name: 'Whisper Base English',
-      short: 'Base · English',
-      multilingual: false,
-      bytes: 79041253,
-      speed: 'Balanced',
-      description: 'Better accuracy than Tiny for English, but a larger download.'
+      family: 'en',
+      quality: 'balanced',
+      bytes: 79041253
     },
     {
       key: 'base',
       id: 'Xenova/whisper-base',
-      name: 'Whisper Base',
-      short: 'Base · multilingual',
-      multilingual: true,
-      bytes: 79677901,
-      speed: 'Balanced',
-      description: 'A useful balance of accuracy and size for 99 languages.'
+      family: 'multi',
+      quality: 'balanced',
+      bytes: 79677901
     },
     {
       key: 'small.en',
       id: 'Xenova/whisper-small.en',
-      name: 'Whisper Small English',
-      short: 'Small · English',
-      multilingual: false,
-      bytes: 251238776,
-      speed: 'Most accurate',
-      description: 'The most accurate English option here. A 240 MB download and slower on CPU.'
+      family: 'en',
+      quality: 'accurate',
+      bytes: 251238776
     },
     {
       key: 'small',
       id: 'Xenova/whisper-small',
-      name: 'Whisper Small',
-      short: 'Small · multilingual',
-      multilingual: true,
-      bytes: 251875316,
-      speed: 'Most accurate',
-      description: 'The most accurate multilingual option here. A 240 MB download and slower on CPU.'
+      family: 'multi',
+      quality: 'accurate',
+      bytes: 251875316
     }
   ];
 
@@ -123,9 +114,10 @@
     queue: [],
     selectedId: null,
     nextId: 1,
-    modelKey: 'tiny',
-    language: 'auto',
-    forcedEnglish: false,
+    family: 'en',
+    quality: 'balanced',
+    modelKey: 'base.en',
+    language: 'en',
     loadedModelKey: null,
     modelLoading: false,
     running: false,
@@ -137,6 +129,11 @@
     modelResolve: null,
     modelReject: null,
     cache: {},
+    cacheKnown: false,
+    consentGiven: false,
+    overlayOpen: false,
+    overlayError: false,
+    restoreFocus: null,
     timer: null,
     startedAt: 0,
     stage: 'idle'
@@ -150,11 +147,42 @@
     return Array.prototype.slice.call((root || document).querySelectorAll(selector));
   }
 
-  function modelFor(key) {
+  function qualityFor(key) {
+    for (var i = 0; i < QUALITIES.length; i += 1) {
+      if (QUALITIES[i].key === key) return QUALITIES[i];
+    }
+    return QUALITIES[1];
+  }
+
+  function modelForSelection(family, quality) {
     for (var i = 0; i < MODELS.length; i += 1) {
-      if (MODELS[i].key === key) return MODELS[i];
+      if (MODELS[i].family === family && MODELS[i].quality === quality) return MODELS[i];
     }
     return MODELS[0];
+  }
+
+  function selectedModel() {
+    return modelForSelection(state.family, state.quality);
+  }
+
+  function syncModelKey() {
+    state.modelKey = selectedModel().key;
+  }
+
+  function modelIsCached(model) {
+    return Boolean((state.cache[model.key] || {}).cached);
+  }
+
+  function selectionLabel() {
+    var model = selectedModel();
+    return (model.family === 'en' ? 'English' : 'Multilingual') + ' · ' + qualityFor(model.quality).label;
+  }
+
+  function spokenLanguageLabel() {
+    var model = selectedModel();
+    if (model.family === 'en') return 'English only';
+    if (state.language === 'auto') return 'Detect automatically';
+    return languageName(state.language);
   }
 
   function languageName(code) {
@@ -209,24 +237,12 @@
     return { ok: missing.length === 0, missing: missing };
   }
 
-  function fillModelSelect() {
-    var select = dom.model;
-    select.textContent = '';
-    MODELS.forEach(function (model) {
-      var option = document.createElement('option');
-      option.value = model.key;
-      option.textContent = model.short + ' · ' + U.formatBytes(model.bytes);
-      select.appendChild(option);
-    });
-    select.value = state.modelKey;
-  }
-
   function fillLanguageSelect() {
     var select = dom.language;
     select.textContent = '';
     var auto = document.createElement('option');
     auto.value = 'auto';
-    auto.textContent = 'Auto-detect language';
+    auto.textContent = 'Detect automatically (if unsure)';
     select.appendChild(auto);
     LANGUAGES.forEach(function (entry) {
       var option = document.createElement('option');
@@ -237,84 +253,115 @@
     select.value = state.language;
   }
 
+  function updateQualitySizes() {
+    QUALITIES.forEach(function (quality) {
+      var model = modelForSelection(state.family, quality.key);
+      var node = dom.qualitySizes[quality.key];
+      if (node) node.textContent = U.formatBytes(model.bytes);
+    });
+  }
+
   function renderModel() {
-    var model = modelFor(state.modelKey);
-    var cache = state.cache[model.key] || {};
-    var cached = Boolean(cache.cached);
+    var model = selectedModel();
+    var quality = qualityFor(model.quality);
+    var cached = modelIsCached(model);
     var loaded = state.loadedModelKey === model.key;
     var size = U.formatBytes(model.bytes);
 
-    dom.modelMeta.textContent =
-      model.name +
-      ' · ' +
-      (model.multilingual ? '99 languages' : 'English only') +
-      ' · ' +
-      size +
-      ' download' +
-      (model.multilingual ? ' · auto-detection included' : '');
+    state.modelKey = model.key;
+    updateQualitySizes();
 
-    dom.consentDetail.textContent =
-      'Downloaded from huggingface.co/' +
-      model.id +
-      ' (Apache-2.0) and cached by this browser. Your audio is never uploaded. ' +
-      model.description;
-
-    if (loaded) {
-      dom.cacheStatus.textContent = 'Loaded in this tab';
-      dom.cacheStatus.dataset.tone = 'ok';
-      dom.loadModel.textContent = 'Model loaded';
-      dom.loadModel.disabled = true;
-    } else if (state.modelLoading) {
-      dom.cacheStatus.textContent = 'Downloading and loading…';
-      dom.cacheStatus.dataset.tone = 'info';
-      dom.loadModel.textContent = 'Loading…';
-      dom.loadModel.disabled = true;
-    } else if (cached) {
-      dom.cacheStatus.textContent = 'Cached in this browser';
-      dom.cacheStatus.dataset.tone = 'ok';
-      dom.loadModel.textContent = 'Load model from cache';
-      dom.loadModel.disabled = false;
-    } else {
-      dom.cacheStatus.textContent = 'Not cached · ' + size + ' download';
-      dom.cacheStatus.dataset.tone = 'muted';
-      dom.loadModel.textContent = 'Download & load model (' + size + ')';
-      dom.loadModel.disabled = false;
+    if (dom.familyBadge) {
+      dom.familyBadge.textContent = model.family === 'en' ? 'English' : 'Multilingual';
+    }
+    if (dom.modelMeta) {
+      dom.modelMeta.textContent =
+        (model.family === 'en' ? 'English only' : '99 languages') +
+        ' · ' +
+        quality.label +
+        ' · ' +
+        size;
     }
 
-    dom.model.disabled = state.running || state.modelLoading;
+    dom.familyInputs.forEach(function (input) {
+      input.checked = input.value === state.family;
+    });
+    dom.qualityInputs.forEach(function (input) {
+      input.checked = input.value === state.quality;
+    });
+
     updateLanguageControls();
+
+    var needsConsent = !cached && !loaded;
+    if (dom.consentRow) dom.consentRow.hidden = !needsConsent;
+    if (dom.consent) {
+      dom.consent.checked = state.consentGiven;
+      dom.consent.disabled = state.modelLoading || state.running;
+    }
+
+    if (loaded) {
+      dom.cacheStatus.textContent = 'Ready in this tab';
+      dom.cacheStatus.dataset.tone = 'ok';
+      dom.loadModel.textContent = 'Model ready';
+    } else if (state.modelLoading) {
+      dom.cacheStatus.textContent = 'Preparing on this device…';
+      dom.cacheStatus.dataset.tone = 'info';
+      dom.loadModel.textContent = 'Preparing model…';
+    } else if (!state.cacheKnown) {
+      dom.cacheStatus.textContent = 'Checking browser storage…';
+      dom.cacheStatus.dataset.tone = 'info';
+      dom.loadModel.textContent = 'Checking browser storage…';
+    } else if (cached) {
+      dom.cacheStatus.textContent = 'Prepared in this browser';
+      dom.cacheStatus.dataset.tone = 'ok';
+      dom.loadModel.textContent = 'Load prepared model';
+    } else {
+      dom.cacheStatus.textContent = 'Not prepared yet · ' + size + ' download';
+      dom.cacheStatus.dataset.tone = 'muted';
+      dom.loadModel.textContent = 'Download & prepare model (' + size + ')';
+    }
+
+    if (loaded || state.modelLoading || !state.cacheKnown || !state.supported) {
+      dom.loadModel.disabled = true;
+    } else if (cached) {
+      dom.loadModel.disabled = state.running;
+    } else {
+      dom.loadModel.disabled = state.running || !state.consentGiven;
+    }
+
+    if (dom.consentDetail) {
+      dom.consentDetail.textContent = cached
+        ? 'This model is already stored by this browser. Loading it does not download the model again or upload your recording.'
+        : 'The model is about ' +
+          size +
+          '. It is downloaded from Hugging Face only after you confirm, then cached by this browser. Your recording is never uploaded.';
+    }
+
     updateControls();
   }
 
   function updateLanguageControls() {
-    var model = modelFor(state.modelKey);
-    var autoOption = dom.language.querySelector('option[value="auto"]');
-    if (!model.multilingual) {
-      if (state.language === 'auto') {
-        state.language = 'en';
-        state.forcedEnglish = true;
-      }
-      if (autoOption) autoOption.disabled = true;
-      $all('option', dom.language).forEach(function (option) {
-        if (option.value !== 'en') option.disabled = true;
-      });
+    if (!dom.languageStep || !dom.language) return;
+    var model = selectedModel();
+    var english = model.family === 'en';
+
+    dom.languageStep.hidden = english;
+    if (english) state.language = 'en';
+    if (dom.qualityStep) dom.qualityStep.textContent = english ? '2' : '3';
+
+    if (english) {
       dom.languageNote.textContent =
-        'This is an English-only model. Choose a multilingual model to transcribe other languages and use auto-detection.';
+        'English recordings use the English model. Choose “Other language or multiple languages” if the speech is not English.';
+    } else if (state.language === 'auto') {
+      dom.languageNote.textContent =
+        'Automatic detection runs a short local check with the model, then transcribes. Choose the language yourself for the most reliable result. Closely related languages can be confused on short or noisy clips.';
     } else {
-      if (autoOption) autoOption.disabled = false;
-      $all('option', dom.language).forEach(function (option) {
-        option.disabled = false;
-      });
-      if (state.language === 'auto') {
-        dom.languageNote.textContent =
-          'Auto-detect runs a short local language check with the loaded model, then transcribes. It adds a little processing time and does not download another model. Hindi/Urdu and other closely related languages can be confused on short clips.';
-      } else {
-        dom.languageNote.textContent =
-          'Manual language. Whisper decodes one language per pass, so mixed-language recordings can be partly mis-transcribed. Choose auto-detect or run the other language separately if needed.';
-      }
+      dom.languageNote.textContent =
+        'Manual language. Whisper decodes one language per pass, so mixed-language recordings can be partly mis-transcribed. Split the recording by language if needed.';
     }
+
     dom.language.value = state.language;
-    dom.language.disabled = state.running;
+    dom.language.disabled = state.running || state.modelLoading;
   }
 
   function updateControls() {
@@ -328,13 +375,148 @@
     dom.clear.disabled = state.running || !state.queue.some(function (item) {
       return item.status === 'done' || item.status === 'error' || item.status === 'canceled';
     });
-    dom.model.disabled = state.running || state.modelLoading;
-    dom.language.disabled = state.running;
+    dom.familyInputs.forEach(function (input) {
+      input.disabled = state.running || state.modelLoading || !state.supported;
+    });
+    dom.qualityInputs.forEach(function (input) {
+      input.disabled = state.running || state.modelLoading || !state.supported;
+    });
+    if (dom.language) {
+      dom.language.disabled = state.running || state.modelLoading || !state.supported;
+    }
+    if (dom.consent) {
+      dom.consent.disabled = state.running || state.modelLoading || !state.supported;
+    }
     if (dom.queueCount) {
       var count = state.queue.length;
       dom.queueCount.textContent = count ? count + (count === 1 ? ' file' : ' files') : '';
     }
     if (dom.queue) dom.queue.hidden = state.queue.length === 0;
+  }
+
+  /* ---------------------------------------------------------------------- */
+  /* Model download overlay                                                 */
+  /* ---------------------------------------------------------------------- */
+
+  function setOverlayProgress(percent, indeterminate) {
+    if (!dom.overlayTrack || !dom.overlayBar) return;
+    dom.overlayTrack.dataset.indeterminate = indeterminate ? 'true' : 'false';
+    dom.overlayTrack.setAttribute(
+      'aria-valuenow',
+      indeterminate ? '0' : String(Math.round(percent))
+    );
+    dom.overlayBar.style.width = indeterminate
+      ? '35%'
+      : Math.max(0, Math.min(100, percent)) + '%';
+  }
+
+  function openOverlay(model, cached) {
+    if (!dom.overlay) return;
+    var wasOpen = state.overlayOpen;
+    state.overlayOpen = true;
+    state.overlayError = false;
+    if (!wasOpen) state.restoreFocus = document.activeElement;
+    dom.overlay.hidden = false;
+    dom.overlay.classList.remove('is-error', 'is-preparing');
+    if (dom.panel) {
+      dom.panel.classList.add('is-busy');
+      Array.prototype.slice.call(dom.panel.children).forEach(function (child) {
+        if (child !== dom.overlay) child.inert = true;
+      });
+    }
+
+    dom.overlayTitle.textContent = cached ? 'Preparing your model' : 'Downloading your model';
+    dom.overlayText.textContent = cached
+      ? 'Your browser already has this model. It is being loaded locally; nothing is uploaded.'
+      : 'The AI model is being downloaded and prepared locally. Keep this tab open. This can take a while on a slower connection.';
+    dom.overlayLanguage.textContent = spokenLanguageLabel();
+    dom.overlayQuality.textContent = qualityFor(model.quality).label;
+    dom.overlaySize.textContent = cached ? 'Already stored locally' : U.formatBytes(model.bytes);
+    dom.overlayError.hidden = true;
+    dom.overlayError.textContent = '';
+    dom.overlayRetry.hidden = true;
+    dom.overlayClose.hidden = true;
+    dom.overlayStatus.textContent = cached ? 'Loading from browser storage…' : 'Starting the download…';
+    dom.overlayNote.textContent =
+      'Only the model files are requested. Your audio or video never leaves this device.';
+    setOverlayProgress(0, true);
+    if (dom.overlayCard) {
+      dom.overlayCard.focus({ preventScroll: true });
+      if (typeof dom.overlayCard.scrollIntoView === 'function') {
+        dom.overlayCard.scrollIntoView({ block: 'center', inline: 'nearest' });
+      }
+    }
+  }
+
+  function closeOverlay() {
+    if (!dom.overlay || !state.overlayOpen) return;
+    dom.overlay.hidden = true;
+    state.overlayOpen = false;
+    state.overlayError = false;
+    dom.overlay.classList.remove('is-error', 'is-preparing');
+    if (dom.panel) {
+      dom.panel.classList.remove('is-busy');
+      Array.prototype.slice.call(dom.panel.children).forEach(function (child) {
+        child.inert = false;
+      });
+    }
+    var focus = state.restoreFocus;
+    state.restoreFocus = null;
+    if (focus && typeof focus.focus === 'function' && document.contains(focus)) {
+      try {
+        focus.focus();
+      } catch (error) {
+        /* The original control may no longer be focusable. */
+      }
+    }
+  }
+
+  function showOverlayError(message) {
+    if (!dom.overlay) return;
+    state.overlayError = true;
+    dom.overlay.hidden = false;
+    dom.overlay.classList.add('is-error');
+    dom.overlay.classList.remove('is-preparing');
+    dom.overlayTitle.textContent = 'The model could not be prepared';
+    dom.overlayText.textContent = 'Nothing was uploaded. Check your connection and try again.';
+    dom.overlayStatus.textContent = 'Download failed';
+    dom.overlayError.textContent = message;
+    dom.overlayError.hidden = false;
+    dom.overlayRetry.hidden = false;
+    dom.overlayClose.hidden = false;
+    setOverlayProgress(0, false);
+    if (dom.overlayRetry) dom.overlayRetry.focus();
+  }
+
+  function updateOverlayProgress(data) {
+    if (!dom.overlay || !state.overlayOpen || state.overlayError) return;
+    var percent = Math.max(0, Math.min(100, Number(data.percent) || 0));
+    var loaded = Number(data.loaded) || 0;
+    var total = Number(data.total) || 0;
+
+    if (total > 0) {
+      setOverlayProgress(percent, false);
+      dom.overlayStatus.textContent =
+        percent >= 100
+          ? 'Model files downloaded. Preparing the model…'
+          : 'Downloading — ' + Math.round(percent) + '%';
+      var fileProgress =
+        Number(data.filesDone) > 0 && Number(data.fileCount) > 0
+          ? ' · ' + data.filesDone + ' of ' + data.fileCount + ' files'
+          : '';
+      dom.overlayNote.textContent =
+        U.formatBytes(loaded) +
+        ' of ' +
+        U.formatBytes(total) +
+        ' downloaded' +
+        fileProgress +
+        '. Keep this tab open.';
+      dom.overlay.classList.toggle('is-preparing', percent >= 100);
+    } else {
+      setOverlayProgress(percent, true);
+      dom.overlayStatus.textContent =
+        percent > 0 ? 'Downloading the model…' : 'Starting the download…';
+    }
   }
 
   /* ---------------------------------------------------------------------- */
@@ -598,7 +780,7 @@
       } else {
         dom.outputEmpty.querySelector('h3').textContent = 'Your transcript will appear here';
         dom.outputEmpty.querySelector('p').textContent =
-          'Add a file, choose a model and language, then transcribe. Editing the transcript is always local.';
+          'Add a file, choose a language and quality, prepare the model, then transcribe. Editing the transcript is always local.';
       }
       return;
     }
@@ -728,6 +910,7 @@
       state.modelLoading = false;
       stopTimer();
       hideProgress();
+      if (state.overlayOpen) showOverlayError(message);
       renderAll();
     };
   }
@@ -747,28 +930,19 @@
 
     if (data.type === 'cache-status') {
       state.cache = data.result || {};
+      state.cacheKnown = true;
       renderModel();
       return;
     }
 
     if (data.type === 'model-progress') {
       if (data.modelKey !== state.modelKey) return;
-      var percent = Number(data.percent) || 0;
-      var note = 'Keep this tab open. The model is downloaded once and cached by the browser. No audio is sent.';
-      if (data.loaded && data.total) {
-        note =
-          U.formatBytes(data.loaded) +
-          ' of ' +
-          U.formatBytes(data.total) +
-          ' downloaded. Keep this tab open.';
-      }
-      showProgress({
-        label: 'Downloading the model — ' + Math.round(percent) + '%',
-        percent: percent,
-        indeterminate: false,
-        note: note
-      });
-      setStatus('Downloading model', 'The model files are coming from Hugging Face, not from your audio.', 'working');
+      updateOverlayProgress(data);
+      setStatus(
+        'Preparing model',
+        'The model files are coming from Hugging Face, not from your audio.',
+        'working'
+      );
       return;
     }
 
@@ -780,12 +954,14 @@
         present: FILES.length,
         total: FILES.length
       };
+      state.cacheKnown = true;
+      closeOverlay();
       hideProgress();
       stopTimer();
       setStatus(
         'Model ready',
-        modelFor(data.modelKey).name +
-          ' is loaded in this tab. Select a language and press Transcribe queue.',
+        selectionLabel() +
+          ' is ready in this tab. Add a file if needed, then press Transcribe queue.',
         'ok'
       );
       if (state.modelResolve) {
@@ -794,6 +970,7 @@
         state.modelReject = null;
       }
       renderAll();
+      if (!dom.transcribe.disabled) dom.transcribe.focus();
       return;
     }
 
@@ -921,11 +1098,13 @@
       stopTimer();
       hideProgress();
       if (data.scope === 'load-model' || (!data.jobId && state.modelReject)) {
+        var modelError = data.message || 'The model could not be loaded.';
         state.modelLoading = false;
-        showError(data.message || 'The model could not be loaded.');
-        setStatus('Model failed to load', data.message || 'Try again.', 'error');
+        showError(modelError);
+        showOverlayError(modelError);
+        setStatus('Model failed to load', modelError, 'error');
         if (state.modelReject) {
-          state.modelReject(new Error(data.message || 'The model could not be loaded.'));
+          state.modelReject(new Error(modelError));
           state.modelReject = null;
           state.modelResolve = null;
         }
@@ -957,23 +1136,41 @@
   /* ---------------------------------------------------------------------- */
 
   function loadModel() {
-    if (state.modelLoading || state.running) return;
-    var model = modelFor(state.modelKey);
+    if (!state.supported || state.modelLoading || state.running) return;
+    if (!state.cacheKnown) {
+      showError('Still checking this browser’s storage. Try again in a moment.');
+      return;
+    }
+
+    var model = selectedModel();
+    var cached = modelIsCached(model);
+    if (!cached && !state.consentGiven) {
+      showError(
+        'Please confirm that the model may be downloaded and prepared on this device before continuing.'
+      );
+      if (dom.consent) dom.consent.focus();
+      return;
+    }
+
     clearError();
     state.modelLoading = true;
     state.loadedModelKey = null;
+    state.modelKey = model.key;
+    openOverlay(model, cached);
     renderModel();
-    setStatus('Loading model', 'Starting the local inference engine. The model is downloaded once and cached.', 'working');
-    showProgress({
-      label: 'Preparing the local model…',
-      percent: 0,
-      indeterminate: true,
-      note:
-        'The first load downloads about ' +
-        U.formatBytes(model.bytes) +
-        '. Later loads use the browser cache. No audio is uploaded.'
+    setStatus(
+      cached ? 'Preparing model' : 'Downloading model',
+      cached
+        ? 'Loading the prepared model from this browser’s storage.'
+        : 'Downloading the model from Hugging Face and preparing it locally. Your audio is not uploaded.',
+      'working'
+    );
+    track('transcription_model_load', {
+      model: model.key,
+      family: state.family,
+      quality: state.quality,
+      cached: cached
     });
-    track('transcription_model_load', { model: model.key });
 
     new Promise(function (resolve, reject) {
       state.modelResolve = resolve;
@@ -981,10 +1178,16 @@
       state.worker.postMessage({
         type: 'load-model',
         modelKey: model.key,
-        modelId: model.id
+        modelId: model.id,
+        totalBytes: model.bytes,
+        fileCount: FILES.length
       });
     }).catch(function (error) {
-      showError(error && error.message ? error.message : 'The model could not be loaded.');
+      var message = error && error.message ? error.message : 'The model could not be loaded.';
+      state.modelLoading = false;
+      showError(message);
+      showOverlayError(message);
+      renderAll();
     });
   }
 
@@ -1015,7 +1218,7 @@
   }
 
   function startQueue() {
-    if (state.running) return;
+    if (!state.supported || state.running) return;
     if (!state.loadedModelKey) {
       showError('Load the selected model before transcribing.');
       return;
@@ -1036,6 +1239,8 @@
     track('transcription_start', {
       files: pending.length,
       model: state.modelKey,
+      family: state.family,
+      quality: state.quality,
       language: state.language
     });
 
@@ -1106,6 +1311,7 @@
     state.running = false;
     state.modelLoading = false;
     state.loadedModelKey = null;
+    closeOverlay();
     createWorker();
     probeCache();
     setStatus(
@@ -1204,6 +1410,7 @@
   /* ---------------------------------------------------------------------- */
 
   function collectDom() {
+    dom.panel = $('.avt-panel');
     dom.support = $('[data-support]');
     dom.supportText = $('[data-support-text]');
     dom.error = $('[data-error]');
@@ -1213,13 +1420,38 @@
     dom.queue = $('[data-queue]');
     dom.queueList = $('[data-queue-list]');
     dom.queueCount = $('[data-queue-count]');
-    dom.model = $('[data-model]');
+    dom.familyInputs = $all('[data-family]');
+    dom.qualityInputs = $all('[data-quality]');
+    dom.qualitySizes = {
+      fast: $('[data-quality-size="fast"]'),
+      balanced: $('[data-quality-size="balanced"]'),
+      accurate: $('[data-quality-size="accurate"]')
+    };
+    dom.qualityStep = $('[data-quality-step]');
+    dom.familyBadge = $('[data-family-badge]');
     dom.modelMeta = $('[data-model-meta]');
     dom.cacheStatus = $('[data-cache-status]');
     dom.consentDetail = $('[data-consent-detail]');
+    dom.consentRow = $('[data-consent-row]');
+    dom.consent = $('[data-consent]');
     dom.loadModel = $('[data-load-model]');
+    dom.languageStep = $('[data-language-step]');
     dom.language = $('[data-language]');
     dom.languageNote = $('[data-language-note]');
+    dom.overlay = $('[data-overlay]');
+    dom.overlayCard = $('[data-overlay-card]');
+    dom.overlayTitle = $('[data-overlay-title]');
+    dom.overlayText = $('[data-overlay-text]');
+    dom.overlayLanguage = $('[data-overlay-language]');
+    dom.overlayQuality = $('[data-overlay-quality]');
+    dom.overlaySize = $('[data-overlay-size]');
+    dom.overlayTrack = $('[data-overlay-track]');
+    dom.overlayBar = $('[data-overlay-bar]');
+    dom.overlayStatus = $('[data-overlay-status]');
+    dom.overlayNote = $('[data-overlay-note]');
+    dom.overlayError = $('[data-overlay-error]');
+    dom.overlayRetry = $('[data-overlay-retry]');
+    dom.overlayClose = $('[data-overlay-close]');
     dom.transcribe = $('[data-transcribe]');
     dom.cancel = $('[data-cancel]');
     dom.clear = $('[data-clear]');
@@ -1241,6 +1473,18 @@
     dom.outputEmpty = $('[data-output-empty]');
     dom.exportButtons = $all('[data-export]');
     dom.copy = $('[data-copy]');
+  }
+
+  function selectionChanged(title) {
+    state.loadedModelKey = null;
+    state.consentGiven = false;
+    clearError();
+    renderModel();
+    setStatus(
+      title,
+      'Prepare the model for this language and quality before transcribing.',
+      'ready'
+    );
   }
 
   function wire() {
@@ -1280,38 +1524,82 @@
       if (event.dataTransfer && event.dataTransfer.files) addFiles(event.dataTransfer.files);
     });
 
-    dom.model.addEventListener('change', function () {
-      if (state.running || state.modelLoading) {
-        dom.model.value = state.modelKey;
-        return;
-      }
-      state.modelKey = dom.model.value;
-      var model = modelFor(state.modelKey);
-      if (state.loadedModelKey && state.loadedModelKey !== state.modelKey) {
-        state.loadedModelKey = null;
-      }
-      if (!model.multilingual) {
-        if (state.language === 'auto') {
-          state.forcedEnglish = true;
-          state.language = 'en';
-        } else if (state.language !== 'en') {
-          state.language = 'en';
-        }
-      } else if (state.forcedEnglish) {
-        /* Switching back to a multilingual model restores the auto-detect choice
-         * that the English-only model temporarily overrode. */
-        state.language = 'auto';
-        state.forcedEnglish = false;
-      }
-      clearError();
-      setStatus('Model selected', model.name + ' is not loaded yet. Load it before transcribing.', 'ready');
-      renderModel();
+    dom.familyInputs.forEach(function (input) {
+      input.addEventListener('change', function () {
+        if (!input.checked || state.running || state.modelLoading) return;
+        state.family = input.value;
+        state.language = state.family === 'en' ? 'en' : 'auto';
+        selectionChanged('Language option updated');
+      });
+    });
+
+    dom.qualityInputs.forEach(function (input) {
+      input.addEventListener('change', function () {
+        if (!input.checked || state.running || state.modelLoading) return;
+        state.quality = input.value;
+        selectionChanged('Quality option updated');
+      });
     });
 
     dom.language.addEventListener('change', function () {
+      if (state.running || state.modelLoading) return;
       state.language = dom.language.value;
-      state.forcedEnglish = false;
-      updateLanguageControls();
+      clearError();
+      renderModel();
+      setStatus(
+        'Language updated',
+        state.language === 'auto'
+          ? 'The prepared model will detect the language with a short local check.'
+          : 'The prepared model will transcribe in ' + languageName(state.language) + '.',
+        'ready'
+      );
+    });
+
+    dom.consent.addEventListener('change', function () {
+      state.consentGiven = dom.consent.checked;
+      clearError();
+      renderModel();
+    });
+
+    dom.overlayRetry.addEventListener('click', function () {
+      if (!state.overlayError) return;
+      loadModel();
+    });
+
+    dom.overlayClose.addEventListener('click', function () {
+      closeOverlay();
+      renderAll();
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (!state.overlayOpen) return;
+      if (event.key === 'Escape' && state.overlayError) {
+        event.preventDefault();
+        closeOverlay();
+        renderAll();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      var focusable = $all(
+        'button:not([hidden]):not([disabled]), [href], input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        dom.overlayCard
+      ).filter(function (element) {
+        return element.offsetParent !== null;
+      });
+      if (!focusable.length) {
+        event.preventDefault();
+        dom.overlayCard.focus();
+        return;
+      }
+      var first = focusable[0];
+      var last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     });
 
     dom.loadModel.addEventListener('click', loadModel);
@@ -1362,10 +1650,10 @@
     } else {
       dom.support.dataset.tone = 'info';
       dom.supportText.textContent =
-        'Local processing. Whisper, ONNX Runtime and Mediabunny run in this tab. The page downloads model files from Hugging Face only after you press the load button. Audio and video are never uploaded.';
+        'Local processing. A speech model and media decoder run in this tab. The page downloads model files from Hugging Face only after you press the prepare button. Audio and video are never uploaded.';
     }
 
-    fillModelSelect();
+    syncModelKey();
     fillLanguageSelect();
     createWorker();
     probeCache();
@@ -1373,7 +1661,7 @@
     renderAll();
     setStatus(
       'Ready to transcribe',
-      'Add an audio or video file, choose a model and language, load the model, then transcribe.',
+      'Add an audio or video file, choose the recording language and quality, prepare the model, then transcribe.',
       'ready'
     );
 

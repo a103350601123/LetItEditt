@@ -303,6 +303,17 @@ async function detectLanguage(pipe, audio) {
 
 async function loadModel(message) {
   if (currentModel && currentModel.key === message.modelKey) {
+    /* The controller can ask for a model that is already resident after the
+     * visitor switches language or quality and switches back. Re-announce it so
+     * the page's loading promise resolves instead of waiting forever. */
+    post({
+      type: 'model-ready',
+      modelKey: message.modelKey,
+      modelId: message.modelId,
+      multilingual: currentModel.multilingual,
+      loadMs: 0,
+      cached: true
+    });
     return currentModel;
   }
 
@@ -320,13 +331,20 @@ async function loadModel(message) {
     }
 
     var files = new Map();
+    var totalBytes = Number(message.totalBytes) || 0;
     var progressCallback = function (data) {
       if (!data) return;
-      if (data.file && (data.status === 'progress' || data.status === 'download')) {
-        files.set(data.file, {
-          loaded: Number(data.loaded) || 0,
-          total: Number(data.total) || 0
-        });
+      if (data.file) {
+        var entry = files.get(data.file) || { loaded: 0, total: 0 };
+        if (data.status === 'progress' || data.status === 'download') {
+          entry.loaded = Number(data.loaded) || entry.loaded;
+          entry.total = Number(data.total) || entry.total;
+          files.set(data.file, entry);
+        } else if (data.status === 'done') {
+          entry.total = Number(data.total) || entry.total;
+          entry.loaded = entry.total;
+          files.set(data.file, entry);
+        }
       }
       if (!files.size) {
         if (typeof data.progress === 'number') {
@@ -340,18 +358,26 @@ async function loadModel(message) {
         return;
       }
       var loaded = 0;
-      var total = 0;
+      var done = 0;
       files.forEach(function (entry) {
         loaded += entry.loaded;
-        total += entry.total;
+        if (entry.total > 0 && entry.loaded >= entry.total) done += 1;
       });
-      var percent = total > 0 ? (loaded / total) * 100 : 0;
+      var total = totalBytes;
+      if (!total) {
+        files.forEach(function (entry) {
+          total += entry.total;
+        });
+      }
+      var percent = total > 0 ? Math.min(100, (loaded / total) * 100) : 0;
       post({
         type: 'model-progress',
         modelKey: message.modelKey,
         loaded: loaded,
         total: total,
         percent: percent,
+        filesDone: done,
+        fileCount: Number(message.fileCount) || files.size,
         file: data.file || ''
       });
     };

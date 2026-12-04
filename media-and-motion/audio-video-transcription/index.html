@@ -61,7 +61,7 @@
 <link rel="stylesheet" href="../../css/saas.css">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Audio & Music Editing","item":"https://letitedit.com/categories/audio-music-editing/"},{"@type":"ListItem","position":4,"name":"AI Audio & Video Transcription","item":"https://letitedit.com/media-and-motion/audio-video-transcription/"}]},{"@type":"SoftwareApplication","name":"AI Audio & Video Transcription","applicationCategory":"MultimediaApplication","operatingSystem":"Current desktop browsers (verified in Chrome; other browsers may work)","url":"https://letitedit.com/media-and-motion/audio-video-transcription/","description":"Transcribe audio and video in the browser with Whisper running locally through Transformers.js and ONNX Runtime Web. Word timestamps, language detection, editable transcript and TXT, SRT or VTT exports. No upload and no account.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"featureList":["Local Whisper speech recognition with WebAssembly","Audio and video input with browser-side audio extraction","Tiny, Base and Small models in English-only and multilingual variants","Automatic language detection and manual language selection","Word-level timestamps and editable transcript segments","TXT, SRT and WebVTT exports","No upload, no account and no paid inference API"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this audio and video transcription tool free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Whisper model runs inside your browser, so there is no paid transcription API, subscription or account. The page and the model files are free to use."}},{"@type":"Question","name":"Does it upload my audio or video?","acceptedAnswer":{"@type":"Answer","text":"No. The file is decoded and transcribed inside this browser tab. The page downloads the model files you choose from Hugging Face, but your audio and video are never sent there or to LetitEdit."}},{"@type":"Question","name":"Which audio and video files can I transcribe?","acceptedAnswer":{"@type":"Answer","text":"MP3, WAV, M4A/AAC, OGG/Opus, FLAC and WebM audio are common choices, and MP4, WebM, MOV, MKV and M4V video files work when the browser can decode their audio track. Support depends on the browser codec set, so a file that works in Chrome may not open in another browser. The tool reports an unsupported codec instead of producing a broken transcript."}},{"@type":"Question","name":"How accurate is the transcript?","acceptedAnswer":{"@type":"Answer","text":"Accuracy depends on the model, language, recording quality, accent and background noise. Whisper handles clear speech well, but it can miss names, numbers, crosstalk, strong accents and quiet speech. Tiny is the fastest but least accurate. Base is a useful balance. Small is the most accurate option here but needs a 240 MB download and more memory. Always review the text before publishing it."}},{"@type":"Question","name":"Which Whisper model should I choose?","acceptedAnswer":{"@type":"Answer","text":"Start with Tiny for a quick draft of clear English speech. Choose Base for better accuracy, or Small when quality matters more than speed. Use an English-only model for English and a multilingual model for other languages or automatic detection. Model files are about 41 MB for Tiny, 75 MB for Base and 240 MB for Small."}},{"@type":"Question","name":"Does it detect the language automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes, when a multilingual model is loaded and Auto-detect is selected. The page runs a short local language check with the same model, then transcribes. It does not download another model. Closely related languages such as Hindi and Urdu can be confused on short clips, so the page shows the detected language and lets you override it."}},{"@type":"Question","name":"Can it transcribe mixed-language recordings?","acceptedAnswer":{"@type":"Answer","text":"Whisper decodes one language per pass, so it cannot reliably switch between languages inside a sentence. A mixed-language recording may be partly translated, transliterated or mis-transcribed. Choose the dominant language, or split the audio and transcribe each language separately. The page does not pretend that code-switching is solved."}},{"@type":"Question","name":"Are word timestamps included and can I export SRT or VTT?","acceptedAnswer":{"@type":"Answer","text":"Yes. Whisper returns word-level timings when the model supports alignment, and the page groups words into editable segments. Download TXT for plain text, SRT for most video editors and VTT for the web. If a model ever returns no timestamps, TXT remains available and SRT/VTT are disabled with an explanation."}},{"@type":"Question","name":"Does it label different speakers?","acceptedAnswer":{"@type":"Answer","text":"No. Speaker diarization needs separate segmentation and voice-embedding models plus clustering, and this release does not ship that pipeline. The page does not guess speaker names or add fake labels. You can add speaker names yourself while editing the transcript segments."}},{"@type":"Question","name":"Does it work on phones and how long can a file be?","acceptedAnswer":{"@type":"Answer","text":"The page can run on modern mobile browsers, but this release has only been verified in current desktop Chrome. Mobile inference is slower and memory is limited. The limits are 300 MB and 60 minutes per file. A shorter clip or the Tiny model is the safer choice on a phone. A browser crash cannot be caught, so keep the original file."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Audio & Music Editing","item":"https://letitedit.com/categories/audio-music-editing/"},{"@type":"ListItem","position":4,"name":"AI Audio & Video Transcription","item":"https://letitedit.com/media-and-motion/audio-video-transcription/"}]},{"@type":"SoftwareApplication","name":"AI Audio & Video Transcription","applicationCategory":"MultimediaApplication","operatingSystem":"Current desktop browsers (verified in Chrome; other browsers may work)","url":"https://letitedit.com/media-and-motion/audio-video-transcription/","description":"Transcribe audio and video in the browser with Whisper running locally through WebAssembly. Choose the recording language and quality, then get word timestamps, an editable transcript and TXT, SRT or VTT exports. No upload and no account.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"featureList":["Local Whisper speech recognition with WebAssembly","Audio and video input with browser-side audio extraction","Fast, Balanced and Most accurate quality levels, with English-only and multilingual models","Automatic language detection and manual language selection","Word-level timestamps and editable transcript segments","TXT, SRT and WebVTT exports","No upload, no account and no paid inference API"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this audio and video transcription tool free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Whisper model runs inside your browser, so there is no paid transcription API, subscription or account. The page and the model files are free to use."}},{"@type":"Question","name":"Does it upload my audio or video?","acceptedAnswer":{"@type":"Answer","text":"No. The file is decoded and transcribed inside this browser tab. The page downloads the model files you choose from Hugging Face, but your audio and video are never sent there or to LetitEdit."}},{"@type":"Question","name":"Which audio and video files can I transcribe?","acceptedAnswer":{"@type":"Answer","text":"MP3, WAV, M4A/AAC, OGG/Opus, FLAC and WebM audio are common choices, and MP4, WebM, MOV, MKV and M4V video files work when the browser can decode their audio track. Support depends on the browser codec set, so a file that works in Chrome may not open in another browser. The tool reports an unsupported codec instead of producing a broken transcript."}},{"@type":"Question","name":"How accurate is the transcript?","acceptedAnswer":{"@type":"Answer","text":"Accuracy depends on the quality level, language, recording quality, accent and background noise. Whisper handles clear speech well, but it can miss names, numbers, crosstalk, strong accents and quiet speech. Fast is the quickest but least accurate. Balanced is a useful default. Most accurate is the best option here but needs a 240 MB download and more memory. Always review the text before publishing it."}},{"@type":"Question","name":"Which quality level should I choose?","acceptedAnswer":{"@type":"Answer","text":"Start with Fast for a quick draft of clear speech. Choose Balanced for better accuracy, or Most accurate when quality matters more than speed. Use English only for English recordings and Other language or multiple languages for everything else. Downloads are about 41 MB for Fast, 75 MB for Balanced and 240 MB for Most accurate."}},{"@type":"Question","name":"Does it detect the language automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes, when a multilingual model is loaded and Auto-detect is selected. The page runs a short local language check with the same model, then transcribes. It does not download another model. Closely related languages such as Hindi and Urdu can be confused on short clips, so the page shows the detected language and lets you override it."}},{"@type":"Question","name":"Can it transcribe mixed-language recordings?","acceptedAnswer":{"@type":"Answer","text":"Whisper decodes one language per pass, so it cannot reliably switch between languages inside a sentence. A mixed-language recording may be partly translated, transliterated or mis-transcribed. Choose the dominant language, or split the audio and transcribe each language separately. The page does not pretend that code-switching is solved."}},{"@type":"Question","name":"Are word timestamps included and can I export SRT or VTT?","acceptedAnswer":{"@type":"Answer","text":"Yes. Whisper returns word-level timings when the model supports alignment, and the page groups words into editable segments. Download TXT for plain text, SRT for most video editors and VTT for the web. If a model ever returns no timestamps, TXT remains available and SRT/VTT are disabled with an explanation."}},{"@type":"Question","name":"Does it label different speakers?","acceptedAnswer":{"@type":"Answer","text":"No. Speaker diarization needs separate segmentation and voice-embedding models plus clustering, and this release does not ship that pipeline. The page does not guess speaker names or add fake labels. You can add speaker names yourself while editing the transcript segments."}},{"@type":"Question","name":"Does it work on phones and how long can a file be?","acceptedAnswer":{"@type":"Answer","text":"The page can run on modern mobile browsers, but this release has only been verified in current desktop Chrome. Mobile inference is slower and memory is limited. The limits are 300 MB and 60 minutes per file. A shorter clip or the Fast quality level is the safer choice on a phone. A browser crash cannot be caught, so keep the original file."}}]}]}
 </script>
 </head>
 <body class="avt-page saas-tool">
@@ -97,7 +97,7 @@
       <p>Transcribe a recording or a video without uploading it. This free AI transcription tool runs Whisper locally in your browser, extracts the audio track from video, and gives you word timestamps plus editable TXT, SRT and VTT exports. No account, no cloud API and no per-minute fee.</p>
       <ul class="avt-hero-points saas-hero-points">
         <li>Runs on your device</li>
-        <li>Whisper Tiny, Base &amp; Small</li>
+        <li>Fast, Balanced &amp; Most accurate modes</li>
         <li>Word-level timestamps</li>
         <li>TXT, SRT &amp; VTT</li>
       </ul>
@@ -134,7 +134,7 @@
       <div class="ws-chrome" aria-hidden="true"><span class="ws-chrome-dots"><i></i><i></i><i></i></span><span class="ws-chrome-title">Audio &amp; video transcription workspace</span><span class="ws-chrome-badge">Ready</span></div>
       <div class="avt-panel-head">
         <h2 id="transcription-title">Transcribe audio or video</h2>
-        <p>Add one or more files, load a Whisper model, then transcribe. The file stays in this tab; the model and the transcript are handled locally.</p>
+        <p>Add one or more files, choose the recording language and quality, then prepare the model. The file stays in this tab; the model and the transcript are handled locally.</p>
       </div>
 
       <p class="avt-alert" data-support data-tone="info" role="status"><span data-support-text>Checking local browser support…</span></p>
@@ -153,27 +153,91 @@
 
       <div class="avt-layout">
         <div class="avt-controls">
-          <div class="avt-settings">
-            <div class="avt-field">
-              <label for="avt-model">Whisper model</label>
-              <select id="avt-model" data-model></select>
-            </div>
-            <p class="avt-model-meta" data-model-meta>Loading model information…</p>
-
-            <div class="avt-consent">
-              <div class="avt-consent-head">
-                <strong>Local model download</strong>
-                <span class="avt-cache" data-cache-status data-tone="muted">Checking browser cache…</span>
+          <div class="avt-setup" data-setup aria-labelledby="avt-setup-title">
+            <div class="avt-setup-head">
+              <div>
+                <h3 id="avt-setup-title">Set up transcription</h3>
+                <p class="avt-setup-summary" data-model-meta>English · Balanced quality · 75 MB</p>
               </div>
-              <p data-consent-detail>The first load downloads the selected model once. It is cached by the browser and reused later.</p>
-              <button class="avt-btn avt-btn-primary" type="button" data-load-model>Download &amp; load model</button>
+              <span class="avt-setup-badge" data-family-badge>English</span>
             </div>
 
-            <div class="avt-field">
-              <label for="avt-language">Spoken language</label>
-              <select id="avt-language" data-language></select>
+            <fieldset class="avt-step">
+              <legend><span class="avt-step-num" aria-hidden="true">1</span> What language is spoken in the recording?</legend>
+              <div class="avt-choice-grid">
+                <label class="avt-choice">
+                  <input type="radio" name="avt-family" value="en" data-family checked>
+                  <span class="avt-choice-body">
+                    <span class="avt-choice-title">English only</span>
+                    <span class="avt-choice-note">Best speed and accuracy for English</span>
+                  </span>
+                </label>
+                <label class="avt-choice">
+                  <input type="radio" name="avt-family" value="multi" data-family>
+                  <span class="avt-choice-body">
+                    <span class="avt-choice-title">Other language or multiple languages</span>
+                    <span class="avt-choice-note">Choose the main spoken language next</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="avt-step" data-language-step hidden>
+              <label class="avt-step-title" for="avt-language"><span class="avt-step-num" aria-hidden="true">2</span> Which language is mainly spoken?</label>
+              <div class="avt-field">
+                <select id="avt-language" data-language></select>
+              </div>
+              <p class="avt-note" data-language-note>Choose the language for the most reliable result.</p>
             </div>
-            <p class="avt-note" data-language-note>Choose a multilingual model to unlock automatic language detection and 99 languages.</p>
+
+            <fieldset class="avt-step">
+              <legend><span class="avt-step-num" data-quality-step aria-hidden="true">2</span> How much accuracy do you need?</legend>
+              <div class="avt-quality-grid">
+                <label class="avt-quality">
+                  <input type="radio" name="avt-quality" value="fast" data-quality>
+                  <span class="avt-quality-body">
+                    <span class="avt-quality-title">Fast</span>
+                    <span class="avt-quality-size" data-quality-size="fast">41 MB</span>
+                    <span class="avt-quality-note">Quickest draft</span>
+                  </span>
+                </label>
+                <label class="avt-quality">
+                  <input type="radio" name="avt-quality" value="balanced" data-quality checked>
+                  <span class="avt-quality-body">
+                    <span class="avt-quality-title">Balanced</span>
+                    <span class="avt-quality-size" data-quality-size="balanced">75 MB</span>
+                    <span class="avt-quality-note">Recommended</span>
+                  </span>
+                </label>
+                <label class="avt-quality">
+                  <input type="radio" name="avt-quality" value="accurate" data-quality>
+                  <span class="avt-quality-body">
+                    <span class="avt-quality-title">Most accurate</span>
+                    <span class="avt-quality-size" data-quality-size="accurate">240 MB</span>
+                    <span class="avt-quality-note">Slowest, largest</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="avt-privacy">
+              <div class="avt-privacy-head">
+                <strong>
+                  <span class="avt-privacy-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                  </span>
+                  Private by design
+                </strong>
+                <span class="avt-cache" data-cache-status data-tone="muted">Checking browser storage…</span>
+              </div>
+              <p class="avt-privacy-text">Your audio or video stays on your device. It is processed directly in your browser and is not uploaded to a transcription server. The AI model must first be downloaded and prepared. This may take some time depending on your internet connection and device.</p>
+              <label class="avt-confirm" data-consent-row>
+                <input type="checkbox" data-consent>
+                <span>I understand the model will be downloaded and prepared on this device.</span>
+              </label>
+              <button class="avt-btn avt-btn-primary" type="button" data-load-model disabled>Download &amp; prepare model</button>
+              <p class="avt-privacy-meta" data-consent-detail>The model is about 75 MB. It is downloaded from Hugging Face only after you confirm, then cached by this browser. Your recording is never uploaded.</p>
+            </div>
 
             <div class="avt-actions">
               <button class="avt-btn avt-btn-primary" type="button" data-transcribe disabled>Transcribe queue</button>
@@ -210,7 +274,7 @@
           <div class="avt-empty" data-output-empty>
             <span aria-hidden="true">📝</span>
             <h3>Your transcript will appear here</h3>
-            <p>Add a file, choose a model and language, then transcribe. Editing the transcript is always local.</p>
+            <p>Add a file, choose a language and quality, prepare the model, then transcribe. Editing the transcript is always local.</p>
           </div>
 
           <div class="avt-result" data-result hidden aria-live="polite">
@@ -236,6 +300,30 @@
       </div>
 
       <noscript><p class="avt-alert" data-tone="error">This transcription tool needs JavaScript. Whisper runs locally in your browser; there is no server-side fallback.</p></noscript>
+
+      <div class="avt-overlay" data-overlay hidden>
+        <div class="avt-overlay-card" data-overlay-card role="dialog" aria-modal="true" aria-labelledby="avt-overlay-title" tabindex="-1">
+          <div class="avt-overlay-icon" aria-hidden="true"><span class="avt-spinner"></span></div>
+          <p class="avt-overlay-eyebrow">Preparing on your device</p>
+          <h3 id="avt-overlay-title" data-overlay-title>Downloading your model</h3>
+          <p class="avt-overlay-text" data-overlay-text>The AI model is being downloaded and prepared locally. Keep this tab open.</p>
+          <dl class="avt-overlay-facts">
+            <div><dt>Language</dt><dd data-overlay-language>English only</dd></div>
+            <div><dt>Quality</dt><dd data-overlay-quality>Balanced</dd></div>
+            <div><dt>Download</dt><dd data-overlay-size>75 MB</dd></div>
+          </dl>
+          <div class="avt-overlay-progress" data-overlay-track role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Model download progress">
+            <div class="avt-overlay-bar" data-overlay-bar></div>
+          </div>
+          <p class="avt-overlay-status" data-overlay-status>Starting the download…</p>
+          <p class="avt-overlay-note" data-overlay-note>Only the model files are requested. Your audio or video never leaves this device.</p>
+          <p class="avt-overlay-error" data-overlay-error role="alert" hidden></p>
+          <div class="avt-overlay-actions">
+            <button class="avt-btn avt-btn-primary" type="button" data-overlay-retry hidden>Try again</button>
+            <button class="avt-btn avt-btn-ghost" type="button" data-overlay-close hidden>Close</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -247,9 +335,10 @@
       <h2>How to transcribe audio or video in your browser</h2>
       <ol>
         <li><strong>Add a file.</strong> Drag an audio or video file onto the workspace or press Browse files. You can queue up to 20 files. Video is not re-encoded; the tool decodes the audio track and ignores the picture.</li>
-        <li><strong>Choose a model.</strong> Tiny is the fastest, Base is balanced and Small is the most accurate. Pick an English-only model for English, or a multilingual model for 99 languages and automatic detection. The page shows the exact model name, download size and browser-cache status.</li>
-        <li><strong>Allow the model download.</strong> The model files come from Hugging Face. Nothing is downloaded until you press the load button. After the first load the browser cache makes later runs faster.</li>
-        <li><strong>Pick the language.</strong> Auto-detect runs a short local check with the loaded multilingual model. You can also select the language yourself, which avoids that extra check and helps when a clip is short or noisy.</li>
+        <li><strong>Choose the recording language.</strong> Pick English only for English speech, or Other language or multiple languages. The tool then selects the right kind of model for you. No model names or file details are needed.</li>
+        <li><strong>Choose a quality level.</strong> Fast is the quickest draft, Balanced is the recommended default, and Most accurate is the slowest and largest download. The page shows the real size before anything is downloaded.</li>
+        <li><strong>Confirm the model download.</strong> The model files come from Hugging Face. Nothing is downloaded until you tick the confirmation and press the prepare button. After the first load the browser cache makes later runs faster.</li>
+        <li><strong>Pick the spoken language.</strong> For other languages you can choose the language yourself, or let automatic detection run a short local check. Choosing the language directly is the most reliable option for short or noisy clips.</li>
         <li><strong>Transcribe and edit.</strong> Press Transcribe queue. Whisper processes the audio on your device. When it finishes, review the segments, correct names or numbers, and download TXT, SRT or VTT.</li>
       </ol>
 
@@ -257,26 +346,23 @@
         <p><strong>Privacy is the point.</strong> The audio is decoded, resampled and transcribed inside this tab. The only network requests are ordinary page assets and the model files you explicitly load. Your recording is never posted to Hugging Face, LetitEdit or an inference API.</p>
       </div>
 
-      <h2>Which Whisper model should you choose?</h2>
+      <h2>Which quality level should you choose?</h2>
       <div class="avt-table-wrap">
         <table class="avt-table">
           <thead>
-            <tr><th>Model</th><th>Languages</th><th>Download</th><th>Best for</th></tr>
+            <tr><th>Quality</th><th>English only</th><th>Other languages</th><th>Best for</th></tr>
           </thead>
           <tbody>
-            <tr><td>Whisper Tiny English</td><td>English only</td><td>41 MB</td><td>Fast English drafts on a laptop or phone</td></tr>
-            <tr><td>Whisper Tiny</td><td>99 languages + detection</td><td>42 MB</td><td>A quick multilingual first pass</td></tr>
-            <tr><td>Whisper Base English</td><td>English only</td><td>75 MB</td><td>Better English accuracy without a huge download</td></tr>
-            <tr><td>Whisper Base</td><td>99 languages + detection</td><td>76 MB</td><td>A practical multilingual default</td></tr>
-            <tr><td>Whisper Small English</td><td>English only</td><td>240 MB</td><td>Careful English transcription when speed is secondary</td></tr>
-            <tr><td>Whisper Small</td><td>99 languages + detection</td><td>240 MB</td><td>Careful multilingual work with more memory available</td></tr>
+            <tr><td>Fast</td><td>41 MB</td><td>42 MB</td><td>Quick drafts and slower devices</td></tr>
+            <tr><td>Balanced</td><td>75 MB</td><td>76 MB</td><td>Everyday transcription where accuracy matters</td></tr>
+            <tr><td>Most accurate</td><td>240 MB</td><td>240 MB</td><td>Careful work when speed is secondary</td></tr>
           </tbody>
         </table>
       </div>
-      <p>All six models are the quantised ONNX builds published by Xenova and run through Transformers.js and ONNX Runtime Web. The sizes are the files this page actually requests, not the original full-precision weights. The Small models are a large download for a browser tool, so start with Tiny or Base unless you have measured that you need more accuracy.</p>
+      <p>Only one model is downloaded: the one that matches your language and quality choice. The sizes above are the exact files this page requests, not the original full-precision weights. The Most accurate option is a large download for a browser tool, so start with Fast or Balanced unless you have measured that you need more accuracy. English-only models cannot transcribe other languages, so choosing another language switches to a multilingual model automatically.</p>
 
       <h2>What happens on your device — and what goes over the network</h2>
-      <p>The page does not use a transcription backend. A module worker decodes the file with Mediabunny and the browser's WebCodecs audio decoders, downmixes it to mono, resamples it to 16 kHz and passes the samples to Whisper through ONNX Runtime Web. The model runs with WebAssembly in the same tab. The transcript is built from Whisper's word chunks and rendered as editable segments.</p>
+      <p>The page does not use a transcription backend. A module worker decodes the file with Mediabunny and the browser's WebCodecs audio decoders, downmixes it to mono, resamples it to 16 kHz and passes the samples to Whisper through a WebAssembly inference runtime running in the same tab. The transcript is built from Whisper's word chunks and rendered as editable segments.</p>
       <p>Two kinds of network request can happen. The page loads its own HTML, CSS and JavaScript, and the model loader fetches the files for the model you chose from <code>huggingface.co</code>. Those are GET requests for public model files. There is no request that contains your audio, your file name or your transcript. The default site analytics loader is the same one used elsewhere on LetitEdit; it does not receive media.</p>
       <p>The browser Cache API stores model files under the <code>transformers-cache</code> cache. The page reports whether the selected model already looks cached. Clearing site data or using a private window removes the cache, so the next run downloads the model again.</p>
 
@@ -305,7 +391,7 @@
       <h2>Tips for a better transcript</h2>
       <ul>
         <li><strong>Use the best source you have.</strong> A close microphone and a quiet room matter more than a larger model.</li>
-        <li><strong>Start with Tiny, then move up.</strong> If the draft is close but names and numbers are wrong, try Base or Small on the same clip.</li>
+        <li><strong>Start with Fast, then move up.</strong> If the draft is close but names and numbers are wrong, try Balanced or Most accurate on the same clip.</li>
         <li><strong>Set the language when you know it.</strong> Manual selection avoids a wrong detection and saves the detection pass.</li>
         <li><strong>Transcribe one speaker at a time.</strong> Crosstalk is one of the most common causes of missing words.</li>
         <li><strong>Trim silence and irrelevant sections.</strong> A shorter file uses less memory and finishes sooner.</li>
@@ -317,13 +403,13 @@
         <details><summary>Is this audio and video transcription tool free?</summary><p>Yes. The Whisper model runs inside your browser, so there is no paid transcription API, subscription or account. The page and the model files are free to use.</p></details>
         <details><summary>Does it upload my audio or video?</summary><p>No. The file is decoded and transcribed inside this browser tab. The page downloads the model files you choose from Hugging Face, but your audio and video are never sent there or to LetitEdit.</p></details>
         <details><summary>Which audio and video files can I transcribe?</summary><p>MP3, WAV, M4A/AAC, OGG/Opus, FLAC and WebM audio are common choices, and MP4, WebM, MOV, MKV and M4V video files work when the browser can decode their audio track. Support depends on the browser codec set, so a file that works in Chrome may not open in another browser. The tool reports an unsupported codec instead of producing a broken transcript.</p></details>
-        <details><summary>How accurate is the transcript?</summary><p>Accuracy depends on the model, language, recording quality, accent and background noise. Whisper handles clear speech well, but it can miss names, numbers, crosstalk, strong accents and quiet speech. Tiny is the fastest but least accurate. Base is a useful balance. Small is the most accurate option here but needs a 240 MB download and more memory. Always review the text before publishing it.</p></details>
-        <details><summary>Which Whisper model should I choose?</summary><p>Start with Tiny for a quick draft of clear English speech. Choose Base for better accuracy, or Small when quality matters more than speed. Use an English-only model for English and a multilingual model for other languages or automatic detection. Model files are about 41 MB for Tiny, 75 MB for Base and 240 MB for Small.</p></details>
+        <details><summary>How accurate is the transcript?</summary><p>Accuracy depends on the quality level, language, recording quality, accent and background noise. Whisper handles clear speech well, but it can miss names, numbers, crosstalk, strong accents and quiet speech. Fast is the quickest but least accurate. Balanced is a useful default. Most accurate is the best option here but needs a 240 MB download and more memory. Always review the text before publishing it.</p></details>
+        <details><summary>Which quality level should I choose?</summary><p>Start with Fast for a quick draft of clear speech. Choose Balanced for better accuracy, or Most accurate when quality matters more than speed. Use English only for English recordings and Other language or multiple languages for everything else. Downloads are about 41 MB for Fast, 75 MB for Balanced and 240 MB for Most accurate.</p></details>
         <details><summary>Does it detect the language automatically?</summary><p>Yes, when a multilingual model is loaded and Auto-detect is selected. The page runs a short local language check with the same model, then transcribes. It does not download another model. Closely related languages such as Hindi and Urdu can be confused on short clips, so the page shows the detected language and lets you override it.</p></details>
         <details><summary>Can it transcribe mixed-language recordings?</summary><p>Whisper decodes one language per pass, so it cannot reliably switch between languages inside a sentence. A mixed-language recording may be partly translated, transliterated or mis-transcribed. Choose the dominant language, or split the audio and transcribe each language separately. The page does not pretend that code-switching is solved.</p></details>
         <details><summary>Are word timestamps included and can I export SRT or VTT?</summary><p>Yes. Whisper returns word-level timings when the model supports alignment, and the page groups words into editable segments. Download TXT for plain text, SRT for most video editors and VTT for the web. If a model ever returns no timestamps, TXT remains available and SRT/VTT are disabled with an explanation.</p></details>
         <details><summary>Does it label different speakers?</summary><p>No. Speaker diarization needs separate segmentation and voice-embedding models plus clustering, and this release does not ship that pipeline. The page does not guess speaker names or add fake labels. You can add speaker names yourself while editing the transcript segments.</p></details>
-        <details><summary>Does it work on phones and how long can a file be?</summary><p>The page can run on modern mobile browsers, but this release has only been verified in current desktop Chrome. Mobile inference is slower and memory is limited. The limits are 300 MB and 60 minutes per file. A shorter clip or the Tiny model is the safer choice on a phone. A browser crash cannot be caught, so keep the original file.</p></details>
+        <details><summary>Does it work on phones and how long can a file be?</summary><p>The page can run on modern mobile browsers, but this release has only been verified in current desktop Chrome. Mobile inference is slower and memory is limited. The limits are 300 MB and 60 minutes per file. A shorter clip or the Fast quality level is the safer choice on a phone. A browser crash cannot be caught, so keep the original file.</p></details>
       </div>
     </article>
 
@@ -332,7 +418,7 @@
         <h2>At a glance</h2>
         <ul class="avt-facts">
           <li>Tool <strong>Local Whisper transcription</strong></li>
-          <li>Models <strong>Tiny, Base, Small</strong></li>
+          <li>Quality <strong>Fast, Balanced, Most accurate</strong></li>
           <li>Languages <strong>99 (multilingual models)</strong></li>
           <li>Input <strong>Audio and video*</strong></li>
           <li>Output <strong>TXT, SRT, VTT</strong></li>

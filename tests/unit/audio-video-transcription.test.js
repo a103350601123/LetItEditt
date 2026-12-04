@@ -173,6 +173,22 @@ describe('Transcription release wiring', () => {
     expect(faq.mainEntity.some((entry) => /speaker/i.test(entry.name))).toBe(true);
   });
 
+  it('maps language and quality choices to models without exposing technical IDs', () => {
+    expect(page).not.toMatch(/Xenova\/|\.onnx|ONNX Runtime|Whisper Tiny|Whisper Base|Whisper Small/);
+    expect(page).toContain('Your audio or video stays on your device.');
+    expect(page).toContain('data-consent');
+    expect(page).toContain('data-overlay');
+    expect(controller).toContain("family: 'en'");
+    expect(controller).toContain("family: 'multi'");
+    expect(controller).toContain("quality: 'fast'");
+    expect(controller).toContain("quality: 'balanced'");
+    expect(controller).toContain("quality: 'accurate'");
+
+    [42985755, 43622127, 79041253, 79677901, 251238776, 251875316].forEach((size) => {
+      expect(controller).toContain(String(size));
+    });
+  });
+
   it('documents the real limits, exports and known limitations', () => {
     expect(page).toMatch(/300 MB/);
     expect(page).toMatch(/60 minutes/);
