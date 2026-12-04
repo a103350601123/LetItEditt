@@ -25,6 +25,9 @@ people actually use.
 This kit gives you 100+ legitimate targets. It is a submission and outreach
 plan, not a link-drop script.
 
+**Ready-to-use launch packages:** `docs/seo/launch/` contains the Show HN post,
+the Product Hunt listing, the top-20 P1 submission copy and a weekly checklist.
+
 ---
 
 ## The three tiers
@@ -239,6 +242,28 @@ Build a list of 50 pages, then pitch 5 per week:
 > questions. Either way, thanks for the useful post.
 >
 > [Name]
+
+### Data-asset pitch (after the benchmark is published)
+
+> Subject: A reproducible JPEG quality-vs-size test for your [topic] piece
+>
+> Hi [Name],
+>
+> Your post on [topic] says to "compress your images" but does not show what
+> the quality slider actually does. I ran a reproducible test: 20 images at
+> 2400×1600, ten JPEG quality levels, encoded in Chrome. Moving from 0.92 to
+> 0.78 cut the median file by 54%, but the range was 15–64% depending on the
+> image.
+>
+> The method and raw CSV are public, so you can cite the numbers or rerun it:
+> [link to the published post]
+>
+> No ask — use it if it is useful. Happy to answer questions about the method.
+>
+> [Name]
+
+**Note:** only send this after the post is live and the synthetic/real-photo
+label is settled. Do not pitch numbers that are not published yet.
 
 ### Show HN
 

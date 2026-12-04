@@ -92,8 +92,11 @@ that only restates marketing copy.
 
 ## Original data assets (link magnets)
 
-1. **Image compression test:** the same 20 photos at 90 / 78 / 55 / 30% quality,
-   with file size and a visual crop for each.
+1. **Image compression test:** 20 images at 90 / 80 / 78 / 70 / 60 / 55 / 50 /
+   40 / 30 / 20% quality, with file size, a summary table and a visual crop for
+   each. Draft and raw data are in `docs/seo/data/`; the current fixtures are
+   synthetic, so either label it as a synthetic benchmark or swap in licensed
+   photos before publishing.
 2. **Audio size table:** one minute of speech and music at 64 / 96 / 128 / 192 /
    256 / 320 kbps, mono and stereo.
 3. **Video bitrate table:** 720p / 1080p / 1440p / 4K at common bitrates, with

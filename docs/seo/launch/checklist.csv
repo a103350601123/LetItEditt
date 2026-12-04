@@ -1,0 +1,45 @@
+week,day,task,channel,url,owner,status,notes
+0,Mon,Finalise logo and 1200x630 social image,Assets,https://letitedit.com/assets/og-letitedit.jpg,you,todo,Use the same mark everywhere
+0,Mon,Record a 30-60 second voice-enhancer demo,Assets,https://letitedit.com/media-and-motion/voice-enhancer/,you,todo,Show the A/B player and no-upload network panel
+0,Tue,Proofread all launch copy,Assets,docs/seo/launch/,you,todo,Read aloud once
+0,Wed,Create a clean browser profile for testing,QA,https://letitedit.com,you,todo,No extensions that block scripts
+0,Thu,Verify no console errors on the 5 main tool pages,QA,https://letitedit.com,you,todo,Chrome desktop
+0,Fri,Draft 5 replies for common objections,Assets,docs/seo/launch/p1-submissions.md,you,todo,Free? upload? catch? device? alternative?
+1,Mon,Create GitHub organisation and README,GitHub,https://github.com,you,todo,Use the profile pack
+1,Mon,Create LinkedIn company page,LinkedIn,https://www.linkedin.com,you,todo,Tagline and About from pack
+1,Tue,Update X bio and publish pinned thread,X,https://x.com,you,todo,Six-post thread
+1,Wed,Create YouTube channel and upload demo 1,YouTube,https://www.youtube.com,you,todo,Link the guide in the description
+1,Thu,Create Indie Hackers product page,Indie Hackers,https://www.indiehackers.com,you,todo,Revenue = 0, be honest
+1,Fri,Publish build-in-public post,Indie Hackers,https://www.indiehackers.com,you,todo,Use the draft in the P1 pack
+2,Mon,Submit to AlternativeTo,AlternativeTo,https://alternativeto.net,you,todo,2-3 real alternatives only
+2,Mon,Submit to SaaSHub,SaaSHub,https://www.saashub.com,you,todo,Free listing
+2,Tue,Submit the voice enhancer to TAAFT,TheresAnAIForThat,https://theresanaiforthat.com,you,todo,AI tool only
+2,Wed,Publish the RNNoise article,Dev.to,https://dev.to,you,todo,Canonical to the blog version
+2,Thu,Complete the Product Hunt draft listing,Product Hunt,https://www.producthunt.com,you,todo,Do not publish yet
+2,Fri,Prepare the 5 gallery images,Product Hunt,https://www.producthunt.com,you,todo,Real screenshots with captions
+3,Mon,Suggest the voice enhancer to PrivacyTools,PrivacyTools,https://www.privacytools.io,you,todo,Read their criteria first
+3,Tue,Open the Awesome Privacy pull request,Awesome Privacy,https://github.com/pluja/awesome-privacy,you,todo,One line + clear PR body
+3,Wed,Complete the Featured expert profile,Featured,https://featured.com,you,todo,Answer 3-5 relevant requests
+3,Thu,Publish the r/SideProject launch post,Reddit,https://www.reddit.com/r/SideProject/,you,todo,One post, answer every comment
+3,Fri,Answer one r/webdev question,Reddit,https://www.reddit.com/r/webdev/,you,todo,No link unless it is the answer
+4,Mon,Schedule the Product Hunt launch,Product Hunt,https://www.producthunt.com,you,todo,12:01am PT, Tue-Thu
+4,Tue,Publish the Show HN post,Hacker News,https://news.ycombinator.com,you,todo,7-9am US Eastern
+4,Tue,Reply to every substantive HN comment,Hacker News,https://news.ycombinator.com,you,todo,Stay 4-6 hours
+4,Wed,Launch on Product Hunt,Product Hunt,https://www.producthunt.com,you,todo,Post the maker comment immediately
+4,Wed,Reply to every PH comment,Product Hunt,https://www.producthunt.com,you,todo,Within an hour
+4,Thu,Share the launch once on X,LinkedIn and Mastodon,Social,https://letitedit.com,you,todo,No DM campaigns
+5,Mon,Pitch 5 relevant roundups,Outreach,docs/seo/backlink-kit.md,you,todo,Personalise each one
+5,Tue,Pitch 2 resource pages,Outreach,docs/seo/backlink-kit.md,you,todo,University/library/teacher lists
+5,Wed,Pitch 1 podcast,Outreach,docs/seo/backlink-kit.md,you,todo,Offer a demo not a deck
+5,Thu,Answer 3 questions in r/podcasting and r/VideoEditing,Reddit,https://www.reddit.com,you,todo,Help first, link second
+5,Fri,Record which channel produced tool opens,Analytics,https://analytics.google.com,you,todo,GA4 events guide_tool_click
+6,Mon,Publish the image compression data asset,Blog,https://letitedit.com/how-to/compress-jpg-to-100kb/,you,todo,20 photos at 5 quality levels
+6,Tue,Publish the audio size table,Guide,https://letitedit.com/how-to/convert-wav-to-mp3/,you,todo,One minute at every bitrate
+6,Wed,Update the CSV tracker,Tracking,docs/seo/backlink-targets.csv,you,todo,Mark live only when the link is visible
+6,Thu,Review GA4 referral sessions,Analytics,https://analytics.google.com,you,todo,Compare channels
+6,Fri,Double down on the best channel,Strategy,docs/growth/million-visitor-plan.md,you,todo,Do more of what produced tool opens
+7,Mon,Request indexing for new URLs,Search Console,https://search.google.com/search-console,you,todo,Only after deploy
+7,Tue,Review GSC queries with impressions but low CTR,Search Console,https://search.google.com/search-console,you,todo,Rewrite those titles
+7,Wed,Pitch 5 more roundups,Outreach,docs/seo/backlink-kit.md,you,todo,Second batch
+7,Thu,Remove or merge pages with zero impressions after 60 days,Content,https://letitedit.com,you,todo,Do not keep dead weight
+7,Fri,Set next month's target from data,Strategy,docs/growth/million-visitor-plan.md,you,todo,No guessing

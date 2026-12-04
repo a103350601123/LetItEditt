@@ -123,7 +123,7 @@ SEO is slow. Distribution is immediate, spiky and repeatable. Every launch shoul
 
 - [ ] Publish 10 more how-to pages around the strongest tools.
 - [ ] Publish 3 comparison or “how to choose” pages.
-- [ ] Publish 1 original data asset (file-size or quality test).
+- [ ] Publish 1 original data asset (JPEG quality-vs-size test). Draft and raw data are ready in `docs/seo/data/`; rerun `npm run benchmark:images` and decide synthetic-vs-photo before publishing.
 - [ ] Add internal links from each tool page to its matching guide and back.
 - [ ] Submit to 10 directories.
 - [ ] Answer 10 real questions in 3 communities.
@@ -250,3 +250,5 @@ Practical response:
 6. Put the Show HN draft and demo GIF on the calendar for next week.
 
 The goal this week is not a million visits. It is **ten indexed pages, one working measurement loop and one distribution action**. Repeat that, and the curve starts to move.
+
+**Ready-made execution:** the Show HN post, Product Hunt listing, top-20 submission copy and a 44-step weekly checklist are in `docs/seo/launch/`. The 119-target tracker is `docs/seo/backlink-targets.csv`.
