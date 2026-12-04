@@ -1,6 +1,7 @@
 'use strict';
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
 
@@ -347,6 +348,144 @@ test.describe('AI audio and video transcription', () => {
     await page.click('[data-overlay-close]');
     await expect(page.locator('[data-overlay]')).toBeHidden();
     await expect(page.locator('[data-status-title]')).toHaveText('Model failed to load');
+  });
+
+  test('keeps the language and quality choice after a phone reloads the tab', async ({ page }) => {
+    await page.goto(PAGE);
+
+    await page.check('[data-family][value="multi"]');
+    await page.selectOption('[data-language]', 'fr');
+    await page.check('[data-quality][value="accurate"]');
+    await expect(page.locator('[data-quality-size="accurate"]')).toHaveText('240 MB');
+
+    await page.reload();
+
+    await expect(page.locator('[data-family][value="multi"]')).toBeChecked();
+    await expect(page.locator('[data-language]')).toHaveValue('fr');
+    await expect(page.locator('[data-quality][value="accurate"]')).toBeChecked();
+    await expect(page.locator('[data-model-meta]')).toContainText('240 MB');
+    await expect(page.locator('[data-cache-status]')).toContainText('Not prepared yet', {
+      timeout: 30000
+    });
+  });
+
+  test('reuses a model the browser already cached instead of downloading it again', async ({
+    page
+  }) => {
+    const files = [
+      'onnx/encoder_model_quantized.onnx',
+      'onnx/decoder_model_merged_quantized.onnx',
+      'tokenizer.json',
+      'tokenizer_config.json',
+      'config.json',
+      'generation_config.json',
+      'preprocessor_config.json'
+    ];
+
+    await page.goto(PAGE);
+    await page.evaluate(async ({ files }) => {
+      const cache = await caches.open('transformers-cache');
+      for (const id of ['Xenova/whisper-tiny.en', 'Xenova/whisper-tiny']) {
+        for (const file of files) {
+          await cache.put(
+            'https://huggingface.co/' + id + '/resolve/main/' + file,
+            new Response('cached')
+          );
+        }
+      }
+    }, { files });
+
+    const requests = collectRequests(page);
+    await page.reload();
+
+    await page.check('[data-quality][value="fast"]');
+    await expect(page.locator('[data-cache-status]')).toHaveText('Prepared in this browser', {
+      timeout: 30000
+    });
+    await expect(page.locator('[data-load-model]')).toHaveText('Load prepared model');
+
+    await page.check('[data-family][value="multi"]');
+    await expect(page.locator('[data-cache-status]')).toHaveText('Prepared in this browser', {
+      timeout: 30000
+    });
+    await expect(page.locator('[data-load-model]')).toHaveText('Load prepared model');
+
+    expect(
+      requests.filter(
+        (request) => /huggingface|hf\.co/.test(request.url) && /whisper/.test(request.url)
+      )
+    ).toEqual([]);
+  });
+
+  test('stops a stalled mobile download with a retryable explanation', async ({ page }) => {
+    test.setTimeout(150000);
+    await page.route('**/*', (route) => {
+      const hostname = new URL(route.request().url()).hostname;
+      if (
+        hostname === 'huggingface.co' ||
+        hostname.endsWith('.huggingface.co') ||
+        hostname.endsWith('.hf.co')
+      ) {
+        /* Leave the request pending forever to model a connection that stops
+         * delivering bytes while the phone keeps the page open. */
+        return new Promise(() => {});
+      }
+      return route.continue();
+    });
+
+    await page.goto(PAGE);
+    await page.check('[data-quality][value="fast"]');
+    await page.check('[data-consent]');
+    await page.click('[data-load-model]');
+    await expect(page.locator('[data-overlay]')).toBeVisible();
+
+    await expect(page.locator('[data-overlay-error]')).toBeVisible({ timeout: 75000 });
+    await expect(page.locator('[data-overlay-error]')).toContainText('stopped responding');
+    await expect(page.locator('[data-overlay-retry]')).toBeVisible();
+    await page.click('[data-overlay-close]');
+    await expect(page.locator('[data-overlay]')).toBeHidden();
+    await expect(page.locator('[data-status-title]')).toHaveText('Model failed to load');
+    await page.unrouteAll({ behavior: 'ignoreErrors' });
+  });
+
+  test('keeps working without the Cache API on an insecure mobile preview', async ({ page }) => {
+    const address = Object.values(os.networkInterfaces())
+      .flat()
+      .find((entry) => entry && entry.family === 'IPv4' && !entry.internal);
+    test.skip(!address, 'No LAN address is available for the insecure-context check');
+
+    const url = 'http://' + address.address + ':4173' + PAGE;
+    let reachable = false;
+    try {
+      const response = await fetch(url);
+      reachable = response.ok;
+    } catch (error) {
+      reachable = false;
+    }
+    test.skip(!reachable, 'The LAN address is not reachable from this machine');
+
+    test.setTimeout(300000);
+    await page.goto(url);
+    expect(await page.evaluate(() => window.isSecureContext)).toBe(false);
+    expect(await page.evaluate(() => typeof caches)).toBe('undefined');
+
+    await expect(page.locator('[data-cache-status]')).not.toContainText('Checking browser storage', {
+      timeout: 30000
+    });
+    await expect(page.locator('[data-consent-detail]')).toContainText(
+      'cannot keep it between visits'
+    );
+
+    await page.check('[data-quality][value="fast"]');
+    await page.check('[data-consent]');
+    await page.click('[data-load-model]');
+
+    await expect(page.locator('[data-overlay]')).toBeVisible();
+    await expect(page.locator('[data-status-title]')).toHaveText('Model ready', {
+      timeout: 300000
+    });
+    await expect(page.locator('[data-overlay]')).toBeHidden();
+    await expect(page.locator('[data-cache-status]')).toContainText('not stored');
   });
 
   test('appears in the category and search results', async ({ page, request }) => {

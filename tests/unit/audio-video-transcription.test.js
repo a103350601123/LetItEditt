@@ -226,3 +226,44 @@ describe('Transcription release wiring', () => {
     expect(wasm.size).toBeLessThan(25 * 1024 * 1024);
   });
 });
+
+describe('Transcription mobile reliability', () => {
+  it('does not require the Cache API before the model can download', () => {
+    expect(worker).toContain('const CACHE_AVAILABLE');
+    expect(worker).toContain('env.useBrowserCache = CACHE_AVAILABLE');
+    expect(worker).not.toContain('env.useBrowserCache = true');
+    expect(worker).toContain("storage: CACHE_AVAILABLE ? 'available' : 'unavailable'");
+    expect(controller).toContain('cannot keep it between visits');
+    expect(controller).toContain('Ready in this tab · not stored');
+  });
+
+  it('detects stalled downloads and checks WebAssembly SIMD before downloading', () => {
+    expect(controller).toContain('PROGRESS_IDLE_LIMIT = 45000');
+    expect(controller).toContain('CACHED_LOAD_IDLE_LIMIT = 60000');
+    expect(controller).toContain('WORKER_START_LIMIT = 30000');
+    expect(controller).toContain('state.startupFailed = false');
+    expect(controller).toContain('SUPPORT_READY_TEXT');
+    expect(controller).toContain('failStalledLoad');
+    expect(controller).toContain('armStartupWatch');
+    expect(controller).toContain('simdSupported');
+    expect(controller).toContain('WebAssembly SIMD');
+    expect(controller).toContain("'visibilitychange'");
+  });
+
+  it('remembers the selected language family and quality between visits', () => {
+    expect(controller).toContain("PREFS_KEY = 'letitedit.transcription.prefs.v1'");
+    expect(controller).toContain('function loadPrefs()');
+    expect(controller).toContain('function savePrefs()');
+    expect(controller).toContain('loadPrefs();');
+    expect(controller).toContain('savePrefs();');
+  });
+
+  it('explains storage, network, memory and engine failures', () => {
+    expect(worker).toContain('QuotaExceeded');
+    expect(worker).toContain('Browser cache is not available');
+    expect(worker).toContain('does not have enough storage');
+    expect(worker).toContain('content blocker or VPN');
+    expect(worker).toContain('out of memory');
+    expect(worker).toContain('cannot run the local speech model');
+  });
+});

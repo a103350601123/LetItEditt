@@ -130,14 +130,31 @@
     modelReject: null,
     cache: {},
     cacheKnown: false,
+    storage: 'unknown',
+    notStored: false,
+    startupFailed: false,
     consentGiven: false,
     overlayOpen: false,
     overlayError: false,
     restoreFocus: null,
     timer: null,
     startedAt: 0,
-    stage: 'idle'
+    stage: 'idle',
+    loadWasCached: false,
+    lastProgressAt: 0,
+    progressWatch: null,
+    startupWatch: null
   };
+
+  var PREFS_KEY = 'letitedit.transcription.prefs.v1';
+  var PROGRESS_IDLE_LIMIT = 45000;
+  var CACHED_LOAD_IDLE_LIMIT = 60000;
+  /* The worker module is under a megabyte but a slow phone connection can take
+   * a while to fetch and parse it. Allow 30 seconds before reporting a failure,
+   * and recover automatically if the worker answers later. */
+  var WORKER_START_LIMIT = 30000;
+  var SUPPORT_READY_TEXT =
+    'Local processing. A speech model and media decoder run in this tab. The page downloads model files from Hugging Face only after you press the prepare button. Audio and video are never uploaded.';
 
   function $(selector, root) {
     return (root || document).querySelector(selector);
@@ -223,11 +240,29 @@
   /* Support and initial render                                             */
   /* ---------------------------------------------------------------------- */
 
+  function simdSupported() {
+    try {
+      /* Minimal module: (func (result v128) (v128.const i32x4 0 0 0 0)).
+       * The ONNX runtime build used here requires WebAssembly SIMD. */
+      return WebAssembly.validate(
+        new Uint8Array([
+          0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0,
+          10, 22, 1, 20, 0, 253, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 11
+        ])
+      );
+    } catch (error) {
+      return false;
+    }
+  }
+
   function checkSupport() {
     var missing = [];
     if (typeof Worker !== 'function') missing.push('Web Workers');
     if (typeof WebAssembly !== 'object' || typeof WebAssembly.instantiate !== 'function') {
       missing.push('WebAssembly');
+    } else if (typeof WebAssembly.validate === 'function' && !simdSupported()) {
+      missing.push('WebAssembly SIMD');
     }
     if (typeof Blob !== 'function' || typeof URL.createObjectURL !== 'function') {
       missing.push('Blob URLs');
@@ -235,6 +270,49 @@
     if (typeof File !== 'function') missing.push('File API');
     if (typeof fetch !== 'function') missing.push('fetch');
     return { ok: missing.length === 0, missing: missing };
+  }
+
+  function loadPrefs() {
+    var prefs = null;
+    try {
+      prefs = JSON.parse(window.localStorage.getItem(PREFS_KEY) || 'null');
+    } catch (error) {
+      prefs = null;
+    }
+    if (!prefs || typeof prefs !== 'object') return;
+    if (prefs.family === 'en' || prefs.family === 'multi') state.family = prefs.family;
+    QUALITIES.forEach(function (quality) {
+      if (quality.key === prefs.quality) state.quality = quality.key;
+    });
+    if (state.family === 'en') {
+      state.language = 'en';
+    } else if (prefs.language === 'auto') {
+      state.language = 'auto';
+    } else if (
+      LANGUAGES.some(function (entry) {
+        return entry[0] === prefs.language;
+      })
+    ) {
+      state.language = prefs.language;
+    } else {
+      state.language = 'auto';
+    }
+    syncModelKey();
+  }
+
+  function savePrefs() {
+    try {
+      window.localStorage.setItem(
+        PREFS_KEY,
+        JSON.stringify({
+          family: state.family,
+          quality: state.quality,
+          language: state.language
+        })
+      );
+    } catch (error) {
+      /* Private browsing can deny storage access. The page still works. */
+    }
   }
 
   function fillLanguageSelect() {
@@ -299,9 +377,13 @@
       dom.consent.disabled = state.modelLoading || state.running;
     }
 
+    var storageBlocked = state.storage === 'unavailable';
     if (loaded) {
-      dom.cacheStatus.textContent = 'Ready in this tab';
-      dom.cacheStatus.dataset.tone = 'ok';
+      var kept = !storageBlocked && !state.notStored;
+      dom.cacheStatus.textContent = kept
+        ? 'Ready in this tab'
+        : 'Ready in this tab · not stored';
+      dom.cacheStatus.dataset.tone = kept ? 'ok' : 'muted';
       dom.loadModel.textContent = 'Model ready';
     } else if (state.modelLoading) {
       dom.cacheStatus.textContent = 'Preparing on this device…';
@@ -334,7 +416,11 @@
         ? 'This model is already stored by this browser. Loading it does not download the model again or upload your recording.'
         : 'The model is about ' +
           size +
-          '. It is downloaded from Hugging Face only after you confirm, then cached by this browser. Your recording is never uploaded.';
+          '. It is downloaded from Hugging Face only after you confirm. ' +
+          (storageBlocked
+            ? 'This browser cannot keep it between visits, so it will need to download again next time.'
+            : 'It is then cached by this browser.') +
+          ' Your recording is never uploaded.';
     }
 
     updateControls();
@@ -410,6 +496,74 @@
       : Math.max(0, Math.min(100, percent)) + '%';
   }
 
+  function clearProgressWatch() {
+    if (state.progressWatch) {
+      window.clearInterval(state.progressWatch);
+      state.progressWatch = null;
+    }
+  }
+
+  function noteLoadProgress() {
+    state.lastProgressAt = Date.now();
+  }
+
+  function armProgressWatch(cached) {
+    clearProgressWatch();
+    noteLoadProgress();
+    var limit = cached ? CACHED_LOAD_IDLE_LIMIT : PROGRESS_IDLE_LIMIT;
+    state.progressWatch = window.setInterval(function () {
+      if (!state.modelLoading || !state.overlayOpen || state.overlayError) {
+        clearProgressWatch();
+        return;
+      }
+      if (Date.now() - state.lastProgressAt < limit) return;
+      clearProgressWatch();
+      failStalledLoad(cached);
+    }, 5000);
+  }
+
+  function failStalledLoad(cached) {
+    var message = cached
+      ? 'The saved model did not finish loading. Close other apps and tabs, keep this tab open, then try again. If it keeps happening, choose the Fast quality level.'
+      : 'The model download stopped responding. Keep this tab open and the screen on, turn off battery saver or a VPN for this page, then try again. Files that already downloaded will not be fetched again.';
+    state.modelLoading = false;
+    state.modelResolve = null;
+    state.modelReject = null;
+    /* Terminating the worker aborts the stalled fetch. Completed files stay in
+     * the browser cache, so a retry only downloads what is still missing. */
+    createWorker();
+    state.cacheKnown = false;
+    probeCache();
+    showOverlayError(message);
+    setStatus('Model failed to load', message, 'error');
+    showError(message);
+    renderModel();
+  }
+
+  function clearStartupWatch() {
+    if (state.startupWatch) {
+      window.clearTimeout(state.startupWatch);
+      state.startupWatch = null;
+    }
+  }
+
+  function armStartupWatch() {
+    clearStartupWatch();
+    state.startupFailed = false;
+    state.startupWatch = window.setTimeout(function () {
+      state.startupWatch = null;
+      if (state.cacheKnown) return;
+      state.startupFailed = true;
+      var message =
+        'This browser could not start the local transcription worker. Update Chrome on Android or Safari on iOS, turn off any content blocker, then reload the page.';
+      if (dom.support) dom.support.dataset.tone = 'error';
+      if (dom.supportText) dom.supportText.textContent = message;
+      if (dom.loadModel) dom.loadModel.disabled = true;
+      showError(message);
+      setStatus('Browser not supported', message, 'error');
+    }, WORKER_START_LIMIT);
+  }
+
   function openOverlay(model, cached) {
     if (!dom.overlay) return;
     var wasOpen = state.overlayOpen;
@@ -450,6 +604,7 @@
 
   function closeOverlay() {
     if (!dom.overlay || !state.overlayOpen) return;
+    clearProgressWatch();
     dom.overlay.hidden = true;
     state.overlayOpen = false;
     state.overlayError = false;
@@ -473,6 +628,7 @@
 
   function showOverlayError(message) {
     if (!dom.overlay) return;
+    clearProgressWatch();
     state.overlayError = true;
     dom.overlay.hidden = false;
     dom.overlay.classList.add('is-error');
@@ -490,6 +646,7 @@
 
   function updateOverlayProgress(data) {
     if (!dom.overlay || !state.overlayOpen || state.overlayError) return;
+    noteLoadProgress();
     var percent = Math.max(0, Math.min(100, Number(data.percent) || 0));
     var loaded = Number(data.loaded) || 0;
     var total = Number(data.total) || 0;
@@ -895,6 +1052,8 @@
     state.worker = new Worker('/js/transcription-worker.js', { type: 'module' });
     state.worker.onmessage = handleWorkerMessage;
     state.worker.onerror = function (event) {
+      clearStartupWatch();
+      clearProgressWatch();
       var message = event && event.message ? event.message : 'The transcription worker stopped unexpectedly.';
       showError(message);
       setStatus('Worker stopped', message, 'error');
@@ -930,7 +1089,26 @@
 
     if (data.type === 'cache-status') {
       state.cache = data.result || {};
+      state.storage = data.storage === 'unavailable' ? 'unavailable' : 'available';
       state.cacheKnown = true;
+      clearStartupWatch();
+      if (state.startupFailed) {
+        /* The worker eventually answered after the watchdog warned about it.
+         * Put the normal support copy back instead of leaving a false error. */
+        state.startupFailed = false;
+        if (dom.support) dom.support.dataset.tone = 'info';
+        if (dom.supportText) dom.supportText.textContent = SUPPORT_READY_TEXT;
+        clearError();
+      }
+      var loadedEntry = state.loadedModelKey ? state.cache[state.loadedModelKey] : null;
+      if (loadedEntry && !loadedEntry.cached && state.storage === 'available' && !state.notStored) {
+        state.notStored = true;
+        setStatus(
+          'Model ready',
+          'The model is ready in this tab, but this browser did not keep it in storage. It may need to download again on your next visit.',
+          'warn'
+        );
+      }
       renderModel();
       return;
     }
@@ -947,8 +1125,10 @@
     }
 
     if (data.type === 'model-ready') {
+      clearProgressWatch();
       state.loadedModelKey = data.modelKey;
       state.modelLoading = false;
+      state.notStored = false;
       state.cache[data.modelKey] = {
         cached: true,
         present: FILES.length,
@@ -958,6 +1138,10 @@
       closeOverlay();
       hideProgress();
       stopTimer();
+      /* Confirm whether the browser really kept the model. Some mobile
+       * browsers accept the download but drop the cache write when storage is
+       * full. The model is already usable either way. */
+      probeCache();
       setStatus(
         'Model ready',
         selectionLabel() +
@@ -1095,6 +1279,7 @@
     }
 
     if (data.type === 'error') {
+      clearProgressWatch();
       stopTimer();
       hideProgress();
       if (data.scope === 'load-model' || (!data.jobId && state.modelReject)) {
@@ -1155,8 +1340,11 @@
     clearError();
     state.modelLoading = true;
     state.loadedModelKey = null;
+    state.notStored = false;
+    state.loadWasCached = cached;
     state.modelKey = model.key;
     openOverlay(model, cached);
+    armProgressWatch(cached);
     renderModel();
     setStatus(
       cached ? 'Preparing model' : 'Downloading model',
@@ -1478,6 +1666,8 @@
   function selectionChanged(title) {
     state.loadedModelKey = null;
     state.consentGiven = false;
+    state.notStored = false;
+    savePrefs();
     clearError();
     renderModel();
     setStatus(
@@ -1544,6 +1734,7 @@
     dom.language.addEventListener('change', function () {
       if (state.running || state.modelLoading) return;
       state.language = dom.language.value;
+      savePrefs();
       clearError();
       renderModel();
       setStatus(
@@ -1627,6 +1818,31 @@
       event.preventDefault();
       event.returnValue = '';
     });
+
+    /* Phones frequently pause tabs when the screen locks or the visitor
+     * switches apps. Tell them what happened instead of leaving a frozen bar. */
+    document.addEventListener('visibilitychange', function () {
+      if (!state.modelLoading || !state.overlayOpen || state.overlayError) return;
+      if (document.visibilityState === 'hidden') {
+        /* Phones throttle or stop timers when the tab is hidden. Pause the
+         * watchdog so a screen lock is not reported as a stalled download. */
+        clearProgressWatch();
+        if (dom.overlayNote) {
+          dom.overlayNote.textContent =
+            'Paused while this tab is in the background. Keep the tab open and the screen on so the download can continue.';
+        }
+        return;
+      }
+      /* Give the download a fresh window to resume after the tab returns. */
+      armProgressWatch(state.loadWasCached);
+      if (dom.overlayNote) {
+        dom.overlayNote.textContent =
+          'Continuing the download. Keep this tab open and the screen on.';
+      }
+      if (!state.loadWasCached && dom.overlayStatus) {
+        dom.overlayStatus.textContent = 'Back in this tab — continuing the download…';
+      }
+    });
   }
 
   function init() {
@@ -1640,7 +1856,7 @@
       dom.supportText.textContent =
         'This browser is missing ' +
         support.missing.join(', ') +
-        '. Use current desktop Chrome, Edge or Firefox. The page will not start a broken local model.';
+        '. Use current Chrome on Android, Safari on iOS, or current desktop Chrome, Edge or Firefox. The page will not start a broken local model.';
       dom.dropzone.classList.add('is-disabled');
       dom.dropzone.tabIndex = -1;
       dom.browse.disabled = true;
@@ -1649,13 +1865,14 @@
       dom.transcribe.disabled = true;
     } else {
       dom.support.dataset.tone = 'info';
-      dom.supportText.textContent =
-        'Local processing. A speech model and media decoder run in this tab. The page downloads model files from Hugging Face only after you press the prepare button. Audio and video are never uploaded.';
+      dom.supportText.textContent = SUPPORT_READY_TEXT;
     }
 
+    loadPrefs();
     syncModelKey();
     fillLanguageSelect();
     createWorker();
+    if (support.ok) armStartupWatch();
     probeCache();
     wire();
     renderAll();

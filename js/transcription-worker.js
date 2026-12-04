@@ -14,9 +14,21 @@ import { pipeline, env, LogitsProcessor } from '../vendor/transformers/transform
 const TARGET_RATE = 16000;
 const DETECTION_SECONDS = 30;
 
+/* The Cache API is unavailable in insecure contexts (plain HTTP previews) and
+ * in a few locked-down mobile browsers. Transformers.js throws immediately if
+ * it is told to use the browser cache when `caches` does not exist, so the
+ * model never downloads. Only enable storage when it is genuinely present. */
+const CACHE_AVAILABLE = (function () {
+  try {
+    return typeof caches !== 'undefined' && typeof Cache !== 'undefined';
+  } catch (error) {
+    return false;
+  }
+})();
+
 env.allowLocalModels = false;
 env.allowRemoteModels = true;
-env.useBrowserCache = true;
+env.useBrowserCache = CACHE_AVAILABLE;
 env.remoteHost = 'https://huggingface.co/';
 if (env.backends && env.backends.onnx && env.backends.onnx.wasm) {
   env.backends.onnx.wasm.wasmPaths = new URL('../vendor/transformers/', self.location.href).href;
@@ -39,14 +51,31 @@ function post(message) {
 function errorMessage(error, fallback) {
   if (!error) return fallback;
   var message = error.message || String(error);
-  if (/out of memory|allocation failed|OOM/i.test(message)) {
-    return 'The browser ran out of memory. Try a shorter file, choose a smaller model, close other tabs and try again.';
+  var name = error.name || '';
+  var text = name && name !== 'Error' ? name + ': ' + message : message;
+
+  /* Log the raw error so the exact device failure can be read with remote
+   * debugging. The interface shows the friendlier text below. */
+  try {
+    console.error('[transcription-worker]', text);
+  } catch (logError) {
+    /* Console access can be unavailable in locked-down contexts. */
   }
-  if (/Failed to fetch|NetworkError|Load failed|404|403/i.test(message)) {
-    return 'The model files could not be downloaded. Check the connection, then try again. The audio was not uploaded.';
+
+  if (/out of memory|allocation failed|OOM|Array buffer allocation failed/i.test(text)) {
+    return 'This device ran out of memory while preparing the model. Close other apps and tabs, keep the screen on, or choose the Fast quality level and try again.';
   }
-  if (/no available backend|webgpu|wasm/i.test(message) && /backend|wasm/i.test(message)) {
-    return 'The local inference engine could not start in this browser. Try current desktop Chrome or Edge. ' + message;
+  if (/QuotaExceeded|NS_ERROR_DOM_QUOTA_REACHED|quota/i.test(text)) {
+    return 'This browser does not have enough storage for the model. Free some space, or choose the Fast quality level, then try again.';
+  }
+  if (/Browser cache is not available|Cache API|SecurityError/i.test(text)) {
+    return 'This browser is blocking local model storage. Open the page over HTTPS in current Chrome or Safari, or turn off private browsing, then try again.';
+  }
+  if (/CompileError|LinkError|SharedArrayBuffer|simd|no available backend|WebAssembly/i.test(text)) {
+    return 'This browser cannot run the local speech model. Update Chrome on Android or Safari on iOS, then try again.';
+  }
+  if (/Failed to fetch|NetworkError|Load failed|ERR_NETWORK|ERR_INTERNET|ERR_NAME|AbortError|404|403|5[0-9][0-9]/i.test(text)) {
+    return 'The model files could not be downloaded. Check the connection, turn off any content blocker or VPN for this page, keep the screen on, then try again. The audio was not uploaded.';
   }
   return message || fallback;
 }
@@ -419,7 +448,7 @@ async function loadModel(message) {
 
 async function probeCache(models) {
   var result = {};
-  if (typeof caches === 'undefined') return result;
+  if (!CACHE_AVAILABLE) return result;
   var keys;
   try {
     var cache = await caches.open('transformers-cache');
@@ -466,7 +495,11 @@ self.onmessage = async function (event) {
   try {
     if (message.type === 'probe-cache') {
       var cacheResult = await probeCache(message.models || []);
-      post({ type: 'cache-status', result: cacheResult });
+      post({
+        type: 'cache-status',
+        result: cacheResult,
+        storage: CACHE_AVAILABLE ? 'available' : 'unavailable'
+      });
       lastCacheProbe = Date.now();
       return;
     }
