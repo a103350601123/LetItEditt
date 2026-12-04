@@ -45,8 +45,8 @@ Five images. Use real screenshots, not abstract gradients. Caption each one.
    Caption: `See the real output size, not an estimate.`
 3. **Audio trim** — waveform with start and end handles.
    Caption: `Cut on the waveform, not on blind time codes.`
-4. **Categories** — the three live categories and 16 tools.
-   Caption: `16 tools, 3 categories, one honest library.`
+4. **Categories** — the three live categories and 17 tools.
+   Caption: `17 tools, 3 categories, one honest library.`
 5. **Privacy** — the consent screen on the background remover.
    Caption: `The only tool that uploads asks first.`
 
@@ -54,7 +54,7 @@ Five images. Use real screenshots, not abstract gradients. Caption each one.
 - 0–5s: "Your recording stays on your device."
 - 5–20s: upload a noisy clip, run enhance, A/B compare.
 - 20–35s: download the WAV, show the network panel with no upload.
-- 35–45s: "Free. No account. 16 tools."
+- 35–45s: "Free. No account. 17 tools."
 
 ---
 
@@ -78,7 +78,7 @@ The one exception is the AI Background Remover: segmentation needs a model
 that runs on Cloudflare, so that tool asks for consent before it uploads a
 single image. It is labelled clearly instead of hidden in a privacy policy.
 
-What is live today: 16 tools across image, audio and video, plus practical
+What is live today: 17 tools across image, audio and video, plus practical
 how-to guides for the tasks people actually search for.
 
 What I would love feedback on:
@@ -139,8 +139,8 @@ Thanks for taking a look.
 > No for the local tools. The background remover uploads one image only after
 > you accept the consent prompt, and the page says so before you click.
 
-**"Why only 16 tools?"**
-> Because I would rather ship 16 that work and document their limits than 200
+**"Why only 17 tools?"**
+> Because I would rather ship 17 that work and document their limits than 200
 > placeholders. Roadmap categories are public for navigation but `noindexed`
 > until a tool is actually live.
 

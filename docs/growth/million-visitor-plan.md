@@ -39,7 +39,7 @@ These are the actual blockers, in order:
 1. **A new site has no distribution.** Being live is not a channel. Google has to discover, crawl, index and rank you; people have to find a reason to click.
 2. **No backlinks and no brand demand.** “LetitEdit” is not yet a search people make, and `letitedit.app` is a different product competing for the same name.
 3. **Thin category pages.** 25 of 28 categories had no tool. They are now `noindex,follow` and removed from the sitemap, so they no longer dilute quality signals. They can be re-enabled automatically when a tool ships.
-4. **A small content footprint.** 16 tools and a handful of guides is not enough surface area for search demand.
+4. **A small content footprint.** 17 tools and a handful of guides is not enough surface area for search demand.
 5. **No measurement.** GTM is installed, but Search Console and Bing verification were missing, and GA4 was unconfirmed. You cannot improve what you cannot see.
 
 The technical crawl foundation is fine: the site is live, HTTPS, canonicalised, `robots.txt` allows crawling, and every sitemap URL resolves.

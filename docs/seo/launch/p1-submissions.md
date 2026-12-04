@@ -134,7 +134,7 @@ Most free online file tools ask you to upload private files to a server you know
 
 We built LetitEdit the other way around: the default is the browser. Decode locally, process locally, download locally.
 
-16 tools for images, audio and video. No account. Most never upload your files.
+17 tools for images, audio and video. No account. Most never upload your files.
 
 https://letitedit.com
 ```
@@ -155,7 +155,7 @@ Free browser tools for images, audio and video. Most processing never leaves you
 ```
 Most "free online tools" upload your files to a server you know nothing about.
 
-We built the opposite: 16 browser tools that process images, audio and video on your device.
+We built the opposite: 17 browser tools that process images, audio and video on your device.
 
 No account. No upload for most tools. Every limit documented.
 
@@ -225,7 +225,7 @@ Put the full guide URL in every description. Do not use misleading thumbnails.
 **Build-in-public post**
 
 ```
-I shipped 16 browser tools and 10 how-to guides. Here is what I would do differently.
+I shipped 17 browser tools and 10 how-to guides. Here is what I would do differently.
 
 The short version: the tools were not the hard part. Distribution is.
 
@@ -407,7 +407,7 @@ Every "free online converter" I tried wanted me to upload a client video or a
 voice note to a server I knew nothing about. For a passport photo or an
 interview, that felt wrong.
 
-So I built LetitEdit: 16 tools for images, audio and video that mostly run in
+So I built LetitEdit: 17 tools for images, audio and video that mostly run in
 the browser.
 
 - Compress a JPG to a form limit and see the real output size.

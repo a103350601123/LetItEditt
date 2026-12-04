@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<script>
+  /* Load Tag Manager after the page is usable. Events pushed to dataLayer
+     before it arrives are processed once it starts, so tracking is kept.
+     Loading is triggered by the first real interaction, with a long fallback
+     for passive readers. */
+  (function () {
+    function loadGtm() {
+      if (document.querySelector('script[data-gtm-loader]')) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+      s.setAttribute('data-gtm-loader', '');
+      document.head.appendChild(s);
+    }
+    function schedule() {
+      var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+      function once() {
+        events.forEach(function (name) { window.removeEventListener(name, once); });
+        loadGtm();
+      }
+      events.forEach(function (name) {
+        window.addEventListener(name, once, { passive: true });
+      });
+      setTimeout(loadGtm, 12000);
+    }
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+  })();
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Audio &amp; Video Transcription Online – Free &amp; Private | LetitEdit</title>
+<meta name="description" content="Transcribe audio and video in your browser with Whisper. Word timestamps, 99 languages and TXT, SRT or VTT exports. No upload, no account and no cloud API.">
+<meta name="theme-color" content="#2563EB">
+<link rel="canonical" href="https://letitedit.com/media-and-motion/audio-video-transcription/">
+<meta property="og:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LetitEdit — free browser tools for images, video and audio">
+<meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+<meta name="twitter:image:alt" content="LetitEdit — free browser tools for images, video and audio">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Audio &amp; Video Transcription Online – Free &amp; Private | LetitEdit">
+<meta property="og:description" content="Transcribe audio and video locally with Whisper. Word timestamps, 99 languages and TXT, SRT or VTT exports. No upload and no account.">
+<meta property="og:url" content="https://letitedit.com/media-and-motion/audio-video-transcription/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/audio-video-transcription.css">
+<link rel="stylesheet" href="../../css/saas.css">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Audio & Music Editing","item":"https://letitedit.com/categories/audio-music-editing/"},{"@type":"ListItem","position":4,"name":"AI Audio & Video Transcription","item":"https://letitedit.com/media-and-motion/audio-video-transcription/"}]},{"@type":"SoftwareApplication","name":"AI Audio & Video Transcription","applicationCategory":"MultimediaApplication","operatingSystem":"Current desktop browsers (verified in Chrome; other browsers may work)","url":"https://letitedit.com/media-and-motion/audio-video-transcription/","description":"Transcribe audio and video in the browser with Whisper running locally through Transformers.js and ONNX Runtime Web. Word timestamps, language detection, editable transcript and TXT, SRT or VTT exports. No upload and no account.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"featureList":["Local Whisper speech recognition with WebAssembly","Audio and video input with browser-side audio extraction","Tiny, Base and Small models in English-only and multilingual variants","Automatic language detection and manual language selection","Word-level timestamps and editable transcript segments","TXT, SRT and WebVTT exports","No upload, no account and no paid inference API"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this audio and video transcription tool free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Whisper model runs inside your browser, so there is no paid transcription API, subscription or account. The page and the model files are free to use."}},{"@type":"Question","name":"Does it upload my audio or video?","acceptedAnswer":{"@type":"Answer","text":"No. The file is decoded and transcribed inside this browser tab. The page downloads the model files you choose from Hugging Face, but your audio and video are never sent there or to LetitEdit."}},{"@type":"Question","name":"Which audio and video files can I transcribe?","acceptedAnswer":{"@type":"Answer","text":"MP3, WAV, M4A/AAC, OGG/Opus, FLAC and WebM audio are common choices, and MP4, WebM, MOV, MKV and M4V video files work when the browser can decode their audio track. Support depends on the browser codec set, so a file that works in Chrome may not open in another browser. The tool reports an unsupported codec instead of producing a broken transcript."}},{"@type":"Question","name":"How accurate is the transcript?","acceptedAnswer":{"@type":"Answer","text":"Accuracy depends on the model, language, recording quality, accent and background noise. Whisper handles clear speech well, but it can miss names, numbers, crosstalk, strong accents and quiet speech. Tiny is the fastest but least accurate. Base is a useful balance. Small is the most accurate option here but needs a 240 MB download and more memory. Always review the text before publishing it."}},{"@type":"Question","name":"Which Whisper model should I choose?","acceptedAnswer":{"@type":"Answer","text":"Start with Tiny for a quick draft of clear English speech. Choose Base for better accuracy, or Small when quality matters more than speed. Use an English-only model for English and a multilingual model for other languages or automatic detection. Model files are about 41 MB for Tiny, 75 MB for Base and 240 MB for Small."}},{"@type":"Question","name":"Does it detect the language automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes, when a multilingual model is loaded and Auto-detect is selected. The page runs a short local language check with the same model, then transcribes. It does not download another model. Closely related languages such as Hindi and Urdu can be confused on short clips, so the page shows the detected language and lets you override it."}},{"@type":"Question","name":"Can it transcribe mixed-language recordings?","acceptedAnswer":{"@type":"Answer","text":"Whisper decodes one language per pass, so it cannot reliably switch between languages inside a sentence. A mixed-language recording may be partly translated, transliterated or mis-transcribed. Choose the dominant language, or split the audio and transcribe each language separately. The page does not pretend that code-switching is solved."}},{"@type":"Question","name":"Are word timestamps included and can I export SRT or VTT?","acceptedAnswer":{"@type":"Answer","text":"Yes. Whisper returns word-level timings when the model supports alignment, and the page groups words into editable segments. Download TXT for plain text, SRT for most video editors and VTT for the web. If a model ever returns no timestamps, TXT remains available and SRT/VTT are disabled with an explanation."}},{"@type":"Question","name":"Does it label different speakers?","acceptedAnswer":{"@type":"Answer","text":"No. Speaker diarization needs separate segmentation and voice-embedding models plus clustering, and this release does not ship that pipeline. The page does not guess speaker names or add fake labels. You can add speaker names yourself while editing the transcript segments."}},{"@type":"Question","name":"Does it work on phones and how long can a file be?","acceptedAnswer":{"@type":"Answer","text":"The page can run on modern mobile browsers, but this release has only been verified in current desktop Chrome. Mobile inference is slower and memory is limited. The limits are 300 MB and 60 minutes per file. A shorter clip or the Tiny model is the safer choice on a phone. A browser crash cannot be caught, so keep the original file."}}]}]}
+</script>
+</head>
+<body class="avt-page saas-tool">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="topbar">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+    <div class="nav-links" id="primary-links">
+      <a href="/categories/">Categories</a>
+      <a href="/blog/">Blog</a>
+      <a href="/news/">News</a>
+      <a href="/faq/">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="menu-button" type="button" aria-controls="primary-links" aria-expanded="false">Menu</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content">
+<nav class="container breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../">Home</a><span aria-hidden="true">/</span>
+  <a href="../../categories/">Categories</a><span aria-hidden="true">/</span>
+  <a href="../../categories/audio-music-editing/">Audio &amp; Music Editing</a><span aria-hidden="true">/</span>
+  <span aria-current="page">AI Audio &amp; Video Transcription</span>
+</nav>
+
+<section class="avt-hero saas-hero">
+  <div class="container">
+    <div class="tool-hero-copy">
+      <span class="eyebrow">Media &amp; Motion · Audio &amp; Music Editing · Live tool</span>
+      <h1>AI Audio &amp; Video Transcription Online</h1>
+      <p>Transcribe a recording or a video without uploading it. This free AI transcription tool runs Whisper locally in your browser, extracts the audio track from video, and gives you word timestamps plus editable TXT, SRT and VTT exports. No account, no cloud API and no per-minute fee.</p>
+      <ul class="avt-hero-points saas-hero-points">
+        <li>Runs on your device</li>
+        <li>Whisper Tiny, Base &amp; Small</li>
+        <li>Word-level timestamps</li>
+        <li>TXT, SRT &amp; VTT</li>
+      </ul>
+    </div>
+    <div class="tool-hero-art" aria-hidden="true">
+      <div class="tool-art-window">
+        <div class="tool-art-bar">
+          <span class="tool-art-dots"><i></i><i></i><i></i></span>
+          <span class="tool-art-title">interview.mp4</span>
+          <span class="tool-art-live">Live tool</span>
+        </div>
+        <div class="tool-art-body">
+          <div class="tool-art-drop">
+            <span class="tool-art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 6v12h16V6"/><path d="M8 10h8M8 14h5"/></svg></span>
+            <strong>Drop audio or video here</strong>
+            <span>MP3, WAV, M4A, MP4, WebM or MOV</span>
+            <span class="tool-art-btn">Choose a file</span>
+          </div>
+          <div class="tool-art-progress">
+            <span class="tool-art-line"><span style="width:72%"></span></span>
+            <em>Transcribing speech on your device</em>
+          </div>
+          <div class="tool-art-foot"><span>No upload</span><span>Word timestamps</span><span>Free</span></div>
+        </div>
+      </div>
+      <div class="tool-art-float"><strong>AI</strong><span>local Whisper</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="avt-section" aria-labelledby="transcription-title">
+  <div class="container">
+    <div class="avt-panel">
+      <div class="ws-chrome" aria-hidden="true"><span class="ws-chrome-dots"><i></i><i></i><i></i></span><span class="ws-chrome-title">Audio &amp; video transcription workspace</span><span class="ws-chrome-badge">Ready</span></div>
+      <div class="avt-panel-head">
+        <h2 id="transcription-title">Transcribe audio or video</h2>
+        <p>Add one or more files, load a Whisper model, then transcribe. The file stays in this tab; the model and the transcript are handled locally.</p>
+      </div>
+
+      <p class="avt-alert" data-support data-tone="info" role="status"><span data-support-text>Checking local browser support…</span></p>
+      <p class="avt-alert" data-error role="alert" hidden></p>
+
+      <div class="avt-drop" data-dropzone role="button" tabindex="0" aria-label="Add audio or video files">
+        <span class="avt-drop-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+        </span>
+        <p class="avt-drop-title">Drag and drop audio or video here</p>
+        <p class="avt-drop-sub">MP3, WAV, M4A, AAC, OGG, FLAC, MP4, WebM, MOV or MKV · up to 300 MB · 60 minutes</p>
+        <button class="avt-btn avt-btn-primary" type="button" data-browse>Browse files</button>
+        <p class="avt-drop-note">No upload. Video is not re-encoded; only its audio track is decoded.</p>
+        <input type="file" hidden multiple data-file-input accept="audio/*,video/*,.mp3,.wav,.wave,.m4a,.m4b,.aac,.ogg,.oga,.opus,.flac,.webm,.mp4,.m4v,.mov,.mkv,.avi,.aiff,.aif,.wma,.amr,.3gp,.ts,.mts,.m2ts">
+      </div>
+
+      <div class="avt-layout">
+        <div class="avt-controls">
+          <div class="avt-settings">
+            <div class="avt-field">
+              <label for="avt-model">Whisper model</label>
+              <select id="avt-model" data-model></select>
+            </div>
+            <p class="avt-model-meta" data-model-meta>Loading model information…</p>
+
+            <div class="avt-consent">
+              <div class="avt-consent-head">
+                <strong>Local model download</strong>
+                <span class="avt-cache" data-cache-status data-tone="muted">Checking browser cache…</span>
+              </div>
+              <p data-consent-detail>The first load downloads the selected model once. It is cached by the browser and reused later.</p>
+              <button class="avt-btn avt-btn-primary" type="button" data-load-model>Download &amp; load model</button>
+            </div>
+
+            <div class="avt-field">
+              <label for="avt-language">Spoken language</label>
+              <select id="avt-language" data-language></select>
+            </div>
+            <p class="avt-note" data-language-note>Choose a multilingual model to unlock automatic language detection and 99 languages.</p>
+
+            <div class="avt-actions">
+              <button class="avt-btn avt-btn-primary" type="button" data-transcribe disabled>Transcribe queue</button>
+              <button class="avt-btn avt-btn-secondary" type="button" data-cancel hidden>Cancel</button>
+              <button class="avt-btn avt-btn-ghost" type="button" data-clear disabled>Clear finished files</button>
+            </div>
+          </div>
+
+          <div class="avt-queue" data-queue hidden>
+            <div class="avt-queue-head">
+              <h3>Queue</h3>
+              <span data-queue-count></span>
+            </div>
+            <ul class="avt-queue-list" data-queue-list></ul>
+          </div>
+        </div>
+
+        <div class="avt-output">
+          <div class="avt-status-card">
+            <div class="avt-status-head">
+              <span class="avt-status-dot" data-status-dot data-tone="ready" aria-hidden="true"></span>
+              <div>
+                <strong data-status-title role="status" aria-live="polite">Ready to transcribe</strong>
+                <p data-status-text>Add an audio or video file, choose a model and language, load the model, then transcribe.</p>
+              </div>
+            </div>
+            <div class="avt-progress" data-progress hidden>
+              <div class="avt-progress-track" data-progress-track role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Transcription progress"><div class="avt-progress-bar" data-progress-bar></div></div>
+              <p class="avt-progress-label" data-progress-label>Preparing…</p>
+              <p class="avt-progress-note" data-progress-note hidden></p>
+            </div>
+          </div>
+
+          <div class="avt-empty" data-output-empty>
+            <span aria-hidden="true">📝</span>
+            <h3>Your transcript will appear here</h3>
+            <p>Add a file, choose a model and language, then transcribe. Editing the transcript is always local.</p>
+          </div>
+
+          <div class="avt-result" data-result hidden aria-live="polite">
+            <div class="avt-result-head">
+              <div>
+                <h3 data-result-name>—</h3>
+                <p data-result-meta>—</p>
+              </div>
+              <span class="avt-lang-badge" data-result-language>—</span>
+            </div>
+            <p class="avt-result-warning" data-result-warning hidden></p>
+            <div class="avt-export-bar">
+              <button class="avt-btn avt-btn-small avt-btn-secondary" type="button" data-export="txt">Download TXT</button>
+              <button class="avt-btn avt-btn-small avt-btn-secondary" type="button" data-export="srt">Download SRT</button>
+              <button class="avt-btn avt-btn-small avt-btn-secondary" type="button" data-export="vtt">Download VTT</button>
+              <button class="avt-btn avt-btn-small avt-btn-ghost" type="button" data-copy>Copy transcript</button>
+            </div>
+            <p class="avt-edit-note">Edit any segment below. Timestamps come from the model and are not changed when you edit the text.</p>
+            <div class="avt-segments" data-segments></div>
+            <p class="avt-empty" data-result-empty hidden>No speech was detected in this file. Try a clearer clip or a larger model.</p>
+          </div>
+        </div>
+      </div>
+
+      <noscript><p class="avt-alert" data-tone="error">This transcription tool needs JavaScript. Whisper runs locally in your browser; there is no server-side fallback.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<section class="section avt-content">
+  <div class="container avt-content-layout">
+    <article class="article-card avt-article">
+      <span class="eyebrow" style="color:#2563eb">Guide</span>
+      <h2>How to transcribe audio or video in your browser</h2>
+      <ol>
+        <li><strong>Add a file.</strong> Drag an audio or video file onto the workspace or press Browse files. You can queue up to 20 files. Video is not re-encoded; the tool decodes the audio track and ignores the picture.</li>
+        <li><strong>Choose a model.</strong> Tiny is the fastest, Base is balanced and Small is the most accurate. Pick an English-only model for English, or a multilingual model for 99 languages and automatic detection. The page shows the exact model name, download size and browser-cache status.</li>
+        <li><strong>Allow the model download.</strong> The model files come from Hugging Face. Nothing is downloaded until you press the load button. After the first load the browser cache makes later runs faster.</li>
+        <li><strong>Pick the language.</strong> Auto-detect runs a short local check with the loaded multilingual model. You can also select the language yourself, which avoids that extra check and helps when a clip is short or noisy.</li>
+        <li><strong>Transcribe and edit.</strong> Press Transcribe queue. Whisper processes the audio on your device. When it finishes, review the segments, correct names or numbers, and download TXT, SRT or VTT.</li>
+      </ol>
+
+      <div class="avt-note-box">
+        <p><strong>Privacy is the point.</strong> The audio is decoded, resampled and transcribed inside this tab. The only network requests are ordinary page assets and the model files you explicitly load. Your recording is never posted to Hugging Face, LetitEdit or an inference API.</p>
+      </div>
+
+      <h2>Which Whisper model should you choose?</h2>
+      <div class="avt-table-wrap">
+        <table class="avt-table">
+          <thead>
+            <tr><th>Model</th><th>Languages</th><th>Download</th><th>Best for</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Whisper Tiny English</td><td>English only</td><td>41 MB</td><td>Fast English drafts on a laptop or phone</td></tr>
+            <tr><td>Whisper Tiny</td><td>99 languages + detection</td><td>42 MB</td><td>A quick multilingual first pass</td></tr>
+            <tr><td>Whisper Base English</td><td>English only</td><td>75 MB</td><td>Better English accuracy without a huge download</td></tr>
+            <tr><td>Whisper Base</td><td>99 languages + detection</td><td>76 MB</td><td>A practical multilingual default</td></tr>
+            <tr><td>Whisper Small English</td><td>English only</td><td>240 MB</td><td>Careful English transcription when speed is secondary</td></tr>
+            <tr><td>Whisper Small</td><td>99 languages + detection</td><td>240 MB</td><td>Careful multilingual work with more memory available</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>All six models are the quantised ONNX builds published by Xenova and run through Transformers.js and ONNX Runtime Web. The sizes are the files this page actually requests, not the original full-precision weights. The Small models are a large download for a browser tool, so start with Tiny or Base unless you have measured that you need more accuracy.</p>
+
+      <h2>What happens on your device — and what goes over the network</h2>
+      <p>The page does not use a transcription backend. A module worker decodes the file with Mediabunny and the browser's WebCodecs audio decoders, downmixes it to mono, resamples it to 16 kHz and passes the samples to Whisper through ONNX Runtime Web. The model runs with WebAssembly in the same tab. The transcript is built from Whisper's word chunks and rendered as editable segments.</p>
+      <p>Two kinds of network request can happen. The page loads its own HTML, CSS and JavaScript, and the model loader fetches the files for the model you chose from <code>huggingface.co</code>. Those are GET requests for public model files. There is no request that contains your audio, your file name or your transcript. The default site analytics loader is the same one used elsewhere on LetitEdit; it does not receive media.</p>
+      <p>The browser Cache API stores model files under the <code>transformers-cache</code> cache. The page reports whether the selected model already looks cached. Clearing site data or using a private window removes the cache, so the next run downloads the model again.</p>
+
+      <h2>Language detection and multilingual limits</h2>
+      <p>Whisper supports 99 languages, but it decodes one language per pass. Automatic detection runs a short check on the first part of the audio and reads the model's language probabilities. It is a genuine local check, not a guess based on the file name or the browser language. The page shows the detected language, a confidence percentage and a warning when the result is uncertain.</p>
+      <p>Closely related languages are the hard case. Hindi and Urdu, for example, can be confused on short or noisy clips, and a confident-looking result can still be wrong. If the transcript looks like the wrong language or script, set the language manually and run the file again. Mixed-language recordings are harder still: Whisper may translate, transliterate or mis-transcribe the second language because it cannot switch languages inside a sentence. The honest workaround is to split the recording by language and transcribe each part separately.</p>
+
+      <h2>Word timestamps, editing and exports</h2>
+      <p>When the model returns alignment data, the page requests word-level timestamps. It then groups words into readable segments using sentence punctuation, pauses of at least 0.9 seconds, and a maximum segment length. Each segment shows its start and end time and can be edited in place. The word timings are available in a collapsible list, which is useful for checking a suspicious word or for aligning subtitles.</p>
+      <p>Editing text does not move the timestamps. That is deliberate: retiming words after an edit would require another alignment pass and could make the subtitles less accurate. If you need different cue boundaries, split the audio with the Audio Trimmer or adjust the cue times in your subtitle editor.</p>
+      <ul>
+        <li><strong>TXT</strong> contains the edited transcript, one segment per line.</li>
+        <li><strong>SRT</strong> contains numbered cues with comma-separated milliseconds for most video editors.</li>
+        <li><strong>VTT</strong> contains a WebVTT header and dot-separated milliseconds for the web.</li>
+      </ul>
+      <p>If a model ever returns no timestamps, TXT remains available. SRT and VTT are disabled with a visible explanation rather than being filled with invented times.</p>
+
+      <h2>Which audio and video files work?</h2>
+      <p>This is browser decoding, not a universal media engine. MP3, WAV, M4A/AAC, OGG/Opus and FLAC are the most reliable audio inputs. MP4, WebM, MOV, MKV and M4V video files work when the browser can decode their audio track. A codec that Chrome can open may fail in Safari or Firefox, and a DRM-protected file will not work at all. The page asks the browser whether it can decode the track and reports the codec when it cannot.</p>
+      <p>The limits are 300 MB and 60 minutes per file. Those are practical limits for a browser tab, not a guarantee that every device will finish. Long files need a large Float32 audio buffer plus the model weights, so a phone can run out of memory before a desktop does. If a file is too long, trim it first with the Audio Trimmer or the Video Trimmer and transcribe the sections you need.</p>
+
+      <h2>Accuracy: what Whisper does well and where it fails</h2>
+      <p>Whisper is strongest on clear speech with one main speaker and limited background noise. It usually handles ordinary punctuation, sentence boundaries and common vocabulary well. It is weaker on proper nouns, product names, numbers, accents, quiet speech and overlapping speakers. Music, singing, heavy reverberation, clipping and very low bitrates can produce plausible-looking but wrong text.</p>
+      <p>A transcript is a draft, not a certified record. Review names, figures, dates and quotations before publishing. If a word matters, listen to that moment and compare it with the word timings. For noisy interviews, the <a href="/media-and-motion/voice-enhancer/">AI Voice Enhancer</a> can reduce steady background noise first, but it cannot repair distortion or overlapping speech.</p>
+
+      <h2>Tips for a better transcript</h2>
+      <ul>
+        <li><strong>Use the best source you have.</strong> A close microphone and a quiet room matter more than a larger model.</li>
+        <li><strong>Start with Tiny, then move up.</strong> If the draft is close but names and numbers are wrong, try Base or Small on the same clip.</li>
+        <li><strong>Set the language when you know it.</strong> Manual selection avoids a wrong detection and saves the detection pass.</li>
+        <li><strong>Transcribe one speaker at a time.</strong> Crosstalk is one of the most common causes of missing words.</li>
+        <li><strong>Trim silence and irrelevant sections.</strong> A shorter file uses less memory and finishes sooner.</li>
+        <li><strong>Keep the original.</strong> The tool never modifies the input file.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <div class="avt-faq">
+        <details><summary>Is this audio and video transcription tool free?</summary><p>Yes. The Whisper model runs inside your browser, so there is no paid transcription API, subscription or account. The page and the model files are free to use.</p></details>
+        <details><summary>Does it upload my audio or video?</summary><p>No. The file is decoded and transcribed inside this browser tab. The page downloads the model files you choose from Hugging Face, but your audio and video are never sent there or to LetitEdit.</p></details>
+        <details><summary>Which audio and video files can I transcribe?</summary><p>MP3, WAV, M4A/AAC, OGG/Opus, FLAC and WebM audio are common choices, and MP4, WebM, MOV, MKV and M4V video files work when the browser can decode their audio track. Support depends on the browser codec set, so a file that works in Chrome may not open in another browser. The tool reports an unsupported codec instead of producing a broken transcript.</p></details>
+        <details><summary>How accurate is the transcript?</summary><p>Accuracy depends on the model, language, recording quality, accent and background noise. Whisper handles clear speech well, but it can miss names, numbers, crosstalk, strong accents and quiet speech. Tiny is the fastest but least accurate. Base is a useful balance. Small is the most accurate option here but needs a 240 MB download and more memory. Always review the text before publishing it.</p></details>
+        <details><summary>Which Whisper model should I choose?</summary><p>Start with Tiny for a quick draft of clear English speech. Choose Base for better accuracy, or Small when quality matters more than speed. Use an English-only model for English and a multilingual model for other languages or automatic detection. Model files are about 41 MB for Tiny, 75 MB for Base and 240 MB for Small.</p></details>
+        <details><summary>Does it detect the language automatically?</summary><p>Yes, when a multilingual model is loaded and Auto-detect is selected. The page runs a short local language check with the same model, then transcribes. It does not download another model. Closely related languages such as Hindi and Urdu can be confused on short clips, so the page shows the detected language and lets you override it.</p></details>
+        <details><summary>Can it transcribe mixed-language recordings?</summary><p>Whisper decodes one language per pass, so it cannot reliably switch between languages inside a sentence. A mixed-language recording may be partly translated, transliterated or mis-transcribed. Choose the dominant language, or split the audio and transcribe each language separately. The page does not pretend that code-switching is solved.</p></details>
+        <details><summary>Are word timestamps included and can I export SRT or VTT?</summary><p>Yes. Whisper returns word-level timings when the model supports alignment, and the page groups words into editable segments. Download TXT for plain text, SRT for most video editors and VTT for the web. If a model ever returns no timestamps, TXT remains available and SRT/VTT are disabled with an explanation.</p></details>
+        <details><summary>Does it label different speakers?</summary><p>No. Speaker diarization needs separate segmentation and voice-embedding models plus clustering, and this release does not ship that pipeline. The page does not guess speaker names or add fake labels. You can add speaker names yourself while editing the transcript segments.</p></details>
+        <details><summary>Does it work on phones and how long can a file be?</summary><p>The page can run on modern mobile browsers, but this release has only been verified in current desktop Chrome. Mobile inference is slower and memory is limited. The limits are 300 MB and 60 minutes per file. A shorter clip or the Tiny model is the safer choice on a phone. A browser crash cannot be caught, so keep the original file.</p></details>
+      </div>
+    </article>
+
+    <aside class="avt-side">
+      <div class="info-card">
+        <h2>At a glance</h2>
+        <ul class="avt-facts">
+          <li>Tool <strong>Local Whisper transcription</strong></li>
+          <li>Models <strong>Tiny, Base, Small</strong></li>
+          <li>Languages <strong>99 (multilingual models)</strong></li>
+          <li>Input <strong>Audio and video*</strong></li>
+          <li>Output <strong>TXT, SRT, VTT</strong></li>
+          <li>Timestamps <strong>Word and segment</strong></li>
+          <li>Speaker labels <strong>Not available / not guessed</strong></li>
+          <li>Limit <strong>300 MB · 60 minutes</strong></li>
+          <li>Price <strong>Free</strong></li>
+        </ul>
+        <p class="avt-hint">*Accepted when this browser can decode the audio track. The release has been verified in current desktop Chrome.</p>
+      </div>
+      <div class="info-card">
+        <h2>Related tools</h2>
+        <ul class="avt-related">
+          <li><a href="/media-and-motion/voice-enhancer/"><span class="related-icon" aria-hidden="true">🎙️</span><span>AI Voice Enhancer</span></a></li>
+          <li><a href="/media-and-motion/audio-trimmer/"><span class="related-icon" aria-hidden="true">✂️</span><span>Audio Trimmer</span></a></li>
+          <li><a href="/media-and-motion/audio-converter/"><span class="related-icon" aria-hidden="true">🔄</span><span>Audio Converter</span></a></li>
+          <li><a href="/media-and-motion/video-converter/"><span class="related-icon" aria-hidden="true">🎬</span><span>Video Converter</span></a></li>
+          <li><a href="/media-and-motion/video-trimmer/"><span class="related-icon" aria-hidden="true">📐</span><span>Video Trimmer</span></a></li>
+          <li><a href="/categories/audio-music-editing/"><span class="related-icon" aria-hidden="true">🎧</span><span>Audio &amp; Music Editing</span></a></li>
+          <li><a href="/how-to/enhance-voice-recording/"><span class="related-icon" aria-hidden="true">📖</span><span>How to enhance a voice recording</span></a></li>
+        </ul>
+        <p><a class="text-link" href="/categories/">Browse all 28 categories →</a></p>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+        <p>A category-led home for guides, updates and carefully built browser-side tools. Every live tool documents its formats, limits and privacy behaviour.</p>
+        <a class="footer-contact" href="mailto:info@letitedit.com">info@letitedit.com</a>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/categories/">Categories</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/news/">News</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Popular tools</h3>
+        <ul>
+          <li><a href="/media-and-motion/image-photo-editor/">Image &amp; Photo Editor</a></li>
+          <li><a href="/media-and-motion/background-remover/">AI Background Remover</a></li>
+          <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
+          <li><a href="/media-and-motion/video-editor/">Video Editor</a></li>
+          <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
+          <li><a href="/media-and-motion/voice-enhancer/">AI Voice Enhancer</a></li>
+          <li><a href="/media-and-motion/audio-video-transcription/">AI Transcription</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Trust &amp; policies</h3>
+        <ul>
+          <li><a href="/about/">About LetitEdit</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-categories">
+      <h3>All categories</h3>
+      <ul class="footer-category-list">
+        <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
+        <li><a href="/categories/video-editing/">Video Editing</a></li>
+        <li><a href="/categories/audio-music-editing/">Audio &amp; Music Editing</a></li>
+        <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
+        <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
+        <li><a href="/categories/graphic-design-creative-editing/">Graphic Design &amp; Creative Editing</a></li>
+        <li><a href="/categories/web-code-editing/">Web &amp; Code Editing</a></li>
+        <li><a href="/categories/diagram-presentation-productivity-design/">Diagram, Presentation &amp; Productivity Design</a></li>
+        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
+        <li><a href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></li>
+        <li><a href="/categories/ai-image-enhancement-restoration/">AI Image Enhancement &amp; Restoration</a></li>
+        <li><a href="/categories/3d-design-model-editing/">3D Design &amp; Model Editing</a></li>
+        <li><a href="/categories/animation-motion-graphics/">Animation &amp; Motion Graphics</a></li>
+        <li><a href="/categories/font-typography-editing/">Font &amp; Typography Editing</a></li>
+        <li><a href="/categories/color-gradient-tools/">Color &amp; Gradient Tools</a></li>
+        <li><a href="/categories/logo-branding-tools/">Logo &amp; Branding Tools</a></li>
+        <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a></li>
+        <li><a href="/categories/screenshot-screen-image-editing/">Screenshot &amp; Screen Image Editing</a></li>
+        <li><a href="/categories/data-visualization-infographic-editing/">Data Visualization &amp; Infographic Editing</a></li>
+        <li><a href="/categories/ebook-publishing-tools/">eBook &amp; Publishing Tools</a></li>
+      </ul>
+    </div>
+    <p class="footer-copy">© <span data-year>2026</span> LetitEdit. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="../../js/site.js"></script>
+<script src="../../js/transcription-utils.js"></script>
+<script type="module" src="../../js/audio-video-transcription.js"></script>
+</body>
+</html>

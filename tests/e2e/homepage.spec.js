@@ -56,7 +56,7 @@ test.describe('homepage', () => {
 
     await expect(page).toHaveTitle('Free Online Tools for Images, Video & Audio | LetitEdit');
     const description = await page.locator('meta[name="description"]').getAttribute('content');
-    expect(description).toContain('16 live tools');
+    expect(description).toContain('17 live tools');
     expect(description.length).toBeGreaterThan(120);
     expect(description.length).toBeLessThanOrEqual(170);
 
@@ -89,7 +89,7 @@ test.describe('homepage', () => {
   test('shows every live tool and category exactly once in their sections', async ({ page }) => {
     await page.goto('/');
 
-    await expect(page.locator('.hp-tool-grid a.hp-tool-card')).toHaveCount(16);
+    await expect(page.locator('.hp-tool-grid a.hp-tool-card')).toHaveCount(17);
     for (const route of toolRoutes) {
       await expect(page.locator(`.hp-tool-grid a[href="${route}"]`)).toHaveCount(1);
     }
