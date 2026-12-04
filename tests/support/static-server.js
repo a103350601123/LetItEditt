@@ -8,7 +8,7 @@ const path = require('path');
 
 const root = path.resolve(__dirname, '..', '..');
 const port = Number(process.env.PORT) || 4173;
-const host = process.env.HOST || '127.0.0.1';
+const host = '127.0.0.1';
 
 const types = {
   '.html': 'text/html; charset=utf-8',
@@ -33,6 +33,28 @@ const types = {
   '.ico': 'image/x-icon'
 };
 
+/* Read the Cloudflare Pages _redirects file so the local suite can exercise
+ * the same permanent redirects that production applies. Exact paths only. */
+const redirects = (function () {
+  const map = new Map();
+  try {
+    const source = fs.readFileSync(path.join(root, '_redirects'), 'utf8');
+    for (const line of source.split(/\r?\n/)) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith('#')) continue;
+      const parts = trimmed.split(/\s+/);
+      if (parts.length < 2) continue;
+      map.set(parts[0], {
+        to: parts[1],
+        status: Number(parts[2]) || 302
+      });
+    }
+  } catch (error) {
+    /* No redirects configured. */
+  }
+  return map;
+})();
+
 const server = http.createServer((request, response) => {
   let pathname;
   try {
@@ -40,6 +62,16 @@ const server = http.createServer((request, response) => {
   } catch (error) {
     response.writeHead(400, { 'Content-Type': 'text/plain' });
     response.end('Bad request');
+    return;
+  }
+
+  const redirect = redirects.get(pathname);
+  if (redirect) {
+    response.writeHead(redirect.status, {
+      Location: redirect.to,
+      'Cache-Control': 'no-store'
+    });
+    response.end();
     return;
   }
 

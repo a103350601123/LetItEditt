@@ -1,12 +1,11 @@
 # LetitEdit
 
-> LetitEdit is a free, browser-based tool site for editing images, video, audio and screen recordings. The 17 published tools need no account. Most process files entirely in the browser; the AI Background Remover sends one image to Cloudflare Images only after explicit consent. The site also publishes 3 live category hubs. Roadmap categories are noindexed until a tool ships.
+> LetitEdit is a free, browser-based tool site for editing images, video, audio and screen recordings. The 16 published tools need no account. Most process files entirely in the browser; the AI Background Remover sends one image to Cloudflare Images only after explicit consent. The site also publishes 3 live category hubs. Roadmap categories are noindexed until a tool ships.
 
 Canonical site: https://letitedit.com/
 
 ## Live tools
 
-- [AI Audio & Video Transcription](https://letitedit.com/media-and-motion/audio-video-transcription/): Transcribe audio and video with Whisper running locally in your browser. Extract audio from video, get word timestamps, edit the transcript and download TXT, SRT or VTT. Tiny, Base and Small models, automatic language detection, no upload and no account.
 - [AI Voice Enhancer](https://letitedit.com/media-and-motion/voice-enhancer/): Reduce background noise and clarify spoken audio with the RNNoise neural network running locally in the browser. Compare the original and enhanced recording, then download a 48 kHz WAV. No upload and no account.
 - [Audio Converter](https://letitedit.com/media-and-motion/audio-converter/): Convert audio files in your browser: MP3, WAV, FLAC, M4A/AAC, OGG/Opus and AIFF. Batch convert, choose bitrate and sample rate, and download real files. Consent before upload.
 - [Audio Merger](https://letitedit.com/media-and-motion/audio-merger/): Merge audio files online for free. Combine MP3, WAV, M4A, AAC, OGG or FLAC tracks in your browser, reorder them, add gaps or equal-power crossfades, and download a real WAV or MP3 file. Consent before upload.
@@ -58,6 +57,6 @@ Canonical site: https://letitedit.com/
 ## Notes
 
 - Tool pages document their own formats, limits and processing behaviour.
-- 17 tools are live across 3 categories. Roadmap categories remain public for navigation but are not indexed until they contain a live tool.
+- 16 tools are live across 3 categories. Roadmap categories remain public for navigation but are not indexed until they contain a live tool.
 - XML sitemap: https://letitedit.com/sitemap.xml
 - Robots policy: https://letitedit.com/robots.txt

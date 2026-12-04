@@ -1,0 +1,5 @@
+# Cloudflare Pages redirects.
+# The AI Audio & Video Transcription tool was removed from the public site.
+# Keep its old URL permanently redirected to the audio category.
+/media-and-motion/audio-video-transcription/ /categories/audio-music-editing/ 301
+/media-and-motion/audio-video-transcription /categories/audio-music-editing/ 301

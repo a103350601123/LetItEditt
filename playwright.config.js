@@ -17,9 +17,6 @@ module.exports = defineConfig({
     command: 'node tests/support/static-server.js',
     url: 'http://127.0.0.1:4173/',
     reuseExistingServer: true,
-    timeout: 30000,
-    /* The mobile compatibility test opens the same server through the machine's
-     * LAN address, where the browser correctly treats the page as insecure. */
-    env: { HOST: '0.0.0.0' }
+    timeout: 30000
   }
 });
