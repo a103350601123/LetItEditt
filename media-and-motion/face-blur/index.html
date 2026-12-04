@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <script>
+    /* Load Tag Manager after the page is usable. Events pushed to dataLayer
+       before it arrives are processed once it starts, so tracking is kept. */
+    (function () {
+      function loadGtm() {
+        if (document.querySelector('script[data-gtm-loader]')) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+        s.setAttribute('data-gtm-loader', '');
+        document.head.appendChild(s);
+      }
+      function schedule() {
+        var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+        function once() {
+          events.forEach(function (name) { window.removeEventListener(name, once); });
+          loadGtm();
+        }
+        events.forEach(function (name) {
+          window.addEventListener(name, once, { passive: true });
+        });
+        setTimeout(loadGtm, 12000);
+      }
+      if (document.readyState === 'complete') schedule();
+      else window.addEventListener('load', schedule, { once: true });
+    })();
+  </script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blur or Pixelate Faces in a Photo Online – Free | LetitEdit</title>
+  <meta name="description" content="Blur or pixelate faces in a photo in your browser. Detect several faces at once, adjust the strength, add a missed face manually and download a PNG. No upload.">
+  <meta name="theme-color" content="#7C3AED">
+  <link rel="canonical" href="https://letitedit.com/media-and-motion/face-blur/">
+  <meta property="og:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LetitEdit — free browser tools for images, video and audio">
+  <meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+  <meta name="twitter:image:alt" content="LetitEdit — free browser tools for images, video and audio">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Blur or Pixelate Faces in a Photo Online – Free | LetitEdit">
+  <meta property="og:description" content="Blur or pixelate faces in a photo in your browser. Detect several faces at once, adjust the strength, add a missed face manually and download a PNG. No upload.">
+  <meta property="og:url" content="https://letitedit.com/media-and-motion/face-blur/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../css/site.css">
+  <link rel="stylesheet" href="../../css/face-tools.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Face & Portrait Editing","item":"https://letitedit.com/categories/face-portrait-editing/"},{"@type":"ListItem","position":4,"name":"Face Blur","item":"https://letitedit.com/media-and-motion/face-blur/"}]},{"@type":"SoftwareApplication","name":"Face Blur","applicationCategory":"MultimediaApplication","operatingSystem":"Any modern desktop or mobile browser","url":"https://letitedit.com/media-and-motion/face-blur/","description":"Blur or pixelate faces in a photo in your browser. Detect several faces at once, adjust the strength, add a missed face manually and download a PNG. No upload.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Multi-face detection with BlazeFace","Blur and pixelate modes","Adjustable strength and coverage","Manual boxes for missed faces","Click a face to exclude it","Full-resolution PNG export","No upload, no account and no watermark"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this face blur tool free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Detection and blurring run in your browser. There is no account, subscription, watermark or paid API."}},{"@type":"Question","name":"Does it upload my photo?","acceptedAnswer":{"@type":"Answer","text":"No. The photo stays in this browser tab. Only the local face model and runtime are downloaded from LetitEdit."}},{"@type":"Question","name":"Can it blur more than one face?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every detected face is selected by default and can be toggled individually. You can also draw up to 12 additional boxes."}},{"@type":"Question","name":"What is the difference between blur and pixelate?","acceptedAnswer":{"@type":"Answer","text":"Blur softens the face with an out-of-focus effect. Pixelate replaces it with large coloured blocks. Pixelate is usually clearer as an intentional redaction."}},{"@type":"Question","name":"Can it blur a face in a video?","acceptedAnswer":{"@type":"Answer","text":"No. This version works on still images only. Video face tracking needs frame-by-frame processing and a different export pipeline."}},{"@type":"Question","name":"Why did it miss a face?","acceptedAnswer":{"@type":"Answer","text":"The face may be turned, covered, very small, badly lit or partly outside the frame. Use the manual draw tool, or try a sharper photo."}},{"@type":"Question","name":"Is the blur reversible?","acceptedAnswer":{"@type":"Answer","text":"No, the exported pixels are replaced. However, weak blur can sometimes be partially reconstructed by specialised tools, so use a strong setting for sensitive images."}},{"@type":"Question","name":"Does it remove EXIF metadata?","acceptedAnswer":{"@type":"Answer","text":"The exported canvas is a new PNG, so camera EXIF is not carried over. Other visible clues in the image remain."}},{"@type":"Question","name":"What resolution is the download?","acceptedAnswer":{"@type":"Answer","text":"The export uses the working resolution of the loaded photo, up to 3000 pixels on the longest side, so the unblurred areas keep their detail."}},{"@type":"Question","name":"Can I use it on a phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. The page is mobile-first, the controls are touch-sized and the preview supports drag. A very large photo may be slower on a phone than on a desktop."}}]}]}</script>
+</head>
+<body class="fx-page fx-blur">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="topbar">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+    <div class="nav-links" id="primary-links">
+      <a href="/categories/">Categories</a>
+      <a href="/blog/">Blog</a>
+      <a href="/news/">News</a>
+      <a href="/faq/">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="menu-button" type="button" aria-controls="primary-links" aria-expanded="false">Menu</button>
+    </div>
+  </nav>
+</header>
+<main id="main-content">
+<nav class="container breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../">Home</a><span aria-hidden="true">/</span>
+  <a href="../../categories/">Categories</a><span aria-hidden="true">/</span>
+  <a href="../../categories/face-portrait-editing/">Face &amp; Portrait Editing</a><span aria-hidden="true">/</span>
+  <span aria-current="page">Face Blur</span>
+</nav>
+
+<section class="fx-hero">
+  <div class="container fx-hero-inner">
+    <div class="fx-hero-copy">
+      <span class="fx-eyebrow">Media &amp; Motion · Face &amp; Portrait · Live tool</span>
+      <h1>Blur or Pixelate Faces in a Photo</h1>
+      <p class="fx-lede">Hide identifying faces before you share a photo. The detector finds faces on your device, every face is selected by default, and you choose a soft blur or a hard pixelate. If someone is turned away or partly hidden, draw a box over them yourself. Nothing is uploaded.</p>
+      <ul class="fx-points">
+        <li>Detects multiple faces at once</li>
+        <li>Soft blur or mosaic pixelate</li>
+        <li>Manual box for missed faces</li>
+        <li>PNG download at full resolution</li>
+      </ul>
+      <div class="fx-hero-actions">
+        <a class="fx-btn fx-btn-primary" href="#workspace">Open the workspace</a>
+        <span class="fx-hero-note">Face detection runs locally. The photo never leaves this tab.</span>
+      </div>
+    </div>
+    <div class="fx-hero-art" aria-hidden="true">
+      <div class="fx-art-window">
+        <div class="fx-art-bar">
+          <span class="fx-art-dots"><i></i><i></i><i></i></span>
+          <span>group-photo.jpg</span>
+          <span class="fx-art-badge">Local</span>
+        </div>
+        <div class="fx-art-body">
+          <div class="fx-art-portrait">
+            <span class="fx-art-hair"></span>
+            <span class="fx-art-head"></span>
+            <span class="fx-art-shoulders"></span>
+          </div>
+          <span class="fx-art-guide"></span>
+        </div>
+        <div class="fx-art-foot"><span>No upload</span><span>No account</span><span>Free</span></div>
+      </div>
+      <div class="fx-art-float"><strong>2 faces found</strong><span>Review before export</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="fx-workspace-section" id="workspace">
+  <div class="container">
+    <div class="fx-app">
+      <div class="fx-chrome" aria-hidden="true">
+        <span class="fx-chrome-dots"><i></i><i></i><i></i></span>
+        <span class="fx-chrome-title">Face blur workspace</span>
+        <span class="fx-chrome-badge">Local</span>
+      </div>
+      <div class="fx-app-head">
+        <div>
+          <h2>Hide every identifying face</h2>
+          <p>Add a photo and check the detected faces. Click a box to include or exclude it, or draw a box over a face the detector missed.</p>
+        </div>
+        <p class="fx-status" data-status role="status" aria-live="polite" hidden></p>
+      </div>
+
+      <div class="fx-drop" data-drop>
+        <span class="fx-drop-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 6.2A9.8 9.8 0 0 1 12 6c5 0 8.5 3.4 9.7 5.4a1.6 1.6 0 0 1 0 1.2 15 15 0 0 1-2.3 3"/><path d="M6.5 7.7A15.4 15.4 0 0 0 2.3 11.4a1.6 1.6 0 0 0 0 1.2C3.5 14.6 7 18 12 18a10 10 0 0 0 4.2-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+        </span>
+        <strong>Drop a photo with one or more faces</strong>
+        <span>JPG, PNG or WebP · up to 30 MB</span>
+        <button class="fx-btn fx-btn-primary" type="button" data-browse>Choose a photo</button>
+        <span class="fx-drop-note">The detector and pixelation run in this browser tab. No upload.</span>
+        <input type="file" hidden data-file accept="image/*">
+      </div>
+
+      <div class="fx-editor" data-editor hidden>
+        <div class="fx-stage">
+          <div class="fx-stage-bar">
+            <strong>Preview</strong>
+            <span data-hint>Click a box to include or exclude a face.</span>
+            <button class="fx-btn fx-btn-small fx-btn-ghost" type="button" data-change>Change photo</button>
+          </div>
+          <div class="fx-canvas-wrap">
+            <canvas data-preview aria-label="Face blur preview"></canvas>
+          </div>
+          <div class="fx-stage-foot">
+            <span data-meta>—</span>
+            <span class="fx-pill" data-face-count>0 selected</span>
+          </div>
+        </div>
+
+        <aside class="fx-controls" aria-label="Face blur settings">
+          <div class="fx-control-group">
+            <span class="fx-label">Privacy effect</span>
+            <div class="fx-seg" data-mode>
+              <button type="button" data-value="blur" aria-pressed="true">Blur</button>
+              <button type="button" data-value="pixelate" aria-pressed="false">Pixelate</button>
+            </div>
+            <p class="fx-help">Blur is softer and more natural. Pixelate is a visible mosaic that reads clearly as redacted.</p>
+          </div>
+
+          <div class="fx-control-group">
+            <label class="fx-label" for="fx-strength">Strength <span data-strength-value>65%</span></label>
+            <input class="fx-range" id="fx-strength" data-strength type="range" min="10" max="100" step="1" value="65">
+          </div>
+
+          <div class="fx-control-group">
+            <label class="fx-label" for="fx-coverage">Box coverage <span data-coverage-value>115%</span></label>
+            <input class="fx-range" id="fx-coverage" data-coverage type="range" min="100" max="165" step="1" value="115">
+            <p class="fx-help">A slightly larger box hides ears, hairline and chin. It can also cover a neighbouring person.</p>
+          </div>
+
+          <div class="fx-control-group">
+            <span class="fx-label">Detected faces</span>
+            <div class="fx-face-list" data-faces></div>
+            <div class="fx-control-actions">
+              <button class="fx-btn fx-btn-secondary fx-btn-small" type="button" data-draw aria-pressed="false">Draw a missed face</button>
+              <button class="fx-btn fx-btn-ghost fx-btn-small" type="button" data-clear>Clear boxes</button>
+            </div>
+            <p class="fx-help">Manual boxes cover the face as drawn. They are not saved after you close the page.</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="fx-bottom-bar" data-bottom hidden>
+        <div class="fx-bottom-meta">
+          <span>Output</span><b>PNG · full resolution</b>
+          <span class="fx-pill is-ok">On-device</span>
+          <span class="fx-pill">No upload</span>
+        </div>
+        <div class="fx-bottom-actions">
+          <button class="fx-btn fx-btn-ghost" type="button" data-reset>Start over</button>
+          <button class="fx-btn fx-btn-primary" type="button" data-download>Download blurred photo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fx-content">
+  <div class="container fx-content-layout">
+    <article class="fx-article">
+      <span class="fx-eyebrow">Face privacy guide</span>
+        <h2>What this face blur tool does</h2>
+        <p>This tool finds faces in a photo and replaces each selected face area with either a soft blur or a blocky pixelate. It is built for the ordinary privacy job: a group photo, a screenshot, a classroom picture or a marketplace listing where faces should not be identifiable.</p>
+        <p>Detection happens in the browser with a small face model. Each detection becomes a box that you can inspect, include or exclude. The blur itself is applied to the full-resolution image only when you download, so the exported PNG stays as sharp as the original everywhere outside the redacted areas.</p>
+
+        <h2>How to blur a face in a photo</h2>
+        <ol>
+        <li><strong>Add the photo.</strong> Drag it into the workspace or choose a file. The image is decoded locally.</li>
+        <li><strong>Review the boxes.</strong> Every detected face is selected by default. Click a box in the preview, or a checkbox in the sidebar, to include or exclude that person.</li>
+        <li><strong>Choose blur or pixelate.</strong> Blur looks like an out-of-focus area. Pixelate produces a mosaic that is unmistakably a redaction.</li>
+        <li><strong>Set the strength.</strong> Higher values hide more detail. Very low blur can leave an identifiable outline, so check the result at 100%.</li>
+        <li><strong>Cover missed faces.</strong> Turn on “Draw a missed face”, then drag a box over anyone the detector did not find. You can add up to 12 manual boxes.</li>
+        <li><strong>Download the PNG.</strong> The export is rendered at the working resolution of the photo. The original file on your device is not changed.</li>
+        </ol>
+
+        <h2>Blur or pixelate: which should you use?</h2>
+        <p>Blur is the better choice when the photo should still look natural: a family picture, a school newsletter or a public event. A soft Gaussian-style blur keeps the shape of the scene while removing facial detail.</p>
+        <p>Pixelate is better when the point is obvious redaction: a screenshot of a chat, a document, a witness photo or anything where a viewer should immediately understand that a person has been deliberately hidden. A mosaic also survives resizing and re-compression more predictably than a light blur, because the blocks are large and high-contrast.</p>
+        <p>Neither effect is a cryptographic guarantee. Modern reconstruction and face-matching tools can sometimes work with weak blur, low-resolution originals or multiple photos of the same person. If the risk is serious, remove the photo entirely rather than relying on a filter.</p>
+
+        <h2>When people blur faces</h2>
+        <ul>
+        <li><strong>Social media.</strong> Hiding friends, children or bystanders before posting a public photo.</li>
+        <li><strong>Marketplace and classified listings.</strong> Showing a product or room without exposing the people in the background.</li>
+        <li><strong>Work and school material.</strong> Sharing examples without identifying students, clients or colleagues.</li>
+        <li><strong>Screenshots.</strong> Hiding avatars and profile photos in a chat or comment thread.</li>
+        <li><strong>Research and journalism.</strong> Reducing identification risk in published images, subject to the standards of the publication.</li>
+        <li><strong>Personal safety.</strong> Removing a face from a photo that is being reused or reposted elsewhere.</li>
+        </ul>
+        <p>Blurring a face does not remove other identifiers. Tattoos, clothing, licence plates, house numbers, usernames and background landmarks can still identify someone. Review the whole image, not only the faces.</p>
+
+        <h2>What face detection can and cannot find</h2>
+        <p>The detector is a short-range face model. It works best on front-facing faces that are reasonably large in the frame, evenly lit and not heavily occluded. It can usually find several people in a group photo, including faces at different scales.</p>
+        <p>It may miss a face that is turned to the side, covered by a mask or hand, very small in a wide shot, strongly backlit, or partly outside the frame. It can also produce a box around a face-like pattern in a poster or on a screen. That is why every render is a preview and every box can be toggled. The manual draw tool exists for exactly these cases.</p>
+        <p>Very large images are downscaled for detection but the blur is applied to the exported resolution. If the photo is enormous, the browser may take longer to decode and encode it. The input limit is 30 MB and 6000 pixels on the longest side.</p>
+
+        <h2>Privacy and file handling</h2>
+        <p>The photo is decoded, analysed, redacted and encoded in this browser tab. The face model is downloaded from LetitEdit as a local file, but the image is never sent to LetitEdit or to a third-party inference service. There is no account, upload queue or server-side copy to delete.</p>
+        <p>The download is a PNG so the redacted areas are not re-compressed by a JPEG encoder. PNG files are larger than JPEGs, which matters if you are posting to a platform with a tight file-size limit. If you need a smaller file, run the PNG through an image compressor after checking that the blur is still strong enough.</p>
+
+        <h2>Limitations and honest expectations</h2>
+        <p>This is a visual privacy tool, not an anonymity system. It does not detect every face, it does not understand who should be hidden, and it cannot remove voices, names, metadata or background clues. It also cannot guarantee that a determined person will not recognise someone from context, posture or clothing.</p>
+        <p>Blur strength is a trade-off. Too little and facial features remain; too much and the box becomes an obvious dark smear that draws attention. Check the exported file at 100% and, for sensitive material, ask someone else to look at it before publishing.</p>
+
+        <h2>Frequently asked questions</h2>
+        <div class="fx-faq">
+          <details><summary>Is this face blur tool free?</summary><p>Yes. Detection and blurring run in your browser. There is no account, subscription, watermark or paid API.</p></details>
+          <details><summary>Does it upload my photo?</summary><p>No. The photo stays in this browser tab. Only the local face model and runtime are downloaded from LetitEdit.</p></details>
+          <details><summary>Can it blur more than one face?</summary><p>Yes. Every detected face is selected by default and can be toggled individually. You can also draw up to 12 additional boxes.</p></details>
+          <details><summary>What is the difference between blur and pixelate?</summary><p>Blur softens the face with an out-of-focus effect. Pixelate replaces it with large coloured blocks. Pixelate is usually clearer as an intentional redaction.</p></details>
+          <details><summary>Can it blur a face in a video?</summary><p>No. This version works on still images only. Video face tracking needs frame-by-frame processing and a different export pipeline.</p></details>
+          <details><summary>Why did it miss a face?</summary><p>The face may be turned, covered, very small, badly lit or partly outside the frame. Use the manual draw tool, or try a sharper photo.</p></details>
+          <details><summary>Is the blur reversible?</summary><p>No, the exported pixels are replaced. However, weak blur can sometimes be partially reconstructed by specialised tools, so use a strong setting for sensitive images.</p></details>
+          <details><summary>Does it remove EXIF metadata?</summary><p>The exported canvas is a new PNG, so camera EXIF is not carried over. Other visible clues in the image remain.</p></details>
+          <details><summary>What resolution is the download?</summary><p>The export uses the working resolution of the loaded photo, up to 3000 pixels on the longest side, so the unblurred areas keep their detail.</p></details>
+          <details><summary>Can I use it on a phone?</summary><p>Yes. The page is mobile-first, the controls are touch-sized and the preview supports drag. A very large photo may be slower on a phone than on a desktop.</p></details>
+        </div>
+
+        <h2>More face &amp; portrait tools</h2>
+        <div class="fx-related-grid">
+          <a class="fx-related-card" href="/media-and-motion/portrait-background-blur/"><span aria-hidden="true">🌫️</span><span>Portrait Background Blur</span></a>
+          <a class="fx-related-card" href="/media-and-motion/background-replacer/"><span aria-hidden="true">🪄</span><span>Background Replacer</span></a>
+          <a class="fx-related-card" href="/media-and-motion/passport-photo-maker/"><span aria-hidden="true">🪪</span><span>Passport Photo Maker</span></a>
+        </div>
+    </article>
+<aside class="fx-side">
+      <div class="info-card">
+        <h2>At a glance</h2>
+        <ul class="fx-facts">
+          <li>Input <span>JPG, PNG, WebP, GIF</span></li>
+          <li>Output <span>PNG</span></li>
+          <li>Faces <span>Multiple, selectable</span></li>
+          <li>Modes <span>Blur · Pixelate</span></li>
+          <li>Manual boxes <span>Up to 12</span></li>
+          <li>Face model <span>BlazeFace short-range</span></li>
+          <li>Processing <span>On your device</span></li>
+          <li>Limit <span>30 MB · 6000 px</span></li>
+          <li>Price <span>Free</span></li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h2>Related tools</h2>
+        <ul class="related-list">
+          <li><a href="/media-and-motion/passport-photo-maker/"><span class="related-icon" aria-hidden="true">🪪</span><span>Passport Photo Maker</span></a></li>
+          <li><a href="/media-and-motion/portrait-background-blur/"><span class="related-icon" aria-hidden="true">🌫️</span><span>Portrait Background Blur</span></a></li>
+          <li><a href="/media-and-motion/background-replacer/"><span class="related-icon" aria-hidden="true">🪄</span><span>Background Replacer</span></a></li>
+          <li><a href="/media-and-motion/profile-picture-auto-crop/"><span class="related-icon" aria-hidden="true">📐</span><span>Profile Picture Auto-Crop</span></a></li>
+          <li><a href="/media-and-motion/image-size-compressor/"><span class="related-icon" aria-hidden="true">🗜️</span><span>Image Size Compressor</span></a></li>
+          <li><a href="/categories/face-portrait-editing/"><span class="related-icon" aria-hidden="true">👤</span><span>Face &amp; Portrait Editing category</span></a></li>
+        </ul>
+        <p><a class="text-link" href="/categories/face-portrait-editing/">Face &amp; Portrait Editing →</a></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="cat-cta" aria-label="Open the workspace">
+  <div class="container cat-cta-inner">
+    <div><span class="eyebrow">Ready when you are</span><h2>Check every face before you share the photo.</h2><p>Blur or pixelate on your device, review the result, then download a clean PNG.</p></div>
+    <div class="cat-cta-actions"><a class="fx-btn fx-btn-primary" href="#workspace">Open the tool</a><a class="fx-btn fx-btn-secondary" href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+        <p>A category-led home for guides, updates and carefully built browser-side tools. Every live tool documents its formats, limits and privacy behaviour.</p>
+        <a class="footer-contact" href="mailto:info@letitedit.com">info@letitedit.com</a>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/categories/">Categories</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/news/">News</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Popular tools</h3>
+        <ul>
+          <li><a href="/media-and-motion/passport-photo-maker/">Passport Photo Maker</a></li>
+          <li><a href="/media-and-motion/background-replacer/">Background Replacer</a></li>
+          <li><a href="/media-and-motion/portrait-background-blur/">Portrait Background Blur</a></li>
+          <li><a href="/media-and-motion/face-blur/">Face Blur</a></li>
+          <li><a href="/media-and-motion/profile-picture-auto-crop/">Profile Picture Auto-Crop</a></li>
+          <li><a href="/media-and-motion/photo-to-avatar/">Photo to Avatar</a></li>
+          <li><a href="/media-and-motion/photo-to-profile-picture/">Photo to Profile Picture</a></li>
+          <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
+          <li><a href="/media-and-motion/background-remover/">AI Background Remover</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Trust &amp; policies</h3>
+        <ul>
+          <li><a href="/about/">About LetitEdit</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-categories">
+      <h3>All categories</h3>
+      <ul class="footer-category-list">
+        <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
+        <li><a href="/categories/video-editing/">Video Editing</a></li>
+        <li><a href="/categories/audio-music-editing/">Audio &amp; Music Editing</a></li>
+        <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
+        <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
+        <li><a href="/categories/graphic-design-creative-editing/">Graphic Design &amp; Creative Editing</a></li>
+        <li><a href="/categories/web-code-editing/">Web &amp; Code Editing</a></li>
+        <li><a href="/categories/diagram-presentation-productivity-design/">Diagram, Presentation &amp; Productivity Design</a></li>
+        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
+        <li><a href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></li>
+        <li><a href="/categories/ai-image-enhancement-restoration/">AI Image Enhancement &amp; Restoration</a></li>
+        <li><a href="/categories/3d-design-model-editing/">3D Design &amp; Model Editing</a></li>
+        <li><a href="/categories/animation-motion-graphics/">Animation &amp; Motion Graphics</a></li>
+        <li><a href="/categories/font-typography-editing/">Font &amp; Typography Editing</a></li>
+        <li><a href="/categories/color-gradient-tools/">Color &amp; Gradient Tools</a></li>
+        <li><a href="/categories/logo-branding-tools/">Logo &amp; Branding Tools</a></li>
+        <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a></li>
+        <li><a href="/categories/screenshot-screen-image-editing/">Screenshot &amp; Screen Image Editing</a></li>
+        <li><a href="/categories/data-visualization-infographic-editing/">Data Visualization &amp; Infographic Editing</a></li>
+        <li><a href="/categories/ebook-publishing-tools/">eBook &amp; Publishing Tools</a></li>
+        <li><a href="/categories/email-newsletter-design/">Email &amp; Newsletter Design</a></li>
+        <li><a href="/categories/sound-effects-voice-design/">Sound Effects &amp; Voice Design</a></li>
+        <li><a href="/categories/cad-technical-drawing/">CAD &amp; Technical Drawing</a></li>
+        <li><a href="/categories/signature-document-annotation/">Signature &amp; Document Annotation</a></li>
+        <li><a href="/categories/ui-ux-website-design-tools/">UI/UX &amp; Website Design Tools</a></li>
+        <li><a href="/categories/print-marketing-material-design/">Print &amp; Marketing Material Design</a></li>
+        <li><a href="/categories/metadata-file-information-editing/">Metadata &amp; File Information Editing</a></li>
+        <li><a href="/categories/digital-drawing-illustration/">Digital Drawing &amp; Illustration</a></li>
+      </ul>
+      <a class="footer-all-categories" href="/categories/">Browse all 28 categories →</a>
+    </div>
+    <div class="footer-promise">
+      <span aria-hidden="true">🔒</span>
+      <p><strong>Privacy by design.</strong> This suite runs face detection and portrait segmentation in your browser. Photos are not uploaded, and no account is required.</p>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> LetitEdit.com</span>
+      <span>Built for privacy, accuracy and plain-English tooling.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../js/search-index.js"></script>
+<script src="../../js/site.js"></script>
+<script type="module" src="../../js/face/face-blur.js"></script>
+</body>
+</html>

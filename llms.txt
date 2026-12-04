@@ -1,6 +1,6 @@
 # LetitEdit
 
-> LetitEdit is a free, browser-based tool site for editing images, video, audio and screen recordings. The 16 published tools need no account. Most process files entirely in the browser; the AI Background Remover sends one image to Cloudflare Images only after explicit consent. The site also publishes 3 live category hubs. Roadmap categories are noindexed until a tool ships.
+> LetitEdit is a free, browser-based tool site for editing images, video, audio and screen recordings. The 23 published tools need no account. Most process files entirely in the browser; the AI Background Remover sends one image to Cloudflare Images only after explicit consent. The site also publishes 4 live category hubs. Roadmap categories are noindexed until a tool ships.
 
 Canonical site: https://letitedit.com/
 
@@ -22,12 +22,20 @@ Canonical site: https://letitedit.com/
 - [Video Merger](https://letitedit.com/media-and-motion/video-merger/): Merge multiple videos online for free. Upload, reorder and combine video clips into one file with adjustable output settings. No installation required.
 - [Video Resizer](https://letitedit.com/media-and-motion/video-resizer/): Resize videos online for free. Change a video to 4K, 1440p, 1080p, 720p, 480p or a custom resolution with fit or fill, keep the audio and download a real MP4 or WebM file. Processing stays in your browser.
 - [Video Trimmer](https://letitedit.com/media-and-motion/video-trimmer/): Trim videos online for free. Select exact start and end times, preview your video and download the trimmed result. No installation required.
+- [Passport Photo Maker](https://letitedit.com/media-and-motion/passport-photo-maker/): Make a passport or visa photo in your browser. Detect the face, auto-crop to US, UK, Canada, Australia, ICAO or India sizes, check head height and download a 300 DPI JPEG. No upload.
+- [Face Blur](https://letitedit.com/media-and-motion/face-blur/): Blur or pixelate faces in a photo in your browser. Detect several faces at once, adjust the strength, add a missed face manually and download a PNG. No upload.
+- [Portrait Background Blur](https://letitedit.com/media-and-motion/portrait-background-blur/): Blur the background of a portrait in your browser. Local person segmentation keeps the subject sharp, with adjustable blur, dim, bloom and edge feather. No upload.
+- [Background Replacer](https://letitedit.com/media-and-motion/background-replacer/): Replace a photo background in your browser. Cut out the subject with local segmentation, then add a colour, gradient, another image or a transparent background. No upload.
+- [Profile Picture Auto-Crop](https://letitedit.com/media-and-motion/profile-picture-auto-crop/): Crop a profile picture around the face in your browser. Choose Facebook, LinkedIn, Instagram, X or WhatsApp sizes, adjust the zoom and download a square JPEG. No upload.
+- [Photo to Avatar](https://letitedit.com/media-and-motion/photo-to-avatar/): Turn a portrait into a flat illustrated avatar in your browser. Real segmentation, face-aware cropping and four posterised styles. Honest non-generative output, no upload.
+- [Photo to Profile Picture](https://letitedit.com/media-and-motion/photo-to-profile-picture/): Convert a photo into a profile picture in your browser. Face-aware crop, platform sizes, colour or transparent background, circle PNG and light enhancement. No upload.
 
 ## Live categories
 
 - [Image & Photo Editing](https://letitedit.com/categories/image-photo-editing/): Compress, edit, resize and clean up images in your browser. Photo editing, image compression and AI background removal, with documented limits and consent before upload.
 - [Video Editing](https://letitedit.com/categories/video-editing/): Explore LetitEdit video editing tools. Trim a video in your browser, keep or remove a section, and download a real MP4 or WebM file without uploading it.
 - [Audio & Music Editing](https://letitedit.com/categories/audio-music-editing/): Trim, merge and convert audio in your browser. Cut a waveform, join tracks with gaps or crossfades, or convert to MP3, WAV, FLAC, M4A, OGG or AIFF. Consent before upload.
+- [Face & Portrait Editing](https://letitedit.com/categories/face-portrait-editing/): Seven free on-device tools for passport photos, face blur, portrait background blur and replacement, profile crops, illustrated avatars and profile pictures.
 
 ## How-to guides
 
@@ -57,6 +65,6 @@ Canonical site: https://letitedit.com/
 ## Notes
 
 - Tool pages document their own formats, limits and processing behaviour.
-- 16 tools are live across 3 categories. Roadmap categories remain public for navigation but are not indexed until they contain a live tool.
+- 23 tools are live across 4 categories. Roadmap categories remain public for navigation but are not indexed until they contain a live tool.
 - XML sitemap: https://letitedit.com/sitemap.xml
 - Robots policy: https://letitedit.com/robots.txt

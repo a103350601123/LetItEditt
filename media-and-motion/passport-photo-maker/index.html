@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <script>
+    /* Load Tag Manager after the page is usable. Events pushed to dataLayer
+       before it arrives are processed once it starts, so tracking is kept. */
+    (function () {
+      function loadGtm() {
+        if (document.querySelector('script[data-gtm-loader]')) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+        s.setAttribute('data-gtm-loader', '');
+        document.head.appendChild(s);
+      }
+      function schedule() {
+        var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+        function once() {
+          events.forEach(function (name) { window.removeEventListener(name, once); });
+          loadGtm();
+        }
+        events.forEach(function (name) {
+          window.addEventListener(name, once, { passive: true });
+        });
+        setTimeout(loadGtm, 12000);
+      }
+      if (document.readyState === 'complete') schedule();
+      else window.addEventListener('load', schedule, { once: true });
+    })();
+  </script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Passport Photo Maker Online – Auto Crop &amp; Size | LetitEdit</title>
+  <meta name="description" content="Make a passport photo in your browser. Auto-crop to US, UK, Canada, Australia, ICAO or India sizes, check head height and download a 300 DPI JPEG. No upload.">
+  <meta name="theme-color" content="#2563EB">
+  <link rel="canonical" href="https://letitedit.com/media-and-motion/passport-photo-maker/">
+  <meta property="og:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LetitEdit — free browser tools for images, video and audio">
+  <meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+  <meta name="twitter:image:alt" content="LetitEdit — free browser tools for images, video and audio">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Passport Photo Maker Online – Auto Crop &amp; Size | LetitEdit">
+  <meta property="og:description" content="Make a passport photo in your browser. Auto-crop to US, UK, Canada, Australia, ICAO or India sizes, check head height and download a 300 DPI JPEG. No upload.">
+  <meta property="og:url" content="https://letitedit.com/media-and-motion/passport-photo-maker/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../css/site.css">
+  <link rel="stylesheet" href="../../css/face-tools.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Face & Portrait Editing","item":"https://letitedit.com/categories/face-portrait-editing/"},{"@type":"ListItem","position":4,"name":"Passport Photo Maker","item":"https://letitedit.com/media-and-motion/passport-photo-maker/"}]},{"@type":"SoftwareApplication","name":"Passport Photo Maker","applicationCategory":"MultimediaApplication","operatingSystem":"Any modern desktop or mobile browser","url":"https://letitedit.com/media-and-motion/passport-photo-maker/","description":"Make a passport photo in your browser. Auto-crop to US, UK, Canada, Australia, ICAO or India sizes, check head height and download a 300 DPI JPEG. No upload.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Local face detection with BlazeFace","Country and ICAO document presets","Automatic head-height framing","Head and eye-line guides","Optional local background replacement","300 DPI JPEG output","No upload, no account and no paid API"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this passport photo maker free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The face detector, segmenter and crop run in your browser. There is no account, subscription, credit card or paid inference service."}},{"@type":"Question","name":"Does it upload my photo?","acceptedAnswer":{"@type":"Answer","text":"No. The image is decoded and processed in this browser tab. The model files are downloaded from LetitEdit, but the photo itself is not sent to LetitEdit or to a third party."}},{"@type":"Question","name":"Which countries are supported?","acceptedAnswer":{"@type":"Answer","text":"The presets cover the United States, United Kingdom, Canada, Australia, an ICAO/Schengen 35 × 45 mm baseline and India. Other countries often use the ICAO baseline, but confirm their national rules before submitting."}},{"@type":"Question","name":"Can I use it for a US visa photo?","acceptedAnswer":{"@type":"Answer","text":"The US preset uses the square 2 × 2 inch framing and the 50–69% head-height range used for US visa and passport photos. The digital visa route may also require a specific file size and a plain white background. Check the current State Department instructions before uploading."}},{"@type":"Question","name":"What size is a passport photo?","acceptedAnswer":{"@type":"Answer","text":"Common sizes are 2 × 2 inches (51 × 51 mm) for the US and India, and 35 × 45 mm for the UK, Australia, Schengen countries and many ICAO-based documents. Canada uses 50 × 70 mm. The head height is usually the stricter measurement."}},{"@type":"Question","name":"Why does the tool say no face was detected?","acceptedAnswer":{"@type":"Answer","text":"The face may be turned, partly covered, very small in the frame or poorly lit. Try a sharper, front-facing photo. You can still use the manual crop and position controls, but the head-height estimate will be less reliable."}},{"@type":"Question","name":"Can it change the background to white?","acceptedAnswer":{"@type":"Answer","text":"Yes, optionally. The local Selfie Segmenter separates the person and fills the background with the selected colour. Hair and shoulder edges can be imperfect, so inspect the preview. A real plain background is usually better."}},{"@type":"Question","name":"Is the downloaded photo guaranteed to be accepted?","acceptedAnswer":{"@type":"Answer","text":"No. The tool helps with dimensions, head size and background, but it cannot verify recency, expression, lighting, identity or every rule of a specific application. The passport office, embassy or visa portal makes the final decision."}},{"@type":"Question","name":"Does it work on a phone?","acceptedAnswer":{"@type":"Answer","text":"The page is mobile-first and the controls are touch-sized. Face detection and segmentation can run on a modern phone, but a large photo may take longer and use more memory than on a desktop. If the browser runs out of memory, try a smaller image."}},{"@type":"Question","name":"What resolution is the download?","acceptedAnswer":{"@type":"Answer","text":"The output matches the preset: 600 × 600 px for the US and India, 413 × 531 px for the UK, Australia and ICAO, and 591 × 827 px for Canada. Each is tagged at 300 DPI for printing."}}]}]}</script>
+</head>
+<body class="fx-page fx-passport">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="topbar">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+    <div class="nav-links" id="primary-links">
+      <a href="/categories/">Categories</a>
+      <a href="/blog/">Blog</a>
+      <a href="/news/">News</a>
+      <a href="/faq/">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="menu-button" type="button" aria-controls="primary-links" aria-expanded="false">Menu</button>
+    </div>
+  </nav>
+</header>
+<main id="main-content">
+<nav class="container breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../">Home</a><span aria-hidden="true">/</span>
+  <a href="../../categories/">Categories</a><span aria-hidden="true">/</span>
+  <a href="../../categories/face-portrait-editing/">Face &amp; Portrait Editing</a><span aria-hidden="true">/</span>
+  <span aria-current="page">Passport Photo Maker</span>
+</nav>
+
+<section class="fx-hero">
+  <div class="container fx-hero-inner">
+    <div class="fx-hero-copy">
+      <span class="fx-eyebrow">Media &amp; Motion · Face &amp; Portrait · Live tool</span>
+      <h1>Passport Photo Maker Online</h1>
+      <p class="fx-lede">Turn a phone portrait into a correctly framed passport or visa photo. The face is detected on your device, the crop is fitted to the document you choose, and a head-height guide shows whether the framing is inside the published range. No account, no upload and no cloud processing.</p>
+      <ul class="fx-points">
+        <li>Face detection on your device</li>
+        <li>US, UK, Canada, Australia, ICAO and India presets</li>
+        <li>Head-height and eye-line checks</li>
+        <li>300 DPI JPEG download</li>
+      </ul>
+      <div class="fx-hero-actions">
+        <a class="fx-btn fx-btn-primary" href="#workspace">Open the workspace</a>
+        <span class="fx-hero-note">Face detection and background separation run locally in this tab.</span>
+      </div>
+    </div>
+    <div class="fx-hero-art" aria-hidden="true">
+      <div class="fx-art-window">
+        <div class="fx-art-bar">
+          <span class="fx-art-dots"><i></i><i></i><i></i></span>
+          <span>passport-portrait.jpg</span>
+          <span class="fx-art-badge">Local</span>
+        </div>
+        <div class="fx-art-body">
+          <div class="fx-art-portrait">
+            <span class="fx-art-hair"></span>
+            <span class="fx-art-head"></span>
+            <span class="fx-art-shoulders"></span>
+          </div>
+          <span class="fx-art-guide"></span>
+        </div>
+        <div class="fx-art-foot"><span>No upload</span><span>No account</span><span>Free</span></div>
+      </div>
+      <div class="fx-art-float"><strong>Auto-framed</strong><span>Head + eye guides</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="fx-workspace-section" id="workspace">
+  <div class="container">
+    <div class="fx-app">
+      <div class="fx-chrome" aria-hidden="true">
+        <span class="fx-chrome-dots"><i></i><i></i><i></i></span>
+        <span class="fx-chrome-title">Passport photo workspace</span>
+        <span class="fx-chrome-badge">Ready</span>
+      </div>
+      <div class="fx-app-head">
+        <div>
+          <h2>Frame a passport or visa photo</h2>
+          <p>Add a portrait, choose the document, adjust the crop and download. The original photo is never modified or uploaded.</p>
+        </div>
+        <p class="fx-status" data-status role="status" aria-live="polite" hidden></p>
+      </div>
+
+      <div class="fx-drop" data-drop>
+        <span class="fx-drop-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><circle cx="12" cy="10" r="3.2"/><path d="M8 18c.6-2.1 2.1-3.2 4-3.2s3.4 1.1 4 3.2"/></svg>
+        </span>
+        <strong>Drop a portrait here</strong>
+        <span>JPG, PNG or WebP · up to 30 MB · at least 600 px wide</span>
+        <button class="fx-btn fx-btn-primary" type="button" data-browse>Choose a photo</button>
+        <span class="fx-drop-note">No upload. Face detection and cropping stay in this browser tab.</span>
+        <input type="file" hidden data-file accept="image/*">
+      </div>
+
+      <div class="fx-editor" data-editor hidden>
+        <div class="fx-stage">
+          <div class="fx-stage-bar">
+            <strong>Live crop preview</strong>
+            <span>Drag the photo to reposition</span>
+            <button class="fx-btn fx-btn-small fx-btn-ghost" type="button" data-change>Change photo</button>
+          </div>
+          <div class="fx-canvas-wrap">
+            <canvas data-preview aria-label="Passport photo crop preview"></canvas>
+          </div>
+          <div class="fx-stage-foot">
+            <span data-meta>—</span>
+            <span>
+              <span class="fx-pill" data-head-check>Head —</span>
+              <span class="fx-pill" data-eye-check hidden>Eye line —</span>
+            </span>
+          </div>
+        </div>
+
+        <aside class="fx-controls" aria-label="Passport photo settings">
+          <div class="fx-control-group">
+            <label class="fx-label" for="fx-preset">Document preset</label>
+            <select class="fx-select" id="fx-preset" data-preset>
+              <option value="us">United States — passport (2 × 2 in)</option>
+              <option value="uk">United Kingdom — passport (35 × 45 mm)</option>
+              <option value="ca">Canada — passport (50 × 70 mm)</option>
+              <option value="au">Australia — passport (35 × 45 mm)</option>
+              <option value="icao">ICAO / Schengen — 35 × 45 mm</option>
+              <option value="in">India — passport / visa (2 × 2 in)</option>
+            </select>
+            <p class="fx-help" data-preset-note></p>
+          </div>
+
+          <div class="fx-control-group">
+            <label class="fx-label" for="fx-zoom">Zoom <span data-zoom-value>100%</span></label>
+            <input class="fx-range" id="fx-zoom" data-zoom type="range" min="0.7" max="1.6" step="0.01" value="1">
+            <p class="fx-help">A small zoom-out adds headroom; zooming in fills more of the frame.</p>
+          </div>
+
+          <details class="fx-details">
+            <summary>Fine positioning</summary>
+            <div class="fx-details-body">
+              <div class="fx-control-group">
+                <label class="fx-label" for="fx-offset-x">Horizontal <span data-offset-x-value>0</span></label>
+                <input class="fx-range" id="fx-offset-x" data-offset-x type="range" min="-100" max="100" step="1" value="0">
+              </div>
+              <div class="fx-control-group">
+                <label class="fx-label" for="fx-offset-y">Vertical <span data-offset-y-value>0</span></label>
+                <input class="fx-range" id="fx-offset-y" data-offset-y type="range" min="-100" max="100" step="1" value="0">
+              </div>
+            </div>
+          </details>
+
+          <div class="fx-control-group">
+            <span class="fx-label">Background</span>
+            <div class="fx-swatches" data-background>
+              <button class="fx-swatch" type="button" data-color="#ffffff" style="--swatch:#ffffff" aria-label="White background" aria-pressed="true"></button>
+              <button class="fx-swatch" type="button" data-color="#f7f6f2" style="--swatch:#f7f6f2" aria-label="Off-white background" aria-pressed="false"></button>
+              <button class="fx-swatch" type="button" data-color="#eeeeee" style="--swatch:#eeeeee" aria-label="Light grey background" aria-pressed="false"></button>
+              <button class="fx-swatch" type="button" data-color="#f5efe3" style="--swatch:#f5efe3" aria-label="Cream background" aria-pressed="false"></button>
+              <button class="fx-swatch" type="button" data-color="#dbeafe" style="--swatch:#dbeafe" aria-label="Light blue background" aria-pressed="false"></button>
+            </div>
+            <label class="fx-check"><input type="checkbox" data-clean> Clean the background with local segmentation</label>
+            <p class="fx-help">Background separation is approximate. Fine hair, glasses and soft shoulders can show edges. Check the result before submitting.</p>
+          </div>
+
+          <label class="fx-check"><input type="checkbox" data-guides checked> Show head and eye guides</label>
+        </aside>
+      </div>
+
+      <div class="fx-bottom-bar" data-bottom hidden>
+        <div class="fx-bottom-meta">
+          <span>Output</span><b>JPEG · 300 DPI</b>
+          <span class="fx-pill is-ok">On-device</span>
+          <span class="fx-pill">No upload</span>
+        </div>
+        <div class="fx-bottom-actions">
+          <button class="fx-btn fx-btn-ghost" type="button" data-reset>Start over</button>
+          <button class="fx-btn fx-btn-primary" type="button" data-download>Download passport photo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fx-content">
+  <div class="container fx-content-layout">
+    <article class="fx-article">
+      <span class="fx-eyebrow">Passport photo guide</span>
+        <h2>What this passport photo maker does</h2>
+        <p>A passport photo has two jobs: it has to look like you, and it has to fit a strict geometric template. This tool handles the second job. It finds the face in your photo, calculates a crop from the chosen document preset, and places the head inside a guide based on the published head-height range. You can then fine-tune the position and download a JPEG at the correct pixel dimensions.</p>
+        <p>The tool is deliberately conservative. It does not smooth skin, change your expression, reshape your face or generate a new person. It crops, scales and optionally replaces the background. The photo still has to be recent, in focus, evenly lit and taken from the right angle. A crop cannot repair a blurry photo or a tilted head.</p>
+
+        <h2>How to make a passport photo</h2>
+        <ol>
+        <li><strong>Add a portrait.</strong> Drag a photo onto the workspace or choose a file. A phone photo taken at eye level against a plain wall works best. The file stays in the browser.</li>
+        <li><strong>Choose the document.</strong> Select the country or the ICAO preset. The output size, head-height target and background suggestion change with the preset.</li>
+        <li><strong>Check the guides.</strong> The dashed oval shows the target head area and the horizontal line shows the approximate eye line. The pills below the preview report the head percentage and, for presets that publish it, the eye-line percentage.</li>
+        <li><strong>Adjust if needed.</strong> Drag the preview or use the zoom and fine-position sliders. Keep both ears visible where the rules require it, and leave space above the head.</li>
+        <li><strong>Clean the background only if necessary.</strong> Turn on local segmentation for a plain colour background. Inspect the hair and shoulder edges; a naturally plain wall is usually better than a cut-out.</li>
+        <li><strong>Download and check.</strong> The JPEG is written at the preset dimensions at 300 DPI. Read the current rules of the authority receiving your application before you submit it.</li>
+        </ol>
+
+        <h2>Passport and visa photo sizes by country</h2>
+        <p>The presets in the tool follow the published framing rules below. Rules change, and application channels sometimes add their own file-size or recency conditions. Always confirm the current requirements with the passport office, embassy or visa portal that will receive the photo.</p>
+        <div class="fx-table-wrap">
+        <table class="fx-table">
+        <thead><tr><th>Document</th><th>Output</th><th>Head height</th><th>Background</th></tr></thead>
+        <tbody>
+        <tr><td>United States passport / visa</td><td>2 × 2 in · 600 × 600 px</td><td>50–69% of the frame (25–35 mm)</td><td>Plain white or off-white</td></tr>
+        <tr><td>United Kingdom passport</td><td>35 × 45 mm · 413 × 531 px</td><td>29–34 mm</td><td>Plain cream or light grey</td></tr>
+        <tr><td>Canada passport</td><td>50 × 70 mm · 591 × 827 px</td><td>31–36 mm</td><td>Plain white or light</td></tr>
+        <tr><td>Australia passport</td><td>35 × 45 mm · 413 × 531 px</td><td>32–36 mm</td><td>Plain white or light grey</td></tr>
+        <tr><td>ICAO / Schengen baseline</td><td>35 × 45 mm · 413 × 531 px</td><td>About 70–80% of the frame</td><td>Plain light background</td></tr>
+        <tr><td>India passport / visa</td><td>2 × 2 in · 600 × 600 px</td><td>25–35 mm · eye line 28–35 mm</td><td>Plain light background</td></tr>
+        </tbody>
+        </table>
+        </div>
+        <p>The US digital visa photo is a special case: it is square, but the head is measured as a percentage of the image height rather than in millimetres. The 600 × 600 px preset is sized for that digital route; a printed 2 × 2 inch photo uses the same proportions.</p>
+        <p><strong>Sources checked for these presets:</strong> <a href="https://travel.state.gov/content/travel/en/passports/how-apply/photos.html" target="_blank" rel="noopener noreferrer">US Department of State — passport photos</a>, <a href="https://www.gov.uk/photos-for-passports" target="_blank" rel="noopener noreferrer">GOV.UK — photos for passports</a>, <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html" target="_blank" rel="noopener noreferrer">Government of Canada — passport photos</a>, <a href="https://www.passports.gov.au/photos" target="_blank" rel="noopener noreferrer">Australian Passport Office — photos</a>, <a href="https://www.icao.int/publications/pages/publication.aspx?docnum=9303" target="_blank" rel="noopener noreferrer">ICAO Doc 9303</a> and <a href="https://www.passportindia.gov.in/" target="_blank" rel="noopener noreferrer">Passport Seva (India)</a>. The pages were checked on 4 December 2026. Rules can change, and a visa portal may add its own file-size or recency conditions.</p>
+
+        <h2>Head size, eye line and margins explained</h2>
+        <p>Passport framing is measured from the bottom of the chin to the top of the head, including hair. The camera-to-face distance controls that measurement. If the head is too small, the photo looks like a full-body portrait cropped down; if it is too large, the top of the head or the chin is clipped.</p>
+        <p>The tool estimates the head from the detected face box. BlazeFace returns a tight box around the visible face, so the estimate adds a margin above the eyebrows for the forehead and hair. That estimate is a guide, not a legal measurement. Very tall hair, a head covering, a beard or a steep camera angle can move the true crown. Use the zoom control and the preview, then compare the result with the official template for your document.</p>
+        <p>The eye line matters for US and some Indian applications. The tool reads the eye keypoints returned by the detector and reports where they land from the bottom of the frame. If the eye-line pill is amber, adjust the vertical position or zoom until it turns green.</p>
+
+        <h2>Background replacement and its limits</h2>
+        <p>A plain background is one of the most common rejection reasons. The optional background tool uses the Selfie Segmenter model to separate the person from the scene, then fills the frame with the selected colour. It runs locally and does not upload the photo.</p>
+        <p>Segmentation is good at the main body outline and less reliable around flyaway hair, glasses, ears, shoulders and low-contrast clothing. A cut-out can also remove a shadow that the original scene needed. For a passport photo, a real plain wall with even lighting is usually more convincing than a synthetic background. If you use the cut-out, zoom in and check the edge before you download.</p>
+        <div class="fx-note"><p><strong>No acceptance guarantee.</strong> This tool helps with dimensions and framing. It cannot verify identity, recency, expression, lighting, glasses rules, head coverings or the specific upload limits of an application portal. The issuing authority makes the final decision.</p></div>
+
+        <h2>Privacy, formats and browser support</h2>
+        <p>Your photo is decoded, analysed, cropped and encoded in this browser tab. The face detector and segmenter are downloaded from LetitEdit as local model files, but the image itself is not sent to LetitEdit or to a third party. Closing the tab clears the working image.</p>
+        <p>JPG, PNG, WebP and GIF files are accepted when the browser can decode them. The input limit is 30 MB and 6000 pixels on the longest side. Very large phone photos are downscaled to a safe working size before detection. The output is a JPEG at the preset dimensions with a 300 DPI metadata tag. A 600 × 600 US file is about 2 × 2 inches when printed at 300 DPI; a 413 × 531 file is 35 × 45 mm.</p>
+        <p>The workspace needs JavaScript, WebAssembly and canvas. Current desktop Chrome, Edge, Firefox and Safari support the stack. Mobile browsers can run the detector and segmenter, but a large photo may take longer and use more memory. If a model fails to load, the page reports the failure instead of producing a broken file.</p>
+
+        <h2>Common passport photo mistakes</h2>
+        <ul>
+        <li><strong>Head too small.</strong> The most common framing error. Use the preset and let the tool fill the frame.</li>
+        <li><strong>Cropped crown or chin.</strong> Zoom out slightly and check the top margin.</li>
+        <li><strong>Tilted or turned head.</strong> A crop cannot correct a three-quarter view. Retake the photo facing the camera.</li>
+        <li><strong>Shadows behind the head.</strong> Move away from the wall and use soft, even light.</li>
+        <li><strong>Glasses.</strong> Many countries now ban glasses entirely. Check the current rule before editing.</li>
+        <li><strong>Old or filtered photos.</strong> Use a recent, unedited original. Beauty filters can change skin texture and face shape.</li>
+        <li><strong>Wrong file for the portal.</strong> Some online forms want a specific pixel range or file size, not only the print size.</li>
+        </ul>
+
+        <h2>Limitations and honest expectations</h2>
+        <p>This is a framing and background tool, not an automated compliance check. It does not measure the physical print with a ruler, detect red-eye, judge expression, verify that the photo is recent or confirm that a head covering is acceptable. It also cannot guarantee that a border officer or visa officer will accept the result.</p>
+        <p>Very small source photos may become soft when enlarged. A face that is partly hidden, turned more than a few degrees or lit from one side may not be detected. If no face is found, the tool still lets you position a manual crop, but the head-height estimate is less reliable. Use the largest, sharpest original you have.</p>
+
+        <h2>Frequently asked questions</h2>
+        <div class="fx-faq">
+          <details><summary>Is this passport photo maker free?</summary><p>Yes. The face detector, segmenter and crop run in your browser. There is no account, subscription, credit card or paid inference service.</p></details>
+          <details><summary>Does it upload my photo?</summary><p>No. The image is decoded and processed in this browser tab. The model files are downloaded from LetitEdit, but the photo itself is not sent to LetitEdit or to a third party.</p></details>
+          <details><summary>Which countries are supported?</summary><p>The presets cover the United States, United Kingdom, Canada, Australia, an ICAO/Schengen 35 × 45 mm baseline and India. Other countries often use the ICAO baseline, but confirm their national rules before submitting.</p></details>
+          <details><summary>Can I use it for a US visa photo?</summary><p>The US preset uses the square 2 × 2 inch framing and the 50–69% head-height range used for US visa and passport photos. The digital visa route may also require a specific file size and a plain white background. Check the current State Department instructions before uploading.</p></details>
+          <details><summary>What size is a passport photo?</summary><p>Common sizes are 2 × 2 inches (51 × 51 mm) for the US and India, and 35 × 45 mm for the UK, Australia, Schengen countries and many ICAO-based documents. Canada uses 50 × 70 mm. The head height is usually the stricter measurement.</p></details>
+          <details><summary>Why does the tool say no face was detected?</summary><p>The face may be turned, partly covered, very small in the frame or poorly lit. Try a sharper, front-facing photo. You can still use the manual crop and position controls, but the head-height estimate will be less reliable.</p></details>
+          <details><summary>Can it change the background to white?</summary><p>Yes, optionally. The local Selfie Segmenter separates the person and fills the background with the selected colour. Hair and shoulder edges can be imperfect, so inspect the preview. A real plain background is usually better.</p></details>
+          <details><summary>Is the downloaded photo guaranteed to be accepted?</summary><p>No. The tool helps with dimensions, head size and background, but it cannot verify recency, expression, lighting, identity or every rule of a specific application. The passport office, embassy or visa portal makes the final decision.</p></details>
+          <details><summary>Does it work on a phone?</summary><p>The page is mobile-first and the controls are touch-sized. Face detection and segmentation can run on a modern phone, but a large photo may take longer and use more memory than on a desktop. If the browser runs out of memory, try a smaller image.</p></details>
+          <details><summary>What resolution is the download?</summary><p>The output matches the preset: 600 × 600 px for the US and India, 413 × 531 px for the UK, Australia and ICAO, and 591 × 827 px for Canada. Each is tagged at 300 DPI for printing.</p></details>
+        </div>
+
+        <h2>More face &amp; portrait tools</h2>
+        <div class="fx-related-grid">
+          <a class="fx-related-card" href="/media-and-motion/background-replacer/"><span aria-hidden="true">🪄</span><span>Background Replacer</span></a>
+          <a class="fx-related-card" href="/media-and-motion/profile-picture-auto-crop/"><span aria-hidden="true">📐</span><span>Profile Picture Auto-Crop</span></a>
+          <a class="fx-related-card" href="/media-and-motion/photo-to-profile-picture/"><span aria-hidden="true">📱</span><span>Photo to Profile Picture</span></a>
+        </div>
+    </article>
+<aside class="fx-side">
+      <div class="info-card">
+        <h2>At a glance</h2>
+        <ul class="fx-facts">
+          <li>Input <span>JPG, PNG, WebP, GIF</span></li>
+          <li>Output <span>JPEG · 300 DPI</span></li>
+          <li>US size <span>600 × 600 px</span></li>
+          <li>UK / ICAO <span>413 × 531 px</span></li>
+          <li>Face model <span>BlazeFace short-range</span></li>
+          <li>Background <span>Selfie Segmenter</span></li>
+          <li>Processing <span>On your device</span></li>
+          <li>Limit <span>30 MB · 6000 px</span></li>
+          <li>Price <span>Free</span></li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h2>Related tools</h2>
+        <ul class="related-list">
+          <li><a href="/media-and-motion/background-replacer/"><span class="related-icon" aria-hidden="true">🪄</span><span>Background Replacer</span></a></li>
+          <li><a href="/media-and-motion/profile-picture-auto-crop/"><span class="related-icon" aria-hidden="true">📐</span><span>Profile Picture Auto-Crop</span></a></li>
+          <li><a href="/media-and-motion/photo-to-profile-picture/"><span class="related-icon" aria-hidden="true">📱</span><span>Photo to Profile Picture</span></a></li>
+          <li><a href="/media-and-motion/image-size-compressor/"><span class="related-icon" aria-hidden="true">🗜️</span><span>Image Size Compressor</span></a></li>
+          <li><a href="/media-and-motion/image-photo-editor/"><span class="related-icon" aria-hidden="true">🖼️</span><span>Image &amp; Photo Editor</span></a></li>
+          <li><a href="/categories/face-portrait-editing/"><span class="related-icon" aria-hidden="true">👤</span><span>Face &amp; Portrait Editing category</span></a></li>
+        </ul>
+        <p><a class="text-link" href="/categories/face-portrait-editing/">Face &amp; Portrait Editing →</a></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="cat-cta" aria-label="Open the workspace">
+  <div class="container cat-cta-inner">
+    <div><span class="eyebrow">Ready when you are</span><h2>Frame a passport photo without uploading it.</h2><p>Open the local workspace, choose a document preset and download a print-ready JPEG.</p></div>
+    <div class="cat-cta-actions"><a class="fx-btn fx-btn-primary" href="#workspace">Open the tool</a><a class="fx-btn fx-btn-secondary" href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+        <p>A category-led home for guides, updates and carefully built browser-side tools. Every live tool documents its formats, limits and privacy behaviour.</p>
+        <a class="footer-contact" href="mailto:info@letitedit.com">info@letitedit.com</a>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/categories/">Categories</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/news/">News</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Popular tools</h3>
+        <ul>
+          <li><a href="/media-and-motion/passport-photo-maker/">Passport Photo Maker</a></li>
+          <li><a href="/media-and-motion/background-replacer/">Background Replacer</a></li>
+          <li><a href="/media-and-motion/portrait-background-blur/">Portrait Background Blur</a></li>
+          <li><a href="/media-and-motion/face-blur/">Face Blur</a></li>
+          <li><a href="/media-and-motion/profile-picture-auto-crop/">Profile Picture Auto-Crop</a></li>
+          <li><a href="/media-and-motion/photo-to-avatar/">Photo to Avatar</a></li>
+          <li><a href="/media-and-motion/photo-to-profile-picture/">Photo to Profile Picture</a></li>
+          <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
+          <li><a href="/media-and-motion/background-remover/">AI Background Remover</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Trust &amp; policies</h3>
+        <ul>
+          <li><a href="/about/">About LetitEdit</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-categories">
+      <h3>All categories</h3>
+      <ul class="footer-category-list">
+        <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
+        <li><a href="/categories/video-editing/">Video Editing</a></li>
+        <li><a href="/categories/audio-music-editing/">Audio &amp; Music Editing</a></li>
+        <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
+        <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
+        <li><a href="/categories/graphic-design-creative-editing/">Graphic Design &amp; Creative Editing</a></li>
+        <li><a href="/categories/web-code-editing/">Web &amp; Code Editing</a></li>
+        <li><a href="/categories/diagram-presentation-productivity-design/">Diagram, Presentation &amp; Productivity Design</a></li>
+        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
+        <li><a href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></li>
+        <li><a href="/categories/ai-image-enhancement-restoration/">AI Image Enhancement &amp; Restoration</a></li>
+        <li><a href="/categories/3d-design-model-editing/">3D Design &amp; Model Editing</a></li>
+        <li><a href="/categories/animation-motion-graphics/">Animation &amp; Motion Graphics</a></li>
+        <li><a href="/categories/font-typography-editing/">Font &amp; Typography Editing</a></li>
+        <li><a href="/categories/color-gradient-tools/">Color &amp; Gradient Tools</a></li>
+        <li><a href="/categories/logo-branding-tools/">Logo &amp; Branding Tools</a></li>
+        <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a></li>
+        <li><a href="/categories/screenshot-screen-image-editing/">Screenshot &amp; Screen Image Editing</a></li>
+        <li><a href="/categories/data-visualization-infographic-editing/">Data Visualization &amp; Infographic Editing</a></li>
+        <li><a href="/categories/ebook-publishing-tools/">eBook &amp; Publishing Tools</a></li>
+        <li><a href="/categories/email-newsletter-design/">Email &amp; Newsletter Design</a></li>
+        <li><a href="/categories/sound-effects-voice-design/">Sound Effects &amp; Voice Design</a></li>
+        <li><a href="/categories/cad-technical-drawing/">CAD &amp; Technical Drawing</a></li>
+        <li><a href="/categories/signature-document-annotation/">Signature &amp; Document Annotation</a></li>
+        <li><a href="/categories/ui-ux-website-design-tools/">UI/UX &amp; Website Design Tools</a></li>
+        <li><a href="/categories/print-marketing-material-design/">Print &amp; Marketing Material Design</a></li>
+        <li><a href="/categories/metadata-file-information-editing/">Metadata &amp; File Information Editing</a></li>
+        <li><a href="/categories/digital-drawing-illustration/">Digital Drawing &amp; Illustration</a></li>
+      </ul>
+      <a class="footer-all-categories" href="/categories/">Browse all 28 categories →</a>
+    </div>
+    <div class="footer-promise">
+      <span aria-hidden="true">🔒</span>
+      <p><strong>Privacy by design.</strong> This suite runs face detection and portrait segmentation in your browser. Photos are not uploaded, and no account is required.</p>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> LetitEdit.com</span>
+      <span>Built for privacy, accuracy and plain-English tooling.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../js/search-index.js"></script>
+<script src="../../js/site.js"></script>
+<script type="module" src="../../js/face/passport.js"></script>
+</body>
+</html>

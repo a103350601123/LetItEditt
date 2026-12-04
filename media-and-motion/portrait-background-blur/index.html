@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <script>
+    /* Load Tag Manager after the page is usable. Events pushed to dataLayer
+       before it arrives are processed once it starts, so tracking is kept. */
+    (function () {
+      function loadGtm() {
+        if (document.querySelector('script[data-gtm-loader]')) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+        s.setAttribute('data-gtm-loader', '');
+        document.head.appendChild(s);
+      }
+      function schedule() {
+        var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+        function once() {
+          events.forEach(function (name) { window.removeEventListener(name, once); });
+          loadGtm();
+        }
+        events.forEach(function (name) {
+          window.addEventListener(name, once, { passive: true });
+        });
+        setTimeout(loadGtm, 12000);
+      }
+      if (document.readyState === 'complete') schedule();
+      else window.addEventListener('load', schedule, { once: true });
+    })();
+  </script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portrait Background Blur Online – Real Bokeh | LetitEdit</title>
+  <meta name="description" content="Blur a portrait background in your browser. Local person segmentation keeps the subject sharp, with adjustable blur, dim, bloom and edge feather. No upload.">
+  <meta name="theme-color" content="#0891B2">
+  <link rel="canonical" href="https://letitedit.com/media-and-motion/portrait-background-blur/">
+  <meta property="og:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LetitEdit — free browser tools for images, video and audio">
+  <meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+  <meta name="twitter:image:alt" content="LetitEdit — free browser tools for images, video and audio">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Portrait Background Blur Online – Real Bokeh | LetitEdit">
+  <meta property="og:description" content="Blur a portrait background in your browser. Local person segmentation keeps the subject sharp, with adjustable blur, dim, bloom and edge feather. No upload.">
+  <meta property="og:url" content="https://letitedit.com/media-and-motion/portrait-background-blur/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../css/site.css">
+  <link rel="stylesheet" href="../../css/face-tools.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Face & Portrait Editing","item":"https://letitedit.com/categories/face-portrait-editing/"},{"@type":"ListItem","position":4,"name":"Portrait Background Blur","item":"https://letitedit.com/media-and-motion/portrait-background-blur/"}]},{"@type":"SoftwareApplication","name":"Portrait Background Blur","applicationCategory":"MultimediaApplication","operatingSystem":"Any modern desktop or mobile browser","url":"https://letitedit.com/media-and-motion/portrait-background-blur/","description":"Blur a portrait background in your browser. Local person segmentation keeps the subject sharp, with adjustable blur, dim, bloom and edge feather. No upload.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["On-device person segmentation","Blur strength from subtle to strong","Background dim and bloom controls","Edge feather for hair and shoulders","Up to 3000 px export","JPEG and PNG output","No upload, no account and no watermark"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this portrait background blur free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The segmentation model runs in your browser and there is no account, subscription or watermark."}},{"@type":"Question","name":"Does it upload my photo?","acceptedAnswer":{"@type":"Answer","text":"No. The photo is processed locally. Only the model and runtime files are downloaded from LetitEdit."}},{"@type":"Question","name":"Is this a real bokeh effect?","acceptedAnswer":{"@type":"Answer","text":"It is a software blur guided by a person mask. It looks like shallow depth of field, but it does not simulate a physical lens or true depth."}},{"@type":"Question","name":"Why are the hair edges imperfect?","acceptedAnswer":{"@type":"Answer","text":"Segmentation works at a limited resolution and fine strands are hard to classify. Edge feather hides some of it. A simpler background or a slightly lower blur helps."}},{"@type":"Question","name":"Can I blur the background of a video?","acceptedAnswer":{"@type":"Answer","text":"No. This tool handles still images. Video needs frame-by-frame tracking and a different export pipeline."}},{"@type":"Question","name":"What is the difference between blur, dim and bloom?","acceptedAnswer":{"@type":"Answer","text":"Blur softens detail, dim darkens the background, and bloom adds a soft glow from highlights. They can be combined."}},{"@type":"Question","name":"Which format should I download?","acceptedAnswer":{"@type":"Answer","text":"JPEG is smaller and fine for sharing. PNG avoids JPEG artefacts and is better if you plan to edit the result again."}},{"@type":"Question","name":"What resolution is the export?","acceptedAnswer":{"@type":"Answer","text":"Up to 3000 pixels on the longest side, matching the source aspect ratio."}},{"@type":"Question","name":"Can I use it for a passport photo?","acceptedAnswer":{"@type":"Answer","text":"You can, but a synthetic background is not ideal for official photos. Use the Passport Photo Maker and a real plain background where possible."}},{"@type":"Question","name":"Does it work on a phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. The page is mobile-first and touch-friendly. Segmentation may take longer on an older phone, and very large images use more memory."}}]}]}</script>
+</head>
+<body class="fx-page fx-bgblur">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="topbar">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+    <div class="nav-links" id="primary-links">
+      <a href="/categories/">Categories</a>
+      <a href="/blog/">Blog</a>
+      <a href="/news/">News</a>
+      <a href="/faq/">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="menu-button" type="button" aria-controls="primary-links" aria-expanded="false">Menu</button>
+    </div>
+  </nav>
+</header>
+<main id="main-content">
+<nav class="container breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../">Home</a><span aria-hidden="true">/</span>
+  <a href="../../categories/">Categories</a><span aria-hidden="true">/</span>
+  <a href="../../categories/face-portrait-editing/">Face &amp; Portrait Editing</a><span aria-hidden="true">/</span>
+  <span aria-current="page">Portrait Background Blur</span>
+</nav>
+
+<section class="fx-hero">
+  <div class="container fx-hero-inner">
+    <div class="fx-hero-copy">
+      <span class="fx-eyebrow">Media &amp; Motion · Face &amp; Portrait · Live tool</span>
+      <h1>Portrait Background Blur Online</h1>
+      <p class="fx-lede">Create a shallow-depth-of-field look without a DSLR. A local segmentation model separates the person from the scene, then the background is blurred, dimmed and softened while the face and clothing stay sharp. The photo is processed on your device.</p>
+      <ul class="fx-points">
+        <li>Real person segmentation, not a vignette</li>
+        <li>Adjustable blur, dim and bloom</li>
+        <li>Feathered hair and shoulder edges</li>
+        <li>JPEG or PNG download</li>
+      </ul>
+      <div class="fx-hero-actions">
+        <a class="fx-btn fx-btn-primary" href="#workspace">Open the workspace</a>
+        <span class="fx-hero-note">Segmentation and blur run locally. Nothing is uploaded.</span>
+      </div>
+    </div>
+    <div class="fx-hero-art" aria-hidden="true">
+      <div class="fx-art-window">
+        <div class="fx-art-bar">
+          <span class="fx-art-dots"><i></i><i></i><i></i></span>
+          <span>portrait-blur.jpg</span>
+          <span class="fx-art-badge">Local</span>
+        </div>
+        <div class="fx-art-body">
+          <div class="fx-art-portrait">
+            <span class="fx-art-hair"></span>
+            <span class="fx-art-head"></span>
+            <span class="fx-art-shoulders"></span>
+          </div>
+          <span class="fx-art-guide"></span>
+        </div>
+        <div class="fx-art-foot"><span>No upload</span><span>No account</span><span>Free</span></div>
+      </div>
+      <div class="fx-art-float"><strong>Subject sharp</strong><span>Background softened</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="fx-workspace-section" id="workspace">
+  <div class="container">
+    <div class="fx-app">
+      <div class="fx-chrome" aria-hidden="true">
+        <span class="fx-chrome-dots"><i></i><i></i><i></i></span>
+        <span class="fx-chrome-title">Portrait background blur</span>
+        <span class="fx-chrome-badge">On-device</span>
+      </div>
+      <div class="fx-app-head">
+        <div>
+          <h2>Soften the background, keep the person</h2>
+          <p>Add a portrait. The person is separated locally, then the scene behind them is blurred. Tune the strength and check the hair edge before downloading.</p>
+        </div>
+        <p class="fx-status" data-status role="status" aria-live="polite" hidden></p>
+      </div>
+
+      <div class="fx-drop" data-drop>
+        <span class="fx-drop-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c.7-3.4 3.2-5.2 7-5.2s6.3 1.8 7 5.2"/><path d="M3 3l18 18"/></svg>
+        </span>
+        <strong>Drop a portrait</strong>
+        <span>JPG, PNG or WebP · up to 30 MB</span>
+        <button class="fx-btn fx-btn-primary" type="button" data-browse>Choose a photo</button>
+        <span class="fx-drop-note">A clear person against a visible background gives the cleanest cut-out.</span>
+        <input type="file" hidden data-file accept="image/*">
+      </div>
+
+      <div class="fx-loading" data-loading hidden>
+        <span class="fx-spinner" aria-hidden="true"></span>
+        <span data-loading-text>Separating the portrait from the background on your device…</span>
+      </div>
+
+      <div class="fx-editor" data-editor hidden>
+        <div class="fx-stage">
+          <div class="fx-stage-bar">
+            <strong>Live preview</strong>
+            <span>Background generated locally</span>
+            <button class="fx-btn fx-btn-small fx-btn-ghost" type="button" data-change>Change photo</button>
+          </div>
+          <div class="fx-canvas-wrap">
+            <canvas data-preview aria-label="Portrait background blur preview"></canvas>
+          </div>
+          <div class="fx-stage-foot">
+            <span data-meta>—</span>
+            <span class="fx-pill">Subject sharp</span>
+          </div>
+        </div>
+
+        <aside class="fx-controls" aria-label="Background blur settings">
+          <div class="fx-control-group">
+            <label class="fx-label" for="fx-amount">Blur strength <span data-amount-value>55%</span></label>
+            <input class="fx-range" id="fx-amount" data-amount type="range" min="0" max="100" step="1" value="55">
+            <p class="fx-help">Low values suggest a wide aperture. High values remove most background detail.</p>
+          </div>
+
+          <div class="fx-control-group">
+            <label class="fx-label" for="fx-dim">Background dim <span data-dim-value>12</span></label>
+            <input class="fx-range" id="fx-dim" data-dim type="range" min="0" max="60" step="1" value="12">
+            <p class="fx-help">Darkening the background separates a light subject and hides distractions.</p>
+          </div>
+
+          <div class="fx-control-group">
+            <label class="fx-label" for="fx-bloom">Bloom <span data-bloom-value>25%</span></label>
+            <input class="fx-range" id="fx-bloom" data-bloom type="range" min="0" max="100" step="1" value="25">
+            <p class="fx-help">Adds a soft glow from bright areas in the background. Useful for backlit portraits.</p>
+          </div>
+
+          <div class="fx-control-group">
+            <label class="fx-label" for="fx-feather">Edge feather <span data-feather-value>35%</span></label>
+            <input class="fx-range" id="fx-feather" data-feather type="range" min="0" max="100" step="1" value="35">
+            <p class="fx-help">Blends the cut-out edge. Too much softens the face outline; too little shows a hard rim.</p>
+          </div>
+
+          <div class="fx-control-group">
+            <span class="fx-label">Download format</span>
+            <div class="fx-seg" data-format>
+              <button type="button" data-value="jpeg" aria-pressed="true">JPEG</button>
+              <button type="button" data-value="png" aria-pressed="false">PNG</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="fx-bottom-bar" data-bottom hidden>
+        <div class="fx-bottom-meta">
+          <span>Output</span><b>Up to 3000 px</b>
+          <span class="fx-pill is-ok">On-device</span>
+          <span class="fx-pill">No upload</span>
+        </div>
+        <div class="fx-bottom-actions">
+          <button class="fx-btn fx-btn-ghost" type="button" data-reset>Start over</button>
+          <button class="fx-btn fx-btn-primary" type="button" data-download>Download blurred portrait</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fx-content">
+  <div class="container fx-content-layout">
+    <article class="fx-article">
+      <span class="fx-eyebrow">Portrait blur guide</span>
+        <h2>What portrait background blur does</h2>
+        <p>This tool separates the person from the background and applies a blur to the scene behind them. It is the browser equivalent of a fast portrait lens: the face and clothing stay sharp while the room, street or office melts into soft shapes.</p>
+        <p>Unlike a simple radial blur or a CSS filter over the whole image, the person is segmented first. The blur is only applied outside the subject. That is why the eyes, hair and clothing keep their detail instead of looking like a filtered photo.</p>
+
+        <h2>How to blur the background of a portrait</h2>
+        <ol>
+        <li><strong>Choose a portrait.</strong> A person who fills a good part of the frame works best. The background should be visible on both sides of the subject.</li>
+        <li><strong>Wait for segmentation.</strong> The first run downloads and starts the local model. The status line reports when the mask is ready.</li>
+        <li><strong>Set the blur.</strong> Start around 40–60%. Increase it until the background stops competing with the face.</li>
+        <li><strong>Add dim or bloom if needed.</strong> Dim helps a busy or bright background. Bloom adds a soft glow around highlights.</li>
+        <li><strong>Check the edges.</strong> Look at hair, ears, glasses and shoulders at 100%. Adjust edge feather to blend the cut-out.</li>
+        <li><strong>Download.</strong> Choose JPEG for a smaller file or PNG for maximum quality. The export is rendered at up to 3000 pixels on the longest side.</li>
+        </ol>
+
+        <h2>Why real segmentation matters</h2>
+        <p>A common shortcut is to blur the whole image and then paste a sharp copy of the original on top with a soft oval mask. That approach fails as soon as the person is not an oval: hair disappears, shoulders get a halo, and the effect breaks when the subject is off-centre.</p>
+        <p>This tool uses a person-segmentation model that returns a per-pixel mask. The mask follows the silhouette rather than a fixed shape. It is still an approximation. Fine flyaway hair, transparent glasses frames, a scarf and low-contrast clothing can confuse it. The edge feather control exists to make those imperfections less visible, not to remove them.</p>
+
+        <h2>Bokeh, depth of field and phone portraits</h2>
+        <p>Optical bokeh comes from a wide aperture and a close subject. Out-of-focus highlights become soft discs, and the blur increases with distance from the focal plane. A software blur is flatter: it applies a similar amount everywhere behind the subject.</p>
+        <p>That difference is most visible when the background has strong depth, such as a corridor or a row of lights. You can reduce the artificial look by keeping the blur moderate, adding a little bloom, and avoiding a background with sharp text or faces that would normally remain readable.</p>
+        <p>Many phones already offer a portrait mode. If you still have the original, use it: optical or sensor-assisted depth usually beats a post-processed cut-out. This tool is for photos where portrait mode was not used, or where the phone's effect was too weak.</p>
+
+        <h2>Photos that work best</h2>
+        <ul>
+        <li><strong>Clear separation.</strong> The person should not blend into a wall of the same colour.</li>
+        <li><strong>Good light on the face.</strong> Blur cannot fix an underexposed subject.</li>
+        <li><strong>Visible shoulders.</strong> A head floating at the edge of the frame gives the segmenter less to work with.</li>
+        <li><strong>No mirror or window confusion.</strong> Reflections can be classified as part of the person or the background.</li>
+        <li><strong>Reasonable resolution.</strong> A sharp 12 MP photo is better than a soft crop from a group shot.</li>
+        </ul>
+        <p>The tool also works for pets, products worn by a person and full-body shots, but the model is trained primarily on people. Always inspect the result rather than assuming the mask is perfect.</p>
+
+        <h2>Privacy and processing</h2>
+        <p>The image, mask and rendered result stay in this browser tab. The segmentation model and WebAssembly runtime are downloaded from LetitEdit, but the photo is not uploaded to a server. There is no account and no server-side copy.</p>
+        <p>The first run can take a few seconds while the runtime and model initialise. Later renders reuse the loaded model and cached mask, so moving a slider is fast. Closing the tab clears the working image and mask.</p>
+
+        <h2>Limitations and honest expectations</h2>
+        <p>This is a convincing background effect, not a physical lens. It cannot recover detail that was never in the photo, and it cannot create true depth sorting between a subject and an object that crosses in front of them.</p>
+        <p>Hair is the usual failure point. Very fine strands may be cut away, and a hard edge can appear around the head. Lower the blur, increase feather slightly, or choose a photo with a simpler background. For a formal portrait or passport photo, a real plain background is still the safer choice.</p>
+
+        <h2>Frequently asked questions</h2>
+        <div class="fx-faq">
+          <details><summary>Is this portrait background blur free?</summary><p>Yes. The segmentation model runs in your browser and there is no account, subscription or watermark.</p></details>
+          <details><summary>Does it upload my photo?</summary><p>No. The photo is processed locally. Only the model and runtime files are downloaded from LetitEdit.</p></details>
+          <details><summary>Is this a real bokeh effect?</summary><p>It is a software blur guided by a person mask. It looks like shallow depth of field, but it does not simulate a physical lens or true depth.</p></details>
+          <details><summary>Why are the hair edges imperfect?</summary><p>Segmentation works at a limited resolution and fine strands are hard to classify. Edge feather hides some of it. A simpler background or a slightly lower blur helps.</p></details>
+          <details><summary>Can I blur the background of a video?</summary><p>No. This tool handles still images. Video needs frame-by-frame tracking and a different export pipeline.</p></details>
+          <details><summary>What is the difference between blur, dim and bloom?</summary><p>Blur softens detail, dim darkens the background, and bloom adds a soft glow from highlights. They can be combined.</p></details>
+          <details><summary>Which format should I download?</summary><p>JPEG is smaller and fine for sharing. PNG avoids JPEG artefacts and is better if you plan to edit the result again.</p></details>
+          <details><summary>What resolution is the export?</summary><p>Up to 3000 pixels on the longest side, matching the source aspect ratio.</p></details>
+          <details><summary>Can I use it for a passport photo?</summary><p>You can, but a synthetic background is not ideal for official photos. Use the Passport Photo Maker and a real plain background where possible.</p></details>
+          <details><summary>Does it work on a phone?</summary><p>Yes. The page is mobile-first and touch-friendly. Segmentation may take longer on an older phone, and very large images use more memory.</p></details>
+        </div>
+
+        <h2>More face &amp; portrait tools</h2>
+        <div class="fx-related-grid">
+          <a class="fx-related-card" href="/media-and-motion/background-replacer/"><span aria-hidden="true">🪄</span><span>Background Replacer</span></a>
+          <a class="fx-related-card" href="/media-and-motion/passport-photo-maker/"><span aria-hidden="true">🪪</span><span>Passport Photo Maker</span></a>
+          <a class="fx-related-card" href="/media-and-motion/face-blur/"><span aria-hidden="true">🕶️</span><span>Face Blur</span></a>
+        </div>
+    </article>
+<aside class="fx-side">
+      <div class="info-card">
+        <h2>At a glance</h2>
+        <ul class="fx-facts">
+          <li>Input <span>JPG, PNG, WebP, GIF</span></li>
+          <li>Output <span>JPEG · PNG</span></li>
+          <li>Model <span>MediaPipe Selfie Segmenter</span></li>
+          <li>Blur <span>0–100%</span></li>
+          <li>Export <span>Up to 3000 px</span></li>
+          <li>Processing <span>On your device</span></li>
+          <li>Limit <span>30 MB · 6000 px</span></li>
+          <li>Price <span>Free</span></li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h2>Related tools</h2>
+        <ul class="related-list">
+          <li><a href="/media-and-motion/background-replacer/"><span class="related-icon" aria-hidden="true">🪄</span><span>Background Replacer</span></a></li>
+          <li><a href="/media-and-motion/passport-photo-maker/"><span class="related-icon" aria-hidden="true">🪪</span><span>Passport Photo Maker</span></a></li>
+          <li><a href="/media-and-motion/face-blur/"><span class="related-icon" aria-hidden="true">🕶️</span><span>Face Blur</span></a></li>
+          <li><a href="/media-and-motion/profile-picture-auto-crop/"><span class="related-icon" aria-hidden="true">📐</span><span>Profile Picture Auto-Crop</span></a></li>
+          <li><a href="/media-and-motion/image-photo-editor/"><span class="related-icon" aria-hidden="true">🖼️</span><span>Image &amp; Photo Editor</span></a></li>
+          <li><a href="/categories/face-portrait-editing/"><span class="related-icon" aria-hidden="true">👤</span><span>Face &amp; Portrait Editing category</span></a></li>
+        </ul>
+        <p><a class="text-link" href="/categories/face-portrait-editing/">Face &amp; Portrait Editing →</a></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="cat-cta" aria-label="Open the workspace">
+  <div class="container cat-cta-inner">
+    <div><span class="eyebrow">Ready when you are</span><h2>Get the portrait look without the lens.</h2><p>Separate the subject on your device, tune the background and download the result.</p></div>
+    <div class="cat-cta-actions"><a class="fx-btn fx-btn-primary" href="#workspace">Open the tool</a><a class="fx-btn fx-btn-secondary" href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+        <p>A category-led home for guides, updates and carefully built browser-side tools. Every live tool documents its formats, limits and privacy behaviour.</p>
+        <a class="footer-contact" href="mailto:info@letitedit.com">info@letitedit.com</a>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/categories/">Categories</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/news/">News</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Popular tools</h3>
+        <ul>
+          <li><a href="/media-and-motion/passport-photo-maker/">Passport Photo Maker</a></li>
+          <li><a href="/media-and-motion/background-replacer/">Background Replacer</a></li>
+          <li><a href="/media-and-motion/portrait-background-blur/">Portrait Background Blur</a></li>
+          <li><a href="/media-and-motion/face-blur/">Face Blur</a></li>
+          <li><a href="/media-and-motion/profile-picture-auto-crop/">Profile Picture Auto-Crop</a></li>
+          <li><a href="/media-and-motion/photo-to-avatar/">Photo to Avatar</a></li>
+          <li><a href="/media-and-motion/photo-to-profile-picture/">Photo to Profile Picture</a></li>
+          <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
+          <li><a href="/media-and-motion/background-remover/">AI Background Remover</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Trust &amp; policies</h3>
+        <ul>
+          <li><a href="/about/">About LetitEdit</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-categories">
+      <h3>All categories</h3>
+      <ul class="footer-category-list">
+        <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
+        <li><a href="/categories/video-editing/">Video Editing</a></li>
+        <li><a href="/categories/audio-music-editing/">Audio &amp; Music Editing</a></li>
+        <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
+        <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
+        <li><a href="/categories/graphic-design-creative-editing/">Graphic Design &amp; Creative Editing</a></li>
+        <li><a href="/categories/web-code-editing/">Web &amp; Code Editing</a></li>
+        <li><a href="/categories/diagram-presentation-productivity-design/">Diagram, Presentation &amp; Productivity Design</a></li>
+        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
+        <li><a href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></li>
+        <li><a href="/categories/ai-image-enhancement-restoration/">AI Image Enhancement &amp; Restoration</a></li>
+        <li><a href="/categories/3d-design-model-editing/">3D Design &amp; Model Editing</a></li>
+        <li><a href="/categories/animation-motion-graphics/">Animation &amp; Motion Graphics</a></li>
+        <li><a href="/categories/font-typography-editing/">Font &amp; Typography Editing</a></li>
+        <li><a href="/categories/color-gradient-tools/">Color &amp; Gradient Tools</a></li>
+        <li><a href="/categories/logo-branding-tools/">Logo &amp; Branding Tools</a></li>
+        <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a></li>
+        <li><a href="/categories/screenshot-screen-image-editing/">Screenshot &amp; Screen Image Editing</a></li>
+        <li><a href="/categories/data-visualization-infographic-editing/">Data Visualization &amp; Infographic Editing</a></li>
+        <li><a href="/categories/ebook-publishing-tools/">eBook &amp; Publishing Tools</a></li>
+        <li><a href="/categories/email-newsletter-design/">Email &amp; Newsletter Design</a></li>
+        <li><a href="/categories/sound-effects-voice-design/">Sound Effects &amp; Voice Design</a></li>
+        <li><a href="/categories/cad-technical-drawing/">CAD &amp; Technical Drawing</a></li>
+        <li><a href="/categories/signature-document-annotation/">Signature &amp; Document Annotation</a></li>
+        <li><a href="/categories/ui-ux-website-design-tools/">UI/UX &amp; Website Design Tools</a></li>
+        <li><a href="/categories/print-marketing-material-design/">Print &amp; Marketing Material Design</a></li>
+        <li><a href="/categories/metadata-file-information-editing/">Metadata &amp; File Information Editing</a></li>
+        <li><a href="/categories/digital-drawing-illustration/">Digital Drawing &amp; Illustration</a></li>
+      </ul>
+      <a class="footer-all-categories" href="/categories/">Browse all 28 categories →</a>
+    </div>
+    <div class="footer-promise">
+      <span aria-hidden="true">🔒</span>
+      <p><strong>Privacy by design.</strong> This suite runs face detection and portrait segmentation in your browser. Photos are not uploaded, and no account is required.</p>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> LetitEdit.com</span>
+      <span>Built for privacy, accuracy and plain-English tooling.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../js/search-index.js"></script>
+<script src="../../js/site.js"></script>
+<script type="module" src="../../js/face/portrait-blur.js"></script>
+</body>
+</html>

@@ -440,7 +440,7 @@ function hubCard(page) {
         </a>`;
 }
 
-function renderHub() {
+function renderHub(index) {
   const groups = ['Image & Photo Editing', 'Audio & Music Editing', 'Video Editing'];
   const sections = groups
     .map((group) => {
@@ -491,7 +491,7 @@ ${header()}
 
   <section class="cat-cta" aria-label="Browse tools">
     <div class="container cat-cta-inner">
-      <div><span class="eyebrow">Prefer the tool?</span><h2>Browse all 16 live tools.</h2><p>Every tool page documents formats, limits and how files are handled.</p></div>
+      <div><span class="eyebrow">Prefer the tool?</span><h2>Browse all ${index.tools.length} live tools.</h2><p>Every tool page documents formats, limits and how files are handled.</p></div>
       <div class="cat-cta-actions"><a class="btn btn-primary" href="/categories/">Browse categories</a><a class="btn btn-ghost" href="/">Home</a></div>
     </div>
   </section>
@@ -662,7 +662,7 @@ function main() {
   for (const page of pages) {
     write(path.join(ROOT, 'how-to', page.slug, 'index.html'), renderTask(page));
   }
-  write(path.join(ROOT, 'how-to', 'index.html'), renderHub());
+  write(path.join(ROOT, 'how-to', 'index.html'), renderHub(index));
 
   const indexing = applyCategoryIndexing(index);
   const sitemapCount = writeSitemap(index);

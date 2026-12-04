@@ -56,7 +56,7 @@ test.describe('homepage', () => {
 
     await expect(page).toHaveTitle('Free Online Tools for Images, Video & Audio | LetitEdit');
     const description = await page.locator('meta[name="description"]').getAttribute('content');
-    expect(description).toContain('16 live tools');
+    expect(description).toContain('23 live tools');
     expect(description.length).toBeGreaterThan(120);
     expect(description.length).toBeLessThanOrEqual(170);
 

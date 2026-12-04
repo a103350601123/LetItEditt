@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <script>
+    /* Load Tag Manager after the page is usable. Events pushed to dataLayer
+       before it arrives are processed once it starts, so tracking is kept. */
+    (function () {
+      function loadGtm() {
+        if (document.querySelector('script[data-gtm-loader]')) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+        s.setAttribute('data-gtm-loader', '');
+        document.head.appendChild(s);
+      }
+      function schedule() {
+        var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+        function once() {
+          events.forEach(function (name) { window.removeEventListener(name, once); });
+          loadGtm();
+        }
+        events.forEach(function (name) {
+          window.addEventListener(name, once, { passive: true });
+        });
+        setTimeout(loadGtm, 12000);
+      }
+      if (document.readyState === 'complete') schedule();
+      else window.addEventListener('load', schedule, { once: true });
+    })();
+  </script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo to Profile Picture Converter – Free | LetitEdit</title>
+  <meta name="description" content="Convert a photo into a profile picture in your browser. Face-aware crop, platform sizes, colour or transparent background and a circle PNG. No upload.">
+  <meta name="theme-color" content="#4F46E5">
+  <link rel="canonical" href="https://letitedit.com/media-and-motion/photo-to-profile-picture/">
+  <meta property="og:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LetitEdit — free browser tools for images, video and audio">
+  <meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+  <meta name="twitter:image:alt" content="LetitEdit — free browser tools for images, video and audio">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Photo to Profile Picture Converter – Free | LetitEdit">
+  <meta property="og:description" content="Convert a photo into a profile picture in your browser. Face-aware crop, platform sizes, colour or transparent background and a circle PNG. No upload.">
+  <meta property="og:url" content="https://letitedit.com/media-and-motion/photo-to-profile-picture/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../css/site.css">
+  <link rel="stylesheet" href="../../css/face-tools.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Face & Portrait Editing","item":"https://letitedit.com/categories/face-portrait-editing/"},{"@type":"ListItem","position":4,"name":"Photo to Profile Picture","item":"https://letitedit.com/media-and-motion/photo-to-profile-picture/"}]},{"@type":"SoftwareApplication","name":"Photo to Profile Picture","applicationCategory":"MultimediaApplication","operatingSystem":"Any modern desktop or mobile browser","url":"https://letitedit.com/media-and-motion/photo-to-profile-picture/","description":"Convert a photo into a profile picture in your browser. Face-aware crop, platform sizes, colour or transparent background and a circle PNG. No upload.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["On-device face detection","Platform-specific square sizes","Local background separation","Colour and transparent backgrounds","Square or circular output","Brightness, contrast and saturation","No upload, no account and no watermark"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this photo to profile picture converter free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Cropping, segmentation and encoding run in your browser. There is no account, subscription or watermark."}},{"@type":"Question","name":"Does it upload my photo?","acceptedAnswer":{"@type":"Answer","text":"No. The photo stays in this browser tab. Only the local models and runtime are downloaded."}},{"@type":"Question","name":"What size should I choose?","acceptedAnswer":{"@type":"Answer","text":"Use the platform preset: Facebook 320 × 320, LinkedIn 400 × 400, Instagram 1080 × 1080, X 400 × 400 or WhatsApp 500 × 500."}},{"@type":"Question","name":"Should I download square or circle?","acceptedAnswer":{"@type":"Answer","text":"Square is the safest master because platforms apply their own mask. Circle is useful when you place the image yourself on a slide, website or document."}},{"@type":"Question","name":"Can I remove the background?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose Colour for a flat background or None for transparency. The cut-out is generated locally and may need an edge check around hair."}},{"@type":"Question","name":"Is the circle PNG transparent?","acceptedAnswer":{"@type":"Answer","text":"Yes. The corners outside the circle are transparent, so the file works on any background."}},{"@type":"Question","name":"Can I use it for a YouTube thumbnail?","acceptedAnswer":{"@type":"Answer","text":"No. YouTube thumbnails are landscape 1280 × 720 images. This tool is for square profile pictures."}},{"@type":"Question","name":"Can I use it for a Fiverr gig image?","acceptedAnswer":{"@type":"Answer","text":"No. Fiverr gig images use a different landscape format. This converter only produces profile-picture squares."}},{"@type":"Question","name":"Does it keep EXIF metadata?","acceptedAnswer":{"@type":"Answer","text":"No. The output is a new canvas, so camera EXIF is not carried over. Visible details in the image remain."}},{"@type":"Question","name":"Does it work on a phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. The layout is mobile-first, the controls are touch-sized and the crop can be dragged directly on the preview."}}]}]}</script>
+</head>
+<body class="fx-page fx-converter">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="topbar">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+    <div class="nav-links" id="primary-links">
+      <a href="/categories/">Categories</a>
+      <a href="/blog/">Blog</a>
+      <a href="/news/">News</a>
+      <a href="/faq/">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="menu-button" type="button" aria-controls="primary-links" aria-expanded="false">Menu</button>
+    </div>
+  </nav>
+</header>
+<main id="main-content">
+<nav class="container breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../">Home</a><span aria-hidden="true">/</span>
+  <a href="../../categories/">Categories</a><span aria-hidden="true">/</span>
+  <a href="../../categories/face-portrait-editing/">Face &amp; Portrait Editing</a><span aria-hidden="true">/</span>
+  <span aria-current="page">Photo to Profile Picture</span>
+</nav>
+
+<section class="fx-hero">
+  <div class="container fx-hero-inner">
+    <div class="fx-hero-copy">
+      <span class="fx-eyebrow">Media &amp; Motion · Face &amp; Portrait · Live tool</span>
+      <h1>Photo to Profile Picture Converter</h1>
+      <p class="fx-lede">Turn an ordinary photo into a finished profile picture. The face is centred, the crop is sized for the platform, and you can replace the background, tidy the lighting and export either a square JPEG or a circular transparent PNG. All processing happens on your device.</p>
+      <ul class="fx-points">
+        <li>Face-aware square crop</li>
+        <li>Facebook, LinkedIn, Instagram, X and WhatsApp sizes</li>
+        <li>Colour or transparent background</li>
+        <li>Square JPEG or circle PNG</li>
+      </ul>
+      <div class="fx-hero-actions">
+        <a class="fx-btn fx-btn-primary" href="#workspace">Open the workspace</a>
+        <span class="fx-hero-note">Face detection and segmentation run locally. Nothing is uploaded.</span>
+      </div>
+    </div>
+    <div class="fx-hero-art" aria-hidden="true">
+      <div class="fx-art-window">
+        <div class="fx-art-bar">
+          <span class="fx-art-dots"><i></i><i></i><i></i></span>
+          <span>profile-final.jpg</span>
+          <span class="fx-art-badge">Local</span>
+        </div>
+        <div class="fx-art-body">
+          <div class="fx-art-portrait">
+            <span class="fx-art-hair"></span>
+            <span class="fx-art-head"></span>
+            <span class="fx-art-shoulders"></span>
+          </div>
+          <span class="fx-art-guide"></span>
+        </div>
+        <div class="fx-art-foot"><span>No upload</span><span>No account</span><span>Free</span></div>
+      </div>
+      <div class="fx-art-float"><strong>Platform ready</strong><span>Square or circle</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="fx-workspace-section" id="workspace">
+  <div class="container">
+    <div class="fx-app">
+      <div class="fx-chrome" aria-hidden="true">
+        <span class="fx-chrome-dots"><i></i><i></i><i></i></span>
+        <span class="fx-chrome-title">Photo to profile picture</span>
+        <span class="fx-chrome-badge">Platform ready</span>
+      </div>
+      <div class="fx-app-head">
+        <div>
+          <h2>Convert a photo into a profile picture</h2>
+          <p>Add a portrait, choose the platform and background, then export a square JPEG or a circular PNG. The original photo is not modified.</p>
+        </div>
+        <p class="fx-status" data-status role="status" aria-live="polite" hidden></p>
+      </div>
+
+      <div class="fx-drop" data-drop>
+        <span class="fx-drop-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.5"/><circle cx="12" cy="10" r="2.8"/><path d="M8.5 18c.5-1.7 1.8-2.6 3.5-2.6s3 .9 3.5 2.6"/></svg>
+        </span>
+        <strong>Drop a portrait</strong>
+        <span>JPG, PNG or WebP · up to 30 MB</span>
+        <button class="fx-btn fx-btn-primary" type="button" data-browse>Choose a photo</button>
+        <span class="fx-drop-note">A front-facing photo with even light gives the cleanest result.</span>
+        <input type="file" hidden data-file accept="image/*">
+      </div>
+
+      <div class="fx-loading" data-loading hidden>
+        <span class="fx-spinner" aria-hidden="true"></span>
+        <span data-loading-text>Separating the portrait from the background on your device…</span>
+      </div>
+
+      <div class="fx-editor" data-editor hidden>
+        <div class="fx-stage">
+          <div class="fx-stage-bar">
+            <strong>Profile preview</strong>
+            <span>Drag the photo to reposition</span>
+            <button class="fx-btn fx-btn-small fx-btn-ghost" type="button" data-change>Change photo</button>
+          </div>
+          <div class="fx-canvas-wrap">
+            <canvas data-preview aria-label="Profile picture preview"></canvas>
+          </div>
+          <div class="fx-stage-foot">
+            <span data-meta>—</span>
+            <span class="fx-pill">File size <b data-size>—</b></span>
+          </div>
+        </div>
+
+        <aside class="fx-controls" aria-label="Profile picture settings">
+          <div class="fx-control-group">
+            <label class="fx-label" for="fx-preset">Platform size</label>
+            <select class="fx-select" id="fx-preset" data-preset>
+              <option value="facebook">Facebook — 320 × 320</option>
+              <option value="linkedin" selected>LinkedIn — 400 × 400</option>
+              <option value="instagram">Instagram — 1080 × 1080</option>
+              <option value="x">X / Twitter — 400 × 400</option>
+              <option value="whatsapp">WhatsApp — 500 × 500</option>
+              <option value="generic">Generic — 1024 × 1024</option>
+            </select>
+            <p class="fx-help" data-preset-note></p>
+          </div>
+
+          <div class="fx-control-group">
+            <span class="fx-label">Background</span>
+            <div class="fx-seg" data-background>
+              <button type="button" data-value="keep" aria-pressed="true">Keep</button>
+              <button type="button" data-value="color" aria-pressed="false">Colour</button>
+              <button type="button" data-value="transparent" aria-pressed="false">None</button>
+            </div>
+            <div class="fx-color-row" data-color-row hidden>
+              <input type="color" data-color value="#f8fafc" aria-label="Profile background colour">
+              <span class="fx-help">Choose a colour that separates the person from their clothing.</span>
+            </div>
+            <p class="fx-help">Background separation is approximate. Check hair and shoulders before exporting.</p>
+          </div>
+
+          <div class="fx-control-group">
+            <span class="fx-label">Shape</span>
+            <div class="fx-seg" data-shape>
+              <button type="button" data-value="square" aria-pressed="true">Square</button>
+              <button type="button" data-value="circle" aria-pressed="false">Circle</button>
+            </div>
+            <p class="fx-help">Circle exports a PNG with transparent corners. Platform masks can still crop the edge.</p>
+          </div>
+
+          <div class="fx-control-group">
+            <span class="fx-label">File format</span>
+            <div class="fx-seg" data-format>
+              <button type="button" data-value="jpeg" aria-pressed="true">JPEG</button>
+              <button type="button" data-value="png" aria-pressed="false">PNG</button>
+            </div>
+            <p class="fx-help">Transparent and circular exports are always PNG.</p>
+          </div>
+
+          <div class="fx-control-group">
+            <label class="fx-label" for="fx-zoom">Crop zoom <span data-zoom-value>100%</span></label>
+            <input class="fx-range" id="fx-zoom" data-zoom type="range" min="0.8" max="2" step="0.01" value="1">
+          </div>
+
+          <details class="fx-details">
+            <summary>Fine positioning</summary>
+            <div class="fx-details-body">
+              <div class="fx-control-group">
+                <label class="fx-label" for="fx-offset-x">Horizontal <span data-offset-x-value>0</span></label>
+                <input class="fx-range" id="fx-offset-x" data-offset-x type="range" min="-100" max="100" step="1" value="0">
+              </div>
+              <div class="fx-control-group">
+                <label class="fx-label" for="fx-offset-y">Vertical <span data-offset-y-value>0</span></label>
+                <input class="fx-range" id="fx-offset-y" data-offset-y type="range" min="-100" max="100" step="1" value="0">
+              </div>
+            </div>
+          </details>
+
+          <details class="fx-details" open>
+            <summary>Light and colour</summary>
+            <div class="fx-details-body">
+              <div class="fx-control-group">
+                <label class="fx-label" for="fx-brightness">Brightness <span data-brightness-value>100%</span></label>
+                <input class="fx-range" id="fx-brightness" data-brightness type="range" min="70" max="130" step="1" value="100">
+              </div>
+              <div class="fx-control-group">
+                <label class="fx-label" for="fx-contrast">Contrast <span data-contrast-value>100%</span></label>
+                <input class="fx-range" id="fx-contrast" data-contrast type="range" min="70" max="130" step="1" value="100">
+              </div>
+              <div class="fx-control-group">
+                <label class="fx-label" for="fx-saturation">Saturation <span data-saturation-value>100%</span></label>
+                <input class="fx-range" id="fx-saturation" data-saturation type="range" min="0" max="140" step="1" value="100">
+              </div>
+              <p class="fx-help">Small adjustments are safer than strong ones. The goal is a natural face, not a filter.</p>
+            </div>
+          </details>
+        </aside>
+      </div>
+
+      <div class="fx-bottom-bar" data-bottom hidden>
+        <div class="fx-bottom-meta">
+          <span>Output</span><b>Platform size</b>
+          <span class="fx-pill is-ok">On-device</span>
+          <span class="fx-pill">No upload</span>
+        </div>
+        <div class="fx-bottom-actions">
+          <button class="fx-btn fx-btn-ghost" type="button" data-reset>Start over</button>
+          <button class="fx-btn fx-btn-primary" type="button" data-download>Download profile picture</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fx-content">
+  <div class="container fx-content-layout">
+    <article class="fx-article">
+      <span class="fx-eyebrow">Profile picture guide</span>
+        <h2>What the converter does</h2>
+        <p>This is the finishing step after choosing a photo. It crops around the face, sizes the square for a specific platform, optionally replaces the background and applies small brightness, contrast and saturation corrections. You can export a normal square JPEG or a circular PNG with transparent corners.</p>
+        <p>It is not a generative AI headshot service. It does not invent a new outfit, change your age or create a studio scene. It works with the photo you supply, and the result is only as good as that photo's focus, light and pose.</p>
+
+        <h2>How to convert a photo to a profile picture</h2>
+        <ol>
+        <li><strong>Add a portrait.</strong> Pick a front-facing photo with the face reasonably large in the frame.</li>
+        <li><strong>Choose the platform size.</strong> The preset changes the export dimensions and the note under the select.</li>
+        <li><strong>Decide on the background.</strong> Keep the original scene, replace it with a colour, or remove it for a transparent PNG.</li>
+        <li><strong>Choose the shape.</strong> Square is the safest master for platforms that apply their own circle. Circle gives you a ready-to-use round PNG.</li>
+        <li><strong>Adjust the crop.</strong> Drag the preview or use zoom and fine positioning. Keep the eyes slightly above the centre.</li>
+        <li><strong>Correct the light.</strong> Use small brightness, contrast and saturation changes. Over-processing looks worse at small profile sizes.</li>
+        <li><strong>Download and check the size.</strong> The status line reports the file size after encoding. If a platform has a strict limit, compress the result if needed.</li>
+        </ol>
+
+        <h2>Profile picture sizes by platform</h2>
+        <p>These are profile-photo sizes, not thumbnail, banner or gig-image sizes. The exact upload limit can change, so confirm it on the platform's current help page if the file is being rejected.</p>
+        <div class="fx-table-wrap">
+        <table class="fx-table">
+        <thead><tr><th>Platform</th><th>Square preset</th><th>Note</th></tr></thead>
+        <tbody>
+        <tr><td>Facebook</td><td>320 × 320 px</td><td>Meta's minimum recommendation. Larger squares also work.</td></tr>
+        <tr><td>LinkedIn</td><td>400 × 400 px</td><td>LinkedIn asks for at least 400 × 400 px.</td></tr>
+        <tr><td>Instagram</td><td>1080 × 1080 px</td><td>Displayed small, but a 1080 px upload stays sharp when opened.</td></tr>
+        <tr><td>X / Twitter</td><td>400 × 400 px</td><td>X recommends 400 × 400 px.</td></tr>
+        <tr><td>WhatsApp</td><td>500 × 500 px</td><td>No published exact size. 500 × 500 is a practical target.</td></tr>
+        <tr><td>Generic</td><td>1024 × 1024 px</td><td>For forums, directories and other accounts.</td></tr>
+        </tbody>
+        </table>
+        </div>
+        <div class="fx-note"><p><strong>Not the same as a thumbnail.</strong> YouTube thumbnails are landscape (1280 × 720 px) and Fiverr gig images are a different landscape format (1280 × 769 px). Do not use a 320 px square preset for either. This converter is only for profile pictures.</p></div>
+
+        <h2>Square or circular output?</h2>
+        <p>Most platforms store a square image and show it through a circular mask. Uploading a square is usually the best choice because the platform keeps control of the mask and can show the full image in other places, such as a profile preview or a hover card.</p>
+        <p>A circular PNG is useful when you are placing the image yourself: a slide, a website team page, a document or a custom app. It has transparent corners, so it sits cleanly on any background. The trade-off is that some platforms may add their own mask on top, producing a slightly smaller circle than expected.</p>
+        <p>If you are unsure, download the square JPEG and let the platform do the masking. Keep the face centred and leave a margin around the head.</p>
+
+        <h2>Background and lighting choices</h2>
+        <p>A plain background is the safest choice for professional profiles, directories and CVs. White, off-white, light grey and soft blue are common. A saturated colour can work for a creative account, but it may clash with clothing or skin tone.</p>
+        <p>The local segmenter is good at the main silhouette and weaker at flyaway hair, glasses and soft shoulders. Check the preview at 100% before choosing a transparent export. If the edge looks wrong, keep the original background or choose a colour that blends with the hair and clothing.</p>
+        <p>Lighting corrections should be subtle. A profile picture is displayed small; a face that looks over-brightened or over-saturated at 1080 px will look worse at 48 px. A small contrast lift is often enough.</p>
+
+        <h2>Privacy and file handling</h2>
+        <p>The photo is decoded, cropped, segmented and encoded in this browser tab. The models and runtime are downloaded from LetitEdit, but the image is not uploaded. There is no account, no cloud storage and no server-side copy.</p>
+        <p>Inputs can be JPG, PNG, WebP or GIF up to 30 MB and 6000 pixels on the longest side. Output is a JPEG or PNG at the selected preset size. The export is a new canvas, so camera EXIF metadata is not carried over. The original file on your device is unchanged.</p>
+
+        <h2>Limitations and honest expectations</h2>
+        <p>The converter cannot fix a blurred face, a closed eye, a strong shadow or a photo taken from an awkward angle. It does not verify platform content rules, and it cannot guarantee that a platform will accept a particular file size or crop.</p>
+        <p>Background separation is an approximation. A cut-out can lose hair detail or leave a faint halo. A real plain background, evenly lit, is still better than a synthetic one, especially for official or professional use. If the result matters, compare it with the original at full size before uploading.</p>
+
+        <h2>Frequently asked questions</h2>
+        <div class="fx-faq">
+          <details><summary>Is this photo to profile picture converter free?</summary><p>Yes. Cropping, segmentation and encoding run in your browser. There is no account, subscription or watermark.</p></details>
+          <details><summary>Does it upload my photo?</summary><p>No. The photo stays in this browser tab. Only the local models and runtime are downloaded.</p></details>
+          <details><summary>What size should I choose?</summary><p>Use the platform preset: Facebook 320 × 320, LinkedIn 400 × 400, Instagram 1080 × 1080, X 400 × 400 or WhatsApp 500 × 500.</p></details>
+          <details><summary>Should I download square or circle?</summary><p>Square is the safest master because platforms apply their own mask. Circle is useful when you place the image yourself on a slide, website or document.</p></details>
+          <details><summary>Can I remove the background?</summary><p>Yes. Choose Colour for a flat background or None for transparency. The cut-out is generated locally and may need an edge check around hair.</p></details>
+          <details><summary>Is the circle PNG transparent?</summary><p>Yes. The corners outside the circle are transparent, so the file works on any background.</p></details>
+          <details><summary>Can I use it for a YouTube thumbnail?</summary><p>No. YouTube thumbnails are landscape 1280 × 720 images. This tool is for square profile pictures.</p></details>
+          <details><summary>Can I use it for a Fiverr gig image?</summary><p>No. Fiverr gig images use a different landscape format. This converter only produces profile-picture squares.</p></details>
+          <details><summary>Does it keep EXIF metadata?</summary><p>No. The output is a new canvas, so camera EXIF is not carried over. Visible details in the image remain.</p></details>
+          <details><summary>Does it work on a phone?</summary><p>Yes. The layout is mobile-first, the controls are touch-sized and the crop can be dragged directly on the preview.</p></details>
+        </div>
+
+        <h2>More face &amp; portrait tools</h2>
+        <div class="fx-related-grid">
+          <a class="fx-related-card" href="/media-and-motion/profile-picture-auto-crop/"><span aria-hidden="true">📐</span><span>Profile Picture Auto-Crop</span></a>
+          <a class="fx-related-card" href="/media-and-motion/photo-to-avatar/"><span aria-hidden="true">🎨</span><span>Photo to Avatar</span></a>
+          <a class="fx-related-card" href="/media-and-motion/background-replacer/"><span aria-hidden="true">🪄</span><span>Background Replacer</span></a>
+        </div>
+    </article>
+<aside class="fx-side">
+      <div class="info-card">
+        <h2>At a glance</h2>
+        <ul class="fx-facts">
+          <li>Input <span>JPG, PNG, WebP, GIF</span></li>
+          <li>Output <span>JPEG · PNG</span></li>
+          <li>Shapes <span>Square · circle</span></li>
+          <li>Backgrounds <span>Keep · colour · transparent</span></li>
+          <li>Sizes <span>320–1080 px</span></li>
+          <li>Model <span>BlazeFace + Selfie Segmenter</span></li>
+          <li>Processing <span>On your device</span></li>
+          <li>Price <span>Free</span></li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h2>Related tools</h2>
+        <ul class="related-list">
+          <li><a href="/media-and-motion/profile-picture-auto-crop/"><span class="related-icon" aria-hidden="true">📐</span><span>Profile Picture Auto-Crop</span></a></li>
+          <li><a href="/media-and-motion/photo-to-avatar/"><span class="related-icon" aria-hidden="true">🎨</span><span>Photo to Avatar</span></a></li>
+          <li><a href="/media-and-motion/background-replacer/"><span class="related-icon" aria-hidden="true">🪄</span><span>Background Replacer</span></a></li>
+          <li><a href="/media-and-motion/portrait-background-blur/"><span class="related-icon" aria-hidden="true">🌫️</span><span>Portrait Background Blur</span></a></li>
+          <li><a href="/media-and-motion/image-size-compressor/"><span class="related-icon" aria-hidden="true">🗜️</span><span>Image Size Compressor</span></a></li>
+          <li><a href="/categories/face-portrait-editing/"><span class="related-icon" aria-hidden="true">👤</span><span>Face &amp; Portrait Editing category</span></a></li>
+        </ul>
+        <p><a class="text-link" href="/categories/face-portrait-editing/">Face &amp; Portrait Editing →</a></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="cat-cta" aria-label="Open the workspace">
+  <div class="container cat-cta-inner">
+    <div><span class="eyebrow">Ready when you are</span><h2>Finish the profile picture before you upload it.</h2><p>Crop, clean the background, adjust the light and export at the right size.</p></div>
+    <div class="cat-cta-actions"><a class="fx-btn fx-btn-primary" href="#workspace">Open the tool</a><a class="fx-btn fx-btn-secondary" href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+        <p>A category-led home for guides, updates and carefully built browser-side tools. Every live tool documents its formats, limits and privacy behaviour.</p>
+        <a class="footer-contact" href="mailto:info@letitedit.com">info@letitedit.com</a>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/categories/">Categories</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/news/">News</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Popular tools</h3>
+        <ul>
+          <li><a href="/media-and-motion/passport-photo-maker/">Passport Photo Maker</a></li>
+          <li><a href="/media-and-motion/background-replacer/">Background Replacer</a></li>
+          <li><a href="/media-and-motion/portrait-background-blur/">Portrait Background Blur</a></li>
+          <li><a href="/media-and-motion/face-blur/">Face Blur</a></li>
+          <li><a href="/media-and-motion/profile-picture-auto-crop/">Profile Picture Auto-Crop</a></li>
+          <li><a href="/media-and-motion/photo-to-avatar/">Photo to Avatar</a></li>
+          <li><a href="/media-and-motion/photo-to-profile-picture/">Photo to Profile Picture</a></li>
+          <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
+          <li><a href="/media-and-motion/background-remover/">AI Background Remover</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Trust &amp; policies</h3>
+        <ul>
+          <li><a href="/about/">About LetitEdit</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-categories">
+      <h3>All categories</h3>
+      <ul class="footer-category-list">
+        <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
+        <li><a href="/categories/video-editing/">Video Editing</a></li>
+        <li><a href="/categories/audio-music-editing/">Audio &amp; Music Editing</a></li>
+        <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
+        <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
+        <li><a href="/categories/graphic-design-creative-editing/">Graphic Design &amp; Creative Editing</a></li>
+        <li><a href="/categories/web-code-editing/">Web &amp; Code Editing</a></li>
+        <li><a href="/categories/diagram-presentation-productivity-design/">Diagram, Presentation &amp; Productivity Design</a></li>
+        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
+        <li><a href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></li>
+        <li><a href="/categories/ai-image-enhancement-restoration/">AI Image Enhancement &amp; Restoration</a></li>
+        <li><a href="/categories/3d-design-model-editing/">3D Design &amp; Model Editing</a></li>
+        <li><a href="/categories/animation-motion-graphics/">Animation &amp; Motion Graphics</a></li>
+        <li><a href="/categories/font-typography-editing/">Font &amp; Typography Editing</a></li>
+        <li><a href="/categories/color-gradient-tools/">Color &amp; Gradient Tools</a></li>
+        <li><a href="/categories/logo-branding-tools/">Logo &amp; Branding Tools</a></li>
+        <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a></li>
+        <li><a href="/categories/screenshot-screen-image-editing/">Screenshot &amp; Screen Image Editing</a></li>
+        <li><a href="/categories/data-visualization-infographic-editing/">Data Visualization &amp; Infographic Editing</a></li>
+        <li><a href="/categories/ebook-publishing-tools/">eBook &amp; Publishing Tools</a></li>
+        <li><a href="/categories/email-newsletter-design/">Email &amp; Newsletter Design</a></li>
+        <li><a href="/categories/sound-effects-voice-design/">Sound Effects &amp; Voice Design</a></li>
+        <li><a href="/categories/cad-technical-drawing/">CAD &amp; Technical Drawing</a></li>
+        <li><a href="/categories/signature-document-annotation/">Signature &amp; Document Annotation</a></li>
+        <li><a href="/categories/ui-ux-website-design-tools/">UI/UX &amp; Website Design Tools</a></li>
+        <li><a href="/categories/print-marketing-material-design/">Print &amp; Marketing Material Design</a></li>
+        <li><a href="/categories/metadata-file-information-editing/">Metadata &amp; File Information Editing</a></li>
+        <li><a href="/categories/digital-drawing-illustration/">Digital Drawing &amp; Illustration</a></li>
+      </ul>
+      <a class="footer-all-categories" href="/categories/">Browse all 28 categories →</a>
+    </div>
+    <div class="footer-promise">
+      <span aria-hidden="true">🔒</span>
+      <p><strong>Privacy by design.</strong> This suite runs face detection and portrait segmentation in your browser. Photos are not uploaded, and no account is required.</p>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> LetitEdit.com</span>
+      <span>Built for privacy, accuracy and plain-English tooling.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../js/search-index.js"></script>
+<script src="../../js/site.js"></script>
+<script type="module" src="../../js/face/profile-converter.js"></script>
+</body>
+</html>
