@@ -44,6 +44,42 @@
       window.addEventListener('scroll', updateHeader, { passive: true });
     }
 
+    /* ---------- Card pointer glow ---------- */
+
+    var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+    if (finePointer.matches && !reduceMotion.matches) {
+      document
+        .querySelectorAll('.hp-tool-card, .hp-category-card, .hp-guide-card')
+        .forEach(function (card) {
+          var frame = 0;
+          var point = null;
+
+          card.addEventListener('pointermove', function (event) {
+            if (event.pointerType && event.pointerType !== 'mouse') return;
+            point = { x: event.clientX, y: event.clientY };
+            if (frame) return;
+            frame = window.requestAnimationFrame(function () {
+              frame = 0;
+              if (!point) return;
+              var rect = card.getBoundingClientRect();
+              card.style.setProperty('--mx', point.x - rect.left + 'px');
+              card.style.setProperty('--my', point.y - rect.top + 'px');
+            });
+          });
+
+          card.addEventListener('pointerleave', function () {
+            if (frame) {
+              window.cancelAnimationFrame(frame);
+              frame = 0;
+            }
+            point = null;
+            card.style.removeProperty('--mx');
+            card.style.removeProperty('--my');
+          });
+        });
+    }
+
     /* ---------- Mobile navigation ---------- */
 
     function openNav() {
