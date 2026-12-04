@@ -34,6 +34,7 @@ const SKIP_TOP_LEVEL = new Set([
 const SKIP_FILES = new Set([
   '.env',
   '.gitignore',
+  '.npmrc',
   'package-lock.json',
   'package.json',
   'playwright.config.js',
