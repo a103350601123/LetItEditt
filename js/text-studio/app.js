@@ -215,7 +215,7 @@ const EFFECTS = [
 ];
 
 const EXPORT_FORMATS = [
-  { id: 'gif', label: 'GIF', note: 'Animated, widely supported, 256 colours.', kind: 'animation' },
+  { id: 'gif', label: 'GIF', note: 'Animated, loops forever, 256 colours.', kind: 'animation' },
   { id: 'webm', label: 'WebM', note: 'VP9 video encoded frame by frame in this tab.', kind: 'animation' },
   { id: 'mp4', label: 'MP4', note: 'Only when this browser can encode H.264.', kind: 'animation' },
   { id: 'transparent-webm', label: 'Transparent WebM', note: 'Only offered when alpha can be guaranteed.', kind: 'animation' },
@@ -239,7 +239,9 @@ const state = {
   project: null,
   playhead: 0,
   playing: false,
-  loopPreview: false,
+  /* Preview looping is on by default. The Loop button can still turn it off
+     for a single pass without changing any exported file. */
+  loopPreview: true,
   zoom: 'fit',
   guides: true,
   leftTab: 'text',
@@ -369,6 +371,10 @@ function collectDom() {
     timeLabel: $('[data-time-label]', app),
     playButton: $('[data-play]', app),
     loopButton: $('[data-loop]', app),
+    mobilePlay: $('[data-mobile-play]', app),
+    mobileLoop: $('[data-mobile-loop]', app),
+    mobileUndo: $('[data-mobile-undo]', app),
+    mobileRedo: $('[data-mobile-redo]', app),
     undoButton: $('[data-undo]', app),
     redoButton: $('[data-redo]', app),
     mobileSwitcher: $('[data-mobile-switcher]', app),
@@ -613,6 +619,8 @@ function redo() {
 function updateHistoryButtons() {
   if (dom.undoButton) dom.undoButton.disabled = state.history.length === 0;
   if (dom.redoButton) dom.redoButton.disabled = state.future.length === 0;
+  if (dom.mobileUndo) dom.mobileUndo.disabled = state.history.length === 0;
+  if (dom.mobileRedo) dom.mobileRedo.disabled = state.future.length === 0;
 }
 
 function afterChange(options = {}) {
@@ -732,6 +740,20 @@ function updateTimelineLabels() {
   if (dom.loopButton) {
     dom.loopButton.setAttribute('aria-pressed', state.loopPreview ? 'true' : 'false');
   }
+  if (dom.mobilePlay) {
+    dom.mobilePlay.setAttribute(
+      'aria-label',
+      state.playing ? 'Pause preview' : 'Play preview'
+    );
+    dom.mobilePlay.dataset.playing = state.playing ? 'true' : 'false';
+    const mobileIcon = dom.mobilePlay.querySelector('[data-mobile-play-icon]');
+    if (mobileIcon) mobileIcon.textContent = state.playing ? '❚❚' : '▶';
+    const mobileLabel = dom.mobilePlay.querySelector('[data-mobile-play-label]');
+    if (mobileLabel) mobileLabel.textContent = state.playing ? 'Pause' : 'Play';
+  }
+  if (dom.mobileLoop) {
+    dom.mobileLoop.setAttribute('aria-pressed', state.loopPreview ? 'true' : 'false');
+  }
 }
 
 function renderTimeline() {
@@ -796,6 +818,12 @@ function pausePreview() {
 function togglePlay() {
   if (state.playing) pausePreview();
   else playPreview();
+}
+
+function toggleLoopPreview() {
+  state.loopPreview = !state.loopPreview;
+  updateTimelineLabels();
+  toast(state.loopPreview ? 'Preview will loop.' : 'Preview will stop at the end.', 'info');
 }
 
 function replayPreview() {
@@ -1939,8 +1967,8 @@ function beginCanvasDrag(event) {
   const rect = dom.shell.getBoundingClientRect();
   if (!rect.width || !rect.height) return;
   event.preventDefault();
-  if (state.playing) pausePreview();
-  pushHistory('drag-layer', true);
+  /* A tap should not pause playback or write an undo entry. Both only happen
+     once the pointer actually moves past the drag threshold. */
   dragState = {
     pointerId: event.pointerId,
     startX: event.clientX,
@@ -1948,14 +1976,14 @@ function beginCanvasDrag(event) {
     layerX: layer.x,
     layerY: layer.y,
     width: rect.width,
-    height: rect.height
+    height: rect.height,
+    moved: false
   };
   try {
     dom.shell.setPointerCapture(event.pointerId);
   } catch (error) {
     /* Pointer capture is a convenience; window listeners still work. */
   }
-  dom.shell.dataset.dragging = 'true';
   window.addEventListener('pointermove', moveCanvasDrag);
   window.addEventListener('pointerup', endCanvasDrag);
   window.addEventListener('pointercancel', endCanvasDrag);
@@ -1963,18 +1991,29 @@ function beginCanvasDrag(event) {
 
 function moveCanvasDrag(event) {
   if (!dragState) return;
+  if (dragState.pointerId !== undefined && event.pointerId !== dragState.pointerId) return;
   const layer = currentLayer();
   if (!layer) return;
-  const dx = (event.clientX - dragState.startX) / dragState.width;
-  const dy = (event.clientY - dragState.startY) / dragState.height;
-  layer.x = clamp(dragState.layerX + dx, 0, 1);
-  layer.y = clamp(dragState.layerY + dy, 0, 1);
+  const pixelX = event.clientX - dragState.startX;
+  const pixelY = event.clientY - dragState.startY;
+
+  if (!dragState.moved) {
+    if (Math.hypot(pixelX, pixelY) < 4) return;
+    dragState.moved = true;
+    if (state.playing) pausePreview();
+    pushHistory('drag-layer', true);
+    dom.shell.dataset.dragging = 'true';
+  }
+
+  layer.x = clamp(dragState.layerX + pixelX / dragState.width, 0, 1);
+  layer.y = clamp(dragState.layerY + pixelY / dragState.height, 0, 1);
   afterChange();
 }
 
 function endCanvasDrag(event) {
   if (!dragState) return;
   if (event && dragState.pointerId !== undefined && event.pointerId !== dragState.pointerId) return;
+  const moved = dragState.moved;
   if (dom.shell) {
     dom.shell.dataset.dragging = 'false';
     try {
@@ -1987,12 +2026,29 @@ function endCanvasDrag(event) {
   window.removeEventListener('pointermove', moveCanvasDrag);
   window.removeEventListener('pointerup', endCanvasDrag);
   window.removeEventListener('pointercancel', endCanvasDrag);
-  scheduleAutosave();
+  if (moved) scheduleAutosave();
 }
 
 /* ------------------------------------------------------------------ */
 /* Event wiring                                                        */
 /* ------------------------------------------------------------------ */
+
+const FOCUSABLE_FIELD =
+  'input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), textarea, select';
+
+function handleEditorFocus(event) {
+  const element = event.target instanceof Element ? event.target : null;
+  if (!element || !element.matches(FOCUSABLE_FIELD)) return;
+  if (!window.matchMedia('(max-width: 1099px)').matches) return;
+  /* Wait for the keyboard/viewport to settle, then centre the field. */
+  window.setTimeout(() => {
+    if (document.activeElement !== element) return;
+    element.scrollIntoView({
+      block: 'center',
+      behavior: state.reducedMotion ? 'auto' : 'smooth'
+    });
+  }, 250);
+}
 
 function bindGlobalEvents() {
   /* Dialogs live outside the editor shell, so delegation is document-wide. */
@@ -2006,6 +2062,13 @@ function bindGlobalEvents() {
   if (dom.shell) {
     dom.shell.addEventListener('pointerdown', beginCanvasDrag);
   }
+  /* On narrow layouts the editor panel sits below the preview. When a field
+     receives focus (including when the on-screen keyboard opens) bring it into
+     view instead of leaving it hidden behind the keyboard. */
+  app.addEventListener('focusin', handleEditorFocus);
+  window.addEventListener('orientationchange', () => {
+    window.setTimeout(fitCanvas, 180);
+  });
   if (dom.customFontInput) {
     dom.customFontInput.addEventListener('change', handleCustomFont);
   }
@@ -2217,10 +2280,19 @@ function runAction(action, element) {
     case 'play':
       togglePlay();
       break;
+    case 'mobile-play':
+      togglePlay();
+      break;
     case 'replay':
       replayPreview();
       break;
+    case 'mobile-replay':
+      replayPreview();
+      break;
     case 'add-layer':
+      addLayer();
+      break;
+    case 'mobile-add-layer':
       addLayer();
       break;
     case 'duplicate':
@@ -2229,10 +2301,21 @@ function runAction(action, element) {
     case 'delete-layer':
       deleteLayer();
       break;
+    case 'mobile-delete-layer':
+      deleteLayer();
+      break;
+    case 'mobile-undo':
+      undo();
+      break;
+    case 'mobile-redo':
+      redo();
+      break;
+    case 'mobile-export':
+      openExportDialog();
+      break;
     case 'toggle-loop':
-      state.loopPreview = !state.loopPreview;
-      updateTimelineLabels();
-      toast(state.loopPreview ? 'Preview will loop.' : 'Preview will stop at the end.', 'info');
+    case 'mobile-loop':
+      toggleLoopPreview();
       break;
     case 'clear':
       clearProject();
@@ -2899,7 +2982,7 @@ function updateExportUI() {
   if (tooManyFrames) {
     note = 'This would create ' + frames + ' frames. GIF and ZIP exports are capped at 300 frames; reduce duration or frame rate.';
   } else if (state.export.format === 'gif') {
-    note = 'GIF uses a 256-colour palette, so subtle gradients may band. The file plays almost everywhere.';
+    note = 'GIF uses a 256-colour palette, so subtle gradients may band. The file loops forever in browsers and most viewers.';
   } else if (state.export.format === 'svg') {
     note = 'SVG is a single frame with real vector text. Per-character motion is frozen at the playhead.';
   } else if (state.export.format === 'png') {
@@ -2907,9 +2990,9 @@ function updateExportUI() {
   } else if (state.export.format === 'zip') {
     note = 'Every frame is a numbered PNG inside a standard ZIP. Large sequences can take a while on a phone.';
   } else if (state.export.format === 'mp4') {
-    note = 'MP4 is encoded frame by frame with this browser’s H.264 encoder. Closing the tab will cancel the export.';
+    note = 'MP4 contains exactly ' + state.export.duration + 's, encoded frame by frame with this browser’s H.264 encoder. Whether it repeats depends on the player; use its loop setting. Closing the tab cancels the export.';
   } else if (state.export.format === 'webm') {
-    note = 'WebM is encoded frame by frame with VP9 in this tab. No screen recording and no alpha channel.';
+    note = 'WebM contains exactly ' + state.export.duration + 's, encoded frame by frame with VP9 in this tab. Looping is player-dependent; the file itself does not auto-loop. No alpha channel.';
   }
   if (dom.exportNote) dom.exportNote.textContent = note;
 

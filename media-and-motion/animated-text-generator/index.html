@@ -300,6 +300,19 @@
               </div>
             </div>
           </div>
+          <div class="ts-mobile-actions" data-mobile-actions role="group" aria-label="Preview and quick actions">
+            <button class="ts-mobile-action ts-mobile-action--primary" type="button" data-action="mobile-play" data-mobile-play aria-label="Play preview">
+              <span class="ts-mobile-action-icon" data-mobile-play-icon aria-hidden="true">▶</span>
+              <span data-mobile-play-label>Play</span>
+            </button>
+            <button class="ts-mobile-action" type="button" data-action="mobile-loop" data-mobile-loop aria-pressed="true" aria-label="Loop preview">Loop</button>
+            <button class="ts-mobile-action" type="button" data-action="mobile-replay">Replay</button>
+            <button class="ts-mobile-action" type="button" data-action="mobile-export" data-mobile-export>Export</button>
+            <button class="ts-mobile-action" type="button" data-action="mobile-undo" data-mobile-undo aria-label="Undo">Undo</button>
+            <button class="ts-mobile-action" type="button" data-action="mobile-redo" data-mobile-redo aria-label="Redo">Redo</button>
+            <button class="ts-mobile-action" type="button" data-action="mobile-add-layer" data-mobile-add-layer>+ Text</button>
+            <button class="ts-mobile-action ts-mobile-action--danger" type="button" data-action="mobile-delete-layer" data-mobile-delete-layer>Delete</button>
+          </div>
           <div class="ts-stage-foot">
             <span data-stage-selection>Headline · Anton · 120px</span>
             <span>Drag to move · arrow keys nudge · Space plays</span>
@@ -613,7 +626,7 @@
         <li><strong>Choose a font and look.</strong> Pick from 140 families, set weight, size, tracking, line height, colour, gradient, outline, glow, shadow or a text plate. Uploaded TTF, OTF, WOFF and WOFF2 files work too.</li>
         <li><strong>Apply an animation.</strong> Choose one of 131 presets or build your own from the entrance, exit, easing, stagger and motion controls. The preview plays automatically unless reduced motion is on.</li>
         <li><strong>Time it.</strong> Scrub the timeline, set the project duration, and adjust delay, hold and repeat per layer. Loop the preview to check the rhythm.</li>
-        <li><strong>Export.</strong> Download a GIF, WebM, PNG, SVG or a PNG sequence ZIP. MP4 appears only when this browser can record H.264.</li>
+        <li><strong>Export.</strong> Download a GIF, WebM, PNG, SVG or a PNG sequence ZIP. MP4 appears only when this browser can encode H.264 with WebCodecs.</li>
       </ol>
 
       <h2>131 animation presets in ten groups</h2>
@@ -645,7 +658,7 @@
         <table class="ts-table">
           <thead><tr><th scope="col">Format</th><th scope="col">What you get</th><th scope="col">Limits</th></tr></thead>
           <tbody>
-            <tr><td>GIF</td><td>Animated GIF89a written by a local encoder, with optional transparency.</td><td>256-colour palette, so gradients may band. Capped at 300 frames per export.</td></tr>
+            <tr><td>GIF</td><td>Animated GIF89a written by a local encoder, with optional transparency. The Netscape loop extension is set to repeat forever.</td><td>256-colour palette, so gradients may band. Capped at 300 frames per export.</td></tr>
             <tr><td>WebM</td><td>VP9 video encoded frame by frame with the browser's WebCodecs encoder through the bundled Mediabunny library.</td><td>No alpha channel. Very large canvases may exceed what the encoder supports; the button explains when it is unavailable.</td></tr>
             <tr><td>MP4</td><td>H.264 video encoded frame by frame when this browser exposes an H.264 WebCodecs encoder.</td><td>Often unavailable in Firefox and some Safari versions. The button is disabled with a reason instead of silently exporting WebM.</td></tr>
             <tr><td>Transparent WebM</td><td>Not offered.</td><td>Alpha WebM is not verified in this browser, so the editor does not pretend it can. Use transparent GIF, PNG or PNG frames.</td></tr>
@@ -655,7 +668,7 @@
           </tbody>
         </table>
       </div>
-      <p>GIF, WebM and MP4 exports are rendered at the size and frame rate you choose, up to the project duration. Estimates in the export dialog are approximate because compression depends on the content. Cancel stops the job at the next frame boundary and keeps the editor usable.</p>
+      <p>GIF, WebM and MP4 exports are rendered at the size and frame rate you choose, up to the project duration. GIF files are marked to loop forever. WebM and MP4 files contain exactly the duration you request; whether they repeat depends on the player, so use its loop setting rather than assuming every viewer auto-loops. Estimates in the export dialog are approximate because compression depends on the content. Cancel stops the job at the next frame boundary and keeps the editor usable.</p>
 
       <h2>Privacy, performance and accessibility</h2>
       <p>Text, fonts, images, videos and exported files stay on your device. There is no AI model, no GPU requirement and no paid service. The editor uses requestAnimationFrame for previews, lazy-loads font families and export modules, and releases object URLs when you replace or remove media. On phones, very large canvases and long GIF or PNG-sequence exports can exhaust memory; the editor caps frame counts and explains the limit instead of failing silently.</p>
@@ -666,7 +679,7 @@
         <details><summary>Is this animated text generator really free?</summary><p>Yes. The editor, the font catalogue, the presets and the exports are free. There is no account, subscription, watermark, paid API or hidden render service.</p></details>
         <details><summary>Does it upload my text, images or video?</summary><p>No. Your project stays in this browser tab. Google Fonts stylesheets are requested from Google when a family is used, but your text is not sent to a LetitEdit server. Background images and videos are read locally with object URLs.</p></details>
         <details><summary>How many fonts and presets are included?</summary><p>The catalogue contains 140 font families (138 Google Fonts plus two system families) and 131 animation presets in ten groups. You can also upload your own TTF, OTF, WOFF or WOFF2 font.</p></details>
-        <details><summary>Can I export a real animated GIF?</summary><p>Yes. The GIF encoder runs locally and writes a standard animated GIF89a file. GIF is limited to 256 colours, so photographic gradients and soft glows may band. Reduce the width or frame count if the file is too large.</p></details>
+        <details><summary>Can I export a real animated GIF?</summary><p>Yes. The GIF encoder runs locally and writes a standard animated GIF89a file that loops forever. GIF is limited to 256 colours, so photographic gradients and soft glows may band. Reduce the width or frame count if the file is too large.</p></details>
         <details><summary>Why is MP4 sometimes unavailable?</summary><p>MP4 export uses the browser's WebCodecs H.264 encoder. Some browsers and some canvas sizes cannot encode that combination. When it is missing, the MP4 option is disabled and the dialog explains why. WebM, GIF and PNG frames remain available.</p></details>
         <details><summary>Can I export transparent video?</summary><p>Not from this editor. Alpha WebM is not verified in the browsers this tool supports, so transparent WebM is deliberately not offered. Transparent GIF, PNG and PNG sequences do keep transparency.</p></details>
         <details><summary>Is the SVG export animated?</summary><p>No. SVG export is one frame with real vector text and effects. Use GIF, WebM or a PNG sequence when you need motion.</p></details>

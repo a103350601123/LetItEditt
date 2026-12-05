@@ -288,6 +288,11 @@ test.describe('animated text generator page', () => {
     expect(gif.buffer.readUInt16LE(6)).toBe(360);
     expect(gif.buffer.readUInt16LE(8)).toBeGreaterThan(100);
     expect(gif.buffer[gif.buffer.length - 1]).toBe(0x3b);
+    const netscape = gif.buffer.indexOf(Buffer.from('NETSCAPE2.0'));
+    expect(netscape).toBeGreaterThan(-1);
+    expect(gif.buffer[netscape + 11]).toBe(0x03);
+    expect(gif.buffer[netscape + 12]).toBe(0x01);
+    expect(gif.buffer.readUInt16LE(netscape + 13)).toBe(0);
     const gifSize = await decodeImage(page, gif.buffer, 'image/gif');
     expect(gifSize.width).toBe(360);
     expect(gifSize.height).toBeGreaterThan(100);
@@ -479,5 +484,206 @@ test.describe('animated text generator accessibility', () => {
     await page.keyboard.press('Space');
     await expect(page.locator('[data-play]')).toHaveAttribute('aria-label', 'Pause preview');
     await context.close();
+  });
+});
+
+test.describe('animated text generator continuous preview', () => {
+  test('loops past the project duration and pause stops reliably', async ({ page }) => {
+    await page.goto(PAGE);
+    await expect(page.locator('[data-canvas]')).toBeVisible();
+
+    await page.click('[data-tab="canvas"]');
+    await page.locator('#canvas-duration').fill('1.2');
+    await page.locator('#canvas-duration').press('Tab');
+    await expect(page.locator('[data-playhead]')).toHaveAttribute('max', '1.2');
+
+    await page.locator('[data-play]').click();
+    await expect(page.locator('[data-play]')).toHaveAttribute('aria-label', 'Pause preview');
+    await page.waitForTimeout(1750);
+    await expect(page.locator('[data-play]')).toHaveAttribute('aria-label', 'Pause preview');
+
+    const wrapped = Number(await page.locator('[data-playhead]').inputValue());
+    expect(wrapped).toBeGreaterThanOrEqual(0);
+    expect(wrapped).toBeLessThan(1.2);
+
+    await page.locator('[data-play]').click();
+    await expect(page.locator('[data-play]')).toHaveAttribute('aria-label', 'Play preview');
+
+    await page.locator('[data-loop]').click();
+    await expect(page.locator('[data-loop]')).toHaveAttribute('aria-pressed', 'false');
+    await page.locator('[data-play]').click();
+    await expect(page.locator('[data-play]')).toHaveAttribute('aria-label', 'Pause preview');
+    await page.waitForTimeout(1800);
+    await expect(page.locator('[data-play]')).toHaveAttribute('aria-label', 'Play preview');
+    expect(Number(await page.locator('[data-playhead]').inputValue())).toBeCloseTo(1.2, 1);
+  });
+
+  test('a tap does not pause or add history, but a drag does', async ({ page }) => {
+    await page.goto(PAGE);
+    await expect(page.locator('[data-canvas]')).toBeVisible();
+    await page.locator('[data-play]').click();
+    await expect(page.locator('[data-play]')).toHaveAttribute('aria-label', 'Pause preview');
+
+    const box = await page.locator('[data-canvas-shell]').boundingBox();
+    const centerX = box.x + box.width / 2;
+    const centerY = box.y + box.height / 2;
+
+    expect(await page.locator('[data-undo]').isDisabled()).toBe(true);
+    await page.mouse.move(centerX, centerY);
+    await page.mouse.down();
+    await page.mouse.up();
+    await expect(page.locator('[data-play]')).toHaveAttribute('aria-label', 'Pause preview');
+    expect(await page.locator('[data-undo]').isDisabled()).toBe(true);
+
+    const beforeDrag = await canvasHash(page);
+    await page.mouse.move(centerX, centerY);
+    await page.mouse.down();
+    await page.mouse.move(centerX + 48, centerY + 24, { steps: 6 });
+    await page.mouse.up();
+    await expect(page.locator('[data-play]')).toHaveAttribute('aria-label', 'Play preview');
+    expect(await page.locator('[data-undo]').isDisabled()).toBe(false);
+    await page.waitForTimeout(250);
+    expect(await canvasHash(page)).not.toBe(beforeDrag);
+  });
+
+  test('routes touch-style pointer drags through the same drag handler', async ({ page }) => {
+    await page.goto(PAGE);
+    await expect(page.locator('[data-canvas]')).toBeVisible();
+    const before = await canvasHash(page);
+
+    await page.evaluate(() => {
+      const shell = document.querySelector('[data-canvas-shell]');
+      const rect = shell.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      const base = {
+        bubbles: true,
+        cancelable: true,
+        pointerId: 21,
+        pointerType: 'touch',
+        isPrimary: true,
+        button: 0
+      };
+      shell.dispatchEvent(new PointerEvent('pointerdown', { ...base, clientX: x, clientY: y }));
+      window.dispatchEvent(
+        new PointerEvent('pointermove', { ...base, clientX: x + 55, clientY: y + 18 })
+      );
+      window.dispatchEvent(
+        new PointerEvent('pointerup', { ...base, clientX: x + 55, clientY: y + 18 })
+      );
+    });
+    await page.waitForTimeout(250);
+    expect(await canvasHash(page)).not.toBe(before);
+    expect(await page.locator('[data-undo]').isDisabled()).toBe(false);
+  });
+});
+
+test.describe('animated text generator mobile quick actions', () => {
+  test('keeps play, loop, add, delete, undo, redo and export reachable at 375px', async ({
+    page
+  }) => {
+    await page.setViewportSize({ width: 375, height: 780 });
+    await page.goto(PAGE);
+    const actions = page.locator('[data-mobile-actions]');
+    await expect(actions).toBeVisible();
+
+    const heights = await actions.locator('button').evaluateAll((buttons) =>
+      buttons.map((button) => button.getBoundingClientRect().height)
+    );
+    expect(Math.min(...heights)).toBeGreaterThanOrEqual(40);
+
+    await page.locator('[data-mobile-play]').click();
+    await expect(page.locator('[data-mobile-play]')).toHaveAttribute(
+      'aria-label',
+      'Pause preview'
+    );
+    await expect(page.locator('[data-mobile-play-label]')).toHaveText('Pause');
+    await page.waitForTimeout(220);
+    expect(Number(await page.locator('[data-playhead]').inputValue())).toBeGreaterThan(0);
+
+    await page.locator('[data-mobile-loop]').click();
+    await expect(page.locator('[data-mobile-loop]')).toHaveAttribute('aria-pressed', 'false');
+    await page.locator('[data-mobile-loop]').click();
+    await expect(page.locator('[data-mobile-loop]')).toHaveAttribute('aria-pressed', 'true');
+
+    await page.locator('[data-mobile-add-layer]').click();
+    await expect(page.locator('.ts-layer-item')).toHaveCount(2);
+    await page.locator('[data-mobile-delete-layer]').click();
+    await expect(page.locator('.ts-layer-item')).toHaveCount(1);
+    await page.locator('[data-mobile-undo]').click();
+    await expect(page.locator('.ts-layer-item')).toHaveCount(2);
+    await page.locator('[data-mobile-redo]').click();
+    await expect(page.locator('.ts-layer-item')).toHaveCount(1);
+
+    await page.locator('[data-mobile-export]').click();
+    await expect(page.locator('[data-export-modal]')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('[data-export-modal]')).toBeHidden();
+
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+    ).toBeLessThanOrEqual(0);
+  });
+
+  test('scrolls a focused text field into view on a narrow screen', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 720 });
+    await page.goto(PAGE);
+    const field = page.locator('[data-layer-text]');
+    await field.focus();
+    await page.waitForTimeout(900);
+    const position = await field.evaluate((element) => {
+      const rect = element.getBoundingClientRect();
+      return { top: rect.top, bottom: rect.bottom, height: window.innerHeight };
+    });
+    expect(position.top).toBeGreaterThanOrEqual(0);
+    expect(position.bottom).toBeLessThanOrEqual(position.height + 1);
+  });
+});
+
+test.describe('animated text generator wider responsive layout', () => {
+  for (const width of [600, 768, 1024, 1280, 1440]) {
+    test(`lays out without horizontal overflow at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(PAGE);
+      await expect(page.locator('[data-canvas]')).toBeVisible();
+
+      const layout = await page.evaluate(() => ({
+        overflow: document.documentElement.scrollWidth - window.innerWidth,
+        stage: document.querySelector('[data-stage-viewport]').getBoundingClientRect(),
+        actions: getComputedStyle(
+          document.querySelector('[data-mobile-actions]')
+        ).display,
+        switcher: getComputedStyle(
+          document.querySelector('[data-mobile-switcher]')
+        ).display
+      }));
+      expect(layout.overflow).toBeLessThanOrEqual(0);
+      expect(layout.stage.width).toBeLessThanOrEqual(width);
+      expect(layout.stage.height).toBeGreaterThan(100);
+
+      if (width <= 1099) {
+        expect(layout.actions).not.toBe('none');
+        expect(layout.switcher).not.toBe('none');
+      } else {
+        expect(layout.actions).toBe('none');
+        expect(layout.switcher).toBe('none');
+      }
+    });
+  }
+
+  test('works in phone landscape without clipping the preview', async ({ page }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    await page.goto(PAGE);
+    await expect(page.locator('[data-canvas]')).toBeVisible();
+    await expect(page.locator('[data-mobile-actions]')).toBeVisible();
+
+    const layout = await page.evaluate(() => ({
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+      stageHeight: document.querySelector('[data-stage-viewport]').getBoundingClientRect()
+        .height
+    }));
+    expect(layout.overflow).toBeLessThanOrEqual(0);
+    expect(layout.stageHeight).toBeGreaterThan(100);
+    expect(layout.stageHeight).toBeLessThanOrEqual(330);
   });
 });

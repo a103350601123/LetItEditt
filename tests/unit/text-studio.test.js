@@ -228,7 +228,22 @@ describe('text studio local encoders', () => {
     expect(bytes[6] | (bytes[7] << 8)).toBe(4);
     expect(bytes[8] | (bytes[9] << 8)).toBe(4);
     expect(bytes[bytes.length - 1]).toBe(0x3b);
-    expect((bytes.length && String.fromCharCode(...bytes)).includes('NETSCAPE2.0')).toBe(true);
+    const ascii = String.fromCharCode(...bytes);
+    expect(ascii.includes('NETSCAPE2.0')).toBe(true);
+    const netscape = ascii.indexOf('NETSCAPE2.0');
+    expect(bytes[netscape + 11]).toBe(0x03);
+    expect(bytes[netscape + 12]).toBe(0x01);
+    expect(bytes[netscape + 13] | (bytes[netscape + 14] << 8)).toBe(0);
+  });
+
+  it('can write a single-pass GIF when infinite looping is turned off', async () => {
+    const encoder = new GifEncoder({ width: 2, height: 2, loop: false });
+    encoder.addFrame(solidFrame(2, 2, [255, 255, 255, 255]), 10);
+    const bytes = new Uint8Array(await encoder.finish().arrayBuffer());
+    const ascii = String.fromCharCode(...bytes);
+    const netscape = ascii.indexOf('NETSCAPE2.0');
+    expect(netscape).toBeGreaterThan(-1);
+    expect(bytes[netscape + 13] | (bytes[netscape + 14] << 8)).toBe(1);
   });
 
   it('encodes a transparent GIF and a non-empty LZW stream', async () => {

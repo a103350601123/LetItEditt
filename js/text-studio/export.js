@@ -147,7 +147,9 @@ export async function exportGif(project, options = {}) {
   const encoder = new GifEncoder({
     width: size.width,
     height: size.height,
-    transparent: Boolean(transparent)
+    transparent: Boolean(transparent),
+    /* Netscape loop count 0 means repeat forever in every major viewer. */
+    loop: 0
   });
   const clone = {
     ...project,

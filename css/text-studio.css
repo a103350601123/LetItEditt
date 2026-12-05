@@ -1192,6 +1192,7 @@
 /* ------------------------------------------------------------------ */
 
 .ts-mobile-switcher { display: none; }
+.ts-mobile-actions { display: none; }
 
 /* ------------------------------------------------------------------ */
 /* Toast                                                               */
@@ -1539,28 +1540,35 @@ body.ts-modal-open { overflow: hidden; }
 
   .ts-mobile-switcher {
     order: 2;
+    position: sticky;
+    top: 0;
+    z-index: 15;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 5px;
     padding: 9px 10px;
+    padding-top: max(9px, env(safe-area-inset-top));
     border-top: 1px solid var(--ts-line);
     border-bottom: 1px solid var(--ts-line);
     background: #fff;
+    box-shadow: 0 6px 14px rgba(15, 23, 42, .06);
   }
 
   .ts-mobile-switcher button {
     min-width: 0;
-    padding: 6px 3px;
+    min-height: 44px;
+    padding: 8px 3px;
     border: 1px solid var(--ts-line);
     border-radius: 99px;
     background: var(--ts-soft);
     color: var(--ts-body);
-    font-size: .67rem;
+    font-size: .72rem;
     font-weight: 700;
     line-height: 1.2;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    touch-action: manipulation;
   }
 
   .ts-mobile-switcher button[aria-pressed="true"] {
@@ -1568,6 +1576,65 @@ body.ts-modal-open { overflow: hidden; }
     background: var(--ts-blue);
     color: #fff;
   }
+
+  .ts-mobile-actions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    flex: none;
+    padding: 8px 10px max(10px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--ts-line);
+    background: #fff;
+  }
+
+  .ts-mobile-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 6px;
+    border: 1px solid var(--ts-line-strong);
+    border-radius: 10px;
+    background: var(--ts-soft);
+    color: var(--ts-ink-2);
+    font: inherit;
+    font-size: .78rem;
+    font-weight: 700;
+    line-height: 1.1;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .ts-mobile-action:active { transform: translateY(1px); }
+  .ts-mobile-action:disabled { cursor: not-allowed; opacity: .45; transform: none; }
+
+  .ts-mobile-action--primary {
+    border-color: transparent;
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: #fff;
+  }
+
+  .ts-mobile-action--danger { color: #b91c1c; }
+  .ts-mobile-action-icon { font-size: .7rem; line-height: 1; }
+
+  /* Comfortable touch targets inside the tabbed panels. Text controls use
+     16px so iOS does not zoom the page when they receive focus. */
+  .ts-app .ts-btn,
+  .ts-app .ts-btn-small { min-height: 40px; }
+  .ts-app .ts-icon-btn { width: 40px; height: 40px; }
+  .ts-app input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+  .ts-app textarea,
+  .ts-app select { min-height: 42px; font-size: 16px; }
+  .ts-app input[type="color"] { min-height: 42px; }
+  .ts-app input[type="range"] { min-height: 34px; }
+  .ts-app .ts-check { min-height: 36px; }
+  .ts-app .ts-seg button { min-height: 40px; }
+  .ts-app .ts-button-row .ts-btn { flex: 1 1 auto; }
+  .ts-app textarea,
+  .ts-app input,
+  .ts-app select { scroll-margin-block: 88px; }
 
   .ts-sidebar { display: none; order: 3; border: 0; }
   .ts-sidebar .ts-tablist { display: none; }
@@ -1663,6 +1730,20 @@ body.ts-modal-open { overflow: hidden; }
   .ts-three { grid-template-columns: 1fr 1fr; }
   .ts-format-grid { grid-template-columns: 1fr; }
   .ts-shortcuts > div { grid-template-columns: 1fr; gap: 1px; }
+}
+
+@media (max-width: 1099px) and (orientation: landscape) and (max-height: 560px) {
+  .ts-hero { padding: 22px 0 30px; }
+  .ts-stage-viewport { height: clamp(170px, 58vh, 320px); }
+  .ts-stage-foot { display: none; }
+  .ts-timeline-tracks { max-height: 72px; }
+}
+
+@media (max-width: 1099px) {
+  .ts-workspace-section {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
