@@ -51,15 +51,21 @@ const els = {
   zoomOut: $('#hw-zoom-out'),
   zoomIn: $('#hw-zoom-in'),
   zoomLabel: $('#hw-zoom-label'),
+  fitWidth: $('#hw-fit-width'),
+  fitPage: $('#hw-fit-page'),
   exportPdf: $('#hw-export-pdf'),
+  exportPdfTop: $('#hw-export-pdf-top'),
   exportPng: $('#hw-export-png'),
+  editAgain: $('#hw-edit-again'),
   progress: $('#hw-progress'),
   tabWrite: $('#hw-tab-write'),
   tabPreview: $('#hw-tab-preview'),
   editorPanel: $('#hw-editor-panel'),
   previewPanel: $('#hw-preview-panel'),
   paperName: $('#hw-paper-name'),
-  pageCount: $('#hw-page-count')
+  pageCount: $('#hw-page-count'),
+  pageStrip: $('#hw-page-strip'),
+  previewMeta: $('#hw-preview-meta')
 };
 
 const state = {
@@ -79,8 +85,10 @@ const state = {
   align: 'left',
   variation: true,
   zoom: 1,
+  fitMode: 'width',
   pageIndex: 0,
   pages: [],
+  renderedPageCount: -1,
   fontCategory: 'All',
   fontSearch: '',
   rendering: false,
@@ -273,7 +281,10 @@ function drawPage(canvas, pageIndex, totalPages) {
   ctx.direction = rtl ? 'rtl' : 'ltr';
   lines.forEach((line, index) => {
     if (!line) return;
-    const baseline = layout.top + lineHeight * (index + 0.82);
+    /* The first ruled line is drawn at top + lineHeight, so the first
+     * baseline sits exactly on it. Every following baseline lands on the next
+     * printed rule, which keeps pen and paper in the same rhythm. */
+    const baseline = layout.top + lineHeight * (index + 1);
     let width = measureLine(ctx, line);
     let x = layout.left;
     if (state.align === 'center') x = layout.left + Math.max(0, (maxWidth - width) / 2);
@@ -293,13 +304,44 @@ function drawPage(canvas, pageIndex, totalPages) {
   return canvas;
 }
 
+function updatePreviewMeta() {
+  if (!els.previewMeta) return;
+  const paper = getPaper(state.paper);
+  els.previewMeta.textContent = `${paper.name} · ${pageSize().label} · ${state.font} · ${state.fontSize}px`;
+}
+
+function renderPageStrip() {
+  const strip = els.pageStrip;
+  if (!strip) return;
+  const total = state.pages.length || 1;
+  if (total <= 1) {
+    strip.hidden = true;
+    strip.innerHTML = '';
+    state.renderedPageCount = total;
+    return;
+  }
+  strip.hidden = false;
+  if (state.renderedPageCount !== total) {
+    strip.innerHTML = Array.from({ length: total }, (_, index) => (
+      `<button class="hw-page-btn" type="button" data-page="${index}">${index + 1}</button>`
+    )).join('');
+    state.renderedPageCount = total;
+  }
+  $$('[data-page]', strip).forEach((button) => {
+    const current = Number(button.dataset.page) === state.pageIndex;
+    button.setAttribute('aria-current', current ? 'true' : 'false');
+  });
+}
+
 function renderPreviewNow() {
   if (!els.previewCanvas) return;
-  const { pages, lineHeight } = paginate();
+  const { pages } = paginate();
   state.pages = pages;
   state.pageIndex = clamp(state.pageIndex, 0, pages.length - 1);
   drawPage(els.previewCanvas, state.pageIndex, pages.length);
   updatePageNav();
+  updatePreviewMeta();
+  updateZoom();
   if (els.pageCount) els.pageCount.textContent = `${pages.length} page${pages.length === 1 ? '' : 's'}`;
 }
 
@@ -322,6 +364,62 @@ function updatePageNav() {
   if (els.pageLabel) els.pageLabel.textContent = `Page ${state.pageIndex + 1} of ${total}`;
   if (els.prev) els.prev.disabled = state.pageIndex <= 0;
   if (els.next) els.next.disabled = state.pageIndex >= total - 1;
+  if (els.previewCanvas) {
+    els.previewCanvas.setAttribute('aria-label', `Handwriting page preview, page ${state.pageIndex + 1} of ${total}`);
+  }
+  renderPageStrip();
+}
+
+function previewMetrics() {
+  const scroll = els.previewScroll;
+  if (!scroll) return null;
+  const style = getComputedStyle(scroll);
+  const padX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+  const padY = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+  return {
+    width: Math.max(0, scroll.clientWidth - padX),
+    height: Math.max(0, scroll.clientHeight - padY)
+  };
+}
+
+function basePreviewWidth() {
+  const metrics = previewMetrics();
+  if (!metrics || metrics.width < 80) return 0;
+  const size = pageSize();
+  let width = metrics.width;
+  if (state.fitMode === 'page' && metrics.height > 80) {
+    width = Math.min(width, metrics.height * (size.width / size.height));
+  }
+  return Math.floor(width);
+}
+
+function updateFitButtons() {
+  if (els.fitWidth) els.fitWidth.setAttribute('aria-pressed', String(state.fitMode === 'width'));
+  if (els.fitPage) els.fitPage.setAttribute('aria-pressed', String(state.fitMode === 'page'));
+}
+
+function updateZoom() {
+  if (!els.previewCanvas) return;
+  const base = basePreviewWidth();
+  if (base > 0) {
+    els.previewCanvas.style.width = `${Math.max(80, Math.round(base * state.zoom))}px`;
+    els.previewCanvas.style.maxWidth = 'none';
+    els.previewCanvas.style.height = 'auto';
+  }
+  els.previewScroll?.classList.toggle('is-zoomed', state.zoom > 1.001);
+  if (els.zoomLabel) els.zoomLabel.textContent = `${Math.round(state.zoom * 100)}%`;
+  updateFitButtons();
+}
+
+function setFitMode(mode) {
+  state.fitMode = mode === 'page' ? 'page' : 'width';
+  state.zoom = 1;
+  updateZoom();
+}
+
+function setZoom(value) {
+  state.zoom = clamp(value, 0.5, 2.5);
+  updateZoom();
 }
 
 function updateRangeLabels() {
@@ -357,6 +455,7 @@ function updateFontStatus(message, kind = '') {
 
 async function selectFont(name, { announce = true } = {}) {
   state.font = name;
+  updatePreviewMeta();
   updateFontStatus(`Loading ${name}…`);
   const ok = await loadGoogleFont(name);
   state.fontLoaded = ok;
@@ -433,6 +532,7 @@ function buildPaperGrid() {
       state.paper = button.dataset.paper;
       const selected = getPaper(state.paper);
       if (els.paperName) els.paperName.textContent = selected.name;
+      updatePreviewMeta();
       if (selected.dark && !state.inkTouched) {
         state.ink = '#f8fafc';
         if (els.ink) els.ink.value = state.ink;
@@ -444,21 +544,23 @@ function buildPaperGrid() {
   });
 }
 
-function updateZoom() {
-  if (!els.previewCanvas) return;
-  els.previewCanvas.style.width = `${Math.round(state.zoom * 100)}%`;
-  els.previewCanvas.style.maxWidth = 'none';
-  if (els.zoomLabel) els.zoomLabel.textContent = `${Math.round(state.zoom * 100)}%`;
+function isMobileLayout() {
+  /* Phones and tablets share the Write/Preview workspace. The two-column
+   * desktop layout returns at 1000 px, where both panels have enough room. */
+  return window.matchMedia('(max-width: 999px)').matches;
 }
 
 function switchMobileTab(tab) {
   state.mobileTab = tab;
-  const mobile = window.matchMedia('(max-width: 760px)').matches;
+  const mobile = isMobileLayout();
   if (els.tabWrite) els.tabWrite.setAttribute('aria-selected', String(tab === 'write'));
   if (els.tabPreview) els.tabPreview.setAttribute('aria-selected', String(tab === 'preview'));
-  if (!mobile) return;
-  if (els.editorPanel) els.editorPanel.classList.toggle('is-mobile-hidden', tab !== 'write');
-  if (els.previewPanel) els.previewPanel.classList.toggle('is-mobile-active', tab === 'preview');
+  if (els.editorPanel) els.editorPanel.classList.toggle('is-mobile-hidden', mobile && tab !== 'write');
+  if (els.previewPanel) els.previewPanel.classList.toggle('is-mobile-active', mobile && tab === 'preview');
+  /* The preview panel is display:none while the Write tab is active, so its
+   * measured width is zero. Re-fit on the next frame after it becomes visible
+   * instead of leaving the canvas at a stale desktop size. */
+  if (mobile && tab === 'preview') requestAnimationFrame(() => renderPreviewNow());
 }
 
 function setText(text, { importedName = '' } = {}) {
@@ -517,12 +619,21 @@ async function handleFile(file) {
 
 async function exportPdf() {
   if (!state.text.trim()) { toast('Add some text before exporting.', 'error'); return; }
+  /* Measure and draw with the same real font the preview uses. If the request
+   * is still in flight, wait for it instead of silently exporting a fallback. */
+  try {
+    if (state.fontLoaded && document.fonts?.load) {
+      await document.fonts.load(`${state.fontSize}px "${state.font}"`, state.text.slice(0, 80) || 'Aa Bb Cc');
+      await document.fonts.ready;
+    }
+  } catch { /* A failed font request already falls back honestly in drawPage. */ }
   const { pages } = paginate();
   if (pages.length > 60) {
     toast(`This document would be ${pages.length} pages. Reduce the text, increase the page size, or use a smaller font before exporting.`, 'error');
     return;
   }
   if (els.exportPdf) els.exportPdf.disabled = true;
+  if (els.exportPdfTop) els.exportPdfTop.disabled = true;
   if (els.progress) els.progress.hidden = false;
   const size = pageSize();
   const canvases = [];
@@ -557,6 +668,7 @@ async function exportPdf() {
     toast(error.message || 'The PDF could not be created.', 'error');
   } finally {
     if (els.exportPdf) els.exportPdf.disabled = false;
+    if (els.exportPdfTop) els.exportPdfTop.disabled = false;
     setTimeout(() => { if (els.progress) els.progress.hidden = true; }, 900);
   }
 }
@@ -592,7 +704,7 @@ function bindControls() {
       scheduleRender();
     });
   };
-  bindRange(els.fontSize, 'fontSize', Number);
+  bindRange(els.fontSize, 'fontSize', Number, updatePreviewMeta);
   bindRange(els.lineHeight, 'lineHeight', Number);
   bindRange(els.letterSpacing, 'letterSpacing', Number);
   bindRange(els.wordSpacing, 'wordSpacing', Number);
@@ -607,6 +719,8 @@ function bindControls() {
   els.pageSize?.addEventListener('change', () => {
     state.pageSize = els.pageSize.value;
     state.pageIndex = 0;
+    updatePreviewMeta();
+    updateZoom();
     scheduleRender();
   });
   els.variation?.addEventListener('change', () => {
@@ -628,15 +742,18 @@ function bindControls() {
     state.pageIndex = Math.min(state.pages.length - 1, state.pageIndex + 1);
     renderPreviewNow();
   });
-  els.zoomOut?.addEventListener('click', () => {
-    state.zoom = clamp(state.zoom - 0.1, 0.5, 1.8);
-    updateZoom();
+  els.pageStrip?.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-page]');
+    if (!button) return;
+    state.pageIndex = clamp(Number(button.dataset.page), 0, state.pages.length - 1);
+    renderPreviewNow();
   });
-  els.zoomIn?.addEventListener('click', () => {
-    state.zoom = clamp(state.zoom + 0.1, 0.5, 1.8);
-    updateZoom();
-  });
+  els.zoomOut?.addEventListener('click', () => setZoom(state.zoom - 0.25));
+  els.zoomIn?.addEventListener('click', () => setZoom(state.zoom + 0.25));
+  els.fitWidth?.addEventListener('click', () => setFitMode('width'));
+  els.fitPage?.addEventListener('click', () => setFitMode('page'));
   els.exportPdf?.addEventListener('click', exportPdf);
+  els.exportPdfTop?.addEventListener('click', exportPdf);
   els.exportPng?.addEventListener('click', exportPng);
   els.sample?.addEventListener('click', () => {
     setText(`Dear diary,
@@ -674,7 +791,43 @@ Handwriting makes a page feel personal. Try changing the pen, the paper and the 
   }
   els.tabWrite?.addEventListener('click', () => switchMobileTab('write'));
   els.tabPreview?.addEventListener('click', () => switchMobileTab('preview'));
-  window.addEventListener('resize', () => switchMobileTab(state.mobileTab));
+  els.editAgain?.addEventListener('click', () => switchMobileTab('write'));
+
+  let wasMobile = isMobileLayout();
+  window.addEventListener('resize', debounce(() => {
+    const mobile = isMobileLayout();
+    if (mobile !== wasMobile) {
+      wasMobile = mobile;
+      state.fitMode = 'width';
+      state.zoom = 1;
+      switchMobileTab(mobile ? state.mobileTab : 'write');
+    } else if (state.zoom === 1) {
+      updateZoom();
+    }
+  }, 150));
+
+  if ('ResizeObserver' in window && els.previewScroll) {
+    let frame = 0;
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (state.zoom === 1) updateZoom();
+      });
+    });
+    observer.observe(els.previewScroll);
+  }
+
+  /* The mobile export bar is fixed to the bottom of the screen, but only while
+   * the preview workspace is actually on screen. Without this guard it would
+   * float over the hero or the content below the tool after the user scrolls
+   * away. */
+  if ('IntersectionObserver' in window && els.previewPanel) {
+    const exportObserver = new IntersectionObserver((entries) => {
+      const entry = entries[0];
+      if (entry) els.previewPanel.classList.toggle('is-preview-offscreen', !entry.isIntersecting);
+    });
+    exportObserver.observe(els.previewPanel);
+  }
 }
 
 async function init() {
@@ -691,9 +844,11 @@ async function init() {
   if (els.paperName) els.paperName.textContent = getPaper(state.paper).name;
   state.text = els.text?.value || '';
   updateCounts();
+  updatePreviewMeta();
   switchMobileTab('write');
   await selectFont(state.font, { announce: false });
   renderPreviewNow();
+  updateZoom();
 }
 
 init();

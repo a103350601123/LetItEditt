@@ -59,6 +59,7 @@
 <link rel="stylesheet" href="../../css/site.css">
 <link rel="stylesheet" href="../../css/saas.css">
 <link rel="stylesheet" href="../../css/doc-tools.css">
+<link rel="stylesheet" href="../../css/text-to-handwriting.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Text & Writing Editing","item":"https://letitedit.com/categories/text-writing-editing/"},{"@type":"ListItem","position":4,"name":"Text to Handwriting Converter","item":"https://letitedit.com/media-and-motion/text-to-handwriting/"}]},{"@type":"SoftwareApplication","name":"Text to Handwriting Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/text-to-handwriting/","description":"Convert typed text, DOCX or PDF into realistic handwritten pages. Choose from 94 open-licence handwriting fonts and 20 paper designs, preview every page and download a PDF.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["94 open-licence handwriting fonts","20 paper and notebook designs","TXT, DOCX and text-based PDF import","Multi-page preview","Pen, spacing, margin and ink controls","A4 and US Letter page sizes","High-resolution PDF and PNG export","Local browser-side rendering"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the exported handwriting real text?","acceptedAnswer":{"@type":"Answer","text":"No. The handwriting is drawn on a canvas and embedded in the PDF as page images. It looks like the preview and prints at high resolution, but the letters cannot be selected, searched or edited as text."}},{"@type":"Question","name":"Are the fonts free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. The catalogue uses Google Fonts families released under the SIL Open Font License or a compatible open licence."}},{"@type":"Question","name":"Can I use this for Arabic, Hebrew or Chinese?","acceptedAnswer":{"@type":"Answer","text":"The bundled catalogue is Latin-script handwriting. If your text contains another script, the tool warns you and the browser falls back to a system font. That fallback is not handwriting and may not shape the script correctly."}},{"@type":"Question","name":"Why does the PDF take a moment to build?","acceptedAnswer":{"@type":"Answer","text":"Every page is rendered at 1240 by 1754 pixels for A4 or 1275 by 1650 pixels for US Letter before the PDF is assembled. Long documents take longer and use more memory. The tool stops before 60 pages."}},{"@type":"Question","name":"Can I import a scanned PDF?","acceptedAnswer":{"@type":"Answer","text":"Not directly. A scanned PDF has no selectable text layer. Run OCR first, then import the searchable PDF or paste the recognised text."}},{"@type":"Question","name":"Does the tool upload my document?","acceptedAnswer":{"@type":"Answer","text":"No. Text, DOCX and PDF files are processed in the browser. The only network request is to Google Fonts when you choose a handwriting family. The document contents are not sent with that request."}}]}]}
 </script>
@@ -213,7 +214,7 @@
   </div>
 
   <div class="hw-layout">
-    <div class="doc-stack hw-editor-panel" id="hw-editor-panel">
+    <div class="doc-stack hw-editor-panel" id="hw-editor-panel" role="tabpanel" aria-labelledby="hw-tab-write">
       <section class="doc-panel" aria-labelledby="hw-text-heading">
         <div class="doc-panel-head">
           <h2 id="hw-text-heading">Your text</h2>
@@ -328,37 +329,47 @@
       </section>
     </div>
 
-    <div class="doc-stack hw-preview-panel" id="hw-preview-panel">
-      <section class="doc-panel" aria-labelledby="hw-preview-heading">
-        <div class="doc-panel-head">
-          <h2 id="hw-preview-heading">Preview</h2>
-          <span class="doc-small doc-muted" id="hw-page-label">Page 1 of 1</span>
+    <div class="doc-stack hw-preview-panel" id="hw-preview-panel" role="tabpanel" aria-labelledby="hw-tab-preview">
+      <section class="doc-panel hw-preview-card" aria-labelledby="hw-preview-heading">
+        <div class="doc-panel-head hw-preview-head">
+          <div class="hw-preview-title">
+            <h2 id="hw-preview-heading">Preview <span class="hw-live-pill">Live</span></h2>
+            <p class="hw-preview-meta" id="hw-preview-meta">Ruled paper · A4 · Caveat</p>
+          </div>
+          <div class="hw-preview-actions">
+            <span class="doc-small doc-muted" id="hw-page-label" aria-live="polite">Page 1 of 1</span>
+            <button class="doc-btn doc-btn-primary doc-btn-small hw-download-top" id="hw-export-pdf-top" type="button">Download PDF</button>
+          </div>
         </div>
-        <div class="doc-panel-body doc-stack">
-          <div class="doc-toolbar">
-            <div class="doc-toolbar-group">
+        <div class="doc-panel-body hw-preview-body">
+          <div class="doc-toolbar hw-preview-toolbar">
+            <div class="doc-toolbar-group hw-page-nav">
               <button class="doc-btn doc-btn-small" id="hw-prev" type="button" aria-label="Previous page">← Previous</button>
               <button class="doc-btn doc-btn-small" id="hw-next" type="button" aria-label="Next page">Next →</button>
             </div>
             <div class="doc-spacer"></div>
-            <div class="doc-toolbar-group">
+            <div class="doc-toolbar-group hw-zoom-group">
               <button class="doc-btn doc-btn-small doc-btn-icon" id="hw-zoom-out" type="button" aria-label="Zoom out">−</button>
-              <span class="doc-small doc-muted" id="hw-zoom-label">100%</span>
+              <span class="doc-small doc-muted hw-zoom-label" id="hw-zoom-label">100%</span>
               <button class="doc-btn doc-btn-small doc-btn-icon" id="hw-zoom-in" type="button" aria-label="Zoom in">+</button>
+              <button class="doc-btn doc-btn-small hw-fit-btn" id="hw-fit-width" type="button" aria-pressed="true">Fit width</button>
+              <button class="doc-btn doc-btn-small hw-fit-btn hw-fit-page" id="hw-fit-page" type="button" aria-pressed="false">Fit page</button>
             </div>
           </div>
-          <div class="hw-preview-scroll" id="hw-preview-scroll">
-            <div class="hw-page-wrap">
-              <canvas id="hw-canvas" width="1240" height="1754" aria-label="Handwriting page preview"></canvas>
-            </div>
-          </div>
+          <div class="hw-page-strip" id="hw-page-strip" role="group" aria-label="Preview pages" hidden></div>
           <div class="doc-progress" id="hw-progress" hidden>
             <div class="doc-progress-track"><div class="doc-progress-fill"></div></div>
             <div class="doc-progress-label"><span>Exporting the PDF</span><span>Rendering page 1</span></div>
           </div>
-          <div class="doc-row">
+          <div class="hw-preview-scroll" id="hw-preview-scroll">
+            <div class="hw-page-wrap">
+              <canvas id="hw-canvas" width="1240" height="1754" role="img" aria-label="Handwriting page preview"></canvas>
+            </div>
+          </div>
+          <div class="hw-export-bar">
             <button class="doc-btn doc-btn-primary" id="hw-export-pdf" type="button">Download PDF</button>
             <button class="doc-btn" id="hw-export-png" type="button">Current page PNG</button>
+            <button class="doc-btn doc-btn-ghost hw-edit-again" id="hw-edit-again" type="button">Edit text</button>
           </div>
           <p class="doc-hint">The PDF is generated from the same canvas renderer as the preview. The text is drawn as page images, so it is not selectable or editable in the PDF.</p>
         </div>

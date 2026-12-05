@@ -173,6 +173,102 @@ test.describe('Text to Handwriting Converter', () => {
     await expect(page.locator('#hw-import-status')).toContainText('Imported essay.pdf');
     expect(problems).toEqual([]);
   });
+
+  test('keeps handwriting to the right of every printed margin rule', async ({ page }) => {
+    const problems = watchErrors(page);
+    await page.goto('/media-and-motion/text-to-handwriting/');
+    await page.locator('#hw-sample').click();
+    await expect(page.locator('#hw-page-label')).toHaveText('Page 1 of 1');
+
+    const papers = {
+      college: 'College ruled',
+      margin: 'Margin lined',
+      spiral: 'Spiral notebook',
+      legal: 'Legal pad',
+      cornell: 'Cornell notes'
+    };
+    for (const [paper, name] of Object.entries(papers)) {
+      await page.locator(`[data-paper="${paper}"]`).click();
+      await expect(page.locator('#hw-preview-meta')).toContainText(name);
+      await page.waitForTimeout(350);
+
+      const result = await page.evaluate(async (paperId) => {
+        const { PAPER_DESIGNS } = await import('/js/doc-tools/paper.js');
+        const canvas = document.querySelector('#hw-canvas');
+        const ctx = canvas.getContext('2d');
+        const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let minX = canvas.width;
+        for (let y = 0; y < canvas.height; y += 2) {
+          for (let x = 0; x < canvas.width; x += 1) {
+            const i = (y * canvas.width + x) * 4;
+            if (pixels[i] < 70 && pixels[i + 1] < 70 && pixels[i + 2] < 70 && x < minX) minX = x;
+          }
+        }
+        const design = PAPER_DESIGNS.find((item) => item.id === paperId);
+        const margin = Number(document.querySelector('#hw-margin').value);
+        const fontSize = Number(document.querySelector('#hw-font-size').value);
+        const lineHeight = Number(document.querySelector('#hw-line-height').value);
+        const layout = design.layout(canvas.width, canvas.height, {
+          lineHeight: fontSize * lineHeight, margin, pageIndex: 0, totalPages: 1
+        });
+        return { minX, left: layout.left, ruleX: layout.ruleX };
+      }, paper);
+
+      expect(result.ruleX).toBeGreaterThan(0);
+      expect(result.minX).toBeGreaterThanOrEqual(result.ruleX + 12);
+      expect(result.minX).toBeGreaterThanOrEqual(result.left - 2);
+    }
+    expect(problems).toEqual([]);
+  });
+
+  test('fits the phone preview at every target width without overflow', async ({ page }) => {
+    const problems = watchErrors(page);
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto('/media-and-motion/text-to-handwriting/');
+    await page.locator('#hw-text').fill('Mobile handwriting preview that survives a view switch.');
+
+    for (const width of [320, 360, 375, 390, 430]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.locator('#hw-tab-preview').click();
+      await expect(page.locator('#hw-preview-panel')).toBeVisible();
+      await page.evaluate(() => {
+        const workspace = document.querySelector('#workspace');
+        window.scrollTo({ top: workspace.getBoundingClientRect().top + window.scrollY - 70, behavior: 'instant' });
+      });
+      await expect(page.locator('.hw-export-bar')).toHaveCSS('opacity', '1');
+
+      const info = await page.evaluate(() => {
+        const canvas = document.querySelector('#hw-canvas');
+        const scroll = document.querySelector('#hw-preview-scroll');
+        const bar = document.querySelector('.hw-export-bar');
+        const c = canvas.getBoundingClientRect();
+        const b = bar.getBoundingClientRect();
+        return {
+          innerWidth: window.innerWidth,
+          innerHeight: window.innerHeight,
+          docWidth: document.documentElement.scrollWidth,
+          canvasWidth: Math.round(c.width),
+          canvasHeight: Math.round(c.height),
+          scrollClient: scroll.clientWidth,
+          touchAction: getComputedStyle(canvas).touchAction,
+          barPosition: getComputedStyle(bar).position,
+          barBottom: Math.round(b.bottom)
+        };
+      });
+
+      expect(info.docWidth).toBeLessThanOrEqual(info.innerWidth);
+      expect(info.canvasWidth).toBeGreaterThan(200);
+      expect(info.canvasWidth).toBeLessThanOrEqual(info.scrollClient - 6);
+      expect(info.canvasHeight).toBeGreaterThan(info.canvasWidth);
+      expect(info.touchAction).not.toBe('none');
+      expect(info.barPosition).toBe('fixed');
+      expect(info.barBottom).toBeLessThanOrEqual(info.innerHeight - 8);
+    }
+
+    await page.locator('#hw-tab-write').click();
+    await expect(page.locator('#hw-text')).toHaveValue(/Mobile handwriting preview/);
+    expect(problems).toEqual([]);
+  });
 });
 
 test.describe('CV & Resume Builder', () => {
