@@ -2,6 +2,7 @@
 
 const { test, expect } = require('@playwright/test');
 const fs = require('node:fs');
+const path = require('node:path');
 
 const PAGE = '/media-and-motion/animated-text-generator/';
 
@@ -368,6 +369,79 @@ test.describe('animated text generator page', () => {
     await expect(page.locator('[data-format="transparent-webm"]')).toBeDisabled();
     await expect(page.locator('[data-format="transparent-webm"]')).toContainText('Unavailable');
     await page.keyboard.press('Escape');
+  });
+
+  test('defaults each export to the full project duration', async ({ page }) => {
+    await page.goto(PAGE);
+    await expect(page.locator('[data-canvas]')).toBeVisible();
+    await page.click('[data-tab="canvas"]');
+    await page.locator('#canvas-duration').fill('8');
+    await page.locator('#canvas-duration').press('Tab');
+    await expect(page.locator('[data-playhead]')).toHaveAttribute('max', '8');
+
+    await page.click('[data-action="export"]');
+    await expect(page.locator('[data-export-modal]')).toBeVisible();
+    await expect(page.locator('[data-export-duration]')).toHaveValue('8');
+    await page.click('[data-format="webm"]');
+    await expect(page.locator('[data-export-duration]')).toHaveValue('8');
+    await page.click('[data-format="zip"]');
+    await expect(page.locator('[data-export-duration]')).toHaveValue('8');
+    await page.keyboard.press('Escape');
+  });
+
+  test('seeks the background video for every exported frame', async ({ page }) => {
+    await page.goto(PAGE);
+    await expect(page.locator('[data-canvas]')).toBeVisible();
+    await page.waitForTimeout(500);
+
+    /* Clear the type so the moving background fills the frame. */
+    await page.fill('[data-layer-text]', ' ');
+    await page.locator('[data-layer-text]').dispatchEvent('input');
+    await page.click('[data-tab="canvas"]');
+    await page.click('[data-bg-type="video"]');
+    await page.setInputFiles(
+      '[data-bg-video-input]',
+      path.join(__dirname, '..', 'fixtures', 'trim-4s.mp4')
+    );
+    await expect(page.locator('[data-bg-video-name]')).toHaveText('trim-4s.mp4');
+
+    const gif = await downloadExport(page, 'gif', { width: '360', fps: '10', duration: '1' });
+    const result = await page.evaluate(async (base64) => {
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let index = 0; index < binary.length; index += 1) {
+        bytes[index] = binary.charCodeAt(index);
+      }
+      const decoder = new ImageDecoder({ data: bytes, type: 'image/gif' });
+      await decoder.tracks.ready;
+      const count = decoder.tracks.selectedTrack.frameCount;
+      const grab = async (frameIndex) => {
+        const { image } = await decoder.decode({ frameIndex });
+        const canvas = document.createElement('canvas');
+        canvas.width = image.displayWidth;
+        canvas.height = image.displayHeight;
+        const context = canvas.getContext('2d');
+        context.drawImage(image, 0, 0);
+        image.close();
+        return context.getImageData(0, 0, canvas.width, canvas.height).data;
+      };
+      const first = await grab(0);
+      const last = await grab(count - 1);
+      let changed = 0;
+      for (let pixel = 0; pixel < first.length; pixel += 4) {
+        const delta =
+          Math.abs(first[pixel] - last[pixel]) +
+          Math.abs(first[pixel + 1] - last[pixel + 1]) +
+          Math.abs(first[pixel + 2] - last[pixel + 2]);
+        if (delta > 30) changed += 1;
+      }
+      return { count, changed };
+    }, gif.buffer.toString('base64'));
+
+    expect(result.count).toBe(10);
+    /* Without per-frame seeking every exported frame reused the same video
+       still, so this count was zero. */
+    expect(result.changed).toBeGreaterThan(1000);
   });
 
   test('saves, downloads, imports and restores projects', async ({ page }) => {

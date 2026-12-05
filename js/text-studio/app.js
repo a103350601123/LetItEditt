@@ -51,6 +51,7 @@ import {
   exportSvg,
   exportPngSequence,
   exportVideo,
+  prepareExportFrame,
   videoSupport,
   probeVideoSupport,
   downloadBlob,
@@ -238,6 +239,10 @@ const app = $('[data-app]');
 const state = {
   project: null,
   playhead: 0,
+  /* True while the canvas is showing the decorative poster frame instead of
+     a playhead the user chose. The first Play starts at zero so the preview
+     begins on the same frame as an exported animation. */
+  posterFrame: false,
   playing: false,
   /* Preview looping is on by default. The Loop button can still turn it off
      for a single pass without changing any exported file. */
@@ -302,6 +307,7 @@ function boot() {
   /* Open on a poster frame rather than the empty first frame, so the canvas
      shows the design immediately. Pressing Play still starts from zero. */
   state.playhead = Math.min(1.4, state.project.duration);
+  state.posterFrame = true;
   ensureSelection();
   if (dom.reducedNote) dom.reducedNote.hidden = !state.reducedMotion;
 
@@ -794,7 +800,13 @@ function renderTimeline() {
 
 function playPreview() {
   if (!state.project) return;
-  if (state.playhead >= state.project.duration - 0.01) state.playhead = 0;
+  /* The canvas opens on a poster frame. The first Play starts at zero so the
+     motion seen in the editor matches the first frame of an export; later
+     Play presses resume from wherever the user paused or scrubbed. */
+  if (state.posterFrame || state.playhead >= state.project.duration - 0.01) {
+    state.playhead = 0;
+  }
+  state.posterFrame = false;
   state.playing = true;
   state.lastFrameTs = 0;
   ensureProjectFonts();
@@ -828,6 +840,7 @@ function toggleLoopPreview() {
 
 function replayPreview() {
   state.playhead = 0;
+  state.posterFrame = false;
   if (state.media.bgVideo) state.media.bgVideo.currentTime = 0;
   renderNow();
   playPreview();
@@ -867,12 +880,33 @@ function tick(timestamp) {
 function syncBackgroundVideo() {
   const video = state.media.bgVideo;
   if (!video || state.project.background.type !== 'video') return;
+  const duration = video.duration || 1;
+  const target = state.playhead % duration;
   if (state.playing) {
-    const target = state.playhead % (video.duration || 1);
     if (Math.abs(video.currentTime - target) > 0.25) video.currentTime = target;
     if (video.paused) video.play().catch(() => {});
-  } else if (!video.paused) {
-    video.pause();
+    return;
+  }
+  if (!video.paused) video.pause();
+  if (video.readyState < 1 || Math.abs(video.currentTime - target) <= 0.05) return;
+  /* Seeking is asynchronous. Ignore duplicate requests for the same position
+     and redraw once the new frame is ready, so scrubbing shows the matching
+     background frame instead of the one the video stopped on. */
+  if (video.dataset.seekTarget && Math.abs(Number(video.dataset.seekTarget) - target) < 0.001) {
+    return;
+  }
+  video.dataset.seekTarget = String(target);
+  const handleSeeked = () => {
+    video.removeEventListener('seeked', handleSeeked);
+    delete video.dataset.seekTarget;
+    if (!state.playing) scheduleRender();
+  };
+  video.addEventListener('seeked', handleSeeked);
+  try {
+    video.currentTime = target;
+  } catch (error) {
+    video.removeEventListener('seeked', handleSeeked);
+    delete video.dataset.seekTarget;
   }
 }
 
@@ -2439,6 +2473,7 @@ function handleInput(event) {
        would otherwise overwrite the position the user just chose. */
     const next = clamp(Number(element.value), 0, state.project.duration);
     state.playhead = next;
+    state.posterFrame = false;
     pausePreview();
     updateRangeFill(element);
     renderNow();
@@ -2725,6 +2760,7 @@ function loadSavedProject(id) {
   state.project = sanitizeProject(project);
   state.project.id = id;
   state.playhead = Math.min(1.4, state.project.duration);
+  state.posterFrame = true;
   state.playing = false;
   releaseMedia();
   afterChange({ structure: true, fit: true });
@@ -2739,6 +2775,7 @@ async function handleProjectImport(file) {
     const project = parseProjectJson(text);
     state.project = project;
     state.playhead = Math.min(1.4, state.project.duration);
+    state.posterFrame = true;
     state.playing = false;
     releaseMedia();
     afterChange({ structure: true, fit: true });
@@ -2808,7 +2845,7 @@ function openExportDialog() {
   state.export.format = 'gif';
   state.export.width = '480';
   state.export.fps = 12;
-  state.export.duration = Math.min(state.project.duration, 4);
+  state.export.duration = Math.min(state.project.duration, 30);
   state.export.transparent = state.project.background.type === 'transparent';
   renderExportFormats(formatSupport());
   updateExportUI();
@@ -2887,20 +2924,20 @@ function selectExportFormat(id) {
   const format = EXPORT_FORMATS.find((item) => item.id === id);
   if (id === 'png' || id === 'svg') {
     state.export.width = 'original';
-    state.export.duration = Math.min(state.project.duration, 4);
+    state.export.duration = Math.min(state.project.duration, 30);
   } else if (id === 'gif') {
     state.export.width = '480';
     state.export.fps = 12;
-    state.export.duration = Math.min(state.project.duration, 4);
+    state.export.duration = Math.min(state.project.duration, 30);
     state.export.transparent = state.project.background.type === 'transparent';
   } else if (id === 'zip') {
     state.export.width = '720';
     state.export.fps = 15;
-    state.export.duration = Math.min(state.project.duration, 3);
+    state.export.duration = Math.min(state.project.duration, 30);
   } else {
     state.export.width = '720';
     state.export.fps = 30;
-    state.export.duration = Math.min(state.project.duration, 6);
+    state.export.duration = Math.min(state.project.duration, 30);
   }
   if (format && format.kind === 'still') state.export.transparent = state.project.background.type === 'transparent';
   renderExportFormats(support);
@@ -3044,6 +3081,7 @@ async function startExport() {
   state.export.signal = { cancelled: false };
   updateExportUI();
   setExportProgress(0, 'Preparing fonts and canvas…');
+  pausePreview();
   await ensureProjectFonts();
 
   const transparent = state.export.transparent && ['gif', 'png', 'zip', 'svg'].includes(format);
@@ -3056,10 +3094,12 @@ async function startExport() {
     let blob;
     let extension;
     if (format === 'png') {
+      await prepareExportFrame(project, state.media, state.playhead);
       blob = await exportPng(project, state.playhead, state.media);
       extension = 'png';
       setExportProgress(1, 'PNG ready.');
     } else if (format === 'svg') {
+      await prepareExportFrame(project, state.media, state.playhead);
       blob = exportSvg(project, state.playhead, state.media);
       extension = 'svg';
       setExportProgress(1, 'SVG ready.');
@@ -3116,7 +3156,15 @@ async function startExport() {
   } finally {
     state.export.busy = false;
     state.export.signal = null;
+    /* Export walks the background video through the timeline. Put it back on
+       the frame the editor is showing so the preview does not appear to jump. */
+    if (state.media.bgVideo) {
+      state.media.bgVideo.pause();
+      const videoDuration = state.media.bgVideo.duration || 1;
+      state.media.bgVideo.currentTime = state.playhead % videoDuration;
+    }
     updateExportUI();
+    renderNow();
   }
 }
 

@@ -27,6 +27,58 @@ function solidFrame(width, height, rgba) {
   return { width, height, data };
 }
 
+/* Small reference GIF-LZW decoder. The export encoder must stay readable by
+ * ordinary decoders when the dictionary grows past 511, 1023 and 2047 codes;
+ * this catches the code-width timing bug that corrupts real frames. */
+function lzwDecode(bytes, minCodeSize = 8) {
+  const clearCode = 1 << minCodeSize;
+  const endCode = clearCode + 1;
+  let codeSize = minCodeSize + 1;
+  let nextCode = endCode + 1;
+  let dictionary = new Map();
+  const reset = () => {
+    dictionary = new Map();
+    for (let value = 0; value < clearCode; value += 1) dictionary.set(value, [value]);
+    codeSize = minCodeSize + 1;
+    nextCode = endCode + 1;
+  };
+  reset();
+  let bitPosition = 0;
+  const readCode = () => {
+    let code = 0;
+    for (let bit = 0; bit < codeSize; bit += 1) {
+      const byte = bytes[bitPosition >> 3] || 0;
+      code |= ((byte >> (bitPosition & 7)) & 1) << bit;
+      bitPosition += 1;
+    }
+    return code;
+  };
+  const output = [];
+  let previous = null;
+  while (bitPosition + codeSize <= bytes.length * 8) {
+    const code = readCode();
+    if (code === clearCode) {
+      reset();
+      previous = null;
+      continue;
+    }
+    if (code === endCode) break;
+    let entry = dictionary.get(code);
+    if (!entry) {
+      if (code !== nextCode || !previous) throw new Error('Invalid LZW code ' + code);
+      entry = [...previous, previous[0]];
+    }
+    output.push(...entry);
+    if (previous && nextCode < 4096) {
+      dictionary.set(nextCode, [...previous, entry[0]]);
+      nextCode += 1;
+      if (nextCode === 1 << codeSize && codeSize < 12) codeSize += 1;
+    }
+    previous = entry;
+  }
+  return Uint8Array.from(output);
+}
+
 describe('text studio font catalogue', () => {
   it('ships at least 120 Google families plus system fonts', () => {
     expect(GOOGLE_FONTS.length).toBeGreaterThanOrEqual(120);
@@ -145,6 +197,24 @@ describe('text studio animation presets', () => {
     expect(animationState(layer, 2.5, 0, 3).alpha).toBeCloseTo(1);
     expect(animationState(layer, 3.4, 0, 3).alpha).toBeLessThan(1);
   });
+
+  it('plays a finite Repeat count and lets Loop layer repeat forever', () => {
+    const base = {
+      entrance: 'fade',
+      exit: 'fade',
+      unit: 'char',
+      duration: 1,
+      delay: 0,
+      stagger: 0,
+      hold: 0
+    };
+    const repeated = { animation: { ...base, repeat: 2, loop: false } };
+    const looped = { animation: { ...base, repeat: 1, loop: true } };
+    /* Cycle is 1s in + 0.75s out. After two passes the finite animation is
+       finished, while the looped layer is already back in its entrance. */
+    expect(animationState(repeated, 4, 0, 1).alpha).toBeCloseTo(0.15, 5);
+    expect(animationState(looped, 4, 0, 1).alpha).toBeGreaterThan(0.5);
+  });
 });
 
 describe('text studio templates', () => {
@@ -255,6 +325,26 @@ describe('text studio local encoders', () => {
     const indices = new Uint8Array([0, 1, 2, 1, 0, 3, 3, 2, 1, 0]);
     expect(lzwEncode(indices, 8).length).toBeGreaterThan(3);
     expect(encodeGif([solidFrame(8, 8, [10, 20, 30, 255])], { width: 8, height: 8 })).toBeInstanceOf(Blob);
+  });
+
+  it('round-trips LZW frames that grow the dictionary across code widths', () => {
+    const indices = new Uint8Array(256 * 256);
+    let seed = 123456789;
+    for (let index = 0; index < indices.length; index += 1) {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      indices[index] = (seed >>> 24) & 0x7f;
+    }
+    const compressed = lzwEncode(indices, 8);
+    const decoded = lzwDecode(compressed, 8);
+    expect(decoded.length).toBe(indices.length);
+    let mismatch = -1;
+    for (let index = 0; index < indices.length; index += 1) {
+      if (decoded[index] !== indices[index]) {
+        mismatch = index;
+        break;
+      }
+    }
+    expect(mismatch).toBe(-1);
   });
 
   it('writes a ZIP with a central directory and stored file names', async () => {

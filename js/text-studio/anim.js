@@ -471,8 +471,13 @@ export function animationState(layer, time, unitIndex, unitCount) {
   const repeat = Math.max(1, Math.round(Number(a.repeat) || 1));
   const cycle = delay + entrance + hold + exit + Math.max(0, unitCount - 1) * stagger;
   let local = Math.max(0, time);
-  if (repeat > 1 || a.loop) {
+  if (a.loop) {
+    /* Loop layer repeats forever for the whole timeline. */
     local = local % Math.max(0.1, cycle);
+  } else if (repeat > 1) {
+    /* Repeat N plays the animation N times, then leaves it on the final
+       frame instead of looping for the rest of the timeline. */
+    local = time < cycle * repeat ? local % Math.max(0.1, cycle) : cycle;
   } else {
     local = Math.min(local, cycle);
   }

@@ -461,7 +461,7 @@
                   <div class="ts-field"><label for="anim-direction">Direction</label><select id="anim-direction" data-bind="animation.direction" data-scope="layer"><option value="up">Up</option><option value="down">Down</option><option value="left">Left</option><option value="right">Right</option></select></div>
                 </div>
                 <div class="ts-two">
-                  <div class="ts-field"><label for="anim-repeat">Repeat <output data-out="animation.repeat">1×</output></label><input id="anim-repeat" type="number" data-bind="animation.repeat" data-scope="layer" min="1" max="30" step="1"></div>
+                  <div class="ts-field"><label for="anim-repeat">Repeat <output data-out="animation.repeat">1×</output></label><input id="anim-repeat" type="number" data-bind="animation.repeat" data-scope="layer" min="1" max="30" step="1" title="How many times this layer's animation plays before it stops. Use Loop layer to repeat for the whole timeline."></div>
                   <div class="ts-field"><label for="anim-axis">3D axis</label><select id="anim-axis" data-bind="animation.axis" data-scope="layer"><option value="y">Y axis</option><option value="x">X axis</option></select></div>
                 </div>
               </div>
@@ -484,7 +484,7 @@
               <div class="ts-control-group">
                 <h3>Playback</h3>
                 <div class="ts-check-row">
-                  <label class="ts-check"><input type="checkbox" data-bind="animation.loop" data-scope="layer"> Loop</label>
+                  <label class="ts-check"><input type="checkbox" data-bind="animation.loop" data-scope="layer" title="Repeat this layer's animation for the whole timeline"> Loop layer</label>
                   <label class="ts-check"><input type="checkbox" data-bind="animation.reverse" data-scope="layer"> Reverse order</label>
                   <label class="ts-check"><input type="checkbox" data-bind="animation.scramble" data-scope="layer"> Scramble</label>
                   <label class="ts-check"><input type="checkbox" data-bind="animation.cursor" data-scope="layer"> Type cursor</label>
@@ -592,7 +592,7 @@
           <div class="ts-transport">
             <button class="ts-play-btn" type="button" data-play data-action="play" aria-label="Play preview"><span data-play-icon aria-hidden="true">▶</span></button>
             <button class="ts-btn ts-btn-small" type="button" data-action="replay">Replay</button>
-            <button class="ts-btn ts-btn-small" type="button" data-loop data-action="toggle-loop" aria-pressed="false">Loop preview</button>
+            <button class="ts-btn ts-btn-small" type="button" data-loop data-action="toggle-loop" aria-pressed="true" title="Loop the whole preview timeline">Loop preview</button>
             <span class="ts-time" data-time-label>0.00s / 4.00s</span>
           </div>
           <label class="ts-scrub">

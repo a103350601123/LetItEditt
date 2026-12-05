@@ -113,6 +113,36 @@ function scaledCanvas(source, width, height) {
   return canvas;
 }
 
+/* Background video is a live <video> element. Before each exported frame the
+ * element must be moved to the matching timeline position; otherwise every
+ * frame reuses whichever frame the preview happened to stop on. */
+export async function prepareExportFrame(project, media, time) {
+  const video = media && media.bgVideo;
+  if (!video || !project.background || project.background.type !== 'video') return;
+  if (!video.paused) video.pause();
+  const duration = Number(video.duration);
+  if (!Number.isFinite(duration) || duration <= 0) return;
+  const target = ((time % duration) + duration) % duration;
+  if (Math.abs(video.currentTime - target) <= 0.0005 && video.readyState >= 2) return;
+  await new Promise((resolve) => {
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      video.removeEventListener('seeked', finish);
+      resolve();
+    };
+    const timer = setTimeout(finish, 2000);
+    video.addEventListener('seeked', finish, { once: true });
+    try {
+      video.currentTime = target;
+    } catch (error) {
+      finish();
+    }
+  });
+}
+
 export function exportPng(project, time, media) {
   const canvas = renderFullCanvas(project, time, media);
   return new Promise((resolve, reject) => {
@@ -159,6 +189,7 @@ export async function exportGif(project, options = {}) {
   for (let index = 0; index < frameCount; index += 1) {
     if (signal && signal.cancelled) throw new ExportCancelled();
     const time = index / fps;
+    await prepareExportFrame(clone, media, time);
     const full = renderFullCanvas(clone, time, media);
     const small = scaledCanvas(full, size.width, size.height);
     const imageData = small.getContext('2d').getImageData(0, 0, size.width, size.height);
@@ -179,7 +210,9 @@ export async function exportPngSequence(project, options = {}) {
 
   for (let index = 0; index < frameCount; index += 1) {
     if (signal && signal.cancelled) throw new ExportCancelled();
-    const full = renderFullCanvas(project, index / fps, media);
+    const time = index / fps;
+    await prepareExportFrame(project, media, time);
+    const full = renderFullCanvas(project, time, media);
     const small = scaledCanvas(full, size.width, size.height);
     const blob = await new Promise((resolve, reject) => {
       small.toBlob((value) => {
@@ -247,6 +280,7 @@ export async function exportVideo(project, options = {}) {
       if (signal && signal.cancelled) throw new ExportCancelled();
       const time = Math.min(duration, frame / fps);
       const length = Math.max(0.0005, Math.min(1 / fps, duration - time));
+      await prepareExportFrame(project, media, time);
       renderCtx.clearRect(0, 0, renderCanvas.width, renderCanvas.height);
       renderProject(renderCtx, project, time, { media });
       ctx.fillStyle = '#000000';

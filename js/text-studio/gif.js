@@ -109,9 +109,12 @@ export function lzwEncode(indices, minCodeSize = 8) {
     }
     emit(prefix);
     if (nextCode < 4096) {
+      /* Grow the code width before storing the entry at this position. The
+       * decoder is one entry behind the encoder, so bumping after inserting
+       * would write the next code one bit too wide and corrupt the stream. */
+      if (nextCode === 1 << codeSize && codeSize < 12) codeSize += 1;
       dictionary.set(key, nextCode);
       nextCode += 1;
-      if (nextCode === 1 << codeSize && codeSize < 12) codeSize += 1;
     } else {
       emit(clearCode);
       dictionary = new Map();
