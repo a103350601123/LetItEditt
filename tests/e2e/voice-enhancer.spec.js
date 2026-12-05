@@ -118,7 +118,7 @@ test.describe('AI voice enhancer', () => {
     expect(entry.matches[0].keywords).toEqual(
       expect.arrayContaining(['ai voice enhancer', 'voice enhancer free', 'voice cleaner'])
     );
-    expect(entry.total).toBe(23);
+    expect(entry.total).toBe(24);
 
     const home = await request.get('/');
     expect(home.ok()).toBe(true);

@@ -21,7 +21,7 @@ describe('AI voice enhancer release', () => {
     expect(matches[0].keywords).toEqual(
       expect.arrayContaining(['ai voice enhancer', 'voice enhancer free', 'voice cleaner'])
     );
-    expect(index.tools).toHaveLength(23);
+    expect(index.tools).toHaveLength(24);
   });
 
   it('lists every search-index tool in the sitemap exactly once', () => {

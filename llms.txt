@@ -1,6 +1,6 @@
 # LetitEdit
 
-> LetitEdit is a free, browser-based tool site for editing images, video, audio and screen recordings. The 23 published tools need no account. Most process files entirely in the browser; the AI Background Remover sends one image to Cloudflare Images only after explicit consent. The site also publishes 4 live category hubs. Roadmap categories are noindexed until a tool ships.
+> LetitEdit is a free, browser-based tool site for editing images, video, audio, animated text and screen recordings. The 24 published tools need no account. Most process files entirely in the browser; the AI Background Remover sends one image to Cloudflare Images only after explicit consent. The site also publishes 5 live category hubs. Roadmap categories are noindexed until a tool ships.
 
 Canonical site: https://letitedit.com/
 
@@ -29,6 +29,7 @@ Canonical site: https://letitedit.com/
 - [Profile Picture Auto-Crop](https://letitedit.com/media-and-motion/profile-picture-auto-crop/): Crop a profile picture around the face in your browser. Choose Facebook, LinkedIn, Instagram, X or WhatsApp sizes, adjust the zoom and download a square JPEG. No upload.
 - [Photo to Avatar](https://letitedit.com/media-and-motion/photo-to-avatar/): Turn a portrait into a flat illustrated avatar in your browser. Real segmentation, face-aware cropping and four posterised styles. Honest non-generative output, no upload.
 - [Photo to Profile Picture](https://letitedit.com/media-and-motion/photo-to-profile-picture/): Convert a photo into a profile picture in your browser. Face-aware crop, platform sizes, colour or transparent background, circle PNG and light enhancement. No upload.
+- [Animated Text Generator](https://letitedit.com/media-and-motion/animated-text-generator/): Create animated text in your browser with multiple layers, 131 presets, 140 fonts and 34 templates. Export GIF, WebM, MP4 where supported, PNG, SVG or a PNG sequence. No upload.
 
 ## Live categories
 
@@ -36,6 +37,7 @@ Canonical site: https://letitedit.com/
 - [Video Editing](https://letitedit.com/categories/video-editing/): Explore LetitEdit video editing tools. Trim a video in your browser, keep or remove a section, and download a real MP4 or WebM file without uploading it.
 - [Audio & Music Editing](https://letitedit.com/categories/audio-music-editing/): Trim, merge and convert audio in your browser. Cut a waveform, join tracks with gaps or crossfades, or convert to MP3, WAV, FLAC, M4A, OGG or AIFF. Consent before upload.
 - [Face & Portrait Editing](https://letitedit.com/categories/face-portrait-editing/): Seven free on-device tools for passport photos, face blur, portrait background blur and replacement, profile crops, illustrated avatars and profile pictures.
+- [Animation & Motion Graphics](https://letitedit.com/categories/animation-motion-graphics/): Create animated text and motion graphics in your browser. Explore live tools, honest export limits and practical guides for GIF, WebM and kinetic typography.
 
 ## How-to guides
 
@@ -65,6 +67,6 @@ Canonical site: https://letitedit.com/
 ## Notes
 
 - Tool pages document their own formats, limits and processing behaviour.
-- 23 tools are live across 4 categories. Roadmap categories remain public for navigation but are not indexed until they contain a live tool.
+- 24 tools are live across 5 categories. Roadmap categories remain public for navigation but are not indexed until they contain a live tool.
 - XML sitemap: https://letitedit.com/sitemap.xml
 - Robots policy: https://letitedit.com/robots.txt

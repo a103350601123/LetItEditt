@@ -514,7 +514,7 @@ test.describe('image to video generator', () => {
     expect(matches).toHaveLength(1);
     expect(matches[0].name).toBe('Image to Video Generator');
     expect(matches[0].category).toBe('Video Editing');
-    expect(index.tools).toHaveLength(23);
+    expect(index.tools).toHaveLength(24);
 
     const category = await request.get('/categories/video-editing/');
     expect(category.ok()).toBe(true);

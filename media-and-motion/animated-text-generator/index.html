@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<script>
+  /* Load Tag Manager after the page is usable. Events pushed to dataLayer
+     before it arrives are processed once it starts, so tracking is kept. */
+  (function () {
+    function loadGtm() {
+      if (document.querySelector('script[data-gtm-loader]')) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+      s.setAttribute('data-gtm-loader', '');
+      document.head.appendChild(s);
+    }
+    function schedule() {
+      var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+      function once() {
+        events.forEach(function (name) { window.removeEventListener(name, once); });
+        loadGtm();
+      }
+      events.forEach(function (name) {
+        window.addEventListener(name, once, { passive: true });
+      });
+      setTimeout(loadGtm, 12000);
+    }
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+  })();
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animated Text Generator – 120+ Presets &amp; Fonts | LetitEdit</title>
+<meta name="description" content="Create animated text in your browser with 131 presets, 140 fonts, 34 templates and a real timeline. Export GIF, WebM, PNG, SVG or PNG frames. No upload.">
+<meta name="theme-color" content="#2563EB">
+<link rel="canonical" href="https://letitedit.com/media-and-motion/animated-text-generator/">
+<meta property="og:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LetitEdit — free browser tools for images, video and audio">
+<meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+<meta name="twitter:image:alt" content="LetitEdit — free browser tools for images, video and audio">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Animated Text Generator – 120+ Presets &amp; Fonts | LetitEdit">
+<meta property="og:description" content="Create animated text in your browser with 131 presets, 140 fonts, 34 templates and a real timeline. Export GIF, WebM, PNG, SVG or PNG frames. No upload.">
+<meta property="og:url" content="https://letitedit.com/media-and-motion/animated-text-generator/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Animated Text Generator – 120+ Presets &amp; Fonts | LetitEdit">
+<meta name="twitter:description" content="Create animated text in your browser with 131 presets, 140 fonts, 34 templates and a real timeline. Export GIF, WebM, PNG, SVG or PNG frames. No upload.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563EB'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/saas.css">
+<link rel="stylesheet" href="../../css/text-studio.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Animation & Motion Graphics","item":"https://letitedit.com/categories/animation-motion-graphics/"},{"@type":"ListItem","position":4,"name":"Animated Text Generator","item":"https://letitedit.com/media-and-motion/animated-text-generator/"}]},{"@type":"SoftwareApplication","name":"Animated Text Generator","applicationCategory":"MultimediaApplication","operatingSystem":"Any modern desktop or mobile browser","url":"https://letitedit.com/media-and-motion/animated-text-generator/","description":"Create animated text in your browser with 131 presets, 140 fonts, 34 templates and a real timeline. Export GIF, WebM, PNG, SVG or PNG frames. No upload.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["131 editable animation presets across 10 groups","140 font families with on-demand loading and custom font upload","34 editable starting templates","Multiple text layers with per-layer styling and animation","Canvas sizes for YouTube, Shorts, Reels, TikTok, Instagram and custom sizes","GIF, WebM, MP4 where supported, PNG, SVG and PNG sequence ZIP export","Local projects, autosave, undo and redo","No upload, no account and no watermark"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this animated text generator free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The editor, fonts, presets and exports are free. There is no account, subscription, watermark or paid API."}},{"@type":"Question","name":"Does it upload my text or media?","acceptedAnswer":{"@type":"Answer","text":"No. Text, fonts, background images and videos stay in this browser tab. Google Fonts stylesheets are requested from Google when a family is used, but your project text is not sent to a LetitEdit server."}},{"@type":"Question","name":"How many fonts and animation presets are included?","acceptedAnswer":{"@type":"Answer","text":"The catalogue contains 140 font families (138 Google Fonts plus two system families) and 131 animation presets in ten groups. The editor also accepts your own TTF, OTF, WOFF or WOFF2 font."}},{"@type":"Question","name":"Can I export a real GIF?","acceptedAnswer":{"@type":"Answer","text":"Yes. The GIF encoder runs locally and writes a standard animated GIF89a file with optional transparency. GIF is limited to 256 colours, so subtle gradients may band."}},{"@type":"Question","name":"Can I export MP4 or transparent video?","acceptedAnswer":{"@type":"Answer","text":"MP4 is offered only when this browser can encode H.264 with WebCodecs. Transparent WebM is not offered because alpha WebM is not verified here; use transparent GIF, PNG or a PNG sequence instead."}},{"@type":"Question","name":"Is the SVG export animated?","acceptedAnswer":{"@type":"Answer","text":"No. SVG export is one frame with real vector text and effects. Complex per-character motion is frozen at the playhead. Use GIF, WebM or a PNG sequence for motion."}},{"@type":"Question","name":"Can I save a project and reopen it later?","acceptedAnswer":{"@type":"Answer","text":"Yes. Projects save to this browser and can be reopened from the project dialog. You can also download the project as JSON and import it later. Background image and video files must be re-added because browsers cannot reopen local files automatically."}},{"@type":"Question","name":"Does it work on a phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. The editor switches to a tabbed layout at narrow widths. Large canvases and long GIF or PNG-sequence exports are slower on phones, and the browser may stop very large jobs."}},{"@type":"Question","name":"Which fonts can I upload?","acceptedAnswer":{"@type":"Answer","text":"TTF, OTF, WOFF and WOFF2 files up to 8 MB. Use a font you have the right to embed. Uploaded fonts stay in the current tab and are not sent anywhere."}},{"@type":"Question","name":"Are the animations respectful of reduced motion?","acceptedAnswer":{"@type":"Answer","text":"Yes. When your system asks for reduced motion, the editor opens paused and does not autoplay a preset or template. You can still press Play to preview the animation deliberately."}}]}]}
+</script>
+</head>
+<body class="ts-page">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="topbar">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+    <div class="nav-links" id="primary-links">
+      <a href="/categories/">Categories</a>
+      <a href="/blog/">Blog</a>
+      <a href="/news/">News</a>
+      <a href="/faq/">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="menu-button" type="button" aria-controls="primary-links" aria-expanded="false">Menu</button>
+    </div>
+  </nav>
+</header>
+<main id="main-content">
+<nav class="container breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../">Home</a><span aria-hidden="true">/</span>
+  <a href="../../categories/">Categories</a><span aria-hidden="true">/</span>
+  <a href="../../categories/animation-motion-graphics/">Animation &amp; Motion Graphics</a><span aria-hidden="true">/</span>
+  <span aria-current="page">Animated Text Generator</span>
+</nav>
+
+<section class="ts-hero">
+  <div class="container ts-hero-inner">
+    <div class="ts-hero-copy">
+      <span class="ts-eyebrow">Media &amp; Motion · Animation &amp; Motion Graphics · Live tool</span>
+      <h1>Animated Text Generator</h1>
+      <p class="ts-lede">Build kinetic typography in a real editor: multiple text layers, 131 animation presets, 140 font families and a timeline you can scrub. Export a genuine GIF, WebM, PNG, SVG or PNG sequence from your browser. No account and no upload.</p>
+      <ul class="ts-points">
+        <li>131 presets in 10 groups</li>
+        <li>140 font families</li>
+        <li>34 editable templates</li>
+        <li>GIF, WebM, PNG, SVG</li>
+      </ul>
+      <div class="ts-hero-actions">
+        <a class="ts-btn ts-btn-primary" href="#workspace">Open the editor</a>
+        <a class="ts-btn ts-btn-ghost" href="#how-to">How it works</a>
+        <span class="ts-hero-note">Everything runs in this tab.</span>
+      </div>
+    </div>
+    <div class="ts-hero-art" aria-hidden="true">
+      <div class="ts-hero-window">
+        <div class="ts-hero-bar">
+          <span class="ts-dots"><i></i><i></i><i></i></span>
+          <span>kinetic-title.atg</span>
+          <span class="ts-hero-badge">Local</span>
+        </div>
+        <div class="ts-hero-stage">
+          <span class="ts-hero-grid"></span>
+          <span class="ts-hero-word">MAKE<br>IT MOVE</span>
+          <span class="ts-hero-chip">131 presets</span>
+        </div>
+        <div class="ts-hero-timeline">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <i></i>
+        </div>
+        <div class="ts-hero-foot"><span>No upload</span><span>No account</span><span>Free</span></div>
+      </div>
+      <div class="ts-hero-float"><strong>Timeline ready</strong><span>Scrub, loop, replay</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="ts-workspace-section" id="workspace">
+  <div class="ts-container">
+    <div class="ts-app" data-app data-mobile-panel="text">
+      <div class="ts-toolbar">
+        <div class="ts-toolbar-brand">
+          <span class="ts-mark" aria-hidden="true">At</span>
+          <label class="ts-project-name">
+            <span class="visually-hidden">Project name</span>
+            <input type="text" data-project-name maxlength="80" value="Untitled project" autocomplete="off">
+          </label>
+        </div>
+        <div class="ts-toolbar-actions" role="group" aria-label="Project actions">
+          <button class="ts-btn ts-btn-small" type="button" data-action="new" title="New blank project">New</button>
+          <button class="ts-btn ts-btn-small" type="button" data-action="save" title="Save project in this browser (Ctrl+S)">Save</button>
+          <button class="ts-btn ts-btn-small" type="button" data-action="open" title="Open a saved project or import JSON">Open</button>
+          <span class="ts-toolbar-divider" aria-hidden="true"></span>
+          <button class="ts-icon-btn" type="button" data-undo data-action="undo" aria-label="Undo" title="Undo (Ctrl+Z)">↶</button>
+          <button class="ts-icon-btn" type="button" data-redo data-action="redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)">↷</button>
+          <button class="ts-icon-btn" type="button" data-action="shortcuts" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
+          <button class="ts-btn ts-btn-primary ts-btn-small" type="button" data-action="export" title="Export (Ctrl+E)">Export</button>
+        </div>
+        <div class="ts-toolbar-status">
+          <span class="ts-autosave" data-autosave>Ready · autosave on</span>
+          <span class="ts-status" data-status role="status" aria-live="polite">Editor ready.</span>
+        </div>
+      </div>
+
+      <div class="ts-editor-grid">
+        <aside class="ts-sidebar ts-sidebar--left" data-sidebar-left aria-label="Design panels">
+          <div class="ts-tablist" role="tablist" aria-label="Design panels">
+            <button type="button" role="tab" id="tab-left-text" data-tab-group="left" data-tab="text" aria-selected="true" aria-controls="pane-text">Text</button>
+            <button type="button" role="tab" id="tab-left-templates" data-tab-group="left" data-tab="templates" aria-selected="false" aria-controls="pane-templates" tabindex="-1">Templates</button>
+            <button type="button" role="tab" id="tab-left-fonts" data-tab-group="left" data-tab="fonts" aria-selected="false" aria-controls="pane-fonts" tabindex="-1">Fonts</button>
+            <button type="button" role="tab" id="tab-left-presets" data-tab-group="left" data-tab="presets" aria-selected="false" aria-controls="pane-presets" tabindex="-1">Presets</button>
+            <button type="button" role="tab" id="tab-left-effects" data-tab-group="left" data-tab="effects" aria-selected="false" aria-controls="pane-effects" tabindex="-1">Effects</button>
+          </div>
+          <div class="ts-sidebar-body">
+            <section class="ts-pane" id="pane-text" data-left-pane="text" role="tabpanel" aria-labelledby="tab-left-text">
+              <div class="ts-pane-head">
+                <div><h2>Text layers</h2><p>Every layer keeps its own style and animation.</p></div>
+                <button class="ts-btn ts-btn-small ts-btn-primary" type="button" data-action="add-layer">+ Add</button>
+              </div>
+              <div class="ts-layer-list" data-layer-list></div>
+              <div class="ts-field">
+                <label for="layer-name">Layer name</label>
+                <input id="layer-name" type="text" data-layer-name maxlength="80" autocomplete="off">
+              </div>
+              <div class="ts-field">
+                <label for="layer-text">Text</label>
+                <textarea id="layer-text" data-layer-text rows="4" maxlength="2000" placeholder="Type your headline…"></textarea>
+                <p class="ts-help">Press Enter for a new line. Character, word and line animation units follow this text.</p>
+              </div>
+              <div class="ts-field">
+                <span class="ts-label">Alignment</span>
+                <div class="ts-seg" role="group" aria-label="Text alignment">
+                  <button type="button" data-align="left" aria-pressed="false" title="Align left">Left</button>
+                  <button type="button" data-align="center" aria-pressed="true" title="Align centre">Centre</button>
+                  <button type="button" data-align="right" aria-pressed="false" title="Align right">Right</button>
+                </div>
+              </div>
+              <div class="ts-check-row">
+                <label class="ts-check"><input type="checkbox" data-bind="style.uppercase" data-scope="layer"> Uppercase</label>
+                <label class="ts-check"><input type="checkbox" data-bind="style.italic" data-scope="layer"> Italic</label>
+              </div>
+              <div class="ts-button-row">
+                <button class="ts-btn ts-btn-small" type="button" data-action="duplicate">Duplicate</button>
+                <button class="ts-btn ts-btn-small" type="button" data-action="delete-layer">Delete layer</button>
+              </div>
+              <p class="ts-help">Tip: drag the canvas to reposition the selected layer, or use the arrow keys for fine nudges.</p>
+            </section>
+
+            <section class="ts-pane" id="pane-templates" data-left-pane="templates" role="tabpanel" aria-labelledby="tab-left-templates" hidden>
+              <div class="ts-pane-head">
+                <div><h2>Templates</h2><p data-template-count>34 editable designs</p></div>
+              </div>
+              <div class="ts-field">
+                <label for="template-search">Search templates</label>
+                <input id="template-search" type="search" data-template-search placeholder="YouTube, quote, sale, story…" autocomplete="off">
+              </div>
+              <div class="ts-template-grid" data-template-list></div>
+              <p class="ts-help">A template replaces the current project with editable layers. You can undo it.</p>
+            </section>
+
+            <section class="ts-pane" id="pane-fonts" data-left-pane="fonts" role="tabpanel" aria-labelledby="tab-left-fonts" hidden>
+              <div class="ts-pane-head">
+                <div><h2>Fonts</h2><p data-font-count>140 families</p></div>
+                <label class="ts-btn ts-btn-small ts-btn-primary" for="custom-font">Upload</label>
+                <input id="custom-font" class="visually-hidden" type="file" data-custom-font accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2">
+              </div>
+              <div class="ts-field">
+                <label for="font-search">Search fonts</label>
+                <input id="font-search" type="search" data-font-search placeholder="Search family or category…" autocomplete="off">
+              </div>
+              <div class="ts-two">
+                <div class="ts-field">
+                  <label for="font-category">Category</label>
+                  <select id="font-category" data-font-category></select>
+                </div>
+                <div class="ts-field">
+                  <label for="font-sort">Sort</label>
+                  <select id="font-sort" data-font-sort>
+                    <option value="az">A–Z</option>
+                    <option value="za">Z–A</option>
+                    <option value="category">Category</option>
+                    <option value="weights">Most weights</option>
+                    <option value="recent">Recently used</option>
+                  </select>
+                </div>
+              </div>
+              <div class="ts-field">
+                <label for="font-preview">Preview text</label>
+                <input id="font-preview" type="text" data-font-preview placeholder="Use the selected layer text" autocomplete="off">
+              </div>
+              <div class="ts-font-list" data-font-list></div>
+              <p class="ts-help">Google Fonts load only when a card scrolls into view or a font is applied. Uploaded fonts stay in this tab.</p>
+            </section>
+
+            <section class="ts-pane" id="pane-presets" data-left-pane="presets" role="tabpanel" aria-labelledby="tab-left-presets" hidden>
+              <div class="ts-pane-head">
+                <div><h2>Animation presets</h2><p data-preset-count>131 presets</p></div>
+              </div>
+              <div class="ts-field">
+                <label for="preset-search">Search presets</label>
+                <input id="preset-search" type="search" data-preset-search placeholder="Glitch, neon, typing, cinematic…" autocomplete="off">
+              </div>
+              <div class="ts-preset-list" data-preset-list></div>
+              <p class="ts-help">Applying a preset copies its timing, easing and look into the selected layer. Every value remains editable in the Animate and Style panels.</p>
+            </section>
+
+            <section class="ts-pane" id="pane-effects" data-left-pane="effects" role="tabpanel" aria-labelledby="tab-left-effects" hidden>
+              <div class="ts-pane-head">
+                <div><h2>Quick effects</h2><p>One-click looks built from the same controls.</p></div>
+              </div>
+              <div class="ts-effect-grid" data-effect-list></div>
+              <p class="ts-help">These set colour, gradient, glow, outline and animation defaults. Adjust anything afterwards.</p>
+            </section>
+          </div>
+        </aside>
+
+        <section class="ts-stage-column" aria-label="Canvas preview">
+          <div class="ts-stage-bar">
+            <div class="ts-stage-heading">
+              <strong>Preview</strong>
+              <span data-stage-size>1280 × 720 · 16:9</span>
+            </div>
+            <div class="ts-stage-tools">
+              <label class="ts-inline-field">Zoom
+                <select data-zoom>
+                  <option value="fit" selected>Fit</option>
+                  <option value="50">50%</option>
+                  <option value="75">75%</option>
+                  <option value="100">100%</option>
+                  <option value="125">125%</option>
+                </select>
+              </label>
+              <label class="ts-check ts-check-inline"><input type="checkbox" data-guides-toggle checked> Guides</label>
+              <button class="ts-icon-btn" type="button" data-action="replay" aria-label="Replay preview" title="Replay (R)">↺</button>
+            </div>
+          </div>
+          <div class="ts-stage-viewport" data-stage-viewport>
+            <div class="ts-canvas-shell" data-canvas-shell>
+              <canvas data-canvas aria-label="Animated text canvas. Drag to move the selected layer."></canvas>
+              <div class="ts-guides" data-guides aria-hidden="true">
+                <span class="ts-guide-safe"></span>
+                <span class="ts-guide-v"></span>
+                <span class="ts-guide-h"></span>
+                <span class="ts-guide-third-v1"></span>
+                <span class="ts-guide-third-v2"></span>
+                <span class="ts-guide-third-h1"></span>
+                <span class="ts-guide-third-h2"></span>
+              </div>
+            </div>
+          </div>
+          <div class="ts-stage-foot">
+            <span data-stage-selection>Headline · Anton · 120px</span>
+            <span>Drag to move · arrow keys nudge · Space plays</span>
+          </div>
+        </section>
+
+        <aside class="ts-sidebar ts-sidebar--right" data-sidebar-right aria-label="Style and animation panels">
+          <div class="ts-tablist" role="tablist" aria-label="Style and animation panels">
+            <button type="button" role="tab" id="tab-right-style" data-tab-group="right" data-tab="style" aria-selected="true" aria-controls="pane-style">Style</button>
+            <button type="button" role="tab" id="tab-right-animation" data-tab-group="right" data-tab="animation" aria-selected="false" aria-controls="pane-animation" tabindex="-1">Animate</button>
+            <button type="button" role="tab" id="tab-right-canvas" data-tab-group="right" data-tab="canvas" aria-selected="false" aria-controls="pane-canvas" tabindex="-1">Canvas</button>
+          </div>
+          <div class="ts-sidebar-body">
+            <section class="ts-pane" id="pane-style" data-right-pane="style" role="tabpanel" aria-labelledby="tab-right-style">
+              <div class="ts-pane-head">
+                <div><h2>Style</h2><p>Selected layer typography and effects.</p></div>
+              </div>
+              <div class="ts-control-group">
+                <h3>Typography</h3>
+                <div class="ts-field">
+                  <label for="style-font">Font family</label>
+                  <select id="style-font" data-font-select data-bind="style.font" data-scope="layer"></select>
+                </div>
+                <div class="ts-two">
+                  <div class="ts-field">
+                    <label for="style-weight">Weight</label>
+                    <select id="style-weight" data-weight-select data-bind="style.weight" data-scope="layer"></select>
+                  </div>
+                  <div class="ts-field">
+                    <label for="style-size">Size <output data-out="style.size">120</output></label>
+                    <input id="style-size" type="number" data-bind="style.size" data-scope="layer" min="6" max="600" step="1">
+                  </div>
+                </div>
+                <div class="ts-field">
+                  <label for="style-size-range">Size <output data-out="style.size">120</output></label>
+                  <input id="style-size-range" type="range" data-bind="style.size" data-scope="layer" min="6" max="400" step="1">
+                </div>
+                <div class="ts-field">
+                  <label for="style-spacing">Letter spacing <output data-out="style.letterSpacing">2</output></label>
+                  <input id="style-spacing" type="range" data-bind="style.letterSpacing" data-scope="layer" min="-10" max="60" step="0.5">
+                </div>
+                <div class="ts-field">
+                  <label for="style-leading">Line height <output data-out="style.lineHeight">1.08</output></label>
+                  <input id="style-leading" type="range" data-bind="style.lineHeight" data-scope="layer" min="0.7" max="2.4" step="0.01">
+                </div>
+              </div>
+
+              <div class="ts-control-group">
+                <h3>Fill</h3>
+                <div class="ts-field">
+                  <label for="style-color">Text colour</label>
+                  <input id="style-color" type="color" data-bind="style.color" data-scope="layer">
+                </div>
+                <label class="ts-check"><input type="checkbox" data-bind="style.gradient.enabled" data-scope="layer"> Use gradient fill</label>
+                <div class="ts-gradient-group" data-gradient-group hidden>
+                  <div class="ts-three">
+                    <div class="ts-field"><label for="gradient-from">From</label><input id="gradient-from" type="color" data-bind="style.gradient.from" data-scope="layer"></div>
+                    <div class="ts-field"><label for="gradient-via">Middle</label><input id="gradient-via" type="color" data-bind="style.gradient.via" data-scope="layer"></div>
+                    <div class="ts-field"><label for="gradient-to">To</label><input id="gradient-to" type="color" data-bind="style.gradient.to" data-scope="layer"></div>
+                  </div>
+                  <div class="ts-field">
+                    <label for="gradient-angle">Gradient angle <output data-out="style.gradient.angle">90</output></label>
+                    <input id="gradient-angle" type="range" data-bind="style.gradient.angle" data-scope="layer" min="0" max="360" step="1">
+                  </div>
+                </div>
+              </div>
+
+              <div class="ts-control-group">
+                <h3>Outline and glow</h3>
+                <div class="ts-two">
+                  <div class="ts-field"><label for="stroke-width">Outline <output data-out="style.stroke.width">0</output></label><input id="stroke-width" type="range" data-bind="style.stroke.width" data-scope="layer" min="0" max="20" step="0.5"></div>
+                  <div class="ts-field"><label for="stroke-color">Outline colour</label><input id="stroke-color" type="text" data-bind="style.stroke.color" data-scope="layer" autocomplete="off"></div>
+                </div>
+                <label class="ts-check"><input type="checkbox" data-bind="style.strokeOnly" data-scope="layer"> Outline only, no fill</label>
+                <div class="ts-two">
+                  <div class="ts-field"><label for="glow-blur">Glow <output data-out="style.glow.blur">0</output></label><input id="glow-blur" type="range" data-bind="style.glow.blur" data-scope="layer" min="0" max="80" step="1"></div>
+                  <div class="ts-field"><label for="glow-color">Glow colour</label><input id="glow-color" type="text" data-bind="style.glow.color" data-scope="layer" autocomplete="off"></div>
+                </div>
+              </div>
+
+              <div class="ts-control-group">
+                <h3>Shadow</h3>
+                <div class="ts-field"><label for="shadow-blur">Blur <output data-out="style.shadow.blur">18</output></label><input id="shadow-blur" type="range" data-bind="style.shadow.blur" data-scope="layer" min="0" max="80" step="1"></div>
+                <div class="ts-three">
+                  <div class="ts-field"><label for="shadow-x">X</label><input id="shadow-x" type="number" data-bind="style.shadow.x" data-scope="layer" min="-40" max="40" step="1"></div>
+                  <div class="ts-field"><label for="shadow-y">Y</label><input id="shadow-y" type="number" data-bind="style.shadow.y" data-scope="layer" min="-40" max="40" step="1"></div>
+                  <div class="ts-field"><label for="shadow-color">Colour</label><input id="shadow-color" type="text" data-bind="style.shadow.color" data-scope="layer" autocomplete="off"></div>
+                </div>
+              </div>
+
+              <div class="ts-control-group">
+                <h3>Text plate</h3>
+                <label class="ts-check"><input type="checkbox" data-bind="style.background.enabled" data-scope="layer"> Add a background plate</label>
+                <div class="ts-two">
+                  <div class="ts-field"><label for="plate-color">Plate colour</label><input id="plate-color" type="text" data-bind="style.background.color" data-scope="layer" autocomplete="off"></div>
+                  <div class="ts-field"><label for="plate-padding">Padding <output data-out="style.background.padding">24</output></label><input id="plate-padding" type="range" data-bind="style.background.padding" data-scope="layer" min="0" max="120" step="1"></div>
+                </div>
+                <div class="ts-field"><label for="plate-radius">Corner radius <output data-out="style.background.radius">18</output></label><input id="plate-radius" type="range" data-bind="style.background.radius" data-scope="layer" min="0" max="120" step="1"></div>
+              </div>
+
+              <div class="ts-control-group">
+                <h3>Transform</h3>
+                <div class="ts-field"><label for="layer-opacity">Opacity <output data-out="opacity">100%</output></label><input id="layer-opacity" type="range" data-bind="opacity" data-scope="layer" min="0" max="1" step="0.01"></div>
+                <div class="ts-field"><label for="layer-rotation">Rotation <output data-out="rotation">0</output></label><input id="layer-rotation" type="range" data-bind="rotation" data-scope="layer" min="-180" max="180" step="1"></div>
+                <div class="ts-two">
+                  <div class="ts-field"><label for="layer-x">X <output data-out="x">50%</output></label><input id="layer-x" type="range" data-bind="x" data-scope="layer" min="0" max="1" step="0.005"></div>
+                  <div class="ts-field"><label for="layer-y">Y <output data-out="y">50%</output></label><input id="layer-y" type="range" data-bind="y" data-scope="layer" min="0" max="1" step="0.005"></div>
+                </div>
+                <div class="ts-field"><label for="layer-width">Text box width <output data-out="width">82%</output></label><input id="layer-width" type="range" data-bind="width" data-scope="layer" min="0.1" max="1.4" step="0.01"></div>
+              </div>
+            </section>
+
+            <section class="ts-pane" id="pane-animation" data-right-pane="animation" role="tabpanel" aria-labelledby="tab-right-animation" hidden>
+              <div class="ts-pane-head">
+                <div><h2>Animate</h2><p>Entrance, hold and exit are composed independently.</p></div>
+              </div>
+              <div class="ts-control-group">
+                <h3>Preset</h3>
+                <div class="ts-field">
+                  <label for="animation-preset">Animation preset</label>
+                  <select id="animation-preset" data-preset-select data-bind="animation.presetId" data-scope="layer"></select>
+                </div>
+                <div class="ts-two">
+                  <div class="ts-field"><label for="entrance">Entrance</label><select id="entrance" data-entrance-select data-bind="animation.entrance" data-scope="layer"></select></div>
+                  <div class="ts-field"><label for="exit">Exit</label><select id="exit" data-exit-select data-bind="animation.exit" data-scope="layer"></select></div>
+                </div>
+                <div class="ts-field">
+                  <span class="ts-label">Animate by</span>
+                  <div class="ts-seg" role="group" aria-label="Animation unit">
+                    <button type="button" data-unit="all" aria-pressed="false">All</button>
+                    <button type="button" data-unit="char" aria-pressed="false">Character</button>
+                    <button type="button" data-unit="word" aria-pressed="true">Word</button>
+                    <button type="button" data-unit="line" aria-pressed="false">Line</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ts-control-group">
+                <h3>Timing</h3>
+                <div class="ts-field"><label for="anim-duration">Duration <output data-out="animation.duration">1s</output></label><input id="anim-duration" type="range" data-bind="animation.duration" data-scope="layer" min="0.05" max="4" step="0.05"></div>
+                <div class="ts-field"><label for="anim-delay">Delay <output data-out="animation.delay">0s</output></label><input id="anim-delay" type="range" data-bind="animation.delay" data-scope="layer" min="0" max="4" step="0.05"></div>
+                <div class="ts-field"><label for="anim-stagger">Stagger <output data-out="animation.stagger">0.1s</output></label><input id="anim-stagger" type="range" data-bind="animation.stagger" data-scope="layer" min="0" max="0.5" step="0.005"></div>
+                <div class="ts-field"><label for="anim-hold">Hold <output data-out="animation.hold">2s</output></label><input id="anim-hold" type="range" data-bind="animation.hold" data-scope="layer" min="0" max="8" step="0.1"></div>
+                <div class="ts-two">
+                  <div class="ts-field"><label for="anim-easing">Easing</label><select id="anim-easing" data-easing-select data-bind="animation.easing" data-scope="layer"></select></div>
+                  <div class="ts-field"><label for="anim-direction">Direction</label><select id="anim-direction" data-bind="animation.direction" data-scope="layer"><option value="up">Up</option><option value="down">Down</option><option value="left">Left</option><option value="right">Right</option></select></div>
+                </div>
+                <div class="ts-two">
+                  <div class="ts-field"><label for="anim-repeat">Repeat <output data-out="animation.repeat">1×</output></label><input id="anim-repeat" type="number" data-bind="animation.repeat" data-scope="layer" min="1" max="30" step="1"></div>
+                  <div class="ts-field"><label for="anim-axis">3D axis</label><select id="anim-axis" data-bind="animation.axis" data-scope="layer"><option value="y">Y axis</option><option value="x">X axis</option></select></div>
+                </div>
+              </div>
+
+              <div class="ts-control-group">
+                <h3>Motion shape</h3>
+                <div class="ts-field"><label for="anim-distance">Distance <output data-out="animation.distance">90</output></label><input id="anim-distance" type="range" data-bind="animation.distance" data-scope="layer" min="0" max="400" step="1"></div>
+                <div class="ts-two">
+                  <div class="ts-field"><label for="anim-from-scale">From scale <output data-out="animation.fromScale">0.6</output></label><input id="anim-from-scale" type="range" data-bind="animation.fromScale" data-scope="layer" min="0.05" max="3" step="0.05"></div>
+                  <div class="ts-field"><label for="anim-to-scale">To scale <output data-out="animation.toScale">1</output></label><input id="anim-to-scale" type="range" data-bind="animation.toScale" data-scope="layer" min="0.05" max="3" step="0.05"></div>
+                </div>
+                <div class="ts-field"><label for="anim-rotate">Rotation <output data-out="animation.rotate">0</output></label><input id="anim-rotate" type="range" data-bind="animation.rotate" data-scope="layer" min="-360" max="360" step="1"></div>
+                <div class="ts-two">
+                  <div class="ts-field"><label for="anim-blur">Blur <output data-out="animation.blur">12</output></label><input id="anim-blur" type="range" data-bind="animation.blur" data-scope="layer" min="0" max="60" step="1"></div>
+                  <div class="ts-field"><label for="anim-glow">Glow <output data-out="animation.glow">0</output></label><input id="anim-glow" type="range" data-bind="animation.glow" data-scope="layer" min="0" max="60" step="1"></div>
+                </div>
+                <div class="ts-field"><label for="anim-bounce">Bounce <output data-out="animation.bounce">1</output></label><input id="anim-bounce" type="range" data-bind="animation.bounce" data-scope="layer" min="0" max="3" step="0.1"></div>
+              </div>
+
+              <div class="ts-control-group">
+                <h3>Playback</h3>
+                <div class="ts-check-row">
+                  <label class="ts-check"><input type="checkbox" data-bind="animation.loop" data-scope="layer"> Loop</label>
+                  <label class="ts-check"><input type="checkbox" data-bind="animation.reverse" data-scope="layer"> Reverse order</label>
+                  <label class="ts-check"><input type="checkbox" data-bind="animation.scramble" data-scope="layer"> Scramble</label>
+                  <label class="ts-check"><input type="checkbox" data-bind="animation.cursor" data-scope="layer"> Type cursor</label>
+                </div>
+                <div class="ts-button-row">
+                  <button class="ts-btn ts-btn-small ts-btn-primary" type="button" data-action="play">Play / pause</button>
+                  <button class="ts-btn ts-btn-small" type="button" data-action="replay">Replay</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="ts-pane" id="pane-canvas" data-right-pane="canvas" role="tabpanel" aria-labelledby="tab-right-canvas" hidden>
+              <div class="ts-pane-head">
+                <div><h2>Canvas</h2><p data-size-label>1280 × 720</p></div>
+              </div>
+              <div class="ts-control-group">
+                <h3>Size</h3>
+                <div class="ts-field">
+                  <label for="size-preset">Platform preset</label>
+                  <select id="size-preset" data-size-preset></select>
+                </div>
+                <div class="ts-two">
+                  <div class="ts-field"><label for="canvas-width">Width</label><input id="canvas-width" type="number" data-bind="width" data-scope="project" min="64" max="4096" step="1"></div>
+                  <div class="ts-field"><label for="canvas-height">Height</label><input id="canvas-height" type="number" data-bind="height" data-scope="project" min="64" max="4096" step="1"></div>
+                </div>
+                <div class="ts-two">
+                  <div class="ts-field"><label for="canvas-duration">Duration (seconds)</label><input id="canvas-duration" type="number" data-bind="duration" data-scope="project" min="0.5" max="30" step="0.1"></div>
+                  <div class="ts-field"><label for="canvas-fps">Preview frame rate</label><input id="canvas-fps" type="number" data-bind="fps" data-scope="project" min="1" max="60" step="1"></div>
+                </div>
+              </div>
+
+              <div class="ts-control-group">
+                <h3>Background</h3>
+                <div class="ts-seg ts-seg-wrap" role="group" aria-label="Background type">
+                  <button type="button" data-bg-type="solid" aria-pressed="true">Solid</button>
+                  <button type="button" data-bg-type="gradient" aria-pressed="false">Gradient</button>
+                  <button type="button" data-bg-type="transparent" aria-pressed="false">Transparent</button>
+                  <button type="button" data-bg-type="image" aria-pressed="false">Image</button>
+                  <button type="button" data-bg-type="video" aria-pressed="false">Video</button>
+                </div>
+
+                <div data-bg-group="solid">
+                  <div class="ts-field"><label for="bg-color">Background colour</label><input id="bg-color" type="text" data-bind="background.color" data-scope="project" autocomplete="off"></div>
+                </div>
+                <div data-bg-group="gradient" hidden>
+                  <div class="ts-two">
+                    <div class="ts-field"><label for="bg-from">From</label><input id="bg-from" type="color" data-bind="background.from" data-scope="project"></div>
+                    <div class="ts-field"><label for="bg-to">To</label><input id="bg-to" type="color" data-bind="background.to" data-scope="project"></div>
+                  </div>
+                  <div class="ts-field"><label for="bg-angle">Angle <output data-out="background.angle" data-scope="project">135</output></label><input id="bg-angle" type="range" data-bind="background.angle" data-scope="project" min="0" max="360" step="1"></div>
+                </div>
+                <div data-bg-group="image" hidden>
+                  <div class="ts-media-row">
+                    <span data-bg-image-name>No image</span>
+                    <span class="ts-media-actions">
+                      <button class="ts-btn ts-btn-small" type="button" data-action="choose-image">Choose image</button>
+                      <button class="ts-btn ts-btn-small ts-btn-ghost" type="button" data-action="remove-image">Remove</button>
+                    </span>
+                  </div>
+                  <input class="visually-hidden" type="file" data-bg-image-input accept="image/*">
+                </div>
+                <div data-bg-group="video" hidden>
+                  <div class="ts-media-row">
+                    <span data-bg-video-name>No video</span>
+                    <span class="ts-media-actions">
+                      <button class="ts-btn ts-btn-small" type="button" data-action="choose-video">Choose video</button>
+                      <button class="ts-btn ts-btn-small ts-btn-ghost" type="button" data-action="remove-video">Remove</button>
+                    </span>
+                  </div>
+                  <input class="visually-hidden" type="file" data-bg-video-input accept="video/*">
+                </div>
+                <div data-bg-group="transparent" hidden>
+                  <p class="ts-help">The canvas checkerboard is only a preview. Transparent GIF, PNG and PNG frames keep an alpha channel. Transparent video is not offered.</p>
+                </div>
+                <p class="ts-help ts-media-note" data-media-note hidden></p>
+              </div>
+
+              <div class="ts-control-group">
+                <h3>View</h3>
+                <label class="ts-check"><input type="checkbox" data-guides-toggle checked> Show safe area and centre guides</label>
+                <p class="ts-help">Guides are preview-only and never appear in an export.</p>
+                <div class="ts-button-row">
+                  <button class="ts-btn ts-btn-small" type="button" data-action="clear">Clear canvas</button>
+                  <button class="ts-btn ts-btn-small ts-btn-ghost" type="button" data-action="new">New project</button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </aside>
+
+        <nav class="ts-mobile-switcher" data-mobile-switcher aria-label="Editor panels">
+          <button type="button" data-mobile-tab="text" aria-selected="true" aria-pressed="true">Text</button>
+          <button type="button" data-mobile-tab="templates" aria-selected="false" aria-pressed="false">Templates</button>
+          <button type="button" data-mobile-tab="fonts" aria-selected="false" aria-pressed="false">Fonts</button>
+          <button type="button" data-mobile-tab="presets" aria-selected="false" aria-pressed="false">Presets</button>
+          <button type="button" data-mobile-tab="effects" aria-selected="false" aria-pressed="false">Effects</button>
+          <button type="button" data-mobile-tab="style" aria-selected="false" aria-pressed="false">Style</button>
+          <button type="button" data-mobile-tab="animation" aria-selected="false" aria-pressed="false">Animate</button>
+          <button type="button" data-mobile-tab="canvas" aria-selected="false" aria-pressed="false">Canvas</button>
+        </nav>
+      </div>
+
+      <div class="ts-timeline" aria-label="Timeline">
+        <div class="ts-timeline-head">
+          <div class="ts-transport">
+            <button class="ts-play-btn" type="button" data-play data-action="play" aria-label="Play preview"><span data-play-icon aria-hidden="true">▶</span></button>
+            <button class="ts-btn ts-btn-small" type="button" data-action="replay">Replay</button>
+            <button class="ts-btn ts-btn-small" type="button" data-loop data-action="toggle-loop" aria-pressed="false">Loop preview</button>
+            <span class="ts-time" data-time-label>0.00s / 4.00s</span>
+          </div>
+          <label class="ts-scrub">
+            <span class="visually-hidden">Playhead</span>
+            <input type="range" data-playhead min="0" max="4" step="0.01" value="0">
+          </label>
+        </div>
+        <div class="ts-timeline-tracks" data-timeline-tracks></div>
+        <div class="ts-timeline-foot">
+          <span>Timeline duration follows the canvas duration. Exit timing is included in each track.</span>
+          <span data-reduced-note hidden>Reduced motion is on: previews open paused.</span>
+        </div>
+      </div>
+
+      <div class="ts-toast" data-toast role="status" aria-live="polite" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section class="container ts-content" id="about-tool">
+  <div class="ts-content-grid">
+    <article class="ts-article">
+      <h2>A text animation studio that runs in your browser</h2>
+      <p>This is not a template gallery with a single text box. The editor keeps a real project made of text layers, each with its own font, colour, outline, glow, position, timing and animation. The canvas is rendered frame by frame, so what you scrub in the timeline is what the exporter writes to a file. Nothing is uploaded to a server, and there is no account to create.</p>
+      <p>Use it for YouTube titles, Shorts and Reels captions, gaming overlays, quote cards, sale announcements, lower thirds, logo reveals and social posts. Start from a blank canvas or load one of the 34 templates, then edit every layer. Projects autosave in this browser, and you can download the project as JSON to keep a portable copy.</p>
+
+      <h2 id="how-to">How to make animated text</h2>
+      <ol class="ts-steps">
+        <li><strong>Pick a canvas.</strong> Open the Canvas panel and choose a platform preset such as YouTube 16:9, Shorts 9:16, Instagram 1:1 or a custom size up to 4096 pixels.</li>
+        <li><strong>Write your text.</strong> Add a layer, type a headline and set the alignment. Press Enter for multiple lines; character, word and line animations follow the line breaks.</li>
+        <li><strong>Choose a font and look.</strong> Pick from 140 families, set weight, size, tracking, line height, colour, gradient, outline, glow, shadow or a text plate. Uploaded TTF, OTF, WOFF and WOFF2 files work too.</li>
+        <li><strong>Apply an animation.</strong> Choose one of 131 presets or build your own from the entrance, exit, easing, stagger and motion controls. The preview plays automatically unless reduced motion is on.</li>
+        <li><strong>Time it.</strong> Scrub the timeline, set the project duration, and adjust delay, hold and repeat per layer. Loop the preview to check the rhythm.</li>
+        <li><strong>Export.</strong> Download a GIF, WebM, PNG, SVG or a PNG sequence ZIP. MP4 appears only when this browser can record H.264.</li>
+      </ol>
+
+      <h2>131 animation presets in ten groups</h2>
+      <p>Presets are parameterised recipes built from a small set of reusable animation primitives, not 131 separate code paths. That is why every preset responds to the same duration, easing, stagger and distance controls, and why they keep working when your text is one word or five lines.</p>
+      <div class="ts-group-table" role="table" aria-label="Preset groups">
+        <div role="row" class="ts-group-row ts-group-head"><span role="columnheader">Group</span><span role="columnheader">What it covers</span><span role="columnheader">Examples</span></div>
+        <div role="row" class="ts-group-row"><span role="cell"><strong>Basic</strong></span><span role="cell">Clean entrances and exits for any project</span><span role="cell">Fade up, slide in, zoom, blur in</span></div>
+        <div role="row" class="ts-group-row"><span role="cell"><strong>Typing</strong></span><span role="cell">Typewriter, caret and terminal reveals</span><span role="cell">Typewriter, terminal, code decode</span></div>
+        <div role="row" class="ts-group-row"><span role="cell"><strong>Glitch</strong></span><span role="cell">RGB splits, scanlines and digital damage</span><span role="cell">RGB split, pixel sort, signal loss</span></div>
+        <div role="row" class="ts-group-row"><span role="cell"><strong>Neon</strong></span><span role="cell">Glow, outline and sign-style reveals</span><span role="cell">Neon flicker, laser write, tube light</span></div>
+        <div role="row" class="ts-group-row"><span role="cell"><strong>3D</strong></span><span role="cell">Perspective, flips and depth</span><span role="cell">3D flip, extrude, orbit, tilt</span></div>
+        <div role="row" class="ts-group-row"><span role="cell"><strong>Dynamic</strong></span><span role="cell">Punchy motion for short-form video</span><span role="cell">Slam, punch, shake, rubber band</span></div>
+        <div role="row" class="ts-group-row"><span role="cell"><strong>Creative</strong></span><span role="cell">Playful, organic and illustrative motion</span><span role="cell">Liquid, ribbon, spiral, handwriting</span></div>
+        <div role="row" class="ts-group-row"><span role="cell"><strong>Social</strong></span><span role="cell">Caption, subscribe and story patterns</span><span role="cell">Caption pop, subscribe, countdown</span></div>
+        <div role="row" class="ts-group-row"><span role="cell"><strong>Cinematic</strong></span><span role="cell">Wide tracking, titles and lower thirds</span><span role="cell">Cinematic title, trailer, quote card</span></div>
+        <div role="row" class="ts-group-row"><span role="cell"><strong>Branding</strong></span><span role="cell">Logo, slogan and minimal reveals</span><span role="cell">Logo reveal, slogan, minimal mark</span></div>
+      </div>
+
+      <h2>Fonts: 140 families, loaded only when used</h2>
+      <p>The catalogue lists 138 Google Fonts plus two system families. Families are grouped as sans serif, serif, display, handwriting, script, monospace, rounded, retro, decorative and bold or condensed. Search by family or category, sort by name, weight or recently used, and preview every card with your own text. The panel shows a loading state while a family downloads, and the canvas redraws when it arrives so text does not jump between unrelated fallbacks.</p>
+      <p>Google Fonts are open-source and served by Google; a stylesheet request goes to Google when a family is first used. If you need a font that is not listed, upload a TTF, OTF, WOFF or WOFF2 file up to 8 MB. Uploaded fonts stay in the current tab and are not embedded in the project JSON, so re-upload after a full page reload. Only use fonts you have the right to embed.</p>
+
+      <h2>Canvas sizes, backgrounds and guides</h2>
+      <p>Presets cover YouTube 16:9, YouTube Shorts and TikTok 9:16, Instagram 1:1 and 4:5, stories and Reels, classic 4:3, presentations, Facebook and LinkedIn link cards and X posts. Custom sizes are accepted from 64 to 4096 pixels per side. Backgrounds can be a solid colour, a two-stop gradient, transparent, a local image or a local video. Safe-area and centre guides are preview-only and never appear in an export. Zoom offers fit, 50, 75, 100 and 125 percent.</p>
+
+      <h2>Export formats and honest limits</h2>
+      <p>Every export is generated in this browser. There is no render server, no queue and no watermark. The table below describes what each format actually does rather than what a marketing page might promise.</p>
+      <div class="ts-table-wrap">
+        <table class="ts-table">
+          <thead><tr><th scope="col">Format</th><th scope="col">What you get</th><th scope="col">Limits</th></tr></thead>
+          <tbody>
+            <tr><td>GIF</td><td>Animated GIF89a written by a local encoder, with optional transparency.</td><td>256-colour palette, so gradients may band. Capped at 300 frames per export.</td></tr>
+            <tr><td>WebM</td><td>VP9 video encoded frame by frame with the browser's WebCodecs encoder through the bundled Mediabunny library.</td><td>No alpha channel. Very large canvases may exceed what the encoder supports; the button explains when it is unavailable.</td></tr>
+            <tr><td>MP4</td><td>H.264 video encoded frame by frame when this browser exposes an H.264 WebCodecs encoder.</td><td>Often unavailable in Firefox and some Safari versions. The button is disabled with a reason instead of silently exporting WebM.</td></tr>
+            <tr><td>Transparent WebM</td><td>Not offered.</td><td>Alpha WebM is not verified in this browser, so the editor does not pretend it can. Use transparent GIF, PNG or PNG frames.</td></tr>
+            <tr><td>PNG</td><td>One frame at the playhead at full canvas resolution.</td><td>Still image only. Transparency is preserved.</td></tr>
+            <tr><td>SVG</td><td>One frame with real vector text and effects.</td><td>Not animated. Per-character motion is frozen at the playhead.</td></tr>
+            <tr><td>PNG sequence ZIP</td><td>Every frame as a numbered PNG in a standard ZIP.</td><td>Capped at 300 frames. Large sequences are slow on phones.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>GIF, WebM and MP4 exports are rendered at the size and frame rate you choose, up to the project duration. Estimates in the export dialog are approximate because compression depends on the content. Cancel stops the job at the next frame boundary and keeps the editor usable.</p>
+
+      <h2>Privacy, performance and accessibility</h2>
+      <p>Text, fonts, images, videos and exported files stay on your device. There is no AI model, no GPU requirement and no paid service. The editor uses requestAnimationFrame for previews, lazy-loads font families and export modules, and releases object URLs when you replace or remove media. On phones, very large canvases and long GIF or PNG-sequence exports can exhaust memory; the editor caps frame counts and explains the limit instead of failing silently.</p>
+      <p>When your operating system asks for reduced motion, the editor opens paused and does not autoplay a preset or template. Every control has a visible label, icon buttons have accessible names, dialogs trap focus and close with Escape, and the layout switches to a tabbed panel at narrow widths so the editor remains usable at 320 pixels without horizontal scrolling.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="ts-faq">
+        <details><summary>Is this animated text generator really free?</summary><p>Yes. The editor, the font catalogue, the presets and the exports are free. There is no account, subscription, watermark, paid API or hidden render service.</p></details>
+        <details><summary>Does it upload my text, images or video?</summary><p>No. Your project stays in this browser tab. Google Fonts stylesheets are requested from Google when a family is used, but your text is not sent to a LetitEdit server. Background images and videos are read locally with object URLs.</p></details>
+        <details><summary>How many fonts and presets are included?</summary><p>The catalogue contains 140 font families (138 Google Fonts plus two system families) and 131 animation presets in ten groups. You can also upload your own TTF, OTF, WOFF or WOFF2 font.</p></details>
+        <details><summary>Can I export a real animated GIF?</summary><p>Yes. The GIF encoder runs locally and writes a standard animated GIF89a file. GIF is limited to 256 colours, so photographic gradients and soft glows may band. Reduce the width or frame count if the file is too large.</p></details>
+        <details><summary>Why is MP4 sometimes unavailable?</summary><p>MP4 export uses the browser's WebCodecs H.264 encoder. Some browsers and some canvas sizes cannot encode that combination. When it is missing, the MP4 option is disabled and the dialog explains why. WebM, GIF and PNG frames remain available.</p></details>
+        <details><summary>Can I export transparent video?</summary><p>Not from this editor. Alpha WebM is not verified in the browsers this tool supports, so transparent WebM is deliberately not offered. Transparent GIF, PNG and PNG sequences do keep transparency.</p></details>
+        <details><summary>Is the SVG export animated?</summary><p>No. SVG export is one frame with real vector text and effects. Use GIF, WebM or a PNG sequence when you need motion.</p></details>
+        <details><summary>Can I save a project and reopen it later?</summary><p>Yes. Save project keeps a copy in this browser, and Open lists saved projects. You can also download the project as JSON and import it later. Background image and video files must be re-added after reopening because browsers do not let a page reopen local files automatically.</p></details>
+        <details><summary>Does it work on a phone?</summary><p>Yes. The layout switches to tabbed panels at narrow widths and the canvas scales to fit. Large canvases and long exports are slower on phones, and the browser may stop a job that runs out of memory. Start with a smaller export width.</p></details>
+        <details><summary>Which fonts can I upload?</summary><p>TTF, OTF, WOFF and WOFF2 files up to 8 MB. Use a font you have the right to embed. Uploaded fonts stay in the current tab and are not included in project JSON.</p></details>
+      </div>
+    </article>
+
+    <aside class="ts-aside" aria-label="Tool details and related links">
+      <div class="ts-aside-card">
+        <h2>Quick facts</h2>
+        <dl class="ts-facts">
+          <div><dt>Presets</dt><dd>131 in 10 groups</dd></div>
+          <div><dt>Fonts</dt><dd>140 families</dd></div>
+          <div><dt>Templates</dt><dd>34 editable designs</dd></div>
+          <div><dt>Layers</dt><dd>Up to 20 text layers</dd></div>
+          <div><dt>Exports</dt><dd>GIF, WebM, PNG, SVG, ZIP</dd></div>
+          <div><dt>MP4</dt><dd>Only where supported</dd></div>
+          <div><dt>Upload</dt><dd>None</dd></div>
+          <div><dt>Price</dt><dd>Free, no account</dd></div>
+        </dl>
+      </div>
+      <div class="ts-aside-card">
+        <h2>Related tools</h2>
+        <ul class="ts-link-list">
+          <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a><span>Cut the clip your title sits on.</span></li>
+          <li><a href="/media-and-motion/video-merger/">Video Merger</a><span>Join exported clips in order.</span></li>
+          <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a><span>Shrink a background before you load it.</span></li>
+          <li><a href="/media-and-motion/background-remover/">Background Remover</a><span>Prepare a transparent subject image.</span></li>
+          <li><a href="/media-and-motion/photo-to-avatar/">Photo to Avatar</a><span>Make a profile image for a channel.</span></li>
+        </ul>
+      </div>
+      <div class="ts-aside-card">
+        <h2>Browse categories</h2>
+        <ul class="ts-link-list">
+          <li><a href="/categories/animation-motion-graphics/">Animation &amp; Motion Graphics</a><span>Motion tools and guides.</span></li>
+          <li><a href="/categories/font-typography-editing/">Font &amp; Typography Editing</a><span>Type, spacing and font utilities.</span></li>
+          <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a><span>Sizes and layouts for posts.</span></li>
+          <li><a href="/categories/graphic-design-creative-editing/">Graphic Design &amp; Creative Editing</a><span>General design helpers.</span></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<div class="ts-modal" data-export-modal role="dialog" aria-modal="true" aria-labelledby="export-title" hidden>
+  <div class="ts-modal-backdrop" data-close-modal="export"></div>
+  <div class="ts-modal-panel">
+    <header class="ts-modal-head">
+      <div><span class="ts-eyebrow">Export</span><h2 id="export-title" data-export-title>Export GIF</h2></div>
+      <button class="ts-icon-btn" type="button" data-close-modal="export" aria-label="Close export dialog">✕</button>
+    </header>
+    <div class="ts-modal-body">
+      <div class="ts-format-grid" data-export-formats role="group" aria-label="Export format"></div>
+      <div class="ts-export-settings">
+        <div class="ts-field">
+          <label for="export-width">Width</label>
+          <select id="export-width" data-export-width>
+            <option value="original">Original</option>
+            <option value="360">360 px</option>
+            <option value="480" selected>480 px</option>
+            <option value="720">720 px</option>
+            <option value="1080">1080 px</option>
+          </select>
+        </div>
+        <div class="ts-field">
+          <label for="export-fps">Frame rate</label>
+          <select id="export-fps" data-export-fps>
+            <option value="10">10 fps</option>
+            <option value="12" selected>12 fps</option>
+            <option value="15">15 fps</option>
+            <option value="24">24 fps</option>
+            <option value="30">30 fps</option>
+          </select>
+        </div>
+        <div class="ts-field">
+          <label for="export-duration">Duration (seconds)</label>
+          <input id="export-duration" data-export-duration type="number" min="0.5" max="30" step="0.5" value="4">
+        </div>
+        <label class="ts-check"><input type="checkbox" data-export-transparent> Transparent background</label>
+      </div>
+      <p class="ts-export-estimate" data-export-estimate>480 × 270 · 48 frames · ~1.2 MB</p>
+      <p class="ts-export-note" data-export-note></p>
+      <div class="ts-progress">
+        <div class="ts-progress-track"><span data-export-progress-bar style="width:0%"></span></div>
+        <p data-export-progress-text>Ready.</p>
+      </div>
+      <p class="ts-error" data-export-error role="alert" hidden></p>
+    </div>
+    <footer class="ts-modal-foot">
+      <button class="ts-btn ts-btn-ghost" type="button" data-action="export-cancel" data-export-cancel disabled>Cancel</button>
+      <button class="ts-btn ts-btn-primary" type="button" data-action="export-start" data-export-start>Export GIF</button>
+      <button class="ts-btn ts-btn-primary" type="button" data-action="export-download" data-export-download hidden>Download again</button>
+    </footer>
+  </div>
+</div>
+
+<div class="ts-modal" data-project-modal role="dialog" aria-modal="true" aria-labelledby="project-title" hidden>
+  <div class="ts-modal-backdrop" data-close-modal="projects"></div>
+  <div class="ts-modal-panel">
+    <header class="ts-modal-head">
+      <div><span class="ts-eyebrow">Projects</span><h2 id="project-title">Saved projects</h2></div>
+      <button class="ts-icon-btn" type="button" data-close-modal="projects" aria-label="Close project dialog">✕</button>
+    </header>
+    <div class="ts-modal-body">
+      <div class="ts-button-row">
+        <button class="ts-btn ts-btn-primary" type="button" data-action="save-project">Save current project</button>
+        <button class="ts-btn" type="button" data-action="export-json">Download JSON</button>
+        <button class="ts-btn" type="button" data-action="import-json">Import JSON</button>
+        <input class="visually-hidden" type="file" data-project-import accept="application/json,.json">
+      </div>
+      <p class="ts-help">Saved projects live in this browser only. JSON files are portable and can be imported on another device. Background media is never included.</p>
+      <div class="ts-project-list" data-project-list></div>
+    </div>
+    <footer class="ts-modal-foot">
+      <button class="ts-btn ts-btn-ghost" type="button" data-close-modal="projects">Close</button>
+    </footer>
+  </div>
+</div>
+
+<div class="ts-modal" data-shortcuts-modal role="dialog" aria-modal="true" aria-labelledby="shortcuts-title" hidden>
+  <div class="ts-modal-backdrop" data-close-modal="shortcuts"></div>
+  <div class="ts-modal-panel ts-modal-panel--narrow">
+    <header class="ts-modal-head">
+      <div><span class="ts-eyebrow">Keyboard</span><h2 id="shortcuts-title">Shortcuts</h2></div>
+      <button class="ts-icon-btn" type="button" data-close-modal="shortcuts" aria-label="Close shortcuts dialog">✕</button>
+    </header>
+    <div class="ts-modal-body">
+      <dl class="ts-shortcuts">
+        <div><dt>Space</dt><dd>Play or pause the preview</dd></div>
+        <div><dt>R</dt><dd>Replay from the start</dd></div>
+        <div><dt>Ctrl / ⌘ + Z</dt><dd>Undo</dd></div>
+        <div><dt>Ctrl / ⌘ + Shift + Z</dt><dd>Redo</dd></div>
+        <div><dt>Ctrl / ⌘ + S</dt><dd>Save the project in this browser</dd></div>
+        <div><dt>Ctrl / ⌘ + E</dt><dd>Open export</dd></div>
+        <div><dt>Ctrl / ⌘ + D</dt><dd>Duplicate the selected layer</dd></div>
+        <div><dt>Arrow keys</dt><dd>Nudge the selected layer</dd></div>
+        <div><dt>Shift + Arrow</dt><dd>Nudge faster</dd></div>
+        <div><dt>Delete</dt><dd>Delete the selected layer</dd></div>
+        <div><dt>?</dt><dd>Open this dialog</dd></div>
+        <div><dt>Esc</dt><dd>Close a dialog</dd></div>
+      </dl>
+    </div>
+    <footer class="ts-modal-foot">
+      <button class="ts-btn ts-btn-ghost" type="button" data-close-modal="shortcuts">Close</button>
+    </footer>
+  </div>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+        <p>A category-led home for guides, updates and carefully built browser-side tools. Every live tool documents its formats, limits and privacy behaviour.</p>
+        <a class="footer-contact" href="mailto:info@letitedit.com">info@letitedit.com</a>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/categories/">Categories</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/news/">News</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Popular tools</h3>
+        <ul>
+          <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
+          <li><a href="/media-and-motion/video-merger/">Video Merger</a></li>
+          <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
+          <li><a href="/media-and-motion/background-remover/">AI Background Remover</a></li>
+          <li><a href="/media-and-motion/face-blur/">Face Blur</a></li>
+          <li><a href="/media-and-motion/photo-to-avatar/">Photo to Avatar</a></li>
+          <li><a href="/media-and-motion/profile-picture-auto-crop/">Profile Picture Auto-Crop</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Trust &amp; policies</h3>
+        <ul>
+          <li><a href="/about/">About LetitEdit</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-categories">
+      <h3>All categories</h3>
+      <ul class="footer-category-list">
+        <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
+        <li><a href="/categories/video-editing/">Video Editing</a></li>
+        <li><a href="/categories/audio-music-editing/">Audio &amp; Music Editing</a></li>
+        <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
+        <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
+        <li><a href="/categories/graphic-design-creative-editing/">Graphic Design &amp; Creative Editing</a></li>
+        <li><a href="/categories/web-code-editing/">Web &amp; Code Editing</a></li>
+        <li><a href="/categories/diagram-presentation-productivity-design/">Diagram, Presentation &amp; Productivity Design</a></li>
+        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
+        <li><a href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></li>
+        <li><a href="/categories/ai-image-enhancement-restoration/">AI Image Enhancement &amp; Restoration</a></li>
+        <li><a href="/categories/3d-design-model-editing/">3D Design &amp; Model Editing</a></li>
+        <li><a href="/categories/animation-motion-graphics/">Animation &amp; Motion Graphics</a></li>
+        <li><a href="/categories/font-typography-editing/">Font &amp; Typography Editing</a></li>
+        <li><a href="/categories/color-gradient-tools/">Color &amp; Gradient Tools</a></li>
+        <li><a href="/categories/logo-branding-tools/">Logo &amp; Branding Tools</a></li>
+        <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a></li>
+        <li><a href="/categories/screenshot-screen-image-editing/">Screenshot &amp; Screen Image Editing</a></li>
+        <li><a href="/categories/data-visualization-infographic-editing/">Data Visualization &amp; Infographic Editing</a></li>
+        <li><a href="/categories/ebook-publishing-tools/">eBook &amp; Publishing Tools</a></li>
+        <li><a href="/categories/email-newsletter-design/">Email &amp; Newsletter Design</a></li>
+        <li><a href="/categories/sound-effects-voice-design/">Sound Effects &amp; Voice Design</a></li>
+        <li><a href="/categories/cad-technical-drawing/">CAD &amp; Technical Drawing</a></li>
+        <li><a href="/categories/signature-document-annotation/">Signature &amp; Document Annotation</a></li>
+        <li><a href="/categories/ui-ux-website-design-tools/">UI/UX &amp; Website Design Tools</a></li>
+        <li><a href="/categories/print-marketing-material-design/">Print &amp; Marketing Material Design</a></li>
+        <li><a href="/categories/metadata-file-information-editing/">Metadata &amp; File Information Editing</a></li>
+        <li><a href="/categories/digital-drawing-illustration/">Digital Drawing &amp; Illustration</a></li>
+      </ul>
+      <a class="footer-all-categories" href="/categories/">Browse all 28 categories →</a>
+    </div>
+    <div class="footer-promise">
+      <span aria-hidden="true">🔒</span>
+      <p><strong>Privacy by design.</strong> This editor renders and exports animated text in your browser. Projects and media are not uploaded, and no account is required.</p>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> LetitEdit.com</span>
+      <span>Built for privacy, accuracy and plain-English tooling.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../js/search-index.js"></script>
+<script src="../../js/site.js"></script>
+<script type="module" src="../../js/text-studio/app.js"></script>
+</body>
+</html>

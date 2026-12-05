@@ -247,7 +247,7 @@ test.describe('AI background remover (Cloudflare only)', () => {
     expect(entry.matches[0].keywords).toEqual(
       expect.arrayContaining(['background remover', 'remove background from image'])
     );
-    expect(entry.total).toBe(23);
+    expect(entry.total).toBe(24);
 
     const sitemap = await request.get('/sitemap.xml');
     expect(sitemap.status()).toBe(200);
