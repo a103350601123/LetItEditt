@@ -1,6 +1,6 @@
 # LetitEdit
 
-> LetitEdit is a free, browser-based tool site for editing images, video, audio, animated text and screen recordings. The 24 published tools need no account. Most process files entirely in the browser; the AI Background Remover sends one image to Cloudflare Images only after explicit consent. The site also publishes 5 live category hubs. Roadmap categories are noindexed until a tool ships.
+> LetitEdit is a free, browser-based tool site for editing images, video, audio, documents, animated text and screen recordings. The 28 published tools need no account. Most process files entirely in the browser; the AI Background Remover sends one image to Cloudflare Images only after explicit consent. The site also publishes 7 live category hubs. Roadmap categories are noindexed until a tool ships.
 
 Canonical site: https://letitedit.com/
 
@@ -30,6 +30,10 @@ Canonical site: https://letitedit.com/
 - [Photo to Avatar](https://letitedit.com/media-and-motion/photo-to-avatar/): Turn a portrait into a flat illustrated avatar in your browser. Real segmentation, face-aware cropping and four posterised styles. Honest non-generative output, no upload.
 - [Photo to Profile Picture](https://letitedit.com/media-and-motion/photo-to-profile-picture/): Convert a photo into a profile picture in your browser. Face-aware crop, platform sizes, colour or transparent background, circle PNG and light enhancement. No upload.
 - [Animated Text Generator](https://letitedit.com/media-and-motion/animated-text-generator/): Create animated text in your browser with multiple layers, 131 presets, 140 fonts and 34 templates. Export GIF, WebM, MP4 where supported, PNG, SVG or a PNG sequence. No upload.
+- [CV & Resume Builder](https://letitedit.com/media-and-motion/cv-resume-builder/): Build a CV or resume in your browser. Choose one of 60 templates in 12 languages, edit every section, add a photo, and export a real PDF or editable DOCX. Autosave keeps your work, and switching templates keeps your content.
+- [PDF Editor](https://letitedit.com/media-and-motion/pdf-editor/): Edit a PDF in your browser. Cover text and add replacement text, highlight, underline, strike, draw freehand ink and add shapes, lines and arrows. Detect page fonts, move and resize edits, undo and redo, then export a flattened PDF that is reopened and verified.
+- [Word Counter & Text Analyzer](https://letitedit.com/media-and-motion/word-counter/): Count words, characters, sentences and paragraphs as you type, or import TXT, DOCX and PDF files. Analyse selected text, repeated words, vocabulary frequency and approximate parts of speech, then download a TXT or PDF report. Processing stays in the browser.
+- [Text to Handwriting Converter](https://letitedit.com/media-and-motion/text-to-handwriting/): Turn typed text into handwriting on lined, grid, dotted or blank paper. Choose from 94 handwriting fonts and 20 paper designs, preview every page, and export a multi-page PDF that matches the preview. Import TXT, DOCX or PDF text, all processed locally.
 
 ## Live categories
 
@@ -38,6 +42,8 @@ Canonical site: https://letitedit.com/
 - [Audio & Music Editing](https://letitedit.com/categories/audio-music-editing/): Trim, merge and convert audio in your browser. Cut a waveform, join tracks with gaps or crossfades, or convert to MP3, WAV, FLAC, M4A, OGG or AIFF. Consent before upload.
 - [Face & Portrait Editing](https://letitedit.com/categories/face-portrait-editing/): Seven free on-device tools for passport photos, face blur, portrait background blur and replacement, profile crops, illustrated avatars and profile pictures.
 - [Animation & Motion Graphics](https://letitedit.com/categories/animation-motion-graphics/): Create animated text and motion graphics in your browser. Explore live tools, honest export limits and practical guides for GIF, WebM and kinetic typography.
+- [PDF & Document Editing](https://letitedit.com/categories/pdf-document-editing/): Edit and annotate PDFs in your browser. Cover text, add replacement text, highlight, underline, strike, draw freehand ink and add shapes, then export a flattened PDF. Font detection and a reopen-verified export.
+- [Text & Writing Editing](https://letitedit.com/categories/text-writing-editing/): Build a CV or resume in 12 languages, count and analyse words in TXT, DOCX and PDF files, and convert text into handwriting on 20 paper designs. All processing stays in the browser.
 
 ## How-to guides
 
@@ -67,6 +73,6 @@ Canonical site: https://letitedit.com/
 ## Notes
 
 - Tool pages document their own formats, limits and processing behaviour.
-- 24 tools are live across 5 categories. Roadmap categories remain public for navigation but are not indexed until they contain a live tool.
+- 28 tools are live across 7 categories. Roadmap categories remain public for navigation but are not indexed until they contain a live tool.
 - XML sitemap: https://letitedit.com/sitemap.xml
 - Robots policy: https://letitedit.com/robots.txt

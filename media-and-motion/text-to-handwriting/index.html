@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<script>
+  /* Load Tag Manager after the page is usable. Events pushed to dataLayer
+     before it arrives are processed once it starts, so tracking is kept.
+     Loading is triggered by the first real interaction, with a long fallback
+     for passive readers. This keeps the cold-start container evaluation out
+     of the initial paint and out of lab TBT without dropping analytics. */
+  (function () {
+    function loadGtm() {
+      if (document.querySelector('script[data-gtm-loader]')) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+      s.setAttribute('data-gtm-loader', '');
+      document.head.appendChild(s);
+    }
+    function schedule() {
+      var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+      function once() {
+        events.forEach(function (name) { window.removeEventListener(name, once); });
+        loadGtm();
+      }
+      events.forEach(function (name) {
+        window.addEventListener(name, once, { passive: true });
+      });
+      setTimeout(loadGtm, 12000);
+    }
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+  })();
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text to Handwriting Converter — 94 Fonts &amp; 20 Papers | LetitEdit</title>
+<meta name="description" content="Convert typed text, DOCX or PDF into handwritten pages. Choose from 94 open-licence fonts and 20 paper designs, preview every page and download a PDF.">
+<meta name="theme-color" content="#2563EB">
+<link rel="canonical" href="https://letitedit.com/media-and-motion/text-to-handwriting/">
+<meta property="og:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LetitEdit — free browser tools for images, video, audio and documents">
+<meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+<meta name="twitter:image:alt" content="LetitEdit — free browser tools for images, video, audio and documents">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Text to Handwriting Converter — 94 Fonts & 20 Papers | LetitEdit">
+<meta property="og:description" content="Turn typed text, DOCX or PDF into realistic handwritten pages. Choose a font and paper, preview every page and download a high-resolution PDF.">
+<meta property="og:url" content="https://letitedit.com/media-and-motion/text-to-handwriting/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563EB'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/saas.css">
+<link rel="stylesheet" href="../../css/doc-tools.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Text & Writing Editing","item":"https://letitedit.com/categories/text-writing-editing/"},{"@type":"ListItem","position":4,"name":"Text to Handwriting Converter","item":"https://letitedit.com/media-and-motion/text-to-handwriting/"}]},{"@type":"SoftwareApplication","name":"Text to Handwriting Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/text-to-handwriting/","description":"Convert typed text, DOCX or PDF into realistic handwritten pages. Choose from 94 open-licence handwriting fonts and 20 paper designs, preview every page and download a PDF.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["94 open-licence handwriting fonts","20 paper and notebook designs","TXT, DOCX and text-based PDF import","Multi-page preview","Pen, spacing, margin and ink controls","A4 and US Letter page sizes","High-resolution PDF and PNG export","Local browser-side rendering"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the exported handwriting real text?","acceptedAnswer":{"@type":"Answer","text":"No. The handwriting is drawn on a canvas and embedded in the PDF as page images. It looks like the preview and prints at high resolution, but the letters cannot be selected, searched or edited as text."}},{"@type":"Question","name":"Are the fonts free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. The catalogue uses Google Fonts families released under the SIL Open Font License or a compatible open licence."}},{"@type":"Question","name":"Can I use this for Arabic, Hebrew or Chinese?","acceptedAnswer":{"@type":"Answer","text":"The bundled catalogue is Latin-script handwriting. If your text contains another script, the tool warns you and the browser falls back to a system font. That fallback is not handwriting and may not shape the script correctly."}},{"@type":"Question","name":"Why does the PDF take a moment to build?","acceptedAnswer":{"@type":"Answer","text":"Every page is rendered at 1240 by 1754 pixels for A4 or 1275 by 1650 pixels for US Letter before the PDF is assembled. Long documents take longer and use more memory. The tool stops before 60 pages."}},{"@type":"Question","name":"Can I import a scanned PDF?","acceptedAnswer":{"@type":"Answer","text":"Not directly. A scanned PDF has no selectable text layer. Run OCR first, then import the searchable PDF or paste the recognised text."}},{"@type":"Question","name":"Does the tool upload my document?","acceptedAnswer":{"@type":"Answer","text":"No. Text, DOCX and PDF files are processed in the browser. The only network request is to Google Fonts when you choose a handwriting family. The document contents are not sent with that request."}}]}]}
+</script>
+</head>
+<body class="tool-page saas-tool doc-page">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="topbar">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+    <div class="nav-links" id="primary-links">
+      <a href="/categories/" aria-current="page">Categories</a>
+      <a href="/blog/">Blog</a>
+      <a href="/news/">News</a>
+      <a href="/faq/">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="search-button" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog" aria-label="Search">
+        <span class="search-button-icon" aria-hidden="true">🔍</span><span class="search-button-label">Search</span>
+      </button>
+      <button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false">Menu</button>
+    </div>
+  </nav>
+</header>
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <div class="mobile-menu-backdrop" data-menu-close></div>
+  <div class="mobile-menu-panel" role="dialog" aria-modal="true" aria-label="Site menu">
+    <div class="mobile-menu-head">
+      <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+      <button class="icon-button" type="button" data-menu-close aria-label="Close menu">✕</button>
+    </div>
+    <button class="mobile-search" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog">
+      <span aria-hidden="true">🔍</span><span>Search categories and tools</span>
+    </button>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <div class="mobile-primary">
+        <a href="/categories/" aria-current="page">Categories</a>
+        <a href="/blog/">Blog</a>
+        <a href="/news/">News</a>
+        <a href="/faq/">FAQ</a>
+      </div>
+      <p class="mobile-nav-title">All 28 categories</p>
+      <details class="mobile-group">
+        <summary><span>Media &amp; Motion</span><span class="mobile-group-count">8</span></summary>
+        <ul>
+          <li><a href="/categories/image-photo-editing/"><span class="mobile-cat-icon" aria-hidden="true">🖼️</span><span>Image &amp; Photo Editing</span></a></li>
+          <li><a href="/categories/video-editing/"><span class="mobile-cat-icon" aria-hidden="true">🎬</span><span>Video Editing</span></a></li>
+          <li><a href="/categories/audio-music-editing/"><span class="mobile-cat-icon" aria-hidden="true">🎧</span><span>Audio &amp; Music Editing</span></a></li>
+          <li><a href="/categories/face-portrait-editing/"><span class="mobile-cat-icon" aria-hidden="true">👤</span><span>Face &amp; Portrait Editing</span></a></li>
+          <li><a href="/categories/ai-image-enhancement-restoration/"><span class="mobile-cat-icon" aria-hidden="true">✨</span><span>AI Image Enhancement &amp; Restoration</span></a></li>
+          <li><a href="/categories/animation-motion-graphics/"><span class="mobile-cat-icon" aria-hidden="true">🎞️</span><span>Animation &amp; Motion Graphics</span></a></li>
+          <li><a href="/categories/screenshot-screen-image-editing/"><span class="mobile-cat-icon" aria-hidden="true">🖥️</span><span>Screenshot &amp; Screen Image Editing</span></a></li>
+          <li><a href="/categories/sound-effects-voice-design/"><span class="mobile-cat-icon" aria-hidden="true">🔊</span><span>Sound Effects &amp; Voice Design</span></a></li>
+        </ul>
+      </details>
+      <details class="mobile-group">
+        <summary><span>Design &amp; Branding</span><span class="mobile-group-count">7</span></summary>
+        <ul>
+          <li><a href="/categories/graphic-design-creative-editing/"><span class="mobile-cat-icon" aria-hidden="true">🎨</span><span>Graphic Design &amp; Creative Editing</span></a></li>
+          <li><a href="/categories/font-typography-editing/"><span class="mobile-cat-icon" aria-hidden="true">🔤</span><span>Font &amp; Typography Editing</span></a></li>
+          <li><a href="/categories/color-gradient-tools/"><span class="mobile-cat-icon" aria-hidden="true">🌈</span><span>Color &amp; Gradient Tools</span></a></li>
+          <li><a href="/categories/logo-branding-tools/"><span class="mobile-cat-icon" aria-hidden="true">💠</span><span>Logo &amp; Branding Tools</span></a></li>
+          <li><a href="/categories/social-media-design-tools/"><span class="mobile-cat-icon" aria-hidden="true">📱</span><span>Social Media Design Tools</span></a></li>
+          <li><a href="/categories/print-marketing-material-design/"><span class="mobile-cat-icon" aria-hidden="true">🖨️</span><span>Print &amp; Marketing Material Design</span></a></li>
+          <li><a href="/categories/digital-drawing-illustration/"><span class="mobile-cat-icon" aria-hidden="true">🖌️</span><span>Digital Drawing &amp; Illustration</span></a></li>
+        </ul>
+      </details>
+      <details class="mobile-group">
+        <summary><span>Documents &amp; Publishing</span><span class="mobile-group-count">6</span></summary>
+        <ul>
+          <li><a href="/categories/pdf-document-editing/"><span class="mobile-cat-icon" aria-hidden="true">📄</span><span>PDF &amp; Document Editing</span></a></li>
+          <li><a href="/categories/text-writing-editing/"><span class="mobile-cat-icon" aria-hidden="true">✍️</span><span>Text &amp; Writing Editing</span></a></li>
+          <li><a href="/categories/ebook-publishing-tools/"><span class="mobile-cat-icon" aria-hidden="true">📚</span><span>eBook &amp; Publishing Tools</span></a></li>
+          <li><a href="/categories/email-newsletter-design/"><span class="mobile-cat-icon" aria-hidden="true">✉️</span><span>Email &amp; Newsletter Design</span></a></li>
+          <li><a href="/categories/signature-document-annotation/"><span class="mobile-cat-icon" aria-hidden="true">🖋️</span><span>Signature &amp; Document Annotation</span></a></li>
+          <li><a href="/categories/metadata-file-information-editing/"><span class="mobile-cat-icon" aria-hidden="true">🏷️</span><span>Metadata &amp; File Information Editing</span></a></li>
+        </ul>
+      </details>
+      <details class="mobile-group">
+        <summary><span>Web, Data &amp; Technical</span><span class="mobile-group-count">7</span></summary>
+        <ul>
+          <li><a href="/categories/web-code-editing/"><span class="mobile-cat-icon" aria-hidden="true">💻</span><span>Web &amp; Code Editing</span></a></li>
+          <li><a href="/categories/diagram-presentation-productivity-design/"><span class="mobile-cat-icon" aria-hidden="true">🧩</span><span>Diagram, Presentation &amp; Productivity Design</span></a></li>
+          <li><a href="/categories/qr-barcode-utility-design/"><span class="mobile-cat-icon" aria-hidden="true">🔳</span><span>QR, Barcode &amp; Utility Design</span></a></li>
+          <li><a href="/categories/3d-design-model-editing/"><span class="mobile-cat-icon" aria-hidden="true">🧊</span><span>3D Design &amp; Model Editing</span></a></li>
+          <li><a href="/categories/data-visualization-infographic-editing/"><span class="mobile-cat-icon" aria-hidden="true">📊</span><span>Data Visualization &amp; Infographic Editing</span></a></li>
+          <li><a href="/categories/cad-technical-drawing/"><span class="mobile-cat-icon" aria-hidden="true">📐</span><span>CAD &amp; Technical Drawing</span></a></li>
+          <li><a href="/categories/ui-ux-website-design-tools/"><span class="mobile-cat-icon" aria-hidden="true">🧭</span><span>UI/UX &amp; Website Design Tools</span></a></li>
+        </ul>
+      </details>
+      <div class="mobile-secondary">
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy</a>
+        <a href="/terms-of-service/">Terms</a>
+      </div>
+    </nav>
+  </div>
+</div>
+<div class="search-dialog" id="search-dialog" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="search-head">
+      <h2 id="search-title">Search LetitEdit</h2>
+      <button class="icon-button" type="button" data-search-close aria-label="Close search">✕</button>
+    </div>
+    <form class="search-form" role="search" data-search-form>
+      <label class="visually-hidden" for="site-search">Search tools and categories</label>
+      <input id="site-search" name="q" type="search" placeholder="Try “upscale”, “PDF” or “gradient”" autocomplete="off" enterkeyhint="search">
+      <button class="btn btn-hero-primary" type="submit">Search</button>
+    </form>
+    <p class="search-hint">Search every category and planned tool. Published tools are marked separately once they go live.</p>
+    <p class="search-status" role="status" aria-live="polite"></p>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+<main id="main-content">
+<nav class="container breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../">Home</a><span aria-hidden="true">/</span>
+  <a href="../../categories/">Categories</a><span aria-hidden="true">/</span>
+  <a href="../../categories/text-writing-editing/">Text &amp; Writing Editing</a><span aria-hidden="true">/</span>
+  <span aria-current="page">Text to Handwriting Converter</span>
+</nav>
+
+<section class="container">
+  <div class="doc-hero">
+    <span class="eyebrow">Text &amp; Writing Editing · Live tool</span>
+    <h1>Text to Handwriting Converter</h1>
+    <p class="doc-hero-lede">Turn typed text, a Word document or a text-based PDF into realistic handwritten pages. Choose from 94 open-licence handwriting fonts and 20 paper designs, adjust the pen and spacing, preview every page, then export a PDF that matches the preview.</p>
+    <div class="doc-hero-actions">
+      <a class="doc-btn doc-btn-primary" href="#workspace">Write a page</a>
+      <a class="doc-btn doc-btn-ghost" href="#fonts-and-paper">Browse fonts and paper</a>
+    </div>
+    <ul class="doc-hero-points">
+      <li>94 handwriting fonts</li>
+      <li>20 paper designs</li>
+      <li>TXT, DOCX and PDF import</li>
+      <li>Multi-page PDF export</li>
+    </ul>
+  </div>
+</section>
+
+<section class="doc-section container" id="workspace">
+  <div class="doc-section-head">
+    <span class="doc-eyebrow">Workspace</span>
+    <h2>Write, style and export</h2>
+    <p>Everything is rendered on your device. Fonts are requested from Google Fonts only when you choose them; the text itself never leaves the browser.</p>
+  </div>
+
+  <div class="doc-tabs hw-mobile-switch" role="tablist" aria-label="Mobile workspace view">
+    <button class="doc-tab" id="hw-tab-write" type="button" role="tab" aria-selected="true" aria-controls="hw-editor-panel">Write &amp; style</button>
+    <button class="doc-tab" id="hw-tab-preview" type="button" role="tab" aria-selected="false" aria-controls="hw-preview-panel">Preview</button>
+  </div>
+
+  <div class="hw-layout">
+    <div class="doc-stack hw-editor-panel" id="hw-editor-panel">
+      <section class="doc-panel" aria-labelledby="hw-text-heading">
+        <div class="doc-panel-head">
+          <h2 id="hw-text-heading">Your text</h2>
+          <div class="doc-row">
+            <button class="doc-btn doc-btn-small" id="hw-sample" type="button">Load example</button>
+            <button class="doc-btn doc-btn-small doc-btn-danger" id="hw-clear" type="button">Clear</button>
+          </div>
+        </div>
+        <div class="doc-panel-body doc-stack">
+          <div class="doc-dropzone" id="hw-dropzone" role="button" tabindex="0" aria-label="Import a TXT, DOCX or text-based PDF file">
+            <input id="hw-file" type="file" accept=".txt,.md,.docx,.pdf,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+            <strong>Import a document</strong>
+            <span>TXT, Markdown, DOCX or a text-based PDF · up to 30 MB</span>
+            <span class="doc-btn doc-btn-soft doc-btn-small" aria-hidden="true">Choose a file</span>
+          </div>
+          <div class="doc-notice" id="hw-import-status" role="status" aria-live="polite" hidden></div>
+          <div class="doc-field">
+            <label class="doc-label" for="hw-text">Text to write</label>
+            <textarea class="doc-textarea" id="hw-text" rows="10" spellcheck="true" placeholder="Type or paste the text you want to see in handwriting…"></textarea>
+          </div>
+          <div class="doc-row">
+            <span class="doc-small doc-muted" id="hw-char-count">0 characters · 0 words</span>
+            <div class="doc-spacer"></div>
+            <span class="doc-small doc-muted" id="hw-page-count">1 page</span>
+          </div>
+          <div class="doc-notice doc-notice-warn" id="hw-script-warning" role="status" hidden></div>
+        </div>
+      </section>
+
+      <section class="doc-panel" aria-labelledby="hw-font-heading">
+        <div class="doc-panel-head">
+          <h2 id="hw-font-heading">Handwriting font</h2>
+          <span class="doc-small doc-muted" id="hw-font-count">94 fonts</span>
+        </div>
+        <div class="doc-panel-body doc-stack">
+          <div class="doc-grid doc-grid-2">
+            <div class="doc-field">
+              <label class="doc-label" for="hw-font-search">Search fonts</label>
+              <input class="doc-input doc-input-small" id="hw-font-search" type="search" placeholder="Caveat, cursive, neat…">
+            </div>
+            <div class="doc-field">
+              <label class="doc-label" for="hw-font-category">Style</label>
+              <select class="doc-select doc-input-small" id="hw-font-category"></select>
+            </div>
+          </div>
+          <div class="hw-font-grid" id="hw-font-grid" role="group" aria-label="Handwriting fonts"></div>
+          <p class="doc-hint" id="hw-font-status">Caveat is loading. Fonts are open-licence Google Fonts and are requested only when needed.</p>
+        </div>
+      </section>
+
+      <section class="doc-panel" aria-labelledby="hw-paper-heading">
+        <div class="doc-panel-head">
+          <h2 id="hw-paper-heading">Paper design</h2>
+          <span class="doc-small doc-muted"><span id="hw-paper-count">20 designs</span> · <span id="hw-paper-name">Ruled paper</span></span>
+        </div>
+        <div class="doc-panel-body">
+          <div class="hw-paper-grid" id="hw-paper-grid" role="group" aria-label="Paper designs"></div>
+        </div>
+      </section>
+
+      <section class="doc-panel" aria-labelledby="hw-style-heading">
+        <div class="doc-panel-head"><h2 id="hw-style-heading">Pen and layout</h2></div>
+        <div class="doc-panel-body doc-stack">
+          <div class="doc-grid doc-grid-2">
+            <div class="doc-field">
+              <label class="doc-label" for="hw-font-size">Font size <span class="doc-muted" id="hw-font-size-value">34px</span></label>
+              <input class="doc-range" id="hw-font-size" type="range" min="16" max="72" step="1" value="34">
+            </div>
+            <div class="doc-field">
+              <label class="doc-label" for="hw-line-height">Line spacing <span class="doc-muted" id="hw-line-height-value">1.80×</span></label>
+              <input class="doc-range" id="hw-line-height" type="range" min="1.1" max="2.8" step="0.05" value="1.8">
+            </div>
+            <div class="doc-field">
+              <label class="doc-label" for="hw-letter-spacing">Letter spacing <span class="doc-muted" id="hw-letter-spacing-value">0.0px</span></label>
+              <input class="doc-range" id="hw-letter-spacing" type="range" min="-2" max="6" step="0.1" value="0">
+            </div>
+            <div class="doc-field">
+              <label class="doc-label" for="hw-word-spacing">Word spacing <span class="doc-muted" id="hw-word-spacing-value">0.0px</span></label>
+              <input class="doc-range" id="hw-word-spacing" type="range" min="-4" max="14" step="0.5" value="0">
+            </div>
+            <div class="doc-field">
+              <label class="doc-label" for="hw-margin">Page margin <span class="doc-muted" id="hw-margin-value">90px</span></label>
+              <input class="doc-range" id="hw-margin" type="range" min="40" max="180" step="2" value="90">
+            </div>
+            <div class="doc-field">
+              <label class="doc-label" for="hw-pen">Pen thickness <span class="doc-muted" id="hw-pen-value">0.45</span></label>
+              <input class="doc-range" id="hw-pen" type="range" min="0" max="1.6" step="0.05" value="0.45">
+            </div>
+            <div class="doc-field">
+              <label class="doc-label" for="hw-ink">Ink colour</label>
+              <input class="doc-color" id="hw-ink" type="color" value="#1f2937">
+            </div>
+            <div class="doc-field">
+              <label class="doc-label" for="hw-page-size">Page size</label>
+              <select class="doc-select" id="hw-page-size">
+                <option value="a4" selected>A4 (210 × 297 mm)</option>
+                <option value="letter">US Letter (8.5 × 11 in)</option>
+              </select>
+            </div>
+          </div>
+          <div class="doc-row">
+            <span class="doc-label">Alignment</span>
+            <div class="doc-chips" role="group" aria-label="Text alignment">
+              <button class="doc-chip" type="button" data-hw-align="left" aria-pressed="true">Left</button>
+              <button class="doc-chip" type="button" data-hw-align="center" aria-pressed="false">Centre</button>
+              <button class="doc-chip" type="button" data-hw-align="right" aria-pressed="false">Right</button>
+            </div>
+            <label class="doc-check"><input id="hw-variation" type="checkbox" checked> Natural line variation</label>
+          </div>
+          <p class="doc-hint">Line variation adds a very small per-line shift and tilt so repeated text does not look mechanically perfect. It does not change the characters themselves.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="doc-stack hw-preview-panel" id="hw-preview-panel">
+      <section class="doc-panel" aria-labelledby="hw-preview-heading">
+        <div class="doc-panel-head">
+          <h2 id="hw-preview-heading">Preview</h2>
+          <span class="doc-small doc-muted" id="hw-page-label">Page 1 of 1</span>
+        </div>
+        <div class="doc-panel-body doc-stack">
+          <div class="doc-toolbar">
+            <div class="doc-toolbar-group">
+              <button class="doc-btn doc-btn-small" id="hw-prev" type="button" aria-label="Previous page">← Previous</button>
+              <button class="doc-btn doc-btn-small" id="hw-next" type="button" aria-label="Next page">Next →</button>
+            </div>
+            <div class="doc-spacer"></div>
+            <div class="doc-toolbar-group">
+              <button class="doc-btn doc-btn-small doc-btn-icon" id="hw-zoom-out" type="button" aria-label="Zoom out">−</button>
+              <span class="doc-small doc-muted" id="hw-zoom-label">100%</span>
+              <button class="doc-btn doc-btn-small doc-btn-icon" id="hw-zoom-in" type="button" aria-label="Zoom in">+</button>
+            </div>
+          </div>
+          <div class="hw-preview-scroll" id="hw-preview-scroll">
+            <div class="hw-page-wrap">
+              <canvas id="hw-canvas" width="1240" height="1754" aria-label="Handwriting page preview"></canvas>
+            </div>
+          </div>
+          <div class="doc-progress" id="hw-progress" hidden>
+            <div class="doc-progress-track"><div class="doc-progress-fill"></div></div>
+            <div class="doc-progress-label"><span>Exporting the PDF</span><span>Rendering page 1</span></div>
+          </div>
+          <div class="doc-row">
+            <button class="doc-btn doc-btn-primary" id="hw-export-pdf" type="button">Download PDF</button>
+            <button class="doc-btn" id="hw-export-png" type="button">Current page PNG</button>
+          </div>
+          <p class="doc-hint">The PDF is generated from the same canvas renderer as the preview. The text is drawn as page images, so it is not selectable or editable in the PDF.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="doc-section doc-section-soft" id="fonts-and-paper">
+  <div class="container">
+    <div class="doc-section-head">
+      <span class="doc-eyebrow">Catalogue</span>
+      <h2>94 fonts, 20 paper designs, one renderer</h2>
+      <p>The preview and the exported PDF use the same layout and drawing code. What you see on screen is what is written into the PDF pages.</p>
+    </div>
+    <div class="doc-feature-grid">
+      <article class="doc-feature">
+        <h3>Open-licence handwriting fonts</h3>
+        <p>The catalogue includes casual, neat, cursive, formal, fine-pen and natural styles. Every family is a real Google Fonts family under an open licence. Fonts load on demand, so opening the page does not download the whole catalogue.</p>
+      </article>
+      <article class="doc-feature">
+        <h3>Paper that guides the writing</h3>
+        <p>Ruled, college, wide, narrow, grid, graph, dotted, Cornell, legal, spiral, sticky-note, parchment, blueprint and colour-tinted designs are drawn locally with Canvas 2D. Each design reports its own text area and line rhythm.</p>
+      </article>
+      <article class="doc-feature">
+        <h3>Real pagination</h3>
+        <p>Text is wrapped to the paper's text width, then split into pages using the paper's line height. Page numbers are drawn on the paper. Use the page controls to check every page before exporting.</p>
+      </article>
+      <article class="doc-feature">
+        <h3>Pen and spacing controls</h3>
+        <p>Adjust font size, line spacing, letter spacing, word spacing, margin, pen thickness and ink colour. Blueprint paper automatically switches to light ink unless you have already chosen a colour.</p>
+      </article>
+      <article class="doc-feature">
+        <h3>Script awareness</h3>
+        <p>The catalogue is Latin-script handwriting. If the text contains Arabic, Hebrew, Devanagari, Chinese, Japanese, Korean or another script, the tool says the selected font cannot shape it correctly instead of pretending it can.</p>
+      </article>
+      <article class="doc-feature">
+        <h3>Honest export limits</h3>
+        <p>The PDF is a set of high-resolution page images. It looks like the preview but the handwriting is not selectable text. Exports over 60 pages are blocked to avoid running out of memory on phones.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="doc-section container" id="how-to-use">
+  <div class="doc-section-head">
+    <span class="doc-eyebrow">How to use it</span>
+    <h2>From typed text to a handwritten PDF</h2>
+  </div>
+  <div class="doc-grid doc-grid-3">
+    <div class="doc-panel"><div class="doc-panel-body doc-stack"><h3>1. Add your text</h3><p class="doc-hint">Type or paste text, or import TXT, DOCX or a text-based PDF. Line breaks are preserved, and scanned PDFs are reported as needing OCR.</p></div></div>
+    <div class="doc-panel"><div class="doc-panel-body doc-stack"><h3>2. Choose font and paper</h3><p class="doc-hint">Search by name or style, pick a paper design, then tune the pen, spacing and alignment. The preview updates as you change a control.</p></div></div>
+    <div class="doc-panel"><div class="doc-panel-body doc-stack"><h3>3. Check and export</h3><p class="doc-hint">Page through the preview, then download a PDF or the current page as a PNG. The PDF uses the same canvas renderer and page dimensions.</p></div></div>
+  </div>
+</section>
+
+<section class="doc-section doc-section-soft" id="faq">
+  <div class="container">
+    <div class="doc-section-head">
+      <span class="doc-eyebrow">FAQ</span>
+      <h2>Handwriting converter questions</h2>
+    </div>
+    <div class="doc-faq">
+      <details>
+        <summary>Is the exported handwriting real text?</summary>
+        <p>No. The handwriting is drawn on a canvas and embedded in the PDF as page images. It looks like the preview and prints at high resolution, but the letters cannot be selected, searched or edited as text.</p>
+      </details>
+      <details>
+        <summary>Are the fonts free to use?</summary>
+        <p>Yes. The catalogue uses Google Fonts families released under the SIL Open Font License or a compatible open licence. Check the individual font page if you need the exact licence text for redistribution.</p>
+      </details>
+      <details>
+        <summary>Can I use this for Arabic, Hebrew or Chinese?</summary>
+        <p>The bundled catalogue is Latin-script handwriting. If your text contains another script, the tool warns you and the browser falls back to a system font. That fallback is not handwriting and may not shape the script correctly. Use a font designed for the script instead.</p>
+      </details>
+      <details>
+        <summary>Why does the PDF take a moment to build?</summary>
+        <p>Every page is rendered at 1240 × 1754 pixels (A4) or 1275 × 1650 pixels (US Letter) before the PDF is assembled. Long documents take longer and use more memory. The tool stops before 60 pages to protect mobile browsers.</p>
+      </details>
+      <details>
+        <summary>Can I import a scanned PDF?</summary>
+        <p>Not directly. A scanned PDF has no selectable text layer. Run OCR first, then import the searchable PDF or paste the recognised text.</p>
+      </details>
+      <details>
+        <summary>Does the tool upload my document?</summary>
+        <p>No. Text, DOCX and PDF files are processed in the browser. The only network request is to Google Fonts when you choose a handwriting family. The document contents are not sent with that request.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="doc-section container">
+  <div class="doc-section-head">
+    <span class="doc-eyebrow">Keep working</span>
+    <h2>Related tools and categories</h2>
+  </div>
+  <div class="doc-related">
+    <a href="/media-and-motion/word-counter/"><span class="doc-related-icon" aria-hidden="true">🔢</span><span>Word Counter &amp; Text Analyzer</span></a>
+    <a href="/media-and-motion/cv-resume-builder/"><span class="doc-related-icon" aria-hidden="true">📄</span><span>CV &amp; Resume Builder</span></a>
+    <a href="/media-and-motion/pdf-editor/"><span class="doc-related-icon" aria-hidden="true">📝</span><span>PDF Editor</span></a>
+    <a href="/categories/text-writing-editing/"><span class="doc-related-icon" aria-hidden="true">📚</span><span>Text &amp; Writing Editing</span></a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+        <p>A category-led home for guides, updates and carefully built browser-side tools. Every live tool documents its formats, limits and privacy behaviour.</p>
+        <a class="footer-contact" href="mailto:info@letitedit.com">info@letitedit.com</a>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/categories/">Categories</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/news/">News</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Popular tools</h3>
+        <ul>
+          <li><a href="/media-and-motion/image-photo-editor/">Image &amp; Photo Editor</a></li>
+          <li><a href="/media-and-motion/background-remover/">AI Background Remover</a></li>
+          <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
+          <li><a href="/media-and-motion/video-editor/">Video Editor</a></li>
+          <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
+          <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
+          <li><a href="/media-and-motion/screen-recorder/">Screen Recorder</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Trust &amp; policies</h3>
+        <ul>
+          <li><a href="/about/">About LetitEdit</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-categories">
+      <h3>All categories</h3>
+      <ul class="footer-category-list">
+        <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
+          <li><a href="/categories/video-editing/">Video Editing</a></li>
+          <li><a href="/categories/audio-music-editing/">Audio &amp; Music Editing</a></li>
+          <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
+          <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
+          <li><a href="/categories/graphic-design-creative-editing/">Graphic Design &amp; Creative Editing</a></li>
+          <li><a href="/categories/web-code-editing/">Web &amp; Code Editing</a></li>
+          <li><a href="/categories/diagram-presentation-productivity-design/">Diagram, Presentation &amp; Productivity Design</a></li>
+          <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
+          <li><a href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></li>
+          <li><a href="/categories/ai-image-enhancement-restoration/">AI Image Enhancement &amp; Restoration</a></li>
+          <li><a href="/categories/3d-design-model-editing/">3D Design &amp; Model Editing</a></li>
+          <li><a href="/categories/animation-motion-graphics/">Animation &amp; Motion Graphics</a></li>
+          <li><a href="/categories/font-typography-editing/">Font &amp; Typography Editing</a></li>
+          <li><a href="/categories/color-gradient-tools/">Color &amp; Gradient Tools</a></li>
+          <li><a href="/categories/logo-branding-tools/">Logo &amp; Branding Tools</a></li>
+          <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a></li>
+          <li><a href="/categories/screenshot-screen-image-editing/">Screenshot &amp; Screen Image Editing</a></li>
+          <li><a href="/categories/data-visualization-infographic-editing/">Data Visualization &amp; Infographic Editing</a></li>
+          <li><a href="/categories/ebook-publishing-tools/">eBook &amp; Publishing Tools</a></li>
+          <li><a href="/categories/email-newsletter-design/">Email &amp; Newsletter Design</a></li>
+          <li><a href="/categories/sound-effects-voice-design/">Sound Effects &amp; Voice Design</a></li>
+          <li><a href="/categories/cad-technical-drawing/">CAD &amp; Technical Drawing</a></li>
+          <li><a href="/categories/signature-document-annotation/">Signature &amp; Document Annotation</a></li>
+          <li><a href="/categories/ui-ux-website-design-tools/">UI/UX &amp; Website Design Tools</a></li>
+          <li><a href="/categories/print-marketing-material-design/">Print &amp; Marketing Material Design</a></li>
+          <li><a href="/categories/metadata-file-information-editing/">Metadata &amp; File Information Editing</a></li>
+          <li><a href="/categories/digital-drawing-illustration/">Digital Drawing &amp; Illustration</a></li>
+      </ul>
+      <a class="footer-all-categories" href="/categories/">Browse all 28 categories →</a>
+    </div>
+    <div class="footer-promise">
+      <span aria-hidden="true">🔒</span>
+      <p><strong>Privacy by design.</strong> Most tools keep files in your browser. The Background Remover uploads one image to Cloudflare Images only after you consent.</p>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> LetitEdit.com</span>
+      <span>Built for privacy, accuracy and plain-English tooling.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../js/search-index.js"></script>
+<script src="../../js/site.js"></script>
+<script type="module" src="../../js/doc-tools/text-to-handwriting.js"></script>
+</body>
+</html>

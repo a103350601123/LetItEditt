@@ -34,7 +34,7 @@ test.describe('removed transcription tool', () => {
   }) => {
     await page.goto('/');
     await expect(page.locator(`a[href="${OLD}"]`)).toHaveCount(0);
-    await expect(page.locator('.hp-tool-grid a.hp-tool-card')).toHaveCount(17);
+    await expect(page.locator('.hp-tool-grid a.hp-tool-card')).toHaveCount(21);
 
     await page.goto(CATEGORY);
     await expect(page.locator(`a[href="${OLD}"]`)).toHaveCount(0);

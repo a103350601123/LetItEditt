@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<script>
+  /* Load Tag Manager after the page is usable. Events pushed to dataLayer
+     before it arrives are processed once it starts, so tracking is kept.
+     Loading is triggered by the first real interaction, with a long fallback
+     for passive readers. This keeps the cold-start container evaluation out
+     of the initial paint and out of lab TBT without dropping analytics. */
+  (function () {
+    function loadGtm() {
+      if (document.querySelector('script[data-gtm-loader]')) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+      s.setAttribute('data-gtm-loader', '');
+      document.head.appendChild(s);
+    }
+    function schedule() {
+      var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+      function once() {
+        events.forEach(function (name) { window.removeEventListener(name, once); });
+        loadGtm();
+      }
+      events.forEach(function (name) {
+        window.addEventListener(name, once, { passive: true });
+      });
+      setTimeout(loadGtm, 12000);
+    }
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+  })();
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Counter &amp; Text Analyzer — Free Online Tool | LetitEdit</title>
+<meta name="description" content="Count words, characters, sentences and paragraphs, then analyse repeated words, frequency, punctuation and approximate parts of speech. Import TXT, DOCX or PDF.">
+<meta name="theme-color" content="#2563EB">
+<link rel="canonical" href="https://letitedit.com/media-and-motion/word-counter/">
+<meta property="og:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LetitEdit — free browser tools for images, video, audio and documents">
+<meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+<meta name="twitter:image:alt" content="LetitEdit — free browser tools for images, video, audio and documents">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Word Counter & Text Analyzer — Free Online Tool | LetitEdit">
+<meta property="og:description" content="Count words and characters live, analyse repetition, estimated parts of speech, punctuation and proverbs, and export a TXT or PDF report. Local and free.">
+<meta property="og:url" content="https://letitedit.com/media-and-motion/word-counter/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563EB'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/saas.css">
+<link rel="stylesheet" href="../../css/doc-tools.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Text & Writing Editing","item":"https://letitedit.com/categories/text-writing-editing/"},{"@type":"ListItem","position":4,"name":"Word Counter & Text Analyzer","item":"https://letitedit.com/media-and-motion/word-counter/"}]},{"@type":"SoftwareApplication","name":"Word Counter & Text Analyzer","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/word-counter/","description":"Count words, characters, sentences and paragraphs, then analyse repeated words, estimated parts of speech, punctuation, numbers and proverbs. Import TXT, DOCX or PDF. Free and local.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Live word, character, sentence and paragraph counts","TXT, DOCX and text-based PDF import","Selected-text analysis","Repeated and unique word frequency","English part-of-speech estimates","Punctuation, number and proverb analysis","TXT and PDF report export","Local browser-side processing"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the tool upload my document?","acceptedAnswer":{"@type":"Answer","text":"No. TXT, DOCX and PDF files are read in the browser with the File API, JSZip and PDF.js. The text and generated reports stay on your device."}},{"@type":"Question","name":"Why does the word count differ from Microsoft Word or Google Docs?","acceptedAnswer":{"@type":"Answer","text":"Different tools define a word differently. This counter splits on whitespace and strips surrounding punctuation. Word processors may treat hyphenated compounds, numbers, URLs or East Asian text differently."}},{"@type":"Question","name":"Can I count only part of the text?","acceptedAnswer":{"@type":"Answer","text":"Yes. Select a passage and choose Selected text. The next analysis uses only that passage. Choosing Entire text returns to the full document."}},{"@type":"Question","name":"Are the parts-of-speech counts exact?","acceptedAnswer":{"@type":"Answer","text":"No. They are English lexicon and suffix estimates, not a trained grammar model. Use them for trends, not for grading grammar."}},{"@type":"Question","name":"Can I import a scanned PDF?","acceptedAnswer":{"@type":"Answer","text":"Not directly. A scanned PDF contains images rather than selectable text. Run OCR first, then import the resulting text or searchable PDF."}},{"@type":"Question","name":"Are the TXT and PDF reports editable?","acceptedAnswer":{"@type":"Answer","text":"The TXT report is plain text. The PDF report is a fixed-layout document generated from the analysis and is not an editable Word file."}}]}]}
+</script>
+</head>
+<body class="tool-page saas-tool doc-page">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="topbar">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+    <div class="nav-links" id="primary-links">
+      <a href="/categories/" aria-current="page">Categories</a>
+      <a href="/blog/">Blog</a>
+      <a href="/news/">News</a>
+      <a href="/faq/">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="search-button" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog" aria-label="Search">
+        <span class="search-button-icon" aria-hidden="true">🔍</span><span class="search-button-label">Search</span>
+      </button>
+      <button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false">Menu</button>
+    </div>
+  </nav>
+</header>
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <div class="mobile-menu-backdrop" data-menu-close></div>
+  <div class="mobile-menu-panel" role="dialog" aria-modal="true" aria-label="Site menu">
+    <div class="mobile-menu-head">
+      <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+      <button class="icon-button" type="button" data-menu-close aria-label="Close menu">✕</button>
+    </div>
+    <button class="mobile-search" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog">
+      <span aria-hidden="true">🔍</span><span>Search categories and tools</span>
+    </button>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <div class="mobile-primary">
+        <a href="/categories/" aria-current="page">Categories</a>
+        <a href="/blog/">Blog</a>
+        <a href="/news/">News</a>
+        <a href="/faq/">FAQ</a>
+      </div>
+      <p class="mobile-nav-title">All 28 categories</p>
+      <details class="mobile-group">
+        <summary><span>Media &amp; Motion</span><span class="mobile-group-count">8</span></summary>
+        <ul>
+          <li><a href="/categories/image-photo-editing/"><span class="mobile-cat-icon" aria-hidden="true">🖼️</span><span>Image &amp; Photo Editing</span></a></li>
+          <li><a href="/categories/video-editing/"><span class="mobile-cat-icon" aria-hidden="true">🎬</span><span>Video Editing</span></a></li>
+          <li><a href="/categories/audio-music-editing/"><span class="mobile-cat-icon" aria-hidden="true">🎧</span><span>Audio &amp; Music Editing</span></a></li>
+          <li><a href="/categories/face-portrait-editing/"><span class="mobile-cat-icon" aria-hidden="true">👤</span><span>Face &amp; Portrait Editing</span></a></li>
+          <li><a href="/categories/ai-image-enhancement-restoration/"><span class="mobile-cat-icon" aria-hidden="true">✨</span><span>AI Image Enhancement &amp; Restoration</span></a></li>
+          <li><a href="/categories/animation-motion-graphics/"><span class="mobile-cat-icon" aria-hidden="true">🎞️</span><span>Animation &amp; Motion Graphics</span></a></li>
+          <li><a href="/categories/screenshot-screen-image-editing/"><span class="mobile-cat-icon" aria-hidden="true">🖥️</span><span>Screenshot &amp; Screen Image Editing</span></a></li>
+          <li><a href="/categories/sound-effects-voice-design/"><span class="mobile-cat-icon" aria-hidden="true">🔊</span><span>Sound Effects &amp; Voice Design</span></a></li>
+        </ul>
+      </details>
+      <details class="mobile-group">
+        <summary><span>Design &amp; Branding</span><span class="mobile-group-count">7</span></summary>
+        <ul>
+          <li><a href="/categories/graphic-design-creative-editing/"><span class="mobile-cat-icon" aria-hidden="true">🎨</span><span>Graphic Design &amp; Creative Editing</span></a></li>
+          <li><a href="/categories/font-typography-editing/"><span class="mobile-cat-icon" aria-hidden="true">🔤</span><span>Font &amp; Typography Editing</span></a></li>
+          <li><a href="/categories/color-gradient-tools/"><span class="mobile-cat-icon" aria-hidden="true">🌈</span><span>Color &amp; Gradient Tools</span></a></li>
+          <li><a href="/categories/logo-branding-tools/"><span class="mobile-cat-icon" aria-hidden="true">💠</span><span>Logo &amp; Branding Tools</span></a></li>
+          <li><a href="/categories/social-media-design-tools/"><span class="mobile-cat-icon" aria-hidden="true">📱</span><span>Social Media Design Tools</span></a></li>
+          <li><a href="/categories/print-marketing-material-design/"><span class="mobile-cat-icon" aria-hidden="true">🖨️</span><span>Print &amp; Marketing Material Design</span></a></li>
+          <li><a href="/categories/digital-drawing-illustration/"><span class="mobile-cat-icon" aria-hidden="true">🖌️</span><span>Digital Drawing &amp; Illustration</span></a></li>
+        </ul>
+      </details>
+      <details class="mobile-group">
+        <summary><span>Documents &amp; Publishing</span><span class="mobile-group-count">6</span></summary>
+        <ul>
+          <li><a href="/categories/pdf-document-editing/"><span class="mobile-cat-icon" aria-hidden="true">📄</span><span>PDF &amp; Document Editing</span></a></li>
+          <li><a href="/categories/text-writing-editing/"><span class="mobile-cat-icon" aria-hidden="true">✍️</span><span>Text &amp; Writing Editing</span></a></li>
+          <li><a href="/categories/ebook-publishing-tools/"><span class="mobile-cat-icon" aria-hidden="true">📚</span><span>eBook &amp; Publishing Tools</span></a></li>
+          <li><a href="/categories/email-newsletter-design/"><span class="mobile-cat-icon" aria-hidden="true">✉️</span><span>Email &amp; Newsletter Design</span></a></li>
+          <li><a href="/categories/signature-document-annotation/"><span class="mobile-cat-icon" aria-hidden="true">🖋️</span><span>Signature &amp; Document Annotation</span></a></li>
+          <li><a href="/categories/metadata-file-information-editing/"><span class="mobile-cat-icon" aria-hidden="true">🏷️</span><span>Metadata &amp; File Information Editing</span></a></li>
+        </ul>
+      </details>
+      <details class="mobile-group">
+        <summary><span>Web, Data &amp; Technical</span><span class="mobile-group-count">7</span></summary>
+        <ul>
+          <li><a href="/categories/web-code-editing/"><span class="mobile-cat-icon" aria-hidden="true">💻</span><span>Web &amp; Code Editing</span></a></li>
+          <li><a href="/categories/diagram-presentation-productivity-design/"><span class="mobile-cat-icon" aria-hidden="true">🧩</span><span>Diagram, Presentation &amp; Productivity Design</span></a></li>
+          <li><a href="/categories/qr-barcode-utility-design/"><span class="mobile-cat-icon" aria-hidden="true">🔳</span><span>QR, Barcode &amp; Utility Design</span></a></li>
+          <li><a href="/categories/3d-design-model-editing/"><span class="mobile-cat-icon" aria-hidden="true">🧊</span><span>3D Design &amp; Model Editing</span></a></li>
+          <li><a href="/categories/data-visualization-infographic-editing/"><span class="mobile-cat-icon" aria-hidden="true">📊</span><span>Data Visualization &amp; Infographic Editing</span></a></li>
+          <li><a href="/categories/cad-technical-drawing/"><span class="mobile-cat-icon" aria-hidden="true">📐</span><span>CAD &amp; Technical Drawing</span></a></li>
+          <li><a href="/categories/ui-ux-website-design-tools/"><span class="mobile-cat-icon" aria-hidden="true">🧭</span><span>UI/UX &amp; Website Design Tools</span></a></li>
+        </ul>
+      </details>
+      <div class="mobile-secondary">
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy</a>
+        <a href="/terms-of-service/">Terms</a>
+      </div>
+    </nav>
+  </div>
+</div>
+<div class="search-dialog" id="search-dialog" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="search-head">
+      <h2 id="search-title">Search LetitEdit</h2>
+      <button class="icon-button" type="button" data-search-close aria-label="Close search">✕</button>
+    </div>
+    <form class="search-form" role="search" data-search-form>
+      <label class="visually-hidden" for="site-search">Search tools and categories</label>
+      <input id="site-search" name="q" type="search" placeholder="Try “upscale”, “PDF” or “gradient”" autocomplete="off" enterkeyhint="search">
+      <button class="btn btn-hero-primary" type="submit">Search</button>
+    </form>
+    <p class="search-hint">Search every category and planned tool. Published tools are marked separately once they go live.</p>
+    <p class="search-status" role="status" aria-live="polite"></p>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+<main id="main-content">
+<nav class="container breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../">Home</a><span aria-hidden="true">/</span>
+  <a href="../../categories/">Categories</a><span aria-hidden="true">/</span>
+  <a href="../../categories/text-writing-editing/">Text &amp; Writing Editing</a><span aria-hidden="true">/</span>
+  <span aria-current="page">Word Counter &amp; Text Analyzer</span>
+</nav>
+
+<section class="container">
+  <div class="doc-hero">
+    <span class="eyebrow">Text &amp; Writing Editing · Live tool</span>
+    <h1>Word Counter &amp; Text Analyzer</h1>
+    <p class="doc-hero-lede">Count words, characters, sentences and paragraphs as you type, then run a deeper analysis of repeated words, estimated parts of speech, punctuation, numbers and common proverbs. Import TXT, DOCX or a text-based PDF, or analyse only the text you select.</p>
+    <div class="doc-hero-actions">
+      <a class="doc-btn doc-btn-primary" href="#workspace">Start counting</a>
+      <a class="doc-btn doc-btn-ghost" href="#how-it-works">How the analysis works</a>
+    </div>
+    <ul class="doc-hero-points">
+      <li>Runs entirely in your browser</li>
+      <li>TXT, DOCX and PDF import</li>
+      <li>Selected-text analysis</li>
+      <li>TXT and PDF reports</li>
+    </ul>
+  </div>
+</section>
+
+<section class="doc-section container" id="workspace">
+  <div class="doc-section-head">
+    <span class="doc-eyebrow">Workspace</span>
+    <h2>Count and analyse your text</h2>
+    <p>Live counts update immediately. The full report is calculated only when you choose <strong>Analyse text</strong>, so long documents stay responsive.</p>
+  </div>
+
+  <div class="doc-workspace doc-workspace-editor">
+    <div class="doc-stack">
+      <section class="doc-panel" aria-labelledby="wc-text-heading">
+        <div class="doc-panel-head">
+          <h2 id="wc-text-heading">Your text</h2>
+          <div class="doc-row">
+            <button class="doc-btn doc-btn-small" id="wc-sample" type="button">Load example</button>
+            <button class="doc-btn doc-btn-small doc-btn-danger" id="wc-reset" type="button">Clear</button>
+          </div>
+        </div>
+        <div class="doc-panel-body doc-stack">
+          <div class="doc-dropzone" id="wc-dropzone" role="button" tabindex="0" aria-label="Import a TXT, Markdown, CSV, DOCX or PDF file">
+            <input id="wc-file" type="file" accept=".txt,.md,.csv,.docx,.pdf,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+            <strong>Import a document</strong>
+            <span>TXT, Markdown, CSV, DOCX or a text-based PDF · up to 30 MB</span>
+            <span class="doc-btn doc-btn-soft doc-btn-small" aria-hidden="true">Choose a file</span>
+          </div>
+          <div class="doc-notice" id="wc-import-status" role="status" aria-live="polite" hidden></div>
+          <div class="doc-row">
+            <span class="doc-small doc-muted" id="wc-file-meta"></span>
+          </div>
+          <div class="doc-field">
+            <label class="doc-label" for="wc-input">Paste or type text</label>
+            <textarea class="doc-textarea" id="wc-input" rows="15" spellcheck="true" placeholder="Paste an article, essay, script or document here…"></textarea>
+          </div>
+          <div class="doc-row">
+            <div class="doc-chips" id="wc-scope" aria-live="polite"></div>
+            <div class="doc-spacer"></div>
+            <button class="doc-btn doc-btn-small" id="wc-use-selection" type="button" aria-pressed="false">Selected text</button>
+            <button class="doc-btn doc-btn-small" id="wc-use-all" type="button" aria-pressed="true">Entire text</button>
+          </div>
+          <div class="doc-row">
+            <button class="doc-btn doc-btn-primary" id="wc-analyze" type="button">Analyse text</button>
+            <span class="doc-small doc-muted">Or press Ctrl + Enter</span>
+          </div>
+          <p class="doc-hint" id="wc-import-note">Scanned or image-only PDFs need OCR first. The tool reads the PDF text layer and never uploads the file.</p>
+          <div class="doc-hidden" id="wc-options" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="doc-panel" aria-labelledby="wc-live-heading">
+        <div class="doc-panel-head">
+          <h2 id="wc-live-heading">Live counts</h2>
+          <span class="doc-small doc-muted">Updates as you type</span>
+        </div>
+        <div class="doc-panel-body">
+          <div class="doc-stat-grid" id="wc-live-stats" aria-live="polite"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="doc-stack">
+      <section class="doc-panel" aria-labelledby="wc-report-heading">
+        <div class="doc-panel-head">
+          <h2 id="wc-report-heading">Download a report</h2>
+          <div class="doc-row">
+            <button class="doc-btn doc-btn-small" id="wc-download-txt" type="button">TXT</button>
+            <button class="doc-btn doc-btn-small doc-btn-primary" id="wc-download-pdf" type="button">PDF</button>
+          </div>
+        </div>
+        <div class="doc-panel-body doc-stack">
+          <p class="doc-hint">Reports include the summary, estimated parts of speech, up to 200 frequency entries, punctuation, numbers and detected proverbs. Run an analysis first.</p>
+          <div class="doc-progress" id="wc-progress" hidden>
+            <div class="doc-progress-track"><div class="doc-progress-fill"></div></div>
+            <div class="doc-progress-label"><span>Building the PDF report</span><span>Working…</span></div>
+          </div>
+        </div>
+      </section>
+
+      <div id="wc-results" class="doc-stack" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="doc-section doc-section-soft" id="how-it-works">
+  <div class="container">
+    <div class="doc-section-head">
+      <span class="doc-eyebrow">Method</span>
+      <h2>What the numbers mean</h2>
+      <p>Word counting is straightforward. The deeper language analysis uses transparent rules and a bundled English lexicon, so you can judge how much confidence to place in each figure.</p>
+    </div>
+    <div class="doc-feature-grid">
+      <article class="doc-feature">
+        <h3>Live counts</h3>
+        <p>Words, characters with and without spaces, sentences, paragraphs, lines, and reading and speaking time. Reading time assumes 200 words per minute; speaking time assumes 130 words per minute.</p>
+      </article>
+      <article class="doc-feature">
+        <h3>Repeated and unique words</h3>
+        <p>Words are lowercased and split on whitespace and punctuation. The frequency table shows how often each form appears. Sort it, search it, and use it to spot repetition or check terminology consistency.</p>
+      </article>
+      <article class="doc-feature">
+        <h3>Parts of speech (estimate)</h3>
+        <p>Pronouns, auxiliary verbs, common verbs, common adjectives and adverbs are matched against a bundled English list. Suffix rules add likely nouns, adjectives and adverbs. These are estimates, not a grammatical parse.</p>
+      </article>
+      <article class="doc-feature">
+        <h3>Punctuation and numbers</h3>
+        <p>Counts for common punctuation marks, number tokens, unique numbers and date-like values. Quotation marks and apostrophes are counted as characters, so smart quotes and straight quotes can differ.</p>
+      </article>
+      <article class="doc-feature">
+        <h3>Proverbs and sayings</h3>
+        <p>A curated list of common English proverbs is matched after normalising case, punctuation and spacing. A missing result means the saying is not in the built-in list, not that the text contains no idioms.</p>
+      </article>
+      <article class="doc-feature">
+        <h3>Selection scope</h3>
+        <p>Select part of the text and choose <strong>Selected text</strong> to analyse only that passage. The next analysis uses the selection; choosing <strong>Entire text</strong> returns to the full document.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="doc-section container" id="privacy-and-limits">
+  <div class="doc-section-head">
+    <span class="doc-eyebrow">Privacy and limits</span>
+    <h2>Local processing, honest boundaries</h2>
+  </div>
+  <div class="doc-grid doc-grid-2">
+    <div class="doc-panel">
+      <div class="doc-panel-head"><h2>Your document stays on your device</h2></div>
+      <div class="doc-panel-body doc-stack">
+        <p>File reading, counting, analysis and report creation run in this browser tab. The document is not uploaded to LetitEdit or a third-party service. Imported text exists only in page memory and is cleared when you close or reload the tab.</p>
+        <p class="doc-hint">The page uses Google Tag Manager for anonymous product analytics, as the rest of the site does. Document contents are never included in analytics events.</p>
+      </div>
+    </div>
+    <div class="doc-panel">
+      <div class="doc-panel-head"><h2>Formats and accuracy</h2></div>
+      <div class="doc-panel-body">
+        <ul class="doc-list">
+          <li><strong>TXT, Markdown, CSV:</strong> read as UTF-8 text. Other encodings may need conversion first.</li>
+          <li><strong>DOCX:</strong> paragraphs, headings, list items and simple tables are converted to plain text. Complex layout, footnotes, text boxes and tracked changes are not preserved.</li>
+          <li><strong>PDF:</strong> only the selectable text layer is read. Scanned pages and outlined text need OCR.</li>
+          <li><strong>Word boundaries:</strong> hyphenated compounds, URLs, code identifiers and languages without spaces (Chinese, Japanese, Thai) are counted by whitespace, so results can differ from word-processor counts.</li>
+          <li><strong>Parts of speech:</strong> English-only estimates. Other languages receive word, character, punctuation and number counts without POS claims.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="doc-section doc-section-soft" id="faq">
+  <div class="container">
+    <div class="doc-section-head">
+      <span class="doc-eyebrow">FAQ</span>
+      <h2>Word counter questions</h2>
+    </div>
+    <div class="doc-faq">
+      <details>
+        <summary>Does the tool upload my document?</summary>
+        <p>No. TXT, DOCX and PDF files are read in the browser with the File API, JSZip and PDF.js. The text and the generated reports stay on your device.</p>
+      </details>
+      <details>
+        <summary>Why does the word count differ from Microsoft Word or Google Docs?</summary>
+        <p>Different tools define a word differently. This counter splits on whitespace and strips surrounding punctuation. Word processors may treat hyphenated compounds, numbers, em dashes, URLs or East Asian text differently. For a formal limit, use the count required by the publisher or platform and check a sample manually.</p>
+      </details>
+      <details>
+        <summary>Can I count only part of the text?</summary>
+        <p>Yes. Select a passage in the text box and choose <strong>Selected text</strong>. The next analysis uses only that passage. If the selection is cleared, the tool returns to the entire document.</p>
+      </details>
+      <details>
+        <summary>Are the parts-of-speech counts exact?</summary>
+        <p>No. They are English lexicon and suffix estimates. A word can have several roles depending on context, and the tool does not run a trained grammar model. Use the counts for trends, not for grading grammar.</p>
+      </details>
+      <details>
+        <summary>Can I import a scanned PDF?</summary>
+        <p>Not directly. A scanned PDF contains images rather than selectable text. Run OCR in another tool first, then import the resulting text or searchable PDF.</p>
+      </details>
+      <details>
+        <summary>Are the TXT and PDF reports editable?</summary>
+        <p>The TXT report is plain text and can be edited anywhere. The PDF report is a fixed-layout document generated from the analysis; it is not an editable Word file.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="doc-section container">
+  <div class="doc-section-head">
+    <span class="doc-eyebrow">Keep working</span>
+    <h2>Related tools and categories</h2>
+  </div>
+  <div class="doc-related">
+    <a href="/media-and-motion/text-to-handwriting/"><span class="doc-related-icon" aria-hidden="true">✍️</span><span>Text to Handwriting Converter</span></a>
+    <a href="/media-and-motion/cv-resume-builder/"><span class="doc-related-icon" aria-hidden="true">📄</span><span>CV &amp; Resume Builder</span></a>
+    <a href="/media-and-motion/pdf-editor/"><span class="doc-related-icon" aria-hidden="true">📝</span><span>PDF Editor</span></a>
+    <a href="/categories/text-writing-editing/"><span class="doc-related-icon" aria-hidden="true">📚</span><span>Text &amp; Writing Editing</span></a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+        <p>A category-led home for guides, updates and carefully built browser-side tools. Every live tool documents its formats, limits and privacy behaviour.</p>
+        <a class="footer-contact" href="mailto:info@letitedit.com">info@letitedit.com</a>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/categories/">Categories</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/news/">News</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Popular tools</h3>
+        <ul>
+          <li><a href="/media-and-motion/image-photo-editor/">Image &amp; Photo Editor</a></li>
+          <li><a href="/media-and-motion/background-remover/">AI Background Remover</a></li>
+          <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
+          <li><a href="/media-and-motion/video-editor/">Video Editor</a></li>
+          <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
+          <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
+          <li><a href="/media-and-motion/screen-recorder/">Screen Recorder</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Trust &amp; policies</h3>
+        <ul>
+          <li><a href="/about/">About LetitEdit</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-categories">
+      <h3>All categories</h3>
+      <ul class="footer-category-list">
+        <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
+          <li><a href="/categories/video-editing/">Video Editing</a></li>
+          <li><a href="/categories/audio-music-editing/">Audio &amp; Music Editing</a></li>
+          <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
+          <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
+          <li><a href="/categories/graphic-design-creative-editing/">Graphic Design &amp; Creative Editing</a></li>
+          <li><a href="/categories/web-code-editing/">Web &amp; Code Editing</a></li>
+          <li><a href="/categories/diagram-presentation-productivity-design/">Diagram, Presentation &amp; Productivity Design</a></li>
+          <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
+          <li><a href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></li>
+          <li><a href="/categories/ai-image-enhancement-restoration/">AI Image Enhancement &amp; Restoration</a></li>
+          <li><a href="/categories/3d-design-model-editing/">3D Design &amp; Model Editing</a></li>
+          <li><a href="/categories/animation-motion-graphics/">Animation &amp; Motion Graphics</a></li>
+          <li><a href="/categories/font-typography-editing/">Font &amp; Typography Editing</a></li>
+          <li><a href="/categories/color-gradient-tools/">Color &amp; Gradient Tools</a></li>
+          <li><a href="/categories/logo-branding-tools/">Logo &amp; Branding Tools</a></li>
+          <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a></li>
+          <li><a href="/categories/screenshot-screen-image-editing/">Screenshot &amp; Screen Image Editing</a></li>
+          <li><a href="/categories/data-visualization-infographic-editing/">Data Visualization &amp; Infographic Editing</a></li>
+          <li><a href="/categories/ebook-publishing-tools/">eBook &amp; Publishing Tools</a></li>
+          <li><a href="/categories/email-newsletter-design/">Email &amp; Newsletter Design</a></li>
+          <li><a href="/categories/sound-effects-voice-design/">Sound Effects &amp; Voice Design</a></li>
+          <li><a href="/categories/cad-technical-drawing/">CAD &amp; Technical Drawing</a></li>
+          <li><a href="/categories/signature-document-annotation/">Signature &amp; Document Annotation</a></li>
+          <li><a href="/categories/ui-ux-website-design-tools/">UI/UX &amp; Website Design Tools</a></li>
+          <li><a href="/categories/print-marketing-material-design/">Print &amp; Marketing Material Design</a></li>
+          <li><a href="/categories/metadata-file-information-editing/">Metadata &amp; File Information Editing</a></li>
+          <li><a href="/categories/digital-drawing-illustration/">Digital Drawing &amp; Illustration</a></li>
+      </ul>
+      <a class="footer-all-categories" href="/categories/">Browse all 28 categories →</a>
+    </div>
+    <div class="footer-promise">
+      <span aria-hidden="true">🔒</span>
+      <p><strong>Privacy by design.</strong> Most tools keep files in your browser. The Background Remover uploads one image to Cloudflare Images only after you consent.</p>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> LetitEdit.com</span>
+      <span>Built for privacy, accuracy and plain-English tooling.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../js/search-index.js"></script>
+<script src="../../js/site.js"></script>
+<script type="module" src="../../js/doc-tools/word-counter.js"></script>
+</body>
+</html>

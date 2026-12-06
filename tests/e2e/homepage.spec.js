@@ -16,7 +16,11 @@ const toolRoutes = [
   '/media-and-motion/video-converter/',
   '/media-and-motion/video-editor/',
   '/media-and-motion/image-to-video/',
-  '/media-and-motion/screen-recorder/'
+  '/media-and-motion/screen-recorder/',
+  '/media-and-motion/cv-resume-builder/',
+  '/media-and-motion/pdf-editor/',
+  '/media-and-motion/word-counter/',
+  '/media-and-motion/text-to-handwriting/'
 ];
 
 const categoryRoutes = [
@@ -54,14 +58,14 @@ test.describe('homepage', () => {
   test('publishes unique metadata, one H1 and valid structured data', async ({ page }) => {
     await page.goto('/');
 
-    await expect(page).toHaveTitle('Free Online Tools for Images, Video & Audio | LetitEdit');
+    await expect(page).toHaveTitle('Free Online Tools for Images, Video, Audio & Documents | LetitEdit');
     const description = await page.locator('meta[name="description"]').getAttribute('content');
-    expect(description).toContain('24 live tools');
+    expect(description).toContain('28 live tools');
     expect(description.length).toBeGreaterThan(120);
     expect(description.length).toBeLessThanOrEqual(170);
 
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://letitedit.com/');
-    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Free Online Tools for Images, Video & Audio | LetitEdit');
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Free Online Tools for Images, Video, Audio & Documents | LetitEdit');
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://letitedit.com/');
     await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
@@ -89,7 +93,7 @@ test.describe('homepage', () => {
   test('shows every live tool and category exactly once in their sections', async ({ page }) => {
     await page.goto('/');
 
-    await expect(page.locator('.hp-tool-grid a.hp-tool-card')).toHaveCount(17);
+    await expect(page.locator('.hp-tool-grid a.hp-tool-card')).toHaveCount(21);
     for (const route of toolRoutes) {
       await expect(page.locator(`.hp-tool-grid a[href="${route}"]`)).toHaveCount(1);
     }
@@ -132,7 +136,7 @@ test.describe('homepage', () => {
 
     await input.fill('pdf');
     await input.press('Enter');
-    await expect(page).toHaveURL(/\/categories\/pdf-document-editing\/$/);
+    await expect(page).toHaveURL(/\/media-and-motion\/pdf-editor\/$/);
 
     await page.goto('/');
     await input.fill('zzzz');

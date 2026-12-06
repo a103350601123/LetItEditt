@@ -613,7 +613,7 @@ function writeLlms(index) {
 
   const content = `# LetitEdit
 
-> LetitEdit is a free, browser-based tool site for editing images, video, audio, animated text and screen recordings. The ${index.tools.length} published tools need no account. Most process files entirely in the browser; the AI Background Remover sends one image to Cloudflare Images only after explicit consent. The site also publishes ${live.length} live category hubs. Roadmap categories are noindexed until a tool ships.
+> LetitEdit is a free, browser-based tool site for editing images, video, audio, documents, animated text and screen recordings. The ${index.tools.length} published tools need no account. Most process files entirely in the browser; the AI Background Remover sends one image to Cloudflare Images only after explicit consent. The site also publishes ${live.length} live category hubs. Roadmap categories are noindexed until a tool ships.
 
 Canonical site: ${SITE}/
 
