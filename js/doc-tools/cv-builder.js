@@ -21,10 +21,20 @@ const MAX_PHOTO_BYTES = 8 * 1024 * 1024;
 
 const els = {
   gate: $('#cv-language-gate'),
-  gateGrid: $('#cv-language-grid'),
+  gateLanguage: $('#cv-gate-language'),
+  gateSearch: $('#cv-gate-search'),
+  gateCategories: $('#cv-gate-categories'),
+  gateGrid: $('#cv-gate-grid'),
+  gateCount: $('#cv-gate-count'),
+  gateSelection: $('#cv-gate-selection'),
+  gateStart: $('#cv-gate-start'),
+  gateBack: $('#cv-gate-back'),
   gateExample: $('#cv-gate-example'),
   builder: $('#cv-builder'),
+  appBar: $('.cv-app-bar'),
+  appName: $('#cv-app-name'),
   languageBadge: $('#cv-language-badge'),
+  changeDesign: $('#cv-change-design'),
   changeLanguage: $('#cv-change-language'),
   undo: $('#cv-undo'),
   redo: $('#cv-redo'),
@@ -33,6 +43,10 @@ const els = {
   exportDocx: $('#cv-export-docx'),
   exportStatus: $('#cv-export-status'),
   progress: $('#cv-progress'),
+  mobileViews: $$('[data-cv-view]'),
+  mobileSwitch: $('.cv-mobile-switch'),
+  editorPanel: $('#cv-editor-panel'),
+  previewPanel: $('#cv-preview-panel'),
   tabs: $$('[data-cv-tab]'),
   panels: {
     content: $('#cv-panel-content'),
@@ -72,12 +86,16 @@ const els = {
   photoRemove: $('#cv-photo-remove'),
   previewCanvas: $('#cv-canvas'),
   previewStage: $('#cv-preview-stage'),
+  previewMeta: $('#cv-preview-meta'),
   pageLabel: $('#cv-page-label'),
+  pageStrip: $('#cv-page-strip'),
   prevPage: $('#cv-prev-page'),
   nextPage: $('#cv-next-page'),
   zoomOut: $('#cv-zoom-out'),
   zoomIn: $('#cv-zoom-in'),
   zoomLabel: $('#cv-zoom-label'),
+  fitWidth: $('#cv-fit-width'),
+  fitPage: $('#cv-fit-page'),
   downloadStatus: $('#cv-download-status')
 };
 
@@ -87,6 +105,13 @@ const state = {
   tab: 'content',
   templateCategory: 'All',
   templateSearch: '',
+  gateLanguage: 'en',
+  gateCategory: 'All',
+  gateSearch: '',
+  gateSelected: null,
+  galleryFromEditor: false,
+  mobileView: 'edit',
+  fitMode: 'width',
   previewPage: 0,
   previewPages: 1,
   zoom: 1,
@@ -111,6 +136,8 @@ const history = {
 let saveTimer = null;
 let renderTimer = null;
 let commitTimer = null;
+let pageStripTimer = null;
+let pageStripToken = 0;
 
 /* ------------------------------------------------------------------------- */
 /* Persistence and history                                                   */
@@ -124,19 +151,20 @@ function snapshot() {
 function setSaveStatus(text, kind = '') {
   if (!els.saveStatus) return;
   els.saveStatus.textContent = text;
-  els.saveStatus.className = `doc-small ${kind === 'warn' ? 'doc-notice-warn' : ''}`;
+  const kindClass = kind === 'warn' ? ' is-warn' : kind === 'saved' ? ' is-saved' : kind === 'saving' ? ' is-saving' : '';
+  els.saveStatus.className = `cv-save-state${kindClass}`;
 }
 
 function persistNow() {
   if (!state.resume) return;
   const ok = storageSet(STORAGE_KEY, { version: 1, savedAt: new Date().toISOString(), resume: state.resume });
-  setSaveStatus(ok ? `Saved ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : 'Could not save locally', ok ? '' : 'warn');
+  setSaveStatus(ok ? `Saved ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : 'Could not save locally', ok ? 'saved' : 'warn');
   if (!ok) toast('The browser could not save this CV locally. Keep the tab open or export a copy.', 'error');
 }
 
 function scheduleSave() {
   clearTimeout(saveTimer);
-  setSaveStatus('Saving…');
+  setSaveStatus('Saving…', 'saving');
   saveTimer = setTimeout(persistNow, SAVE_DELAY);
 }
 
@@ -209,7 +237,10 @@ function updateLanguageUI() {
   if (!state.resume) return;
   const lang = getLanguage(state.resume.language);
   if (els.languageBadge) {
-    els.languageBadge.textContent = `${lang.native} · ${lang.name}`;
+    els.languageBadge.textContent = lang.native;
+  }
+  if (els.gateLanguage && els.gateLanguage.value !== lang.code) {
+    els.gateLanguage.value = lang.code;
   }
   if (els.personalFields) {
     els.personalFields.setAttribute('dir', lang.dir);
@@ -217,6 +248,7 @@ function updateLanguageUI() {
   if (els.sectionList) {
     els.sectionList.setAttribute('dir', lang.dir);
   }
+  updatePreviewMeta();
 }
 
 function applyLanguage(code) {
@@ -227,6 +259,7 @@ function applyLanguage(code) {
   const nextLabels = lang.labels;
   state.resume.language = lang.code;
   state.resume.labels = nextLabels;
+  state.gateLanguage = lang.code;
   for (const section of state.resume.sections || []) {
     const oldDefault = previousLabels[section.type];
     const nextDefault = nextLabels[section.type];
@@ -262,41 +295,198 @@ function openLanguageDialog() {
   });
 }
 
-function startWithLanguage(code, { example = false } = {}) {
-  const lang = getLanguage(code);
-  state.resume = example ? sampleResume(lang.code) : emptyResume(lang.code);
+function traitsFor(template) {
+  const parts = [];
+  if (template.columns === 'left') parts.push('Left sidebar');
+  else if (template.columns === 'right') parts.push('Right sidebar');
+  else parts.push('Single column');
+  if (template.header === 'banner') parts.push('Banner header');
+  else if (template.header === 'centered') parts.push('Centred header');
+  if (template.photo && template.photo !== 'none') parts.push('Photo');
+  if (/mono|courier/i.test(template.fontHead)) parts.push('Monospace type');
+  else if (/serif|georgia|palatino|times/i.test(`${template.fontHead} ${template.fontBody}`)) parts.push('Serif type');
+  else parts.push('Sans type');
+  return parts.slice(0, 3).join(' · ');
+}
+
+function initGateUI() {
+  if (els.gateLanguage) {
+    els.gateLanguage.innerHTML = LANGUAGES.map((language) => (
+      `<option value="${language.code}">${escapeHtml(language.native)} — ${escapeHtml(language.name)}</option>`
+    )).join('');
+    els.gateLanguage.value = state.gateLanguage;
+  }
+  buildGateCategories();
+}
+
+function buildGateCategories() {
+  if (!els.gateCategories) return;
+  els.gateCategories.innerHTML = TEMPLATE_CATEGORIES.map((category) => `
+    <button class="doc-chip" type="button" data-gate-category="${escapeHtml(category)}" aria-pressed="${category === state.gateCategory}">${escapeHtml(category)}</button>`).join('');
+  $$('[data-gate-category]', els.gateCategories).forEach((button) => {
+    button.addEventListener('click', () => {
+      state.gateCategory = button.dataset.gateCategory;
+      buildGateCategories();
+      renderDesignGallery();
+    });
+  });
+}
+
+function filteredGateTemplates() {
+  const needle = state.gateSearch.trim().toLowerCase();
+  return CV_TEMPLATES.filter((template) => {
+    if (state.gateCategory !== 'All' && template.category !== state.gateCategory) return false;
+    if (needle && !`${template.name} ${template.category} ${traitsFor(template)}`.toLowerCase().includes(needle)) return false;
+    return true;
+  });
+}
+
+function renderDesignGallery() {
+  if (!els.gateGrid) return;
+  const templates = filteredGateTemplates();
+  if (els.gateCount) {
+    els.gateCount.textContent = `${templates.length} of ${CV_TEMPLATES.length} designs`;
+  }
+  if (!templates.length) {
+    els.gateGrid.innerHTML = '<p class="cv-gate-empty">No design matches that search. Try another keyword or category.</p>';
+    updateGateSelection();
+    return;
+  }
+  els.gateGrid.innerHTML = templates.map((template) => {
+    const selected = template.id === state.gateSelected;
+    return `
+      <article class="cv-design-card${selected ? ' is-selected' : ''}" data-design-card="${template.id}">
+        <button class="cv-design-preview" type="button" data-design-select="${template.id}" aria-pressed="${selected}" aria-label="Select the ${escapeHtml(template.name)} design">
+          <span class="cv-design-thumb"><canvas width="210" height="297" data-design-canvas="${template.id}"></canvas></span>
+          <span class="cv-design-check" aria-hidden="true">✓</span>
+        </button>
+        <div class="cv-design-info">
+          <div class="cv-design-title"><strong>${escapeHtml(template.name)}</strong><span>${escapeHtml(template.category)}</span></div>
+          <p class="cv-design-desc">${escapeHtml(traitsFor(template))}</p>
+          <button class="doc-btn doc-btn-soft" type="button" data-design-choose="${template.id}">Choose This Design</button>
+        </div>
+      </article>`;
+  }).join('');
+  $$('[data-design-select]', els.gateGrid).forEach((button) => {
+    button.addEventListener('click', () => selectGateDesign(button.dataset.designSelect));
+  });
+  $$('[data-design-choose]', els.gateGrid).forEach((button) => {
+    button.addEventListener('click', () => applyGateDesign(button.dataset.designChoose));
+  });
+  queueThumbnails(templates, 'gate');
+  updateGateSelection();
+}
+
+function updateGateSelection() {
+  if (!state.resume && !state.started) {
+    if (els.gateStart) {
+      els.gateStart.disabled = !state.gateSelected;
+      els.gateStart.textContent = 'Choose This Design';
+    }
+  }
+  const selected = state.gateSelected ? getTemplate(state.gateSelected) : null;
+  if (els.gateGrid) {
+    $$('[data-design-card]', els.gateGrid).forEach((card) => {
+      const active = Boolean(selected) && card.dataset.designCard === selected.id;
+      card.classList.toggle('is-selected', active);
+      const previewButton = card.querySelector('[data-design-select]');
+      if (previewButton) previewButton.setAttribute('aria-pressed', String(active));
+      const chooseButton = card.querySelector('[data-design-choose]');
+      if (chooseButton) chooseButton.textContent = active ? 'Selected — Open editor' : 'Choose This Design';
+    });
+  }
+  if (els.gateSelection) {
+    if (!selected) {
+      els.gateSelection.textContent = 'Choose a design to see it applied in the editor.';
+    } else if (state.resume && state.started) {
+      els.gateSelection.innerHTML = `<strong>${escapeHtml(selected.name)}</strong> selected. Your current CV content, sections and photo stay exactly as they are.`;
+    } else {
+      els.gateSelection.innerHTML = `<strong>${escapeHtml(selected.name)}</strong> · ${escapeHtml(selected.category)}. ${escapeHtml(traitsFor(selected))}.`;
+    }
+  }
+  if (els.gateStart) {
+    els.gateStart.disabled = !selected;
+    els.gateStart.textContent = state.resume && state.started ? 'Apply design and continue' : 'Choose This Design';
+  }
+}
+
+function selectGateDesign(id) {
+  state.gateSelected = id;
+  updateGateSelection();
+}
+
+function applyGateDesign(id) {
+  const template = getTemplate(id);
+  state.gateSelected = template.id;
+  const lang = getLanguage(state.gateLanguage || state.resume?.language || 'en');
+  if (state.resume && state.started) {
+    if (state.resume.language !== lang.code) applyLanguage(lang.code);
+    state.resume.template = template.id;
+    enterEditor({ scroll: true });
+    scheduleRender();
+    commitHistory();
+    persistNow();
+    toast(`${template.name} applied. Your content was not changed.`, 'success');
+    return;
+  }
+  state.resume = emptyResume(lang.code);
+  state.resume.template = template.id;
   state.started = true;
   state.openSections = new Set(state.resume.sections?.length ? [state.resume.sections[0].id] : []);
-  if (els.gate) els.gate.hidden = true;
-  if (els.builder) els.builder.hidden = false;
-  updateLanguageUI();
-  syncPersonalFields();
-  renderSectionList();
-  buildTemplateCategories();
-  renderTemplateGrid();
-  renderPhotoPanel();
-  resetHistory();
-  updateHistoryButtons();
-  scheduleRender();
+  enterEditor({ reset: true, scroll: true });
   persistNow();
-  if (example) toast('Example content loaded. Replace it with your own details before exporting.', 'info');
   setTimeout(() => els.fullName?.focus(), 120);
 }
 
-function showLanguageGate() {
-  if (!els.gateGrid) return;
-  els.gateGrid.innerHTML = LANGUAGES.map((language) => `
-    <button class="doc-template-card" type="button" data-start-language="${language.code}" style="text-align:left">
-      <span style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-        <strong style="font-size:1rem">${escapeHtml(language.native)}</strong>
-        <span class="doc-small doc-muted">${escapeHtml(language.name)}</span>
-      </span>
-      <span class="doc-hint">${language.dir === 'rtl' ? 'Right-to-left layout' : 'Left-to-right layout'} · ${escapeHtml(language.script)} script</span>
-    </button>`).join('');
-  $$('[data-start-language]', els.gateGrid).forEach((button) => {
-    button.addEventListener('click', () => startWithLanguage(button.dataset.startLanguage));
-  });
-  els.gateExample?.addEventListener('click', () => startWithLanguage('en', { example: true }));
+function openGalleryFromEditor() {
+  if (!state.resume) {
+    showDesignGallery();
+    return;
+  }
+  state.galleryFromEditor = true;
+  state.gateSelected = state.resume.template;
+  state.gateLanguage = state.resume.language;
+  if (els.builder) els.builder.hidden = true;
+  if (els.gate) els.gate.hidden = false;
+  if (els.gateBack) els.gateBack.hidden = false;
+  if (els.gateExample) els.gateExample.hidden = true;
+  if (els.gateLanguage) els.gateLanguage.value = state.resume.language;
+  renderDesignGallery();
+  updateGateSelection();
+  requestAnimationFrame(() => scrollToElement(els.gate));
+}
+
+function showDesignGallery() {
+  state.galleryFromEditor = false;
+  state.gateSelected = null;
+  state.gateLanguage = 'en';
+  if (els.builder) els.builder.hidden = true;
+  if (els.gate) els.gate.hidden = false;
+  if (els.gateBack) els.gateBack.hidden = true;
+  if (els.gateExample) els.gateExample.hidden = false;
+  if (els.gateLanguage) els.gateLanguage.value = state.gateLanguage;
+  renderDesignGallery();
+  updateGateSelection();
+}
+
+function continueEditing() {
+  if (!state.resume) return;
+  if (state.gateLanguage && state.resume.language !== state.gateLanguage) {
+    applyLanguage(state.gateLanguage);
+  }
+  enterEditor({ scroll: true });
+}
+
+function startExample() {
+  const lang = getLanguage(state.gateLanguage || 'en');
+  state.resume = sampleResume(lang.code);
+  state.resume.template = state.gateSelected || state.resume.template;
+  state.started = true;
+  state.openSections = new Set(state.resume.sections?.length ? [state.resume.sections[0].id] : []);
+  enterEditor({ reset: true, scroll: true });
+  persistNow();
+  toast('Example content loaded. Replace it with your own details before exporting.', 'info');
+  setTimeout(() => els.fullName?.focus(), 120);
 }
 
 /* ------------------------------------------------------------------------- */
@@ -314,12 +504,39 @@ const PERSONAL_FIELDS = [
   ['summary', els.summary]
 ];
 
+function updateAppTitle() {
+  if (!els.appName) return;
+  const name = state.resume?.personal?.fullName?.trim();
+  els.appName.textContent = name || 'Untitled CV';
+}
+
 function syncPersonalFields() {
   if (!state.resume) return;
   PERSONAL_FIELDS.forEach(([key, element]) => {
     if (element) element.value = state.resume.personal[key] || '';
   });
   if (els.summary) els.summary.value = state.resume.personal.summary || '';
+  updateAppTitle();
+}
+
+function enterEditor({ reset = false, scroll = false } = {}) {
+  if (!state.resume) return;
+  if (els.gate) els.gate.hidden = true;
+  if (els.builder) els.builder.hidden = false;
+  state.galleryFromEditor = false;
+  if (els.gateBack) els.gateBack.hidden = true;
+  updateLanguageUI();
+  syncPersonalFields();
+  renderSectionList();
+  buildTemplateCategories();
+  renderTemplateGrid();
+  renderPhotoPanel();
+  setMobileView('edit', { scroll: false });
+  updateTemplateSelection();
+  if (reset) resetHistory();
+  updateHistoryButtons();
+  scheduleRender();
+  if (scroll) requestAnimationFrame(() => scrollToElement(els.appBar || els.builder));
 }
 
 function sectionIcon(type) {
@@ -341,14 +558,18 @@ function renderSectionList() {
     return `
       <article class="cv-section-item" data-section-id="${escapeHtml(section.id)}">
         <div class="cv-section-head">
-          <button class="doc-btn doc-btn-small doc-btn-icon" type="button" data-action="toggle-section" aria-expanded="${open}" aria-label="${open ? 'Collapse' : 'Expand'} ${escapeHtml(title)}">${open ? '▾' : '▸'}</button>
-          <span aria-hidden="true">${sectionIcon(section.type)}</span>
-          <strong>${escapeHtml(title)}</strong>
-          ${section.visible === false ? '<span class="doc-chip">Hidden</span>' : ''}
-          <button class="doc-btn doc-btn-small" type="button" data-action="toggle-visible" aria-label="${section.visible === false ? 'Show' : 'Hide'} ${escapeHtml(title)}">${section.visible === false ? 'Show' : 'Hide'}</button>
-          <button class="doc-btn doc-btn-small doc-btn-icon" type="button" data-action="move-up" aria-label="Move ${escapeHtml(title)} up" ${index === 0 ? 'disabled' : ''}>↑</button>
-          <button class="doc-btn doc-btn-small doc-btn-icon" type="button" data-action="move-down" aria-label="Move ${escapeHtml(title)} down" ${index === sections.length - 1 ? 'disabled' : ''}>↓</button>
-          <button class="doc-btn doc-btn-small doc-btn-danger" type="button" data-action="delete-section" aria-label="Delete ${escapeHtml(title)}">Delete</button>
+          <button class="doc-btn doc-btn-small doc-btn-icon cv-section-toggle" type="button" data-action="toggle-section" aria-expanded="${open}" aria-label="${open ? 'Collapse' : 'Expand'} ${escapeHtml(title)}">${open ? '▾' : '▸'}</button>
+          <span class="cv-section-icon" aria-hidden="true">${sectionIcon(section.type)}</span>
+          <div class="cv-section-title">
+            <strong>${escapeHtml(title)}</strong>
+            ${section.visible === false ? '<span class="doc-chip">Hidden</span>' : ''}
+          </div>
+          <div class="cv-section-actions">
+            <button class="doc-btn doc-btn-small" type="button" data-action="toggle-visible" aria-label="${section.visible === false ? 'Show' : 'Hide'} ${escapeHtml(title)}">${section.visible === false ? 'Show' : 'Hide'}</button>
+            <button class="doc-btn doc-btn-small doc-btn-icon" type="button" data-action="move-up" aria-label="Move ${escapeHtml(title)} up" ${index === 0 ? 'disabled' : ''}>↑</button>
+            <button class="doc-btn doc-btn-small doc-btn-icon" type="button" data-action="move-down" aria-label="Move ${escapeHtml(title)} down" ${index === sections.length - 1 ? 'disabled' : ''}>↓</button>
+            <button class="doc-btn doc-btn-small doc-btn-danger" type="button" data-action="delete-section" aria-label="Delete ${escapeHtml(title)}">Delete</button>
+          </div>
         </div>
         ${body}
       </article>`;
@@ -565,20 +786,23 @@ function renderTemplateGrid() {
     <button class="doc-template-card${template.id === state.resume.template ? ' is-active' : ''}" type="button" data-template="${template.id}" aria-pressed="${template.id === state.resume.template}">
       <span class="doc-template-thumb"><canvas width="180" height="254" data-template-canvas="${template.id}"></canvas></span>
       <span class="doc-template-meta"><strong>${escapeHtml(template.name)}</strong><span>${escapeHtml(template.category)}</span></span>
+      <span class="cv-template-traits">${escapeHtml(traitsFor(template))}</span>
     </button>`).join('');
   $$('[data-template]', els.templateGrid).forEach((button) => {
     button.addEventListener('click', () => selectTemplate(button.dataset.template));
   });
-  queueThumbnails(templates);
+  queueThumbnails(templates, 'design');
 }
 
 function updateTemplateSelection() {
-  if (!els.templateGrid || !state.resume) return;
-  $$('[data-template]', els.templateGrid).forEach((button) => {
-    const active = button.dataset.template === state.resume.template;
-    button.classList.toggle('is-active', active);
-    button.setAttribute('aria-pressed', String(active));
-  });
+  if (!state.resume) return;
+  if (els.templateGrid) {
+    $$('[data-template]', els.templateGrid).forEach((button) => {
+      const active = button.dataset.template === state.resume.template;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+  }
   const template = getTemplate(state.resume.template);
   if (els.templateName) els.templateName.textContent = template.name;
   if (els.atsNote) {
@@ -589,6 +813,7 @@ function updateTemplateSelection() {
       ? '<span aria-hidden="true">✓</span><span><strong>ATS-friendly layout.</strong> Single column, no photo, standard headings. Applicant tracking systems can usually read this structure, but always check the job board\'s own requirements.</span>'
       : '<span aria-hidden="true">ⓘ</span><span><strong>Visual template.</strong> This layout may use columns, a sidebar or a photo. Some applicant tracking systems parse those less reliably. Choose an ATS template for machine-read applications.</span>';
   }
+  updatePreviewMeta();
 }
 
 function selectTemplate(id) {
@@ -601,9 +826,9 @@ function selectTemplate(id) {
   toast(`${template.name} applied. Your content was not changed.`, 'success');
 }
 
-function queueThumbnails(templates) {
-  if (!state.resume) return;
-  state.thumbnailQueue = templates.map((template) => ({ id: template.id, language: state.resume.language }));
+function queueThumbnails(templates, target = 'design') {
+  if (!state.resume && target === 'design') return;
+  state.thumbnailQueue = templates.map((template) => ({ id: template.id, language: target === 'gate' ? state.gateLanguage : state.resume?.language || 'en', target }));
   if (!state.thumbnailRunning) runThumbnailQueue();
 }
 
@@ -615,7 +840,10 @@ function runThumbnailQueue() {
   state.thumbnailRunning = true;
   const job = state.thumbnailQueue.shift();
   const key = `${job.id}-${job.language}`;
-  const canvas = els.templateGrid?.querySelector(`[data-template-canvas="${job.id}"]`);
+  const root = job.target === 'gate' ? els.gateGrid : els.templateGrid;
+  const canvas = job.target === 'gate'
+    ? root?.querySelector(`[data-design-canvas="${job.id}"]`)
+    : root?.querySelector(`[data-template-canvas="${job.id}"]`);
   if (canvas) {
     if (state.thumbnails.has(key)) {
       const cached = state.thumbnails.get(key);
@@ -630,11 +858,15 @@ function runThumbnailQueue() {
           templateId: job.id,
           language: job.language,
           photoImage: null,
-          width: canvas.width,
-          height: canvas.height
+          width: CV_PAGE.width,
+          height: CV_PAGE.height
         });
         attachSidebarBlocks(layout, sample, job.language);
-        drawResumePage(canvas, layout, 0);
+        const full = document.createElement('canvas');
+        drawResumePage(full, layout, 0);
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(full, 0, 0, canvas.width, canvas.height);
         const cache = document.createElement('canvas');
         cache.width = canvas.width;
         cache.height = canvas.height;
@@ -656,6 +888,9 @@ function runThumbnailQueue() {
 function refreshTemplateThumbnails() {
   state.thumbnails.clear();
   state.thumbnailsStale = true;
+  if (els.gate && !els.gate.hidden) {
+    renderDesignGallery();
+  }
   if (state.tab === 'design') {
     renderTemplateGrid();
     state.thumbnailsStale = false;
@@ -739,6 +974,132 @@ async function handlePhotoFile(file) {
 /* Preview                                                                   */
 /* ------------------------------------------------------------------------- */
 
+function updatePreviewMeta() {
+  if (!els.previewMeta || !state.resume) return;
+  const template = getTemplate(state.resume.template);
+  const lang = getLanguage(state.resume.language);
+  const pages = Math.max(1, state.previewPages);
+  els.previewMeta.textContent = `${template.name} · ${lang.native} · A4 · ${pages} page${pages === 1 ? '' : 's'}`;
+}
+
+function previewBaseWidth() {
+  const stage = els.previewStage;
+  if (!stage) return 0;
+  const style = getComputedStyle(stage);
+  const padX = (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0);
+  const padY = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0);
+  let width = Math.max(0, stage.clientWidth - padX);
+  if (state.fitMode === 'page') {
+    const rect = stage.getBoundingClientRect();
+    const viewportHeight = Math.max(240, window.innerHeight - Math.max(0, rect.top) - 24);
+    let height = stage.clientHeight - padY;
+    if (!height || height < 120 || height > viewportHeight) height = viewportHeight - padY;
+    if (height > 80) width = Math.min(width, height * (CV_PAGE.width / CV_PAGE.height));
+  }
+  return Math.floor(width);
+}
+
+function applyZoom() {
+  if (!els.previewCanvas) return;
+  const base = previewBaseWidth();
+  if (base > 0) {
+    const cssWidth = Math.max(120, Math.round(base * state.zoom));
+    els.previewCanvas.style.width = `${cssWidth}px`;
+    els.previewCanvas.style.maxWidth = 'none';
+    els.previewCanvas.style.height = 'auto';
+  }
+  els.previewStage?.classList.toggle('is-zoomed', state.zoom > 1.001);
+  if (els.zoomLabel) els.zoomLabel.textContent = `${Math.round(state.zoom * 100)}%`;
+  if (els.fitWidth) els.fitWidth.setAttribute('aria-pressed', String(state.fitMode === 'width'));
+  if (els.fitPage) els.fitPage.setAttribute('aria-pressed', String(state.fitMode === 'page'));
+}
+
+function setFitMode(mode) {
+  state.fitMode = mode === 'page' ? 'page' : 'width';
+  state.zoom = 1;
+  applyZoom();
+}
+
+function setZoom(value) {
+  state.zoom = clamp(value, 0.5, 2.5);
+  applyZoom();
+}
+
+function stickyHeaderOffset() {
+  const bar = document.querySelector('.topbar');
+  return bar ? bar.getBoundingClientRect().height : 0;
+}
+
+function scrollToElement(element, extraOffset = 0, behavior = 'smooth') {
+  if (!element) return;
+  const top = element.getBoundingClientRect().top + window.scrollY - stickyHeaderOffset() - extraOffset - 6;
+  window.scrollTo({ top: Math.max(0, top), behavior });
+}
+
+function setMobileView(view, { scroll = true } = {}) {
+  state.mobileView = view === 'preview' ? 'preview' : 'edit';
+  els.mobileViews.forEach((button) => {
+    const active = button.dataset.cvView === state.mobileView;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-selected', String(active));
+  });
+  els.editorPanel?.classList.toggle('is-mobile-hidden', state.mobileView === 'preview');
+  els.previewPanel?.classList.toggle('is-mobile-active', state.mobileView === 'preview');
+  if (!scroll) return;
+  requestAnimationFrame(() => {
+    if (state.mobileView === 'preview') applyZoom();
+    scrollToElement(els.mobileSwitch);
+  });
+}
+
+function updatePageStripSelection() {
+  if (!els.pageStrip) return;
+  $$('[data-page]', els.pageStrip).forEach((button) => {
+    button.setAttribute('aria-current', String(Number(button.dataset.page) === state.previewPage));
+  });
+}
+
+function renderPageStrip(layout) {
+  const strip = els.pageStrip;
+  if (!strip) return;
+  const total = layout.pages.length;
+  strip.hidden = total <= 1;
+  if (total <= 1) {
+    strip.innerHTML = '';
+    return;
+  }
+  strip.innerHTML = layout.pages.map((_, index) => `
+    <button class="cv-page-thumb" type="button" data-page="${index}" aria-current="${index === state.previewPage}" aria-label="Show page ${index + 1} of ${total}">
+      <canvas width="84" height="119" data-page-canvas="${index}" aria-hidden="true"></canvas>
+      <span>${index + 1}</span>
+    </button>`).join('');
+  layout.pages.forEach((_, index) => {
+    const thumb = strip.querySelector(`[data-page-canvas="${index}"]`);
+    if (!thumb) return;
+    const full = document.createElement('canvas');
+    drawResumePage(full, layout, index);
+    const ctx = thumb.getContext('2d');
+    ctx.clearRect(0, 0, thumb.width, thumb.height);
+    ctx.drawImage(full, 0, 0, thumb.width, thumb.height);
+  });
+}
+
+function schedulePageStrip(layout) {
+  if (!els.pageStrip) return;
+  clearTimeout(pageStripTimer);
+  const token = ++pageStripToken;
+  if (layout.pages.length <= 1) {
+    els.pageStrip.hidden = true;
+    els.pageStrip.innerHTML = '';
+    return;
+  }
+  els.pageStrip.hidden = false;
+  pageStripTimer = setTimeout(() => {
+    if (token !== pageStripToken) return;
+    renderPageStrip(layout);
+  }, 350);
+}
+
 async function refreshPreview() {
   if (!state.resume || !els.previewCanvas) return;
   if (state.rendering) { state.pendingRender = true; return; }
@@ -760,8 +1121,10 @@ async function refreshPreview() {
     if (els.pageLabel) els.pageLabel.textContent = `Page ${state.previewPage + 1} of ${state.previewPages}`;
     if (els.prevPage) els.prevPage.disabled = state.previewPage <= 0;
     if (els.nextPage) els.nextPage.disabled = state.previewPage >= state.previewPages - 1;
-    if (els.previewCanvas) els.previewCanvas.style.width = `${Math.round(state.zoom * 100)}%`;
-    if (els.zoomLabel) els.zoomLabel.textContent = `${Math.round(state.zoom * 100)}%`;
+    applyZoom();
+    updatePageStripSelection();
+    schedulePageStrip(layout);
+    updatePreviewMeta();
   } catch (error) {
     toast(error.message || 'The preview could not be rendered.', 'error');
   } finally {
@@ -904,6 +1267,7 @@ function bindPersonalFields() {
     if (!element) return;
     element.addEventListener('input', () => {
       state.resume.personal[key] = element.value;
+      if (key === 'fullName') updateAppTitle();
       scheduleRender();
       commitHistory();
     });
@@ -993,12 +1357,31 @@ function bindPhotoControls() {
   }
 }
 
+function bindGate() {
+  els.gateLanguage?.addEventListener('change', () => {
+    state.gateLanguage = els.gateLanguage.value || 'en';
+    renderDesignGallery();
+    updateGateSelection();
+  });
+  els.gateSearch?.addEventListener('input', debounce(() => {
+    state.gateSearch = els.gateSearch.value;
+    renderDesignGallery();
+  }, 180));
+  els.gateStart?.addEventListener('click', () => {
+    if (state.gateSelected) applyGateDesign(state.gateSelected);
+  });
+  els.gateBack?.addEventListener('click', continueEditing);
+  els.gateExample?.addEventListener('click', startExample);
+}
+
 function bindToolbar() {
+  els.changeDesign?.addEventListener('click', openGalleryFromEditor);
   els.changeLanguage?.addEventListener('click', openLanguageDialog);
   els.undo?.addEventListener('click', undo);
   els.redo?.addEventListener('click', redo);
   els.exportPdf?.addEventListener('click', exportPdf);
   els.exportDocx?.addEventListener('click', exportDocx);
+  els.mobileViews.forEach((button) => button.addEventListener('click', () => setMobileView(button.dataset.cvView)));
   els.tabs.forEach((button) => button.addEventListener('click', () => setTab(button.dataset.cvTab)));
   els.sectionList?.addEventListener('click', handleSectionAction);
   els.sectionList?.addEventListener('input', handleSectionInput);
@@ -1015,14 +1398,21 @@ function bindToolbar() {
     state.previewPage = Math.min(state.previewPages - 1, state.previewPage + 1);
     refreshPreview();
   });
-  els.zoomOut?.addEventListener('click', () => {
-    state.zoom = clamp(state.zoom - 0.1, 0.5, 1.6);
+  els.pageStrip?.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-page]');
+    if (!button) return;
+    state.previewPage = clamp(Number(button.dataset.page), 0, state.previewPages - 1);
     refreshPreview();
   });
-  els.zoomIn?.addEventListener('click', () => {
-    state.zoom = clamp(state.zoom + 0.1, 0.5, 1.6);
-    refreshPreview();
-  });
+  els.zoomOut?.addEventListener('click', () => setZoom(state.zoom - 0.1));
+  els.zoomIn?.addEventListener('click', () => setZoom(state.zoom + 0.1));
+  els.fitWidth?.addEventListener('click', () => setFitMode('width'));
+  els.fitPage?.addEventListener('click', () => setFitMode('page'));
+  window.addEventListener('resize', debounce(() => applyZoom(), 140));
+  if (typeof ResizeObserver === 'function' && els.previewStage) {
+    const observer = new ResizeObserver(() => applyZoom());
+    observer.observe(els.previewStage);
+  }
   document.addEventListener('keydown', (event) => {
     if (!state.started) return;
     const mod = event.ctrlKey || event.metaKey;
@@ -1055,37 +1445,30 @@ function loadSaved() {
   const resume = saved.resume;
   if (!resume.photo) resume.photo = { src: '', zoom: 1, offsetX: 0, offsetY: 0, shape: 'circle' };
   if (!resume.language) resume.language = 'en';
+  if (!resume.template) resume.template = 'modern-blue';
   resume.labels = getLanguage(resume.language).labels;
   state.resume = resume;
   state.started = true;
+  state.gateLanguage = resume.language;
+  state.gateSelected = resume.template;
   state.openSections = new Set(resume.sections?.length ? [resume.sections[0].id] : []);
-  if (els.gate) els.gate.hidden = true;
-  if (els.builder) els.builder.hidden = false;
-  updateLanguageUI();
-  syncPersonalFields();
-  renderSectionList();
-  buildTemplateCategories();
-  renderTemplateGrid();
-  renderPhotoPanel();
-  resetHistory();
-  updateHistoryButtons();
-  setSaveStatus(`Loaded saved CV${saved.savedAt ? ` · ${new Date(saved.savedAt).toLocaleDateString()}` : ''}`);
-  scheduleRender();
+  enterEditor({ reset: true });
+  setSaveStatus(`Loaded saved CV${saved.savedAt ? ` · ${new Date(saved.savedAt).toLocaleDateString()}` : ''}`, 'saved');
   return true;
 }
 
 function init() {
   if (!els.builder) return;
   populateAddSection();
+  initGateUI();
+  bindGate();
   bindPersonalFields();
   bindPhotoControls();
   bindToolbar();
   updateHistoryButtons();
   setTab('content');
   if (!loadSaved()) {
-    if (els.builder) els.builder.hidden = true;
-    if (els.gate) els.gate.hidden = false;
-    showLanguageGate();
+    showDesignGallery();
   }
 }
 

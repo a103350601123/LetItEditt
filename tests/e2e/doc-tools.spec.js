@@ -272,32 +272,115 @@ test.describe('Text to Handwriting Converter', () => {
 });
 
 test.describe('CV & Resume Builder', () => {
-  test('starts from a language, lists 55+ templates and exports PDF and DOCX', async ({ page }) => {
-    test.setTimeout(150000);
+  test('shows a design-first gallery with all 60 templates and 14 categories', async ({ page }) => {
+    test.setTimeout(120000);
     const problems = watchErrors(page);
     await page.goto('/media-and-motion/cv-resume-builder/');
     await expect(page.locator('h1')).toHaveCount(1);
 
-    const languages = page.locator('#cv-language-grid [data-start-language]');
-    expect(await languages.count()).toBeGreaterThanOrEqual(12);
+    await expect(page.locator('#cv-language-gate')).toBeVisible();
+    await expect(page.locator('#cv-builder')).toBeHidden();
+    expect(await page.locator('#cv-gate-language option').count()).toBe(12);
 
+    const cards = page.locator('#cv-gate-grid [data-design-card]');
+    await expect(cards).toHaveCount(60);
+    const categoryButtons = page.locator('#cv-gate-categories [data-gate-category]');
+    expect(await categoryButtons.count()).toBe(15);
+    expect(await categoryButtons.evaluateAll((buttons) => buttons.filter((button) => button.dataset.gateCategory !== 'All').length)).toBe(14);
+
+    await expect.poll(async () => page.evaluate(() => Array.from(document.querySelectorAll('#cv-gate-grid canvas')).filter((canvas) => {
+      const data = canvas.getContext('2d').getImageData(0, 0, 1, 1).data;
+      return data[3] !== 0;
+    }).length), { timeout: 30000 }).toBe(60);
+
+    await expect(page.locator('#cv-gate-start')).toBeDisabled();
+    await cards.nth(2).locator('[data-design-select]').click();
+    await expect(cards.nth(2)).toHaveClass(/is-selected/);
+    await expect(cards.nth(2).locator('[data-design-select]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#cv-gate-start')).toBeEnabled();
+    await expect(page.locator('#cv-gate-selection')).toContainText(await cards.nth(2).locator('strong').textContent());
+
+    const selectedName = (await cards.nth(2).locator('strong').textContent()).trim();
+    await cards.nth(2).locator('[data-design-choose]').click();
+    await expect(page.locator('#cv-builder')).toBeVisible();
+    await expect(page.locator('#cv-language-gate')).toBeHidden();
+    await expect(page.locator('#cv-template-name')).toHaveText(selectedName);
+    await expect(page.locator('#cv-preview-meta')).toContainText(selectedName);
+    expect(problems).toEqual([]);
+  });
+
+  test('reopens a saved CV directly in the editor', async ({ page }) => {
+    test.setTimeout(120000);
+    const problems = watchErrors(page);
+    await page.goto('/media-and-motion/cv-resume-builder/');
     await page.locator('#cv-gate-example').click();
     await expect(page.locator('#cv-builder')).toBeVisible();
-    expect(await page.locator('#cv-template-grid [data-template]').count()).toBeGreaterThanOrEqual(55);
+    const template = (await page.locator('#cv-template-name').textContent()).trim();
+    await page.locator('#cv-full-name').fill('Persisted Person');
+    await page.locator('#cv-job-title').fill('Data Analyst');
+    await expect(page.locator('#cv-save-status')).toContainText('Saved', { timeout: 15000 });
+
+    await page.reload();
+    await expect(page.locator('#cv-builder')).toBeVisible();
+    await expect(page.locator('#cv-language-gate')).toBeHidden();
+    await expect(page.locator('#cv-full-name')).toHaveValue('Persisted Person');
+    await expect(page.locator('#cv-job-title')).toHaveValue('Data Analyst');
+    await expect(page.locator('#cv-template-name')).toHaveText(template);
+    await expect(page.locator('#cv-save-status')).toContainText('Loaded saved CV');
+    expect(problems).toEqual([]);
+  });
+
+  test('applies the chosen CV language to the editor and preview', async ({ page }) => {
+    test.setTimeout(120000);
+    const problems = watchErrors(page);
+    await page.goto('/media-and-motion/cv-resume-builder/');
+    await page.selectOption('#cv-gate-language', 'es');
+    await page.locator('#cv-gate-grid [data-design-card]').first().locator('[data-design-choose]').click();
+    await expect(page.locator('#cv-builder')).toBeVisible();
+    await expect(page.locator('#cv-language-badge')).toContainText('Español');
+    await expect(page.locator('#cv-preview-meta')).toContainText('Español');
+    await expect(page.locator('#cv-section-list')).toContainText('Experiencia laboral');
+    expect(problems).toEqual([]);
+  });
+
+  test('keeps content and photo when switching designs and exports PDF and DOCX', async ({ page }) => {
+    test.setTimeout(180000);
+    const problems = watchErrors(page);
+    await page.goto('/media-and-motion/cv-resume-builder/');
+    await page.locator('#cv-gate-example').click();
+    await expect(page.locator('#cv-builder')).toBeVisible();
 
     await page.locator('#cv-full-name').fill('Alex Morgan');
     await page.locator('#cv-job-title').fill('Product Designer');
     await page.locator('#cv-email').fill('alex.morgan@example.com');
+
+    const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
+    await page.setInputFiles('#cv-photo-file', { name: 'portrait.png', mimeType: 'image/png', buffer: png });
+    await expect(page.locator('#cv-photo-status')).toContainText('Photo loaded locally');
+
+    const firstTemplate = (await page.locator('#cv-template-name').textContent()).trim();
+    await page.locator('#cv-change-design').click();
+    await expect(page.locator('#cv-language-gate')).toBeVisible();
+    await expect(page.locator('#cv-gate-back')).toBeVisible();
+    const secondCard = page.locator('#cv-gate-grid [data-design-card]').nth(8);
+    const secondTemplate = (await secondCard.locator('strong').textContent()).trim();
+    expect(secondTemplate).not.toBe(firstTemplate);
+    await secondCard.locator('[data-design-choose]').click();
+    await expect(page.locator('#cv-builder')).toBeVisible();
+    await expect(page.locator('#cv-template-name')).toHaveText(secondTemplate);
+    await expect(page.locator('#cv-full-name')).toHaveValue('Alex Morgan');
+    await expect(page.locator('#cv-job-title')).toHaveValue('Product Designer');
+    await expect(page.locator('#cv-photo-status')).toContainText('Photo loaded locally');
+
     await page.locator('[data-cv-tab="design"]').click();
     await expect(page.locator('#cv-panel-design')).toBeVisible();
-    await page.locator('#cv-template-grid [data-template]').nth(7).click();
-    await expect(page.locator('#cv-template-grid [data-template]').nth(7)).toHaveAttribute('aria-pressed', 'true');
+    expect(await page.locator('#cv-template-grid [data-template]').count()).toBeGreaterThanOrEqual(55);
 
-    const pdf = await downloadSize(page, '#cv-export-pdf', 120000);
+    const pdf = await downloadSize(page, '#cv-export-pdf', 150000);
     expect(pdf.name).toMatch(/\.pdf$/i);
     expect(pdf.size).toBeGreaterThan(20000);
 
-    const docx = await downloadSize(page, '#cv-export-docx', 120000);
+    const docx = await downloadSize(page, '#cv-export-docx', 150000);
     expect(docx.name).toMatch(/\.docx$/i);
     expect(docx.size).toBeGreaterThan(3000);
 
@@ -308,6 +391,113 @@ test.describe('CV & Resume Builder', () => {
     expect(documentXml).toContain('Alex Morgan');
     expect(documentXml).toContain('Product Designer');
     expect(problems).toEqual([]);
+  });
+
+  test('zooms, fits and navigates multiple preview pages', async ({ page }) => {
+    test.setTimeout(120000);
+    const problems = watchErrors(page);
+    await page.goto('/media-and-motion/cv-resume-builder/');
+    await page.locator('#cv-gate-example').click();
+    await expect(page.locator('#cv-builder')).toBeVisible();
+
+    const experience = page.locator('#cv-section-list .cv-section-item').filter({ hasText: 'Work Experience' }).first();
+    const toggle = experience.locator('[data-action="toggle-section"]');
+    if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
+    for (let index = 0; index < 9; index += 1) {
+      await experience.locator('[data-action="add-entry"]').click();
+    }
+    const bullets = page.locator('#cv-section-list .cv-section-item').filter({ hasText: 'Work Experience' }).first().locator('[data-entry-field="bullets"]');
+    const entryCount = await bullets.count();
+    expect(entryCount).toBeGreaterThan(8);
+    for (let index = 0; index < entryCount; index += 1) {
+      await bullets.nth(index).fill('Led cross-functional delivery for a key product.\nImproved activation by 18% across two quarters.\nDocumented the design system for 40 engineers and designers.');
+    }
+    await expect(page.locator('#cv-page-label')).not.toHaveText('Page 1 of 1');
+    await expect(page.locator('#cv-page-strip')).toBeVisible();
+    await expect.poll(async () => page.locator('#cv-page-strip [data-page]').count(), { timeout: 10000 }).toBeGreaterThan(1);
+
+    const initialWidth = await page.locator('#cv-canvas').evaluate((canvas) => canvas.getBoundingClientRect().width);
+    await page.locator('#cv-zoom-in').click();
+    await page.locator('#cv-zoom-in').click();
+    await expect(page.locator('#cv-zoom-label')).toHaveText('120%');
+    const zoomedWidth = await page.locator('#cv-canvas').evaluate((canvas) => canvas.getBoundingClientRect().width);
+    expect(zoomedWidth).toBeGreaterThan(initialWidth);
+    await expect(page.locator('#cv-preview-stage')).toHaveClass(/is-zoomed/);
+
+    await page.locator('#cv-fit-width').click();
+    await expect(page.locator('#cv-zoom-label')).toHaveText('100%');
+    await expect(page.locator('#cv-preview-stage')).not.toHaveClass(/is-zoomed/);
+    await page.locator('#cv-fit-page').click();
+    await expect(page.locator('#cv-fit-page')).toHaveAttribute('aria-pressed', 'true');
+
+    await page.locator('#cv-page-strip [data-page="1"]').click();
+    await expect(page.locator('#cv-page-label')).toContainText('Page 2 of');
+    await expect(page.locator('#cv-page-strip [data-page="1"]')).toHaveAttribute('aria-current', 'true');
+    await expect(page.locator('#cv-prev-page')).toBeEnabled();
+    expect(problems).toEqual([]);
+  });
+
+  test('fits every phone width and keeps vertical touch scrolling natural', async ({ browser }) => {
+    test.setTimeout(150000);
+    const context = await browser.newContext({ baseURL: 'http://127.0.0.1:4173', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const page = await context.newPage();
+    const problems = watchErrors(page);
+    await page.goto('/media-and-motion/cv-resume-builder/');
+    await page.locator('#cv-gate-example').click();
+    await expect(page.locator('#cv-builder')).toBeVisible();
+
+    for (const width of [320, 360, 375, 390, 430]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.locator('[data-cv-view="preview"]').click();
+      await expect(page.locator('#cv-preview-panel')).toBeVisible();
+      const info = await page.evaluate(() => {
+        const stage = document.querySelector('#cv-preview-stage');
+        const canvas = document.querySelector('#cv-canvas');
+        return {
+          scrollWidth: document.documentElement.scrollWidth,
+          innerWidth: window.innerWidth,
+          canvasWidth: canvas.getBoundingClientRect().width,
+          stageWidth: stage.getBoundingClientRect().width,
+          overflow: getComputedStyle(stage).overflow,
+          touchAction: getComputedStyle(stage).touchAction,
+          canvasTouchAction: getComputedStyle(canvas).touchAction,
+          canvasPointerEvents: getComputedStyle(canvas).pointerEvents,
+          bodyOverflowX: getComputedStyle(document.body).overflowX
+        };
+      });
+      expect(info.scrollWidth).toBeLessThanOrEqual(info.innerWidth + 1);
+      expect(info.canvasWidth).toBeLessThanOrEqual(info.stageWidth + 1);
+      expect(info.overflow).toBe('visible');
+      expect(info.touchAction).toContain('pan-y');
+      expect(info.canvasTouchAction).toContain('pan-y');
+      expect(info.canvasPointerEvents).toBe('none');
+      expect(info.bodyOverflowX).toBe('clip');
+      await page.locator('[data-cv-view="edit"]').click();
+    }
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('[data-cv-view="preview"]').click();
+    await expect(page.locator('#cv-preview-panel')).toBeVisible();
+    await page.evaluate(() => {
+      const panel = document.querySelector('#cv-preview-panel');
+      window.scrollTo({ top: panel.getBoundingClientRect().top + window.scrollY - 80, behavior: 'instant' });
+    });
+    const before = await page.evaluate(() => window.scrollY);
+    const cdp = await context.newCDPSession(page);
+    const box = await page.locator('#cv-canvas').boundingBox();
+    const startX = box.x + box.width / 2;
+    const startY = box.y + box.height * 0.72;
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: startX, y: startY, radiusX: 8, radiusY: 8, force: 1, id: 1 }] });
+    for (let step = 1; step <= 8; step += 1) {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: startX, y: startY - (box.height * 0.52 * step) / 8, radiusX: 8, radiusY: 8, force: 1, id: 1 }] });
+      await page.waitForTimeout(16);
+    }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await page.waitForTimeout(400);
+    const after = await page.evaluate(() => window.scrollY);
+    expect(after).toBeGreaterThan(before + 40);
+    expect(problems).toEqual([]);
+    await context.close();
   });
 });
 
