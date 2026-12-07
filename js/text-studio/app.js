@@ -3156,12 +3156,11 @@ async function startExport() {
   } finally {
     state.export.busy = false;
     state.export.signal = null;
-    /* Export walks the background video through the timeline. Put it back on
-       the frame the editor is showing so the preview does not appear to jump. */
+    /* Export walks the background video through the timeline. Seek it back to
+       the editor's playhead and wait for that frame before redrawing, so the
+       preview does not keep showing the last exported frame. */
     if (state.media.bgVideo) {
-      state.media.bgVideo.pause();
-      const videoDuration = state.media.bgVideo.duration || 1;
-      state.media.bgVideo.currentTime = state.playhead % videoDuration;
+      await prepareExportFrame(state.project, state.media, state.playhead);
     }
     updateExportUI();
     renderNow();
