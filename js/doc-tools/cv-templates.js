@@ -14,7 +14,8 @@ export const LANGUAGES = [
       summary: 'Profile', experience: 'Work Experience', education: 'Education', skills: 'Skills',
       projects: 'Projects', certifications: 'Certifications', languages: 'Languages',
       achievements: 'Achievements', awards: 'Awards', volunteer: 'Volunteer Experience',
-      references: 'References', custom: 'Custom Section', contact: 'Contact', present: 'Present',
+      references: 'References', custom: 'Custom Section', additional: 'Additional Information',
+      contact: 'Contact', present: 'Present',
       page: 'Page', of: 'of'
     }
   },
@@ -25,7 +26,8 @@ export const LANGUAGES = [
       summary: 'Perfil', experience: 'Experiencia laboral', education: 'Formación académica', skills: 'Habilidades',
       projects: 'Proyectos', certifications: 'Certificaciones', languages: 'Idiomas',
       achievements: 'Logros', awards: 'Premios', volunteer: 'Experiencia voluntaria',
-      references: 'Referencias', custom: 'Sección personalizada', contact: 'Contacto', present: 'Actualidad',
+      references: 'Referencias', custom: 'Sección personalizada', additional: 'Información adicional',
+      contact: 'Contacto', present: 'Actualidad',
       page: 'Página', of: 'de'
     }
   },
@@ -36,7 +38,8 @@ export const LANGUAGES = [
       summary: 'Profil', experience: 'Expérience professionnelle', education: 'Formation', skills: 'Compétences',
       projects: 'Projets', certifications: 'Certifications', languages: 'Langues',
       achievements: 'Réalisations', awards: 'Distinctions', volunteer: 'Bénévolat',
-      references: 'Références', custom: 'Section personnalisée', contact: 'Contact', present: 'Présent',
+      references: 'Références', custom: 'Section personnalisée', additional: 'Informations complémentaires',
+      contact: 'Contact', present: 'Présent',
       page: 'Page', of: 'sur'
     }
   },
@@ -47,7 +50,8 @@ export const LANGUAGES = [
       summary: 'Profil', experience: 'Berufserfahrung', education: 'Ausbildung', skills: 'Kenntnisse',
       projects: 'Projekte', certifications: 'Zertifizierungen', languages: 'Sprachen',
       achievements: 'Erfolge', awards: 'Auszeichnungen', volunteer: 'Ehrenamt',
-      references: 'Referenzen', custom: 'Benutzerdefinierter Abschnitt', contact: 'Kontakt', present: 'Heute',
+      references: 'Referenzen', custom: 'Benutzerdefinierter Abschnitt', additional: 'Zusätzliche Informationen',
+      contact: 'Kontakt', present: 'Heute',
       page: 'Seite', of: 'von'
     }
   },
@@ -58,7 +62,8 @@ export const LANGUAGES = [
       summary: 'Perfil', experience: 'Experiência profissional', education: 'Formação', skills: 'Competências',
       projects: 'Projetos', certifications: 'Certificações', languages: 'Idiomas',
       achievements: 'Conquistas', awards: 'Prémios', volunteer: 'Voluntariado',
-      references: 'Referências', custom: 'Secção personalizada', contact: 'Contacto', present: 'Atual',
+      references: 'Referências', custom: 'Secção personalizada', additional: 'Informação adicional',
+      contact: 'Contacto', present: 'Atual',
       page: 'Página', of: 'de'
     }
   },
@@ -69,7 +74,8 @@ export const LANGUAGES = [
       summary: 'Profilo', experience: 'Esperienza professionale', education: 'Formazione', skills: 'Competenze',
       projects: 'Progetti', certifications: 'Certificazioni', languages: 'Lingue',
       achievements: 'Risultati', awards: 'Premi', volunteer: 'Volontariato',
-      references: 'Referenze', custom: 'Sezione personalizzata', contact: 'Contatti', present: 'Presente',
+      references: 'Referenze', custom: 'Sezione personalizzata', additional: 'Informazioni aggiuntive',
+      contact: 'Contatti', present: 'Presente',
       page: 'Pagina', of: 'di'
     }
   },
@@ -80,7 +86,8 @@ export const LANGUAGES = [
       summary: 'Profiel', experience: 'Werkervaring', education: 'Opleiding', skills: 'Vaardigheden',
       projects: 'Projecten', certifications: 'Certificaten', languages: 'Talen',
       achievements: 'Prestaties', awards: 'Onderscheidingen', volunteer: 'Vrijwilligerswerk',
-      references: 'Referenties', custom: 'Aangepaste sectie', contact: 'Contact', present: 'Heden',
+      references: 'Referenties', custom: 'Aangepaste sectie', additional: 'Aanvullende informatie',
+      contact: 'Contact', present: 'Heden',
       page: 'Pagina', of: 'van'
     }
   },
@@ -91,7 +98,8 @@ export const LANGUAGES = [
       summary: 'Profil', experience: 'Doświadczenie zawodowe', education: 'Wykształcenie', skills: 'Umiejętności',
       projects: 'Projekty', certifications: 'Certyfikaty', languages: 'Języki',
       achievements: 'Osiągnięcia', awards: 'Nagrody', volunteer: 'Wolontariat',
-      references: 'Referencje', custom: 'Sekcja niestandardowa', contact: 'Kontakt', present: 'Obecnie',
+      references: 'Referencje', custom: 'Sekcja niestandardowa', additional: 'Dodatkowe informacje',
+      contact: 'Kontakt', present: 'Obecnie',
       page: 'Strona', of: 'z'
     }
   },
@@ -102,7 +110,8 @@ export const LANGUAGES = [
       summary: 'Profil', experience: 'İş Deneyimi', education: 'Eğitim', skills: 'Beceriler',
       projects: 'Projeler', certifications: 'Sertifikalar', languages: 'Diller',
       achievements: 'Başarılar', awards: 'Ödüller', volunteer: 'Gönüllü Deneyim',
-      references: 'Referanslar', custom: 'Özel Bölüm', contact: 'İletişim', present: 'Günümüz',
+      references: 'Referanslar', custom: 'Özel Bölüm', additional: 'Ek Bilgiler',
+      contact: 'İletişim', present: 'Günümüz',
       page: 'Sayfa', of: '/'
     }
   },
@@ -113,7 +122,8 @@ export const LANGUAGES = [
       summary: 'Profil', experience: 'Pengalaman Kerja', education: 'Pendidikan', skills: 'Keterampilan',
       projects: 'Proyek', certifications: 'Sertifikasi', languages: 'Bahasa',
       achievements: 'Pencapaian', awards: 'Penghargaan', volunteer: 'Pengalaman Relawan',
-      references: 'Referensi', custom: 'Bagian Kustom', contact: 'Kontak', present: 'Sekarang',
+      references: 'Referensi', custom: 'Bagian Kustom', additional: 'Informasi Tambahan',
+      contact: 'Kontak', present: 'Sekarang',
       page: 'Halaman', of: 'dari'
     }
   },
@@ -124,7 +134,8 @@ export const LANGUAGES = [
       summary: 'الملف الشخصي', experience: 'الخبرة العملية', education: 'التعليم', skills: 'المهارات',
       projects: 'المشاريع', certifications: 'الشهادات', languages: 'اللغات',
       achievements: 'الإنجازات', awards: 'الجوائز', volunteer: 'العمل التطوعي',
-      references: 'المراجع', custom: 'قسم مخصص', contact: 'معلومات الاتصال', present: 'حتى الآن',
+      references: 'المراجع', custom: 'قسم مخصص', additional: 'معلومات إضافية',
+      contact: 'معلومات الاتصال', present: 'حتى الآن',
       page: 'صفحة', of: 'من'
     }
   },
@@ -135,7 +146,8 @@ export const LANGUAGES = [
       summary: 'פרופיל', experience: 'ניסיון תעסוקתי', education: 'השכלה', skills: 'כישורים',
       projects: 'פרויקטים', certifications: 'הסמכות', languages: 'שפות',
       achievements: 'הישגים', awards: 'פרסים', volunteer: 'ניסיון התנדבותי',
-      references: 'המלצות', custom: 'קטע מותאם', contact: 'יצירת קשר', present: 'הווה',
+      references: 'המלצות', custom: 'קטע מותאם', additional: 'מידע נוסף',
+      contact: 'יצירת קשר', present: 'הווה',
       page: 'עמוד', of: 'מתוך'
     }
   }
@@ -157,6 +169,7 @@ export const SECTION_TYPES = [
   { type: 'certifications', labelKey: 'certifications', icon: '📜' },
   { type: 'languages', labelKey: 'languages', icon: '🌐' },
   { type: 'achievements', labelKey: 'achievements', icon: '🏆' },
+  { type: 'additional', labelKey: 'additional', icon: '📝' },
   { type: 'awards', labelKey: 'awards', icon: '🎖️' },
   { type: 'volunteer', labelKey: 'volunteer', icon: '🤝' },
   { type: 'references', labelKey: 'references', icon: '📇' },
@@ -233,8 +246,9 @@ export function sectionDefaults(type, language) {
     type,
     title,
     visible: true,
-    entries: type === 'skills' || type === 'languages' ? [] : [blankEntry(type)],
-    items: []
+    entries: [],
+    items: [],
+    text: ''
   };
 }
 
@@ -246,7 +260,7 @@ export function blankEntry(type) {
 }
 
 export function defaultSections(language) {
-  return ['experience', 'education', 'skills', 'projects', 'certifications', 'languages', 'achievements']
+  return ['experience', 'education', 'skills', 'projects', 'certifications', 'languages', 'additional']
     .map((type) => sectionDefaults(type, language));
 }
 
@@ -325,9 +339,9 @@ export function sampleResume(language = 'en') {
         { id: 'demo-c1', name: 'Google UX Design Certificate', issuer: 'Google', year: '2023' }
       ]),
       section('languages', [], { items: ['English — Native', 'Spanish — Professional', 'French — Conversational'] }),
-      section('achievements', [
-        { id: 'demo-a1', title: 'Design team of the year', year: '2024', description: 'Recognised for rebuilding the onboarding journey and mentoring two junior designers.' }
-      ])
+      section('additional', [], {
+        text: 'Design team of the year 2024, recognised for rebuilding the onboarding journey and mentoring two junior designers. Available for freelance projects from March.'
+      })
     ],
     photo: { src: '', zoom: 1, offsetX: 0, offsetY: 0, shape: 'circle' },
     language,

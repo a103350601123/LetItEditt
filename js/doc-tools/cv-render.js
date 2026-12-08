@@ -81,6 +81,20 @@ function wrapText(ctx, text, maxWidth) {
   return lines;
 }
 
+function fitText(ctx, text, maxWidth) {
+  const value = String(text || '');
+  if (!value || ctx.measureText(value).width <= maxWidth) return value;
+  let out = value;
+  while (out.length > 1 && ctx.measureText(`${out}…`).width > maxWidth) out = out.slice(0, -1);
+  return `${out}…`;
+}
+
+function drawTextAt(ctx, text, x, y, width, align) {
+  ctx.textAlign = align === 'center' ? 'center' : align === 'right' ? 'right' : 'left';
+  const drawX = align === 'center' ? x + width / 2 : align === 'right' ? x + width : x;
+  ctx.fillText(text, drawX, y);
+}
+
 export function formatCvDate(value, language) {
   const lang = getLanguage(language);
   const text = String(value || '').trim();
@@ -127,8 +141,20 @@ function sectionTitleBlock(section, lang, template, sidebar = false) {
     type: 'sectionTitle',
     title: section.title || lang.labels[section.type] || section.type,
     style: sidebar ? 'sidebar' : template.sectionStyle,
-    sidebar
+    sidebar,
+    keepWithNext: true
   };
+}
+
+function sectionHasContent(section) {
+  if (!section) return false;
+  if (section.type === 'skills' || section.type === 'languages') {
+    return (section.items || []).some((item) => String(item || '').trim());
+  }
+  if (section.type === 'additional') {
+    return Boolean(String(section.text || '').trim());
+  }
+  return (section.entries || []).some(hasContent);
 }
 
 function entryHeaderFor(type, entry, lang, template) {
@@ -164,21 +190,26 @@ function entryHeaderFor(type, entry, lang, template) {
 }
 
 function sectionBlocks(section, lang, template, { sidebar = false } = {}) {
-  if (!section.visible) return [];
+  if (!section.visible || !sectionHasContent(section)) return [];
   const blocks = [sectionTitleBlock(section, lang, template, sidebar)];
   if (section.type === 'skills') {
-    blocks.push({ type: 'skills', items: (section.items || []).filter(Boolean), style: sidebar ? 'sidebar' : template.skillsStyle, sidebar });
+    const style = sidebar ? (template.skillsStyle === 'chips' ? 'chips' : 'sidebar') : template.skillsStyle;
+    blocks.push({ type: 'skills', items: (section.items || []).filter(Boolean), style, sidebar });
     return blocks;
   }
   if (section.type === 'languages') {
     blocks.push({ type: 'list', items: (section.items || []).filter(Boolean), sidebar });
     return blocks;
   }
+  if (section.type === 'additional') {
+    blocks.push({ type: 'paragraph', text: section.text, color: template.muted, sidebar });
+    return blocks;
+  }
   for (const entry of section.entries || []) {
     if (!hasContent(entry)) continue;
     const header = entryHeaderFor(section.type, entry, lang, template);
     if (sidebar) header.sidebar = true;
-    blocks.push(header);
+    if (header.title || header.subtitle || header.meta || header.dates) blocks.push(header);
     if (section.type === 'experience' || section.type === 'volunteer') {
       const bullets = String(entry.bullets || '').split('\n').map((line) => line.trim()).filter(Boolean);
       bullets.forEach((text) => blocks.push({ type: 'bullet', text, sidebar }));
@@ -189,14 +220,30 @@ function sectionBlocks(section, lang, template, { sidebar = false } = {}) {
   return blocks;
 }
 
-export function buildMainBlocks(resume, template, language) {
+/* Skills, languages and a short certificate list keep a two-column CV balanced.
+ * The layout measures these blocks before drawing and moves anything that does
+ * not fit back into the main flow, so sidebar content is never clipped. */
+export function sidebarSectionTypes(resume, template) {
+  const types = new Set();
+  if (!template || template.columns === 'none') return types;
+  types.add('skills');
+  types.add('languages');
+  const certifications = (resume.sections || []).find((section) => section.type === 'certifications');
+  const count = certifications && certifications.visible !== false
+    ? (certifications.entries || []).filter(hasContent).length
+    : 0;
+  if (count > 0 && count <= 5) types.add('certifications');
+  return types;
+}
+
+export function buildMainBlocks(resume, template, language, sidebarTypesOverride) {
   const lang = getLanguage(language);
   const blocks = [];
   if (String(resume.personal.summary || '').trim()) {
-    blocks.push({ type: 'sectionTitle', title: lang.labels.summary, style: template.sectionStyle, sidebar: false });
+    blocks.push({ type: 'sectionTitle', title: lang.labels.summary, style: template.sectionStyle, sidebar: false, keepWithNext: true });
     blocks.push({ type: 'paragraph', text: resume.personal.summary, color: template.text, sidebar: false });
   }
-  const sidebarTypes = template.columns !== 'none' ? new Set(['skills', 'languages']) : new Set();
+  const sidebarTypes = sidebarTypesOverride || sidebarSectionTypes(resume, template);
   for (const section of resume.sections || []) {
     if (sidebarTypes.has(section.type)) continue;
     blocks.push(...sectionBlocks(section, lang, template));
@@ -204,16 +251,17 @@ export function buildMainBlocks(resume, template, language) {
   return blocks;
 }
 
-export function buildSidebarBlocks(resume, template, language) {
+export function buildSidebarBlocks(resume, template, language, sidebarTypesOverride) {
   const lang = getLanguage(language);
   const blocks = [];
   const contact = contactLines(resume.personal);
   if (contact.length) {
-    blocks.push({ type: 'sectionTitle', title: lang.labels.contact, style: 'sidebar', sidebar: true });
+    blocks.push({ type: 'sectionTitle', title: lang.labels.contact, style: 'sidebar', sidebar: true, keepWithNext: true });
     contact.forEach((line) => blocks.push({ type: 'contactLine', text: line, sidebar: true }));
   }
+  const sidebarTypes = sidebarTypesOverride || sidebarSectionTypes(resume, template);
   for (const section of resume.sections || []) {
-    if (section.type === 'skills' || section.type === 'languages') {
+    if (sidebarTypes.has(section.type)) {
       blocks.push(...sectionBlocks(section, lang, template, { sidebar: true }));
     }
   }
@@ -230,13 +278,46 @@ function measureSectionTitle(ctx, block, width, template) {
   return template.compact ? 30 : 34;
 }
 
-function measureEntryHeader(ctx, block, width, template, lang) {
+function entryLayout(ctx, block, width, template) {
   const compact = template.compact;
-  let height = compact ? 21 : 24;
-  if (block.subtitle) height += compact ? 18 : 20;
-  if (block.meta) height += compact ? 16 : 18;
-  if (block.dates && template.entryStyle === 'dates-below') height += 18;
-  return height + 6;
+  const titleSize = block.sidebar ? 13 : (compact ? 14.5 : 16);
+  const subSize = block.sidebar ? 10.5 : (compact ? 11.5 : 12.5);
+  const metaSize = block.sidebar ? 9.5 : (compact ? 10 : 10.5);
+  const indent = block.timeline ? 22 : 0;
+  const contentWidth = Math.max(40, width - indent);
+  const datesRight = Boolean(block.dates) && template.entryStyle === 'dates-right';
+  let dateWidth = 0;
+  if (datesRight) {
+    setFont(ctx, '600', metaSize, template.fontBody);
+    dateWidth = Math.min(contentWidth * 0.46, ctx.measureText(block.dates).width + 18);
+  }
+  setFont(ctx, '700', titleSize, template.fontHead);
+  const titleLines = block.title ? wrapText(ctx, block.title, Math.max(40, contentWidth - dateWidth)) : [];
+  const inlineDates = template.entryStyle === 'dates-inline' && block.dates ? `  ·  ${block.dates}` : '';
+  setFont(ctx, '600', subSize, template.fontBody);
+  const subtitleLines = block.subtitle ? wrapText(ctx, `${block.subtitle}${inlineDates}`, contentWidth) : [];
+  if (!block.subtitle && block.dates && template.entryStyle === 'dates-inline') {
+    subtitleLines.push(...wrapText(ctx, block.dates, contentWidth));
+  }
+  setFont(ctx, '400', metaSize, template.fontBody);
+  const metaLines = block.meta ? wrapText(ctx, block.meta, contentWidth) : [];
+  const datesBelowLines = block.dates && template.entryStyle === 'dates-below' ? wrapText(ctx, block.dates, contentWidth) : [];
+  const titleLineHeight = titleSize * 1.2;
+  const subLineHeight = subSize * 1.34;
+  const metaLineHeight = metaSize * 1.34;
+  let height = titleLines.length * titleLineHeight;
+  if (subtitleLines.length) height += 3 + subtitleLines.length * subLineHeight;
+  if (metaLines.length) height += 2 + metaLines.length * metaLineHeight;
+  if (datesBelowLines.length) height += 2 + datesBelowLines.length * metaLineHeight;
+  return {
+    titleSize, subSize, metaSize, indent, contentWidth, dateWidth,
+    titleLines, subtitleLines, metaLines, datesBelowLines,
+    titleLineHeight, subLineHeight, metaLineHeight, height
+  };
+}
+
+function measureEntryHeader(ctx, block, width, template, lang) {
+  return entryLayout(ctx, block, width, template).height + 6;
 }
 
 function measureParagraph(ctx, block, width, template) {
@@ -253,6 +334,34 @@ function measureBullet(ctx, block, width, template) {
   return lines.length * (size * 1.4) + 5;
 }
 
+function chipLayout(ctx, items, width, size) {
+  const gap = 7;
+  const padding = 10;
+  const textWidth = Math.max(24, width - padding * 2);
+  const rows = [];
+  let row = { chips: [], width: 0, height: 0 };
+  for (const item of items) {
+    const lines = wrapText(ctx, item, textWidth);
+    const widest = lines.reduce((max, line) => Math.max(max, ctx.measureText(line).width), 0);
+    const chipWidth = Math.min(width, Math.max(24, widest) + padding * 2);
+    const chipHeight = lines.length * size * 1.2 + 10;
+    if (row.chips.length && row.width + gap + chipWidth > width) {
+      rows.push(row);
+      row = { chips: [], width: 0, height: 0 };
+    }
+    row.chips.push({ lines, width: chipWidth, height: chipHeight });
+    row.width += (row.chips.length > 1 ? gap : 0) + chipWidth;
+    row.height = Math.max(row.height, chipHeight);
+  }
+  if (row.chips.length) rows.push(row);
+  return {
+    rows,
+    gap,
+    padding,
+    height: rows.reduce((sum, current) => sum + current.height, 0) + Math.max(0, rows.length - 1) * gap
+  };
+}
+
 function measureSkills(ctx, block, width, template) {
   const items = block.items || [];
   if (!items.length) return 0;
@@ -260,16 +369,7 @@ function measureSkills(ctx, block, width, template) {
   setFont(ctx, '600', size, template.fontBody);
   const style = block.style;
   if (style === 'chips') {
-    let x = 0;
-    let rows = 1;
-    const gap = 7;
-    const padding = 10;
-    for (const item of items) {
-      const w = ctx.measureText(item).width + padding * 2;
-      if (x > 0 && x + w > width) { rows += 1; x = 0; }
-      x += w + gap;
-    }
-    return rows * (size + 15) + 4;
+    return chipLayout(ctx, items, width, size).height + 4;
   }
   if (style === 'columns' || style === 'sidebar') {
     return Math.ceil(items.length / (style === 'sidebar' ? 1 : 2)) * (size * 1.7) + 4;
@@ -287,8 +387,15 @@ function measureList(ctx, block, width, template) {
   return Math.ceil(items.length / (block.sidebar ? 1 : 2)) * (size * 1.7) + 4;
 }
 
+function contactLayout(ctx, block, width, template) {
+  setFont(ctx, '400', 10.5, template.fontBody);
+  const lines = wrapText(ctx, block.text || '', width);
+  const lineHeight = 15;
+  return { lines, lineHeight, height: Math.max(1, lines.length) * lineHeight + 3 };
+}
+
 function measureContactLine(ctx, block, width, template) {
-  return 20;
+  return contactLayout(ctx, block, width, template).height;
 }
 
 function measureBlock(ctx, block, width, template, lang) {
@@ -315,9 +422,9 @@ function drawSectionTitle(ctx, block, x, y, width, template, lang) {
   const compact = template.compact;
   const size = block.style === 'sidebar' ? 11 : (compact ? 13 : 14);
   const height = measureSectionTitle(ctx, block, width, template);
-  const title = block.title || '';
   const color = block.style === 'sidebar' ? template.sidebarText : template.accent;
   setFont(ctx, '700', size, template.fontHead);
+  const title = fitText(ctx, block.title || '', width - (block.style === 'pill' ? 24 : block.style === 'bar' ? 18 : 0));
   ctx.fillStyle = color;
   ctx.textBaseline = 'alphabetic';
   if (block.style === 'pill') {
@@ -384,11 +491,13 @@ function drawSectionTitle(ctx, block, x, y, width, template, lang) {
 
 function drawEntryHeader(ctx, block, x, y, width, template, lang) {
   const rtl = isRtl(lang);
-  const compact = template.compact;
-  const titleSize = compact ? 14.5 : 16;
-  const subSize = compact ? 11.5 : 12.5;
-  const metaSize = compact ? 10 : 10.5;
-  const height = measureEntryHeader(ctx, block, width, template, lang);
+  const layout = entryLayout(ctx, block, width, template);
+  const { titleSize, subSize, metaSize, indent, contentWidth } = layout;
+  const height = layout.height + 6;
+  const titleColor = block.sidebar ? template.sidebarText : template.text;
+  const subtitleColor = block.sidebar ? template.accentSoft : template.accent;
+  const metaColor = block.sidebar ? template.sidebarText : template.muted;
+  const textAlign = rtl ? 'right' : 'left';
   if (block.timeline) {
     ctx.save();
     ctx.strokeStyle = template.accentSoft;
@@ -403,40 +512,46 @@ function drawEntryHeader(ctx, block, x, y, width, template, lang) {
     ctx.fill();
     ctx.restore();
   }
-  const indent = block.timeline ? 22 : 0;
   const contentX = rtl ? x : x + indent;
-  const contentWidth = width - indent;
-  setFont(ctx, '700', titleSize, template.fontHead);
-  ctx.fillStyle = template.text;
-  drawAligned(ctx, block.title || '', contentX, y + titleSize, contentWidth, rtl ? 'right' : 'left', rtl);
-  let cursor = y + titleSize + (compact ? 13 : 15);
-  if (block.dates && template.entryStyle === 'dates-right') {
-    setFont(ctx, '600', metaSize, template.fontBody);
-    ctx.fillStyle = template.muted;
-    drawAligned(ctx, block.dates, contentX, y + titleSize, contentWidth, rtl ? 'left' : 'right', rtl);
+  let cursor = y;
+  if (layout.titleLines.length) {
+    setFont(ctx, '700', titleSize, template.fontHead);
+    ctx.fillStyle = titleColor;
+    layout.titleLines.forEach((line, index) => {
+      drawAligned(ctx, line, contentX, cursor + titleSize + index * layout.titleLineHeight, contentWidth, textAlign, rtl);
+    });
+    if (block.dates && template.entryStyle === 'dates-right') {
+      setFont(ctx, '600', metaSize, template.fontBody);
+      ctx.fillStyle = metaColor;
+      drawTextAt(ctx, block.dates, contentX, cursor + titleSize, contentWidth, rtl ? 'left' : 'right');
+    }
+    cursor += layout.titleLines.length * layout.titleLineHeight;
   }
-  if (block.subtitle) {
+  if (layout.subtitleLines.length) {
+    cursor += 3;
     setFont(ctx, '600', subSize, template.fontBody);
-    ctx.fillStyle = template.accent;
-    const inlineDates = template.entryStyle === 'dates-inline' && block.dates ? `  ·  ${block.dates}` : '';
-    drawAligned(ctx, `${block.subtitle}${inlineDates}`, contentX, cursor, contentWidth, rtl ? 'right' : 'left', rtl);
-    cursor += compact ? 16 : 18;
-  } else if (block.dates && template.entryStyle === 'dates-inline') {
-    setFont(ctx, '600', metaSize, template.fontBody);
-    ctx.fillStyle = template.muted;
-    drawAligned(ctx, block.dates, contentX, cursor, contentWidth, rtl ? 'right' : 'left', rtl);
-    cursor += compact ? 16 : 18;
+    ctx.fillStyle = subtitleColor;
+    layout.subtitleLines.forEach((line, index) => {
+      drawAligned(ctx, line, contentX, cursor + subSize + index * layout.subLineHeight, contentWidth, textAlign, rtl);
+    });
+    cursor += layout.subtitleLines.length * layout.subLineHeight;
   }
-  if (block.meta) {
+  if (layout.metaLines.length) {
+    cursor += 2;
     setFont(ctx, '400', metaSize, template.fontBody);
-    ctx.fillStyle = template.muted;
-    drawAligned(ctx, block.meta, contentX, cursor, contentWidth, rtl ? 'right' : 'left', rtl);
-    cursor += compact ? 14 : 16;
+    ctx.fillStyle = metaColor;
+    layout.metaLines.forEach((line, index) => {
+      drawAligned(ctx, line, contentX, cursor + metaSize + index * layout.metaLineHeight, contentWidth, textAlign, rtl);
+    });
+    cursor += layout.metaLines.length * layout.metaLineHeight;
   }
-  if (block.dates && template.entryStyle === 'dates-below') {
+  if (layout.datesBelowLines.length) {
+    cursor += 2;
     setFont(ctx, '600', metaSize, template.fontBody);
-    ctx.fillStyle = template.muted;
-    drawAligned(ctx, block.dates, contentX, cursor, contentWidth, rtl ? 'right' : 'left', rtl);
+    ctx.fillStyle = metaColor;
+    layout.datesBelowLines.forEach((line, index) => {
+      drawAligned(ctx, line, contentX, cursor + metaSize + index * layout.metaLineHeight, contentWidth, textAlign, rtl);
+    });
   }
   return height;
 }
@@ -478,25 +593,25 @@ function drawSkills(ctx, block, x, y, width, template, lang) {
   const color = block.sidebar ? template.sidebarText : template.text;
   setFont(ctx, '600', size, template.fontBody);
   if (style === 'chips') {
-    const gap = 7;
-    const padding = 10;
-    let cx = x;
+    const layout = chipLayout(ctx, items, width, size);
     let cy = y;
-    let rowHeight = size + 15;
-    for (const item of items) {
-      const w = ctx.measureText(item).width + padding * 2;
-      if (cx > x && cx + w > x + width) { cx = x; cy += rowHeight; }
-      ctx.save();
-      ctx.fillStyle = block.sidebar ? 'rgba(255,255,255,.12)' : template.accentSoft;
-      roundRect(ctx, cx, cy, w, size + 10, 999);
-      ctx.fill();
-      ctx.restore();
-      ctx.fillStyle = block.sidebar ? template.sidebarText : template.accent;
-      ctx.textAlign = 'left';
-      ctx.fillText(item, cx + padding, cy + size + 1);
-      cx += w + gap;
+    for (const row of layout.rows) {
+      let cx = x;
+      for (const chip of row.chips) {
+        ctx.save();
+        ctx.fillStyle = block.sidebar ? 'rgba(255,255,255,.12)' : template.accentSoft;
+        roundRect(ctx, cx, cy, chip.width, chip.height, 999);
+        ctx.fill();
+        ctx.restore();
+        ctx.fillStyle = block.sidebar ? template.sidebarText : template.accent;
+        chip.lines.forEach((line, index) => {
+          drawAligned(ctx, line, cx + layout.padding, cy + size + index * size * 1.2, chip.width - layout.padding * 2, rtl ? 'right' : 'left', rtl);
+        });
+        cx += chip.width + layout.gap;
+      }
+      cy += row.height + layout.gap;
     }
-    return Math.ceil((cy - y) / rowHeight + 1) * rowHeight + 4;
+    return layout.height + 4;
   }
   if (style === 'columns') {
     const columnWidth = width / 2;
@@ -568,11 +683,13 @@ function drawList(ctx, block, x, y, width, template, lang) {
 
 function drawContactLine(ctx, block, x, y, width, template, lang) {
   const rtl = isRtl(lang);
-  const size = 10.5;
-  setFont(ctx, '400', size, template.fontBody);
+  const layout = contactLayout(ctx, block, width, template);
+  setFont(ctx, '400', 10.5, template.fontBody);
   ctx.fillStyle = template.sidebarText;
-  drawAligned(ctx, block.text, x, y + size + 2, width, rtl ? 'right' : 'left', rtl);
-  return 20;
+  layout.lines.forEach((line, index) => {
+    drawAligned(ctx, line, x, y + 12 + index * layout.lineHeight, width, rtl ? 'right' : 'left', rtl);
+  });
+  return layout.height;
 }
 
 function drawBlock(ctx, block, x, y, width, template, lang) {
@@ -685,7 +802,8 @@ function drawHeader(ctx, resume, template, lang, photoImage, x, y, width) {
   const rtl = isRtl(lang);
   const name = resume.personal.fullName || 'Your Name';
   const title = resume.personal.jobTitle || 'Your job title';
-  const contact = contactLines(resume.personal).join('  ·  ');
+  const showContact = template.columns === 'none';
+  const contact = showContact ? contactLines(resume.personal).join('  ·  ') : '';
   const compact = template.compact;
   const height = headerHeight(template);
   const photoSize = compact ? 100 : 118;
@@ -701,7 +819,7 @@ function drawHeader(ctx, resume, template, lang, photoImage, x, y, width) {
     const textWidth = width - (template.photo !== 'none' ? photoSize + 80 : 0) - 90;
     setFont(ctx, '700', compact ? 34 : 40, template.fontHead);
     ctx.fillStyle = '#ffffff';
-    drawAligned(ctx, name, rtl ? width - 48 : 48, 78, textWidth, rtl ? 'right' : 'left', rtl);
+    drawAligned(ctx, fitText(ctx, name, textWidth), rtl ? width - 48 : 48, 78, textWidth, rtl ? 'right' : 'left', rtl);
     setFont(ctx, '600', compact ? 16 : 18, template.fontBody);
     ctx.fillStyle = 'rgba(255,255,255,.88)';
     drawAligned(ctx, title, rtl ? width - 48 : 48, 110, textWidth, rtl ? 'right' : 'left', rtl);
@@ -719,7 +837,7 @@ function drawHeader(ctx, resume, template, lang, photoImage, x, y, width) {
   if (template.header === 'centered') {
     setFont(ctx, '700', compact ? 30 : 36, template.fontHead);
     ctx.fillStyle = template.text;
-    drawAligned(ctx, name, x, y + (compact ? 32 : 38), textWidth, 'center', rtl);
+    drawAligned(ctx, fitText(ctx, name, textWidth), x, y + (compact ? 32 : 38), textWidth, 'center', rtl);
     setFont(ctx, '600', compact ? 14 : 16, template.fontBody);
     ctx.fillStyle = template.accent;
     drawAligned(ctx, title, x, y + (compact ? 56 : 64), textWidth, 'center', rtl);
@@ -737,7 +855,7 @@ function drawHeader(ctx, resume, template, lang, photoImage, x, y, width) {
   } else if (template.header === 'minimal') {
     setFont(ctx, '700', compact ? 28 : 34, template.fontHead);
     ctx.fillStyle = template.text;
-    drawAligned(ctx, name, x, y + (compact ? 30 : 36), textWidth, rtl ? 'right' : 'left', rtl);
+    drawAligned(ctx, fitText(ctx, name, textWidth), x, y + (compact ? 30 : 36), textWidth, rtl ? 'right' : 'left', rtl);
     setFont(ctx, '600', compact ? 13 : 15, template.fontBody);
     ctx.fillStyle = template.accent;
     drawAligned(ctx, title, x, y + (compact ? 52 : 60), textWidth, rtl ? 'right' : 'left', rtl);
@@ -755,7 +873,7 @@ function drawHeader(ctx, resume, template, lang, photoImage, x, y, width) {
   } else {
     setFont(ctx, '700', compact ? 30 : 36, template.fontHead);
     ctx.fillStyle = template.text;
-    drawAligned(ctx, name, x, y + (compact ? 32 : 38), textWidth, rtl ? 'right' : 'left', rtl);
+    drawAligned(ctx, fitText(ctx, name, textWidth), x, y + (compact ? 32 : 38), textWidth, rtl ? 'right' : 'left', rtl);
     setFont(ctx, '600', compact ? 14 : 16, template.fontBody);
     ctx.fillStyle = template.accent;
     drawAligned(ctx, title, x, y + (compact ? 56 : 64), textWidth, rtl ? 'right' : 'left', rtl);
@@ -800,8 +918,14 @@ function paginateBlocks(blocks, ctx, width, template, lang, firstStart, nextStar
     const height = measureBlock(ctx, block, width, template, lang);
     if (height <= 0) continue;
     let needed = height;
-    if (block.keepWithNext && index + 1 < blocks.length) {
-      needed += measureBlock(ctx, blocks[index + 1], width, template, lang);
+    if (block.keepWithNext) {
+      let look = index;
+      let guard = 0;
+      while (look + 1 < blocks.length && blocks[look].keepWithNext && guard < 6) {
+        look += 1;
+        needed += measureBlock(ctx, blocks[look], width, template, lang);
+        guard += 1;
+      }
     }
     if (current.y + needed > bottom && current.placements.length) {
       startNew();
@@ -843,8 +967,26 @@ export function createResumeLayout({ resume, templateId, language, photoImage, w
   const banner = template.header === 'banner';
   const bannerHeight = banner ? headerHeight(template) : 0;
   const mainTop = banner ? bannerHeight + 26 : margin;
-  const mainBlocks = buildMainBlocks(resume, template, language);
-  const sidebarBlocks = sidebar ? buildSidebarBlocks(resume, template, language) : [];
+  let sidebarTypes = sidebar ? sidebarSectionTypes(resume, template) : new Set();
+  let mainBlocks = buildMainBlocks(resume, template, language, sidebarTypes);
+  let sidebarBlocks = sidebar ? buildSidebarBlocks(resume, template, language, sidebarTypes) : [];
+  /* Keep the sidebar readable: if its preferred sections overflow the first
+   * page, move the least critical ones back into the main flow rather than
+   * silently clipping skills or certificates. */
+  if (sidebar) {
+    const sidebarTop = (banner ? bannerHeight : 0) + 34;
+    const sidebarBottom = height - 24;
+    const sidebarHeight = () => sidebarBlocks.reduce((sum, block) => (
+      sum + measureBlock(ctx, block, sidebarContentWidth, template, lang)
+    ), 0);
+    for (const type of ['certifications', 'languages', 'skills']) {
+      if (sidebarHeight() <= sidebarBottom - sidebarTop) break;
+      if (!sidebarTypes.has(type)) continue;
+      sidebarTypes.delete(type);
+      mainBlocks = buildMainBlocks(resume, template, language, sidebarTypes);
+      sidebarBlocks = buildSidebarBlocks(resume, template, language, sidebarTypes);
+    }
+  }
   const bottom = height - margin - 24;
   const firstStart = mainTop + (banner ? 0 : headerHeight(template) + 18);
   const nextStart = margin + 54;
@@ -852,7 +994,7 @@ export function createResumeLayout({ resume, templateId, language, photoImage, w
   return {
     template, lang, width, height, margin, rtl, sidebar, sidebarWidth, sidebarX,
     sidebarContentX, sidebarContentWidth, mainX, mainWidth, banner, bannerHeight,
-    mainTop, pages, photoImage, resume
+    mainTop, pages, photoImage, resume, sidebarTypes
   };
 }
 
@@ -919,7 +1061,7 @@ export function drawResumePage(canvas, layout, pageIndex) {
 /* Attach sidebar blocks to the layout so drawing can reuse them. */
 export function attachSidebarBlocks(layout, resume, language) {
   if (!layout.sidebar) { layout.sidebarBlocks = []; return layout; }
-  layout.sidebarBlocks = buildSidebarBlocks(resume, layout.template, language);
+  layout.sidebarBlocks = buildSidebarBlocks(resume, layout.template, language, layout.sidebarTypes);
   return layout;
 }
 
@@ -968,12 +1110,18 @@ function docxSectionBlocks(section, template, lang, rtl) {
     if (items.length) blocks.push({ type: 'paragraph', text: items.join('  ·  '), size: 10.5, color: template.text, rtl, align: rtl ? 'right' : 'left' });
     return blocks;
   }
+  if (section.type === 'additional') {
+    if (String(section.text || '').trim()) blocks.push({ type: 'paragraph', text: section.text, size: 10, color: template.muted, rtl, align: rtl ? 'right' : 'left' });
+    return blocks;
+  }
   for (const entry of section.entries || []) {
     if (!hasContent(entry)) continue;
     const header = entryHeaderFor(section.type, entry, lang, template);
-    const runs = [{ text: header.title || '', bold: true, size: 11, color: template.text }];
-    if (header.dates) runs.push({ text: `   ${header.dates}`, size: 9, color: template.muted });
-    blocks.push({ type: 'paragraph', runs, size: 11, rtl, align: rtl ? 'right' : 'left', spacingBefore: 6, spacingAfter: 1 });
+    if (header.title || header.subtitle || header.meta || header.dates) {
+      const runs = [{ text: header.title || '', bold: true, size: 11, color: template.text }];
+      if (header.dates) runs.push({ text: `   ${header.dates}`, size: 9, color: template.muted });
+      blocks.push({ type: 'paragraph', runs, size: 11, rtl, align: rtl ? 'right' : 'left', spacingBefore: 6, spacingAfter: 1 });
+    }
     if (header.subtitle) blocks.push({ type: 'paragraph', text: header.subtitle, size: 10, color: template.accent, rtl, align: rtl ? 'right' : 'left', spacingAfter: 1 });
     if (header.meta) blocks.push({ type: 'paragraph', text: header.meta, size: 9, color: template.muted, rtl, align: rtl ? 'right' : 'left', spacingAfter: 1 });
     if (section.type === 'experience' || section.type === 'volunteer') {
@@ -997,14 +1145,15 @@ export function buildCvDocxBlocks(resume, templateId, language, photoDataUrl) {
     { type: 'paragraph', text: resume.personal.jobTitle || 'Your job title', size: 12, color: template.muted, rtl, align: rtl ? 'right' : 'left', font, spacingAfter: 4 }
   ];
   const contact = contactLines(resume.personal);
-  if (contact.length) headerBlocks.push({ type: 'paragraph', text: contact.join('  ·  '), size: 9.5, color: template.muted, rtl, align: rtl ? 'right' : 'left', font });
+  const sidebar = template.columns !== 'none';
+  if (!sidebar && contact.length) headerBlocks.push({ type: 'paragraph', text: contact.join('  ·  '), size: 9.5, color: template.muted, rtl, align: rtl ? 'right' : 'left', font });
   const summaryBlocks = [];
   if (String(resume.personal.summary || '').trim()) {
     summaryBlocks.push({ type: 'heading', text: lang.labels.summary, size: 12.5, color: template.accent, borderBottom: template.sectionStyle === 'underline', rtl, align: rtl ? 'right' : 'left', font: headingFont });
     summaryBlocks.push({ type: 'paragraph', text: resume.personal.summary, size: 10.5, color: template.text, rtl, align: rtl ? 'right' : 'left', font });
   }
-  const sidebar = template.columns !== 'none';
-  const mainSections = (resume.sections || []).filter((section) => !(sidebar && (section.type === 'skills' || section.type === 'languages')));
+  const sidebarTypes = sidebarSectionTypes(resume, template);
+  const mainSections = (resume.sections || []).filter((section) => !sidebarTypes.has(section.type));
   const mainBlocks = [
     ...headerBlocks,
     ...summaryBlocks,
@@ -1016,7 +1165,7 @@ export function buildCvDocxBlocks(resume, templateId, language, photoDataUrl) {
     return mainBlocks;
   }
 
-  const sidebarSections = (resume.sections || []).filter((section) => section.type === 'skills' || section.type === 'languages');
+  const sidebarSections = (resume.sections || []).filter((section) => sidebarTypes.has(section.type));
   const sidebarBlocks = [
     ...(photoDataUrl ? [{ type: 'image', dataUrl: photoDataUrl, widthInches: 1.05, heightInches: 1.05, align: 'center' }] : []),
     ...docxContactBlock(resume.personal, template, lang, rtl),

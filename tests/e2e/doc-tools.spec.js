@@ -309,24 +309,188 @@ test.describe('CV & Resume Builder', () => {
     expect(problems).toEqual([]);
   });
 
-  test('reopens a saved CV directly in the editor', async ({ page }) => {
+  test('builds a blank CV from the gallery and reveals fields only when needed', async ({ page }) => {
+    test.setTimeout(120000);
+    const problems = watchErrors(page);
+    await page.goto('/media-and-motion/cv-resume-builder/');
+    await page.locator('#cv-gate-grid [data-design-card]').first().locator('[data-design-choose]').click();
+    await expect(page.locator('#cv-builder')).toBeVisible();
+    await expect(page.locator('#cv-section-list .cv-section-item')).toHaveCount(7);
+    await expect(page.locator('#cv-section-list')).toContainText('Optional — add your first entry');
+    await expect(page.locator('#cv-section-list')).toContainText('Additional Information');
+    await expect(page.locator('#cv-section-list')).not.toContainText('Achievements');
+    await expect(page.locator('[data-entry-field]')).toHaveCount(0);
+
+    await page.locator('#cv-full-name').fill('Blank Start');
+    await page.locator('#cv-job-title').fill('Research Assistant');
+    await page.locator('#cv-email').fill('blank@example.com');
+    await expect(page.locator('#cv-personal-hint')).toContainText('Blank Start');
+
+    const experience = page.locator('#cv-section-list .cv-section-item').filter({ hasText: 'Work Experience' }).first();
+    await expect(experience).toContainText('Optional — add your first entry');
+    if ((await experience.locator('[data-action="toggle-section"]').getAttribute('aria-expanded')) !== 'true') {
+      await experience.locator('[data-action="toggle-section"]').click();
+    }
+    await expect(experience).toContainText('No roles yet.');
+    await expect(experience.locator('[data-entry-field]')).toHaveCount(0);
+    await experience.locator('[data-action="add-entry"]').first().click();
+    const entry = experience.locator('.cv-entry.is-editing');
+    await expect(entry.locator('[data-entry-field="role"]')).toBeVisible();
+    await expect(entry.locator('[data-entry-field="role"]')).toHaveAttribute('placeholder', 'Senior Product Designer');
+    await expect(entry.locator('[data-entry-field="bullets"]')).toBeVisible();
+    await expect(entry.locator('[data-entry-field="degree"]')).toHaveCount(0);
+    await entry.locator('[data-entry-field="role"]').fill('Research Assistant');
+    await entry.locator('[data-entry-field="company"]').fill('Fieldnote Lab');
+    await entry.locator('[data-entry-field="bullets"]').fill('Ran interviews and summarised findings.');
+    await expect(experience.locator('.cv-section-summary')).toContainText('Research Assistant');
+    await expect(entry.locator('.cv-entry-head > strong')).toHaveText('Research Assistant');
+    await entry.locator('[data-action="edit-entry"]').click();
+    await expect(experience.locator('.cv-entry-summary')).toContainText('Research Assistant');
+    await expect(experience.locator('[data-entry-field]')).toHaveCount(0);
+
+    const skills = page.locator('#cv-section-list .cv-section-item').filter({ hasText: 'Skills' }).first();
+    await skills.locator('[data-action="toggle-section"]').click();
+    await skills.locator('[data-tag-input]').fill('Interviewing');
+    await skills.locator('[data-tag-input]').press('Enter');
+    await expect(skills.locator('.cv-tag').filter({ hasText: 'Interviewing' })).toHaveCount(1);
+    await expect(skills.locator('.cv-section-summary')).toContainText('1 item');
+
+    const additional = page.locator('#cv-section-list .cv-section-item').filter({ hasText: 'Additional Information' }).first();
+    await additional.locator('[data-action="toggle-section"]').click();
+    await additional.locator('[data-section-text]').fill('Available immediately. Open to relocation.');
+    await expect(additional.locator('.cv-section-summary')).toContainText('Available immediately');
+
+    const storage = await page.evaluate(() => ({
+      local: Object.keys(localStorage),
+      session: Object.keys(sessionStorage),
+      cookies: document.cookie
+    }));
+    expect(storage.local).toEqual([]);
+    expect(storage.session).toEqual([]);
+    expect(storage.cookies).not.toMatch(/Blank Start|blank@example\.com/i);
+    expect(problems).toEqual([]);
+  });
+
+  test('keeps the CV in memory only and never restores it after a reload', async ({ page }) => {
+    test.setTimeout(120000);
+    const problems = watchErrors(page);
+    await page.goto('/media-and-motion/cv-resume-builder/');
+    await page.evaluate(async () => {
+      localStorage.clear();
+      sessionStorage.clear();
+      document.cookie.split(';').forEach((cookie) => {
+        const name = cookie.split('=')[0].trim();
+        if (name) document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+      });
+      if (indexedDB.databases) {
+        const databases = await indexedDB.databases();
+        await Promise.all(databases.map((db) => new Promise((resolve) => {
+          const request = indexedDB.deleteDatabase(db.name);
+          request.onsuccess = request.onerror = request.onblocked = resolve;
+        })));
+      }
+    });
+
+    await page.locator('#cv-gate-example').click();
+    await expect(page.locator('#cv-builder')).toBeVisible();
+    await expect(page.locator('#cv-save-status')).toContainText('In memory only');
+    await page.locator('#cv-full-name').fill('Ephemeral Person');
+    await page.locator('#cv-job-title').fill('Data Analyst');
+    await page.locator('#cv-email').fill('ephemeral@example.com');
+
+    const experience = page.locator('#cv-section-list .cv-section-item').filter({ hasText: 'Work Experience' }).first();
+    await experience.locator('[data-action="add-entry"]').first().click();
+    const entry = experience.locator('.cv-entry.is-editing');
+    await entry.locator('[data-entry-field="role"]').fill('Data Analyst');
+    await entry.locator('[data-entry-field="company"]').fill('Northwind Insights');
+    await entry.locator('[data-entry-field="bullets"]').fill('Built reporting used by three departments.');
+
+    const skills = page.locator('#cv-section-list .cv-section-item').filter({ hasText: 'Skills' }).first();
+    if ((await skills.locator('[data-action="toggle-section"]').getAttribute('aria-expanded')) !== 'true') {
+      await skills.locator('[data-action="toggle-section"]').click();
+    }
+    await skills.locator('[data-tag-input]').fill('Forecasting');
+    await skills.locator('[data-tag-input]').press('Enter');
+    await expect(skills.locator('.cv-tag').filter({ hasText: 'Forecasting' })).toHaveCount(1);
+    await expect(skills.locator('[data-tag-input]')).toHaveValue('');
+
+    const additional = page.locator('#cv-section-list .cv-section-item').filter({ hasText: 'Additional Information' }).first();
+    if ((await additional.locator('[data-action="toggle-section"]').getAttribute('aria-expanded')) !== 'true') {
+      await additional.locator('[data-action="toggle-section"]').click();
+    }
+    await additional.locator('[data-section-text]').fill('Available from March. Happy to relocate within the UK.');
+    await expect(additional.locator('.cv-section-summary')).toContainText('Available from March');
+
+    await page.selectOption('#cv-add-section', 'custom');
+    await page.locator('#cv-add-section-button').click();
+    const custom = page.locator('#cv-section-list .cv-section-item').filter({ hasText: 'Custom Section' }).first();
+    await expect(custom).toContainText('1 entry');
+    await custom.locator('[data-entry-field="heading"]').fill('Conference talk');
+    await custom.locator('[data-action="edit-entry"]').click();
+    await expect(custom).toContainText('Conference talk');
+
+    // Give any delayed save timer a chance to run before inspecting storage.
+    await page.waitForTimeout(1500);
+    const storage = await page.evaluate(async () => ({
+      local: Object.keys(localStorage),
+      session: Object.keys(sessionStorage),
+      cookies: document.cookie,
+      caches: 'caches' in window ? await caches.keys() : [],
+      databases: indexedDB.databases ? (await indexedDB.databases()).map((db) => db.name) : []
+    }));
+    expect(storage.local).toEqual([]);
+    expect(storage.session).toEqual([]);
+    expect(storage.caches).toEqual([]);
+    expect(storage.databases).toEqual([]);
+    expect(storage.cookies).not.toMatch(/Ephemeral|ephemeral@example\.com/i);
+
+    await page.reload({ waitUntil: 'load' });
+    await expect(page.locator('#cv-language-gate')).toBeVisible();
+    await expect(page.locator('#cv-builder')).toBeHidden();
+    await expect(page.locator('#cv-full-name')).toBeHidden();
+    const afterReload = await page.evaluate(() => ({
+      local: Object.keys(localStorage),
+      session: Object.keys(sessionStorage),
+      status: document.querySelector('#cv-save-status')?.textContent.trim()
+    }));
+    expect(afterReload.local).toEqual([]);
+    expect(afterReload.session).toEqual([]);
+    expect(problems).toEqual([]);
+  });
+
+  test('clears the CV from memory while keeping the chosen design', async ({ page }) => {
     test.setTimeout(120000);
     const problems = watchErrors(page);
     await page.goto('/media-and-motion/cv-resume-builder/');
     await page.locator('#cv-gate-example').click();
     await expect(page.locator('#cv-builder')).toBeVisible();
     const template = (await page.locator('#cv-template-name').textContent()).trim();
-    await page.locator('#cv-full-name').fill('Persisted Person');
-    await page.locator('#cv-job-title').fill('Data Analyst');
-    await expect(page.locator('#cv-save-status')).toContainText('Saved', { timeout: 15000 });
+    await page.locator('#cv-full-name').fill('Temporary Person');
+    await page.locator('#cv-summary-card summary').click();
+    await page.locator('#cv-summary').fill('A summary that should be cleared.');
 
-    await page.reload();
-    await expect(page.locator('#cv-builder')).toBeVisible();
-    await expect(page.locator('#cv-language-gate')).toBeHidden();
-    await expect(page.locator('#cv-full-name')).toHaveValue('Persisted Person');
-    await expect(page.locator('#cv-job-title')).toHaveValue('Data Analyst');
+    await page.locator('#cv-clear').click();
+    await expect(page.locator('.doc-modal')).toBeVisible();
+    await page.locator('.doc-modal-actions .doc-btn-danger').click();
+    await expect(page.locator('.doc-modal')).toHaveCount(0);
+    await expect(page.locator('#cv-full-name')).toHaveValue('');
+    await expect(page.locator('#cv-summary')).toHaveValue('');
     await expect(page.locator('#cv-template-name')).toHaveText(template);
-    await expect(page.locator('#cv-save-status')).toContainText('Loaded saved CV');
+    await expect(page.locator('#cv-app-name')).toHaveText('Untitled CV');
+    await expect(page.locator('#cv-section-list')).toContainText('Optional — add your first entry');
+    const firstSection = page.locator('#cv-section-list .cv-section-item').first();
+    if ((await firstSection.locator('[data-action="toggle-section"]').getAttribute('aria-expanded')) !== 'true') {
+      await firstSection.locator('[data-action="toggle-section"]').click();
+    }
+    await expect(firstSection).toContainText('No roles yet.');
+    const storage = await page.evaluate(() => ({
+      local: Object.keys(localStorage),
+      session: Object.keys(sessionStorage),
+      cookies: document.cookie
+    }));
+    expect(storage.local).toEqual([]);
+    expect(storage.session).toEqual([]);
+    expect(storage.cookies).not.toMatch(/Temporary|temporary|Temporary Person/i);
     expect(problems).toEqual([]);
   });
 
@@ -404,17 +568,34 @@ test.describe('CV & Resume Builder', () => {
     const toggle = experience.locator('[data-action="toggle-section"]');
     if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
     for (let index = 0; index < 9; index += 1) {
-      await experience.locator('[data-action="add-entry"]').click();
+      await experience.locator('[data-action="add-entry"]').first().click();
+      const editing = experience.locator('.cv-entry.is-editing');
+      await editing.locator('[data-entry-field="role"]').fill(`Operations Lead ${index + 1}`);
+      await editing.locator('[data-entry-field="company"]').fill('Northwind Logistics');
+      await editing.locator('[data-entry-field="bullets"]').fill('Led cross-functional delivery for a key product.\nImproved activation by 18% across two quarters.\nDocumented the design system for 40 engineers and designers.');
     }
-    const bullets = page.locator('#cv-section-list .cv-section-item').filter({ hasText: 'Work Experience' }).first().locator('[data-entry-field="bullets"]');
-    const entryCount = await bullets.count();
-    expect(entryCount).toBeGreaterThan(8);
-    for (let index = 0; index < entryCount; index += 1) {
-      await bullets.nth(index).fill('Led cross-functional delivery for a key product.\nImproved activation by 18% across two quarters.\nDocumented the design system for 40 engineers and designers.');
-    }
+    await expect(experience.locator('.cv-entry')).toHaveCount(11);
     await expect(page.locator('#cv-page-label')).not.toHaveText('Page 1 of 1');
     await expect(page.locator('#cv-page-strip')).toBeVisible();
-    await expect.poll(async () => page.locator('#cv-page-strip [data-page]').count(), { timeout: 10000 }).toBeGreaterThan(1);
+    await expect.poll(async () => page.locator('#cv-page-strip [data-page]').count(), { timeout: 12000 }).toBeGreaterThan(1);
+
+    const thumbnails = await page.evaluate(() => [...document.querySelectorAll('#cv-page-strip [data-page-canvas]')].map((canvas) => {
+      const data = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+      let nonWhite = 0;
+      for (let index = 0; index < data.length; index += 4) {
+        if (data[index + 3] > 0 && (data[index] < 245 || data[index + 1] < 245 || data[index + 2] < 245)) nonWhite += 1;
+      }
+      return nonWhite;
+    }));
+    expect(thumbnails.length).toBeGreaterThan(1);
+    for (const nonWhite of thumbnails) expect(nonWhite).toBeGreaterThan(200);
+
+    const pageLabel = (await page.locator('#cv-page-label').textContent()).trim();
+    const uiPageCount = Number((pageLabel.match(/of\s+(\d+)/) || [])[1] || 1);
+    const multiPagePdf = await downloadSize(page, '#cv-export-pdf', 180000);
+    const { PDFDocument } = require('pdf-lib');
+    const exportedPdf = await PDFDocument.load(fs.readFileSync(multiPagePdf.file));
+    expect(exportedPdf.getPageCount()).toBe(uiPageCount);
 
     const initialWidth = await page.locator('#cv-canvas').evaluate((canvas) => canvas.getBoundingClientRect().width);
     await page.locator('#cv-zoom-in').click();
@@ -445,6 +626,35 @@ test.describe('CV & Resume Builder', () => {
     await page.goto('/media-and-motion/cv-resume-builder/');
     await page.locator('#cv-gate-example').click();
     await expect(page.locator('#cv-builder')).toBeVisible();
+
+    const controls = await page.evaluate(() => {
+      const switcher = document.querySelector('.cv-mobile-switch');
+      const tabs = [...switcher.querySelectorAll('[data-cv-view]')];
+      const personal = document.querySelector('#cv-personal-card');
+      const section = document.querySelector('#cv-section-list .cv-section-item');
+      return {
+        visible: switcher.offsetParent !== null,
+        height: switcher.getBoundingClientRect().height,
+        tabs: tabs.map((tab) => ({
+          label: tab.textContent.trim(),
+          width: tab.getBoundingClientRect().width,
+          height: tab.getBoundingClientRect().height
+        })),
+        personalTop: personal.getBoundingClientRect().top,
+        sectionTop: section.getBoundingClientRect().top,
+        overflow: document.documentElement.scrollWidth - window.innerWidth
+      };
+    });
+    expect(controls.visible).toBe(true);
+    expect(controls.height).toBeGreaterThanOrEqual(44);
+    expect(controls.tabs).toHaveLength(2);
+    for (const tab of controls.tabs) {
+      expect(tab.width).toBeGreaterThanOrEqual(44);
+      expect(tab.height).toBeGreaterThanOrEqual(44);
+    }
+    expect(controls.overflow).toBeLessThanOrEqual(1);
+    expect(controls.personalTop).toBeLessThan(844);
+    expect(controls.sectionTop).toBeLessThan(1700);
 
     for (const width of [320, 360, 375, 390, 430]) {
       await page.setViewportSize({ width, height: 800 });

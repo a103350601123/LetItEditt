@@ -1,6 +1,6 @@
 import {
   $, $$, escapeHtml, debounce, toast, downloadBlob, safeFileName, clamp,
-  storageGet, storageSet, storageRemove, openModal, closeModal, confirmAction,
+  openModal, closeModal, confirmAction,
   readAsDataURL, timestampSlug, formatBytes, openPdfDocument, parseDocx,
   createDocx, pdfFromCanvasPages
 } from './common.js';
@@ -15,8 +15,6 @@ import {
   drawCvPhoto
 } from './cv-render.js';
 
-const STORAGE_KEY = 'letitedit.cv-builder.v1';
-const SAVE_DELAY = 650;
 const MAX_PHOTO_BYTES = 8 * 1024 * 1024;
 
 const els = {
@@ -38,7 +36,6 @@ const els = {
   changeLanguage: $('#cv-change-language'),
   undo: $('#cv-undo'),
   redo: $('#cv-redo'),
-  saveStatus: $('#cv-save-status'),
   exportPdf: $('#cv-export-pdf'),
   exportDocx: $('#cv-export-docx'),
   exportStatus: $('#cv-export-status'),
@@ -54,7 +51,12 @@ const els = {
     design: $('#cv-panel-design'),
     photo: $('#cv-panel-photo')
   },
+  personalCard: $('#cv-personal-card'),
+  personalHint: $('#cv-personal-hint'),
+  summaryCard: $('#cv-summary-card'),
+  summaryHint: $('#cv-summary-hint'),
   personalFields: $('#cv-personal-fields'),
+  clearButton: $('#cv-clear'),
   fullName: $('#cv-full-name'),
   jobTitle: $('#cv-job-title'),
   email: $('#cv-email'),
@@ -124,7 +126,8 @@ const state = {
   thumbnailQueue: [],
   thumbnailRunning: false,
   thumbnailsStale: false,
-  openSections: new Set()
+  openSections: new Set(),
+  openEntries: new Set()
 };
 
 const history = {
@@ -133,39 +136,18 @@ const history = {
   last: ''
 };
 
-let saveTimer = null;
 let renderTimer = null;
 let commitTimer = null;
 let pageStripTimer = null;
 let pageStripToken = 0;
 
 /* ------------------------------------------------------------------------- */
-/* Persistence and history                                                   */
+/* History                                                                   */
 /* ------------------------------------------------------------------------- */
 
 function snapshot() {
   if (!state.resume) return '';
   return JSON.stringify({ resume: state.resume, template: state.resume.template });
-}
-
-function setSaveStatus(text, kind = '') {
-  if (!els.saveStatus) return;
-  els.saveStatus.textContent = text;
-  const kindClass = kind === 'warn' ? ' is-warn' : kind === 'saved' ? ' is-saved' : kind === 'saving' ? ' is-saving' : '';
-  els.saveStatus.className = `cv-save-state${kindClass}`;
-}
-
-function persistNow() {
-  if (!state.resume) return;
-  const ok = storageSet(STORAGE_KEY, { version: 1, savedAt: new Date().toISOString(), resume: state.resume });
-  setSaveStatus(ok ? `Saved ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : 'Could not save locally', ok ? 'saved' : 'warn');
-  if (!ok) toast('The browser could not save this CV locally. Keep the tab open or export a copy.', 'error');
-}
-
-function scheduleSave() {
-  clearTimeout(saveTimer);
-  setSaveStatus('Saving…', 'saving');
-  saveTimer = setTimeout(persistNow, SAVE_DELAY);
 }
 
 function updateHistoryButtons() {
@@ -190,7 +172,6 @@ function commitHistory() {
     history.last = current;
     history.future = [];
     updateHistoryButtons();
-    scheduleSave();
   }, 420);
 }
 
@@ -205,7 +186,6 @@ function applySnapshot(json) {
   updateLanguageUI();
   renderPhotoPanel();
   scheduleRender();
-  scheduleSave();
 }
 
 function undo() {
@@ -267,10 +247,10 @@ function applyLanguage(code) {
   }
   updateLanguageUI();
   renderSectionList();
+  populateAddSection();
   refreshTemplateThumbnails();
   scheduleRender();
   commitHistory();
-  scheduleSave();
 }
 
 function openLanguageDialog() {
@@ -415,6 +395,11 @@ function selectGateDesign(id) {
   updateGateSelection();
 }
 
+function focusNameField() {
+  if (typeof window.matchMedia === 'function' && !window.matchMedia('(pointer: fine)').matches) return;
+  setTimeout(() => els.fullName?.focus({ preventScroll: true }), 120);
+}
+
 function applyGateDesign(id) {
   const template = getTemplate(id);
   state.gateSelected = template.id;
@@ -425,7 +410,6 @@ function applyGateDesign(id) {
     enterEditor({ scroll: true });
     scheduleRender();
     commitHistory();
-    persistNow();
     toast(`${template.name} applied. Your content was not changed.`, 'success');
     return;
   }
@@ -433,9 +417,9 @@ function applyGateDesign(id) {
   state.resume.template = template.id;
   state.started = true;
   state.openSections = new Set(state.resume.sections?.length ? [state.resume.sections[0].id] : []);
+  state.openEntries.clear();
   enterEditor({ reset: true, scroll: true });
-  persistNow();
-  setTimeout(() => els.fullName?.focus(), 120);
+  focusNameField();
 }
 
 function openGalleryFromEditor() {
@@ -483,10 +467,36 @@ function startExample() {
   state.resume.template = state.gateSelected || state.resume.template;
   state.started = true;
   state.openSections = new Set(state.resume.sections?.length ? [state.resume.sections[0].id] : []);
+  state.openEntries.clear();
   enterEditor({ reset: true, scroll: true });
-  persistNow();
   toast('Example content loaded. Replace it with your own details before exporting.', 'info');
-  setTimeout(() => els.fullName?.focus(), 120);
+  focusNameField();
+}
+
+function clearResume() {
+  if (!state.resume) return;
+  confirmAction({
+    title: 'Clear this CV?',
+    message: 'This removes everything kept in this tab, including the photo. Nothing has been saved to the browser, so a cleared CV cannot be restored. Download a PDF or DOCX first if you want to keep it.',
+    confirmLabel: 'Clear CV',
+    danger: true
+  }).then((confirmed) => {
+    if (!confirmed) return;
+    const language = state.resume.language;
+    const template = state.resume.template;
+    state.resume = emptyResume(language);
+    state.resume.template = template;
+    state.photoImage = null;
+    state.photoSource = '';
+    state.previewPage = 0;
+    state.openSections.clear();
+    state.openEntries.clear();
+    enterEditor({ reset: true, scroll: true });
+    if (els.personalCard) els.personalCard.open = true;
+    if (els.summaryCard) els.summaryCard.open = false;
+    setMobileView('edit', { scroll: false });
+    toast('CV cleared from this tab. Nothing was stored and nothing can be restored.', 'success');
+  });
 }
 
 /* ------------------------------------------------------------------------- */
@@ -516,7 +526,23 @@ function syncPersonalFields() {
     if (element) element.value = state.resume.personal[key] || '';
   });
   if (els.summary) els.summary.value = state.resume.personal.summary || '';
+  updateCardHints();
   updateAppTitle();
+}
+
+function updateCardHints() {
+  if (!state.resume) return;
+  const personal = state.resume.personal || {};
+  const name = personal.fullName?.trim();
+  const contact = personal.email?.trim() || personal.phone?.trim();
+  if (els.personalHint) {
+    els.personalHint.textContent = name
+      ? (contact ? `${name} · ${contact}` : name)
+      : 'Add your name and contact details';
+  }
+  if (els.summaryHint) {
+    els.summaryHint.textContent = personal.summary?.trim() ? 'Added' : 'Add a short profile';
+  }
 }
 
 function enterEditor({ reset = false, scroll = false } = {}) {
@@ -528,6 +554,7 @@ function enterEditor({ reset = false, scroll = false } = {}) {
   updateLanguageUI();
   syncPersonalFields();
   renderSectionList();
+  populateAddSection();
   buildTemplateCategories();
   renderTemplateGrid();
   renderPhotoPanel();
@@ -543,6 +570,111 @@ function sectionIcon(type) {
   return SECTION_TYPES.find((item) => item.type === type)?.icon || '✳️';
 }
 
+const TAG_SECTIONS = new Set(['skills', 'languages']);
+
+function isTagSection(type) {
+  return TAG_SECTIONS.has(type);
+}
+
+function isTextSection(type) {
+  return type === 'additional';
+}
+
+function entryHasContent(entry) {
+  return Object.entries(entry || {}).some(([key, value]) => key !== 'id' && String(value || '').trim());
+}
+
+function entryTitle(section, entry) {
+  switch (section.type) {
+    case 'experience':
+    case 'volunteer':
+      return entry.role || entry.company || entry.organization || 'New role';
+    case 'education':
+      return entry.degree || entry.institution || 'New qualification';
+    case 'projects':
+      return entry.name || entry.role || 'New project';
+    case 'certifications':
+      return entry.name || entry.issuer || 'New certification';
+    case 'achievements':
+    case 'awards':
+      return entry.title || entry.issuer || 'New entry';
+    case 'references':
+      return entry.name || entry.role || 'New reference';
+    case 'custom':
+      return entry.heading || entry.subheading || 'New item';
+    default:
+      return Object.entries(entry || {}).find(([key, value]) => key !== 'id' && String(value || '').trim())?.[1] || 'New entry';
+  }
+}
+
+function entryMeta(section, entry) {
+  const dates = [entry.start, entry.end].filter(Boolean).join(' – ');
+  switch (section.type) {
+    case 'experience':
+      return [entry.company, entry.location, dates].filter(Boolean).join(' · ');
+    case 'education':
+      return [entry.institution, entry.location, dates].filter(Boolean).join(' · ');
+    case 'projects':
+      return [entry.role, entry.link, dates].filter(Boolean).join(' · ');
+    case 'certifications':
+      return [entry.issuer, entry.year].filter(Boolean).join(' · ');
+    case 'achievements':
+      return entry.year || '';
+    case 'awards':
+      return [entry.issuer, entry.year].filter(Boolean).join(' · ');
+    case 'volunteer':
+      return [entry.organization, entry.location, dates].filter(Boolean).join(' · ');
+    case 'references':
+      return [entry.role, entry.contact].filter(Boolean).join(' · ');
+    case 'custom':
+      return entry.subheading || '';
+    default:
+      return '';
+  }
+}
+
+function sectionSummary(section) {
+  if (isTagSection(section.type)) {
+    const count = (section.items || []).filter(Boolean).length;
+    return count ? `${count} ${count === 1 ? 'item' : 'items'}` : 'Optional — nothing added yet';
+  }
+  if (isTextSection(section.type)) {
+    const text = String(section.text || '').trim();
+    if (!text) return 'Optional — add notes';
+    return text.length > 70 ? `${text.slice(0, 70)}…` : text;
+  }
+  const entries = section.entries || [];
+  if (!entries.length) return 'Optional — add your first entry';
+  const filled = entries.filter(entryHasContent);
+  const label = filled.length ? entryTitle(section, filled[0]) : '';
+  const count = `${entries.length} ${entries.length === 1 ? 'entry' : 'entries'}`;
+  return label ? `${count} · ${label}` : count;
+}
+
+function sectionNoun(type) {
+  switch (type) {
+    case 'experience':
+    case 'volunteer':
+      return 'role';
+    case 'education':
+      return 'qualification';
+    case 'projects':
+      return 'project';
+    case 'certifications':
+      return 'certification';
+    case 'achievements':
+      return 'achievement';
+    case 'awards':
+      return 'award';
+    case 'references':
+      return 'reference';
+    case 'custom':
+      return 'item';
+    default:
+      return 'entry';
+  }
+}
+
 function renderSectionList() {
   if (!els.sectionList || !state.resume) return;
   const lang = getLanguage(state.resume.language);
@@ -554,18 +686,22 @@ function renderSectionList() {
   els.sectionList.innerHTML = sections.map((section, index) => {
     const open = state.openSections.has(section.id);
     const title = section.title || lang.labels[section.type] || section.type;
+    const hidden = section.visible === false;
     const body = open ? renderSectionBody(section) : '';
     return `
-      <article class="cv-section-item" data-section-id="${escapeHtml(section.id)}">
+      <article class="cv-section-item${open ? ' is-open' : ''}${hidden ? ' is-hidden' : ''}" data-section-id="${escapeHtml(section.id)}">
         <div class="cv-section-head">
-          <button class="doc-btn doc-btn-small doc-btn-icon cv-section-toggle" type="button" data-action="toggle-section" aria-expanded="${open}" aria-label="${open ? 'Collapse' : 'Expand'} ${escapeHtml(title)}">${open ? '▾' : '▸'}</button>
-          <span class="cv-section-icon" aria-hidden="true">${sectionIcon(section.type)}</span>
-          <div class="cv-section-title">
-            <strong>${escapeHtml(title)}</strong>
-            ${section.visible === false ? '<span class="doc-chip">Hidden</span>' : ''}
-          </div>
+          <button class="cv-section-toggle" type="button" data-action="toggle-section" aria-expanded="${open}" aria-label="${open ? 'Collapse' : 'Expand'} ${escapeHtml(title)}">
+            <span class="cv-section-icon" aria-hidden="true">${sectionIcon(section.type)}</span>
+            <span class="cv-section-title">
+              <strong>${escapeHtml(title)}</strong>
+              <span class="cv-section-summary">${hidden ? 'Hidden from the CV · ' : ''}${escapeHtml(sectionSummary(section))}</span>
+            </span>
+            <span class="cv-section-chevron" aria-hidden="true">${open ? '▴' : '▾'}</span>
+          </button>
           <div class="cv-section-actions">
-            <button class="doc-btn doc-btn-small" type="button" data-action="toggle-visible" aria-label="${section.visible === false ? 'Show' : 'Hide'} ${escapeHtml(title)}">${section.visible === false ? 'Show' : 'Hide'}</button>
+            <button class="doc-btn doc-btn-small doc-btn-soft" type="button" data-action="add-entry">＋ Add</button>
+            <button class="doc-btn doc-btn-small" type="button" data-action="toggle-visible" aria-label="${hidden ? 'Show' : 'Hide'} ${escapeHtml(title)}">${hidden ? 'Show' : 'Hide'}</button>
             <button class="doc-btn doc-btn-small doc-btn-icon" type="button" data-action="move-up" aria-label="Move ${escapeHtml(title)} up" ${index === 0 ? 'disabled' : ''}>↑</button>
             <button class="doc-btn doc-btn-small doc-btn-icon" type="button" data-action="move-down" aria-label="Move ${escapeHtml(title)} down" ${index === sections.length - 1 ? 'disabled' : ''}>↓</button>
             <button class="doc-btn doc-btn-small doc-btn-danger" type="button" data-action="delete-section" aria-label="Delete ${escapeHtml(title)}">Delete</button>
@@ -578,44 +714,90 @@ function renderSectionList() {
 
 function renderSectionBody(section) {
   const title = escapeHtml(section.title || '');
-  const itemsValue = escapeHtml((section.items || []).join('\n'));
   let inner = `
-    <div class="doc-field">
-      <label class="doc-label">Section heading</label>
-      <input class="doc-input doc-input-small" type="text" value="${title}" data-section-title>
+    <div class="doc-field cv-section-title-field">
+      <label class="doc-label" for="cv-title-${escapeHtml(section.id)}">Section heading</label>
+      <input class="doc-input doc-input-small" id="cv-title-${escapeHtml(section.id)}" type="text" value="${title}" data-section-title>
     </div>`;
-  if (section.type === 'skills' || section.type === 'languages') {
+
+  if (isTagSection(section.type)) {
+    const items = (section.items || []).filter(Boolean);
+    const noun = section.type === 'languages' ? 'language' : 'skill';
+    inner += `
+      <div class="cv-tag-editor">
+        <div class="cv-tag-list">
+          ${items.length ? items.map((item, index) => `
+            <span class="cv-tag">${escapeHtml(item)}<button class="cv-tag-remove" type="button" data-action="remove-tag" data-index="${index}" aria-label="Remove ${escapeHtml(item)}">×</button></span>`).join('') : `<p class="cv-empty-line">No ${noun}s added yet.</p>`}
+        </div>
+        <div class="cv-tag-add">
+          <label class="doc-visually-hidden" for="cv-tag-${escapeHtml(section.id)}">Add a ${noun}</label>
+          <input class="doc-input" id="cv-tag-${escapeHtml(section.id)}" type="text" data-tag-input placeholder="Type a ${noun} and press Enter" autocomplete="off">
+          <button class="doc-btn doc-btn-small doc-btn-soft" type="button" data-action="add-tag">Add</button>
+        </div>
+        <p class="doc-hint">Add one at a time. Tap × to remove an item.</p>
+      </div>`;
+  } else if (isTextSection(section.type)) {
     inner += `
       <div class="doc-field">
-        <label class="doc-label">Items (one per line)</label>
-        <textarea class="doc-textarea" rows="5" data-section-items placeholder="One item per line">${itemsValue}</textarea>
-        <p class="doc-hint">Skills are laid out by the selected template. Languages are usually shown as a simple list.</p>
+        <label class="doc-label" for="cv-extra-${escapeHtml(section.id)}">Anything else worth including</label>
+        <textarea class="doc-textarea" id="cv-extra-${escapeHtml(section.id)}" rows="4" data-section-text placeholder="Awards, publications, interests, availability or other relevant notes.">${escapeHtml(section.text || '')}</textarea>
+        <p class="doc-hint">Optional. Leave this empty and the section stays out of the CV.</p>
       </div>`;
   } else {
     const entries = section.entries || [];
-    inner += `<div class="doc-stack" data-entry-list>${entries.map((entry, index) => renderEntry(section, entry, index)).join('')}</div>`;
-    inner += `<button class="doc-btn doc-btn-small doc-btn-soft" type="button" data-action="add-entry">＋ Add ${section.type === 'custom' ? 'item' : 'entry'}</button>`;
+    const noun = sectionNoun(section.type);
+    inner += `
+      <div class="cv-entry-list">
+        ${entries.length ? entries.map((entry, index) => renderEntry(section, entry, index)).join('') : `<p class="cv-empty-line">No ${noun}s yet. Use “Add” to create one.</p>`}
+      </div>
+      <button class="doc-btn doc-btn-small doc-btn-soft cv-add-entry" type="button" data-action="add-entry">＋ Add another ${escapeHtml(noun)}</button>`;
   }
   return `<div class="cv-section-body doc-stack">${inner}</div>`;
 }
 
 function renderEntry(section, entry, index) {
+  const editing = state.openEntries.has(entry.id);
+  const heading = entryTitle(section, entry);
+  const meta = entryMeta(section, entry);
+  const total = section.entries?.length || 1;
+  if (!editing) {
+    return `
+      <div class="cv-entry" data-entry-id="${escapeHtml(entry.id)}">
+        <div class="cv-entry-summary">
+          <div class="cv-entry-info">
+            <strong>${escapeHtml(heading)}</strong>
+            <span>${escapeHtml(meta || 'No details yet')}</span>
+          </div>
+          <div class="cv-entry-actions">
+            <button class="doc-btn doc-btn-small doc-btn-soft" type="button" data-action="edit-entry">Edit</button>
+            <button class="doc-btn doc-btn-small doc-btn-icon" type="button" data-action="entry-up" aria-label="Move entry up" ${index === 0 ? 'disabled' : ''}>↑</button>
+            <button class="doc-btn doc-btn-small doc-btn-icon" type="button" data-action="entry-down" aria-label="Move entry down" ${index === total - 1 ? 'disabled' : ''}>↓</button>
+            <button class="doc-btn doc-btn-small doc-btn-danger" type="button" data-action="delete-entry" aria-label="Delete entry">Delete</button>
+          </div>
+        </div>
+      </div>`;
+  }
   const fields = ENTRY_FIELDS[section.type] || ENTRY_FIELDS.custom;
   return `
-    <div class="cv-entry" data-entry-id="${escapeHtml(entry.id)}">
+    <div class="cv-entry is-editing" data-entry-id="${escapeHtml(entry.id)}">
       <div class="cv-entry-head">
-        <strong>${section.type === 'custom' ? `Item ${index + 1}` : `Entry ${index + 1}`}</strong>
-        <button class="doc-btn doc-btn-small doc-btn-icon" type="button" data-action="entry-up" aria-label="Move entry up" ${index === 0 ? 'disabled' : ''}>↑</button>
-        <button class="doc-btn doc-btn-small doc-btn-icon" type="button" data-action="entry-down" aria-label="Move entry down" ${index === (section.entries?.length || 1) - 1 ? 'disabled' : ''}>↓</button>
-        <button class="doc-btn doc-btn-small doc-btn-danger" type="button" data-action="delete-entry" aria-label="Delete entry">Remove</button>
+        <strong>${escapeHtml(heading)}</strong>
+        <div class="cv-entry-actions">
+          <button class="doc-btn doc-btn-small doc-btn-soft" type="button" data-action="edit-entry">Done</button>
+          <button class="doc-btn doc-btn-small doc-btn-icon" type="button" data-action="entry-up" aria-label="Move entry up" ${index === 0 ? 'disabled' : ''}>↑</button>
+          <button class="doc-btn doc-btn-small doc-btn-icon" type="button" data-action="entry-down" aria-label="Move entry down" ${index === total - 1 ? 'disabled' : ''}>↓</button>
+          <button class="doc-btn doc-btn-small doc-btn-danger" type="button" data-action="delete-entry" aria-label="Delete entry">Delete</button>
+        </div>
       </div>
-      ${fields.map((field) => {
-        const value = escapeHtml(entry[field.key] || '');
-        if (field.multiline) {
-          return `<div class="doc-field"><label class="doc-label">${escapeHtml(field.label)}</label><textarea class="doc-textarea" rows="3" data-entry-field="${field.key}" placeholder="${escapeHtml(field.placeholder || '')}">${value}</textarea></div>`;
-        }
-        return `<div class="doc-field"><label class="doc-label">${escapeHtml(field.label)}</label><input class="doc-input doc-input-small" type="text" value="${value}" data-entry-field="${field.key}" placeholder="${escapeHtml(field.placeholder || '')}"></div>`;
-      }).join('')}
+      <div class="cv-entry-fields doc-grid doc-grid-2">
+        ${fields.map((field) => {
+          const value = escapeHtml(entry[field.key] || '');
+          if (field.multiline) {
+            return `<div class="doc-field cv-field-wide"><label class="doc-label">${escapeHtml(field.label)}</label><textarea class="doc-textarea" rows="3" data-entry-field="${field.key}" placeholder="${escapeHtml(field.placeholder || '')}">${value}</textarea></div>`;
+          }
+          return `<div class="doc-field"><label class="doc-label">${escapeHtml(field.label)}</label><input class="doc-input doc-input-small" type="text" value="${value}" data-entry-field="${field.key}" placeholder="${escapeHtml(field.placeholder || '')}"></div>`;
+        }).join('')}
+      </div>
     </div>`;
 }
 
@@ -627,16 +809,32 @@ function findEntry(section, id) {
   return section?.entries?.find((entry) => entry.id === id);
 }
 
-function rerenderSections({ keepFocus = false } = {}) {
-  const active = document.activeElement;
-  const focusData = active && active.dataset ? { ...active.dataset } : null;
-  renderSectionList();
-  if (keepFocus && focusData) {
-    const selector = focusData.entryField
-      ? `[data-entry-field="${focusData.entryField}"]`
-      : focusData.sectionTitle != null ? '[data-section-title]' : null;
-    if (selector) els.sectionList.querySelector(selector)?.focus();
+function focusEntryField(entryId) {
+  requestAnimationFrame(() => {
+    const row = els.sectionList?.querySelector(`[data-entry-id="${entryId}"]`);
+    const field = row?.querySelector('[data-entry-field]');
+    field?.focus({ preventScroll: true });
+    row?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
+}
+
+function addTag(section, raw) {
+  const value = String(raw || '').replace(/\s+/g, ' ').trim();
+  if (!value) return;
+  section.items = section.items || [];
+  const exists = section.items.some((item) => item.toLowerCase() === value.toLowerCase());
+  if (!exists) {
+    section.items.push(value);
+    scheduleRender();
+    commitHistory();
+  } else {
+    toast(`“${value}” is already in this section.`, 'info');
   }
+  state.openSections.add(section.id);
+  renderSectionList();
+  requestAnimationFrame(() => {
+    els.sectionList?.querySelector(`[data-section-id="${section.id}"] [data-tag-input]`)?.focus();
+  });
 }
 
 function addSection() {
@@ -644,10 +842,16 @@ function addSection() {
   const section = sectionDefaults(type, state.resume.language);
   state.resume.sections.push(section);
   state.openSections.add(section.id);
+  if (!isTagSection(type) && !isTextSection(type)) {
+    const entry = blankEntry(type);
+    section.entries.push(entry);
+    state.openEntries = new Set([entry.id]);
+  }
   renderSectionList();
   scheduleRender();
   commitHistory();
   toast(`Added ${section.title}.`, 'success');
+  if (!isTagSection(type) && !isTextSection(type)) focusEntryField(section.entries[0].id);
 }
 
 function handleSectionAction(event) {
@@ -690,8 +894,9 @@ function handleSectionAction(event) {
       danger: true
     }).then((confirmed) => {
       if (!confirmed) return;
-      state.resume.sections = state.resume.sections.filter((item) => item.id !== section.id);
+      state.resume.sections = state.resume.sections.filter((entry) => entry.id !== section.id);
       state.openSections.delete(section.id);
+      (section.entries || []).forEach((entry) => state.openEntries.delete(entry.id));
       renderSectionList();
       scheduleRender();
       commitHistory();
@@ -700,9 +905,33 @@ function handleSectionAction(event) {
     return;
   }
   if (action === 'add-entry') {
+    if (isTagSection(section.type) || isTextSection(section.type)) {
+      state.openSections.add(section.id);
+      renderSectionList();
+      requestAnimationFrame(() => {
+        const selector = isTagSection(section.type) ? '[data-tag-input]' : '[data-section-text]';
+        els.sectionList?.querySelector(`[data-section-id="${section.id}"] ${selector}`)?.focus();
+      });
+      return;
+    }
     const entry = blankEntry(section.type);
     section.entries = section.entries || [];
     section.entries.push(entry);
+    state.openEntries = new Set([entry.id]);
+    state.openSections.add(section.id);
+    renderSectionList();
+    scheduleRender();
+    commitHistory();
+    focusEntryField(entry.id);
+    return;
+  }
+  if (action === 'add-tag') {
+    addTag(section, item.querySelector('[data-tag-input]')?.value || '');
+    return;
+  }
+  if (action === 'remove-tag') {
+    const index = Number(button.dataset.index);
+    section.items = (section.items || []).filter((_, itemIndex) => itemIndex !== index);
     renderSectionList();
     scheduleRender();
     commitHistory();
@@ -711,8 +940,21 @@ function handleSectionAction(event) {
   const entryItem = button.closest('[data-entry-id]');
   const entry = entryItem ? findEntry(section, entryItem.dataset.entryId) : null;
   if (!entry) return;
+  if (action === 'edit-entry') {
+    if (state.openEntries.has(entry.id)) {
+      state.openEntries.delete(entry.id);
+      renderSectionList();
+    } else {
+      state.openEntries = new Set([entry.id]);
+      state.openSections.add(section.id);
+      renderSectionList();
+      focusEntryField(entry.id);
+    }
+    return;
+  }
   if (action === 'delete-entry') {
-    section.entries = section.entries.filter((item) => item.id !== entry.id);
+    section.entries = section.entries.filter((itemEntry) => itemEntry.id !== entry.id);
+    state.openEntries.delete(entry.id);
     renderSectionList();
     scheduleRender();
     commitHistory();
@@ -730,19 +972,49 @@ function handleSectionAction(event) {
   }
 }
 
+function handleSectionKeydown(event) {
+  const input = event.target.closest('[data-tag-input]');
+  if (!input) return;
+  const item = input.closest('[data-section-id]');
+  const section = item ? findSection(item.dataset.sectionId) : null;
+  if (!section) return;
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    addTag(section, input.value);
+  } else if (event.key === 'Backspace' && !input.value && (section.items || []).length) {
+    section.items.pop();
+    renderSectionList();
+    scheduleRender();
+    commitHistory();
+  }
+}
+
 function handleSectionInput(event) {
   const item = event.target.closest('[data-section-id]');
   if (!item) return;
   const section = findSection(item.dataset.sectionId);
   if (!section) return;
+  if (event.target.matches('[data-tag-input]')) return;
+  let entryItem = null;
+  let entry = null;
   if (event.target.matches('[data-section-title]')) {
     section.title = event.target.value;
-  } else if (event.target.matches('[data-section-items]')) {
-    section.items = event.target.value.split('\n').map((line) => line.trim()).filter(Boolean);
+    const heading = item.querySelector('.cv-section-title strong');
+    if (heading) heading.textContent = event.target.value || 'Section';
+  } else if (event.target.matches('[data-section-text]')) {
+    section.text = event.target.value;
   } else if (event.target.matches('[data-entry-field]')) {
-    const entryItem = event.target.closest('[data-entry-id]');
-    const entry = entryItem ? findEntry(section, entryItem.dataset.entryId) : null;
-    if (entry) entry[event.target.dataset.entryField] = event.target.value;
+    entryItem = event.target.closest('[data-entry-id]');
+    entry = entryItem ? findEntry(section, entryItem.dataset.entryId) : null;
+    if (entry) {
+      entry[event.target.dataset.entryField] = event.target.value;
+      const heading = entryItem.querySelector('.cv-entry-head > strong');
+      if (heading) heading.textContent = entryTitle(section, entry);
+    }
+  }
+  const summary = item.querySelector('.cv-section-summary');
+  if (summary) {
+    summary.textContent = `${section.visible === false ? 'Hidden from the CV · ' : ''}${sectionSummary(section)}`;
   }
   scheduleRender();
   commitHistory();
@@ -1268,6 +1540,7 @@ function bindPersonalFields() {
     element.addEventListener('input', () => {
       state.resume.personal[key] = element.value;
       if (key === 'fullName') updateAppTitle();
+      updateCardHints();
       scheduleRender();
       commitHistory();
     });
@@ -1385,7 +1658,9 @@ function bindToolbar() {
   els.tabs.forEach((button) => button.addEventListener('click', () => setTab(button.dataset.cvTab)));
   els.sectionList?.addEventListener('click', handleSectionAction);
   els.sectionList?.addEventListener('input', handleSectionInput);
+  els.sectionList?.addEventListener('keydown', handleSectionKeydown);
   els.addSectionButton?.addEventListener('click', addSection);
+  els.clearButton?.addEventListener('click', clearResume);
   els.templateSearch?.addEventListener('input', debounce(() => {
     state.templateSearch = els.templateSearch.value;
     renderTemplateGrid();
@@ -1424,37 +1699,15 @@ function bindToolbar() {
       redo();
     } else if (mod && event.key.toLowerCase() === 's') {
       event.preventDefault();
-      persistNow();
-      toast('Saved locally in this browser.', 'success');
+      toast('This CV is kept in this tab only. Download a PDF or DOCX before closing or reloading.', 'info');
     }
-  });
-  window.addEventListener('beforeunload', () => {
-    if (state.resume) persistNow();
   });
 }
 
 function populateAddSection() {
   if (!els.addSectionSelect) return;
-  const label = (key) => key.replace(/([A-Z])/g, ' $1').replace(/^./, (char) => char.toUpperCase());
-  els.addSectionSelect.innerHTML = SECTION_TYPES.map((section) => `<option value="${section.type}">${section.icon} ${label(section.labelKey)}</option>`).join('');
-}
-
-function loadSaved() {
-  const saved = storageGet(STORAGE_KEY, null);
-  if (!saved || !saved.resume || !saved.resume.personal || !Array.isArray(saved.resume.sections)) return false;
-  const resume = saved.resume;
-  if (!resume.photo) resume.photo = { src: '', zoom: 1, offsetX: 0, offsetY: 0, shape: 'circle' };
-  if (!resume.language) resume.language = 'en';
-  if (!resume.template) resume.template = 'modern-blue';
-  resume.labels = getLanguage(resume.language).labels;
-  state.resume = resume;
-  state.started = true;
-  state.gateLanguage = resume.language;
-  state.gateSelected = resume.template;
-  state.openSections = new Set(resume.sections?.length ? [resume.sections[0].id] : []);
-  enterEditor({ reset: true });
-  setSaveStatus(`Loaded saved CV${saved.savedAt ? ` · ${new Date(saved.savedAt).toLocaleDateString()}` : ''}`, 'saved');
-  return true;
+  const lang = getLanguage(state.resume?.language || state.gateLanguage || 'en');
+  els.addSectionSelect.innerHTML = SECTION_TYPES.map((section) => `<option value="${section.type}">${section.icon} ${escapeHtml(lang.labels[section.labelKey] || section.labelKey)}</option>`).join('');
 }
 
 function init() {
@@ -1467,9 +1720,7 @@ function init() {
   bindToolbar();
   updateHistoryButtons();
   setTab('content');
-  if (!loadSaved()) {
-    showDesignGallery();
-  }
+  showDesignGallery();
 }
 
 init();
