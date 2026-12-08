@@ -17,7 +17,6 @@ const toolRoutes = [
   '/media-and-motion/video-editor/',
   '/media-and-motion/image-to-video/',
   '/media-and-motion/screen-recorder/',
-  '/media-and-motion/cv-resume-builder/',
   '/media-and-motion/pdf-editor/',
   '/media-and-motion/word-counter/',
   '/media-and-motion/text-to-handwriting/'
@@ -60,7 +59,7 @@ test.describe('homepage', () => {
 
     await expect(page).toHaveTitle('Free Online Tools for Images, Video, Audio & Documents | LetitEdit');
     const description = await page.locator('meta[name="description"]').getAttribute('content');
-    expect(description).toContain('28 live tools');
+    expect(description).toContain('27 live tools');
     expect(description.length).toBeGreaterThan(120);
     expect(description.length).toBeLessThanOrEqual(170);
 
@@ -93,7 +92,7 @@ test.describe('homepage', () => {
   test('shows every live tool and category exactly once in their sections', async ({ page }) => {
     await page.goto('/');
 
-    await expect(page.locator('.hp-tool-grid a.hp-tool-card')).toHaveCount(21);
+    await expect(page.locator('.hp-tool-grid a.hp-tool-card')).toHaveCount(20);
     for (const route of toolRoutes) {
       await expect(page.locator(`.hp-tool-grid a[href="${route}"]`)).toHaveCount(1);
     }

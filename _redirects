@@ -3,3 +3,8 @@
 # Keep its old URL permanently redirected to the audio category.
 /media-and-motion/audio-video-transcription/ /categories/audio-music-editing/ 301
 /media-and-motion/audio-video-transcription /categories/audio-music-editing/ 301
+
+# The CV & Resume Builder was removed from the public site.
+# Keep its old URL permanently redirected to the text category.
+/media-and-motion/cv-resume-builder/ /categories/text-writing-editing/ 301
+/media-and-motion/cv-resume-builder /categories/text-writing-editing/ 301
