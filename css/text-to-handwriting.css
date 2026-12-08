@@ -321,3 +321,81 @@ body.doc-page {
 @media (prefers-reduced-motion: reduce) {
   .hw-preview-scroll { scroll-behavior: auto; }
 }
+
+/* ---------- Direction badge ---------- */
+/* Detected writing direction, shown next to the character count. The colour
+ * difference is a hint only; the label always spells out LTR or RTL. */
+.hw-direction-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 8px;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1e40af;
+  font-size: .66rem;
+  font-weight: 750;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.hw-direction-pill::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.hw-direction-pill[data-direction="rtl"] {
+  border-color: #fbcfe8;
+  background: #fdf2f8;
+  color: #9d174d;
+}
+
+/* ---------- Custom font upload ---------- */
+.hw-font-upload {
+  display: grid;
+  gap: 8px;
+  margin-top: 2px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--doc-border);
+}
+/* The native file input stays in the accessibility tree but is visually
+ * replaced by the styled label. Focusing the input outlines the label. */
+.hw-font-file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.hw-font-upload-btn { cursor: pointer; }
+.hw-font-file:focus-visible + .hw-font-upload-btn {
+  outline: 2px solid var(--doc-blue);
+  outline-offset: 2px;
+}
+.hw-font-upload .doc-row { gap: 8px; }
+.hw-font-upload .doc-hint { margin: 0; }
+
+/* The coverage warning can contain a suggestion button; let the text wrap and
+ * keep the button on its own line instead of stretching the notice. */
+#hw-script-warning > span:last-child {
+  display: block;
+  min-width: 0;
+  line-height: 1.5;
+}
+#hw-script-warning .hw-suggest-font {
+  margin-inline-start: 6px;
+  vertical-align: baseline;
+}
+
+@media (max-width: 760px) {
+  .hw-font-upload .doc-spacer { display: none; }
+  .hw-font-upload .doc-row > .doc-small { flex: 1 1 100%; }
+  .hw-font-upload-btn,
+  .hw-font-upload .doc-btn { min-height: 42px; }
+}

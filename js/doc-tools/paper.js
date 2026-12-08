@@ -19,6 +19,17 @@ const EDGE_PAD = 8;
 
 function baseLayout(w, h, opts) {
   const margin = opts.margin;
+  if (opts.rtl) {
+    /* Mirror the text area for right-to-left writing: the page-edge padding
+     * moves to the left and the writing start sits at the right margin. */
+    return {
+      left: margin + EDGE_PAD,
+      top: margin,
+      right: w - margin,
+      bottom: h - margin,
+      lineHeight: opts.lineHeight
+    };
+  }
   return {
     left: margin,
     top: margin,
@@ -28,8 +39,20 @@ function baseLayout(w, h, opts) {
   };
 }
 
+function ruleXFor(w, opts, offset) {
+  return opts.rtl ? w - opts.margin - offset : opts.margin + offset;
+}
+
 function marginRuleLayout(w, h, opts, offset, gap = WRITING_GAP) {
-  const ruleX = opts.margin + offset;
+  if (opts.rtl) {
+    const ruleX = ruleXFor(w, opts, offset);
+    return {
+      ...baseLayout(w, h, opts),
+      right: ruleX - gap,
+      ruleX
+    };
+  }
+  const ruleX = ruleXFor(w, opts, offset);
   return {
     ...baseLayout(w, h, opts),
     left: ruleX + gap,
@@ -151,7 +174,7 @@ export const PAPER_DESIGNS = [
     draw(ctx, w, h, opts) {
       fill(ctx, w, h, '#ffffff');
       const lineHeight = opts.lineHeight * 0.9;
-      const ruleX = opts.margin + 18;
+      const ruleX = ruleXFor(w, opts, 18);
       horizontalLines(ctx, opts.margin, w - opts.margin, opts.margin, h - opts.margin, lineHeight, '#cbdcef');
       verticalLine(ctx, ruleX, opts.margin, h - opts.margin, '#f2b8b5');
       pageNumber(ctx, w, h, opts.pageIndex, opts.totalPages);
@@ -185,7 +208,7 @@ export const PAPER_DESIGNS = [
     layout: (w, h, opts) => marginRuleLayout(w, h, opts, 42),
     draw(ctx, w, h, opts) {
       fill(ctx, w, h, '#ffffff');
-      const ruleX = opts.margin + 42;
+      const ruleX = ruleXFor(w, opts, 42);
       horizontalLines(ctx, opts.margin, w - opts.margin, opts.margin, h - opts.margin, opts.lineHeight, '#c7d9ef');
       verticalLine(ctx, ruleX, opts.margin, h - opts.margin, '#ef9a9a', 1.5);
       pageNumber(ctx, w, h, opts.pageIndex, opts.totalPages);
@@ -197,10 +220,12 @@ export const PAPER_DESIGNS = [
     layout: (w, h, opts) => marginRuleLayout(w, h, opts, 52),
     draw(ctx, w, h, opts) {
       fill(ctx, w, h, '#ffffff');
-      const ruleX = opts.margin + 52;
-      horizontalLines(ctx, opts.margin + 34, w - opts.margin, opts.margin, h - opts.margin, opts.lineHeight, '#c7d9ef');
+      const ruleX = ruleXFor(w, opts, 52);
+      const lineLeft = opts.rtl ? opts.margin : opts.margin + 34;
+      const lineRight = opts.rtl ? w - opts.margin - 34 : w - opts.margin;
+      horizontalLines(ctx, lineLeft, lineRight, opts.margin, h - opts.margin, opts.lineHeight, '#c7d9ef');
       verticalLine(ctx, ruleX, opts.margin, h - opts.margin, '#f2b8b5');
-      punchHoles(ctx, opts.margin + 12, opts.margin, h - opts.margin, 9, 9);
+      punchHoles(ctx, opts.rtl ? w - opts.margin - 12 : opts.margin + 12, opts.margin, h - opts.margin, 9, 9);
       pageNumber(ctx, w, h, opts.pageIndex, opts.totalPages);
     }
   },
@@ -239,13 +264,25 @@ export const PAPER_DESIGNS = [
     id: 'cornell',
     name: 'Cornell notes',
     layout: (w, h, opts) => {
-      const left = opts.margin;
-      const right = w - opts.margin - EDGE_PAD;
-      const cue = left + (right - left) * 0.29;
+      const innerLeft = opts.rtl ? opts.margin + EDGE_PAD : opts.margin;
+      const innerRight = opts.rtl ? w - opts.margin : w - opts.margin - EDGE_PAD;
+      const cue = opts.rtl
+        ? innerRight - (innerRight - innerLeft) * 0.29
+        : innerLeft + (innerRight - innerLeft) * 0.29;
+      if (opts.rtl) {
+        return {
+          left: innerLeft,
+          top: opts.margin + 96,
+          right: cue - WRITING_GAP,
+          bottom: h - opts.margin - 158,
+          lineHeight: opts.lineHeight,
+          ruleX: cue
+        };
+      }
       return {
         left: cue + WRITING_GAP,
         top: opts.margin + 96,
-        right,
+        right: innerRight,
         bottom: h - opts.margin - 158,
         lineHeight: opts.lineHeight,
         ruleX: cue
@@ -253,23 +290,36 @@ export const PAPER_DESIGNS = [
     },
     draw(ctx, w, h, opts) {
       fill(ctx, w, h, '#ffffff');
-      const left = opts.margin;
-      const right = w - opts.margin - EDGE_PAD;
-      const cue = left + (right - left) * 0.29;
+      const innerLeft = opts.rtl ? opts.margin + EDGE_PAD : opts.margin;
+      const innerRight = opts.rtl ? w - opts.margin : w - opts.margin - EDGE_PAD;
+      const cue = opts.rtl
+        ? innerRight - (innerRight - innerLeft) * 0.29
+        : innerLeft + (innerRight - innerLeft) * 0.29;
       const headerBottom = opts.margin + 96;
       const summaryTop = h - opts.margin - 150;
-      horizontalLines(ctx, cue, right, headerBottom, summaryTop, opts.lineHeight, '#cbdcef');
+      horizontalLines(ctx, opts.rtl ? innerLeft : cue, opts.rtl ? cue : innerRight, headerBottom, summaryTop, opts.lineHeight, '#cbdcef');
       verticalLine(ctx, cue, headerBottom, summaryTop, '#93c5fd', 1.5);
       ctx.save();
       ctx.strokeStyle = '#bfdbfe';
       ctx.lineWidth = 1.5;
-      ctx.strokeRect(left + 0.5, opts.margin + 0.5, right - left, 76);
-      ctx.strokeRect(left + 0.5, summaryTop + 0.5, right - left, 150);
+      ctx.strokeRect(innerLeft + 0.5, opts.margin + 0.5, innerRight - innerLeft, 76);
+      ctx.strokeRect(innerLeft + 0.5, summaryTop + 0.5, innerRight - innerLeft, 150);
       ctx.fillStyle = '#5b6a80';
       ctx.font = '600 16px Segoe UI, Arial, sans-serif';
-      ctx.fillText('Cue / questions', left + 12, opts.margin + 28);
-      ctx.fillText('Notes', cue + 12, opts.margin + 28);
-      ctx.fillText('Summary', left + 12, summaryTop + 26);
+      if (opts.rtl) {
+        /* The cue column sits on the right in a mirrored page, so its label is
+         * right-aligned inside the cue column and the notes label sits just
+         * left of the divider. */
+        ctx.textAlign = 'right';
+        ctx.fillText('Cue / questions', innerRight - 12, opts.margin + 28);
+        ctx.fillText('Notes', cue - 12, opts.margin + 28);
+        ctx.fillText('Summary', innerRight - 12, summaryTop + 26);
+      } else {
+        ctx.textAlign = 'left';
+        ctx.fillText('Cue / questions', innerLeft + 12, opts.margin + 28);
+        ctx.fillText('Notes', cue + 12, opts.margin + 28);
+        ctx.fillText('Summary', innerLeft + 12, summaryTop + 26);
+      }
       ctx.restore();
       pageNumber(ctx, w, h, opts.pageIndex, opts.totalPages);
     }
@@ -280,7 +330,7 @@ export const PAPER_DESIGNS = [
     layout: (w, h, opts) => marginRuleLayout(w, h, opts, 34),
     draw(ctx, w, h, opts) {
       fill(ctx, w, h, '#fffbe8');
-      const ruleX = opts.margin + 34;
+      const ruleX = ruleXFor(w, opts, 34);
       horizontalLines(ctx, opts.margin, w - opts.margin, opts.margin, h - opts.margin, opts.lineHeight, '#c9dcc6');
       verticalLine(ctx, ruleX, opts.margin, h - opts.margin, '#e6a6a6', 1.4);
       pageNumber(ctx, w, h, opts.pageIndex, opts.totalPages, '#9a8f6a');
@@ -290,16 +340,16 @@ export const PAPER_DESIGNS = [
     id: 'study',
     name: 'Study notes',
     layout: (w, h, opts) => ({
-      left: opts.margin,
+      left: opts.rtl ? opts.margin + EDGE_PAD : opts.margin,
       top: opts.margin + 96,
-      right: w - opts.margin - EDGE_PAD,
+      right: opts.rtl ? w - opts.margin : w - opts.margin - EDGE_PAD,
       bottom: h - opts.margin,
       lineHeight: opts.lineHeight
     }),
     draw(ctx, w, h, opts) {
       fill(ctx, w, h, '#ffffff');
-      const left = opts.margin;
-      const right = w - opts.margin - EDGE_PAD;
+      const left = opts.rtl ? opts.margin + EDGE_PAD : opts.margin;
+      const right = opts.rtl ? w - opts.margin : w - opts.margin - EDGE_PAD;
       ctx.save();
       ctx.fillStyle = '#eff6ff';
       ctx.strokeStyle = '#bfdbfe';
@@ -310,9 +360,14 @@ export const PAPER_DESIGNS = [
       ctx.stroke();
       ctx.fillStyle = '#1e40af';
       ctx.font = '600 15px Segoe UI, Arial, sans-serif';
-      ctx.fillText('Topic', left + 16, opts.margin + 26);
-      ctx.fillText('Date', left + (right - left) * 0.62, opts.margin + 26);
-      ctx.fillText('Key idea', left + 16, opts.margin + 58);
+      const topicX = opts.rtl ? right - 16 : left + 16;
+      const dateX = opts.rtl ? left + (right - left) * 0.38 : left + (right - left) * 0.62;
+      ctx.textAlign = opts.rtl ? 'right' : 'left';
+      ctx.fillText('Topic', topicX, opts.margin + 26);
+      ctx.textAlign = 'left';
+      ctx.fillText('Date', dateX, opts.margin + 26);
+      ctx.textAlign = opts.rtl ? 'right' : 'left';
+      ctx.fillText('Key idea', topicX, opts.margin + 58);
       ctx.restore();
       horizontalLines(ctx, left, right, opts.margin + 96, h - opts.margin, opts.lineHeight, '#d3e1f1');
       pageNumber(ctx, w, h, opts.pageIndex, opts.totalPages);
@@ -321,7 +376,14 @@ export const PAPER_DESIGNS = [
   {
     id: 'sticky',
     name: 'Sticky note',
-    layout: (w, h, opts) => baseLayout(w, h, { ...opts, top: opts.margin + 28, left: opts.margin + 24, right: w - opts.margin - 24 - EDGE_PAD }),
+    layout: (w, h, opts) => {
+      const base = baseLayout(w, h, { ...opts, top: opts.margin + 28 });
+      return {
+        ...base,
+        left: base.left + 24,
+        right: base.right - 24
+      };
+    },
     draw(ctx, w, h, opts) {
       fill(ctx, w, h, '#fff9c4');
       ctx.save();

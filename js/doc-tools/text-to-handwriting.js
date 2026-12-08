@@ -3,7 +3,14 @@ import {
   readAsText, parseDocx, extractPdfTextPreservingLines, pdfFromCanvasPages,
   canvasToBlob, loadGoogleFont, observeFontPreview, timestampSlug, formatBytes
 } from './common.js';
-import { HANDWRITING_FONTS, HANDWRITING_CATEGORIES, detectScripts } from './handwriting-fonts.js';
+import {
+  HANDWRITING_FONTS, HANDWRITING_CATEGORIES, detectScripts, detectDirection,
+  detectArabicLanguage, detectChineseVariant, suggestedFontForText, findMissingGlyphs,
+  clearCoverageCache, detectFontScripts, readFontCoverage, registerFontCoverage,
+  clearFontCoverage, fontScripts, fontSupportsAny, fontSupportsScript,
+  requiredScriptsForText, scriptLanguageLabel, SCRIPT_SAMPLES, SCRIPT_FALLBACK_FONTS,
+  SCRIPT_HANDWRITING_SUPPORT, splitScriptRuns
+} from './handwriting-fonts.js';
 import { PAPER_DESIGNS, getPaper } from './paper.js';
 
 const PAGE_SIZES = {
@@ -20,11 +27,16 @@ const els = {
   importStatus: $('#hw-import-status'),
   charCount: $('#hw-char-count'),
   scriptWarning: $('#hw-script-warning'),
+  directionStatus: $('#hw-direction-status'),
   fontSearch: $('#hw-font-search'),
   fontCategory: $('#hw-font-category'),
   fontGrid: $('#hw-font-grid'),
   fontCount: $('#hw-font-count'),
+  fontFilterNote: $('#hw-font-filter-note'),
   fontStatus: $('#hw-font-status'),
+  fontFile: $('#hw-font-file'),
+  fontUploadStatus: $('#hw-font-upload-status'),
+  fontRemove: $('#hw-font-remove'),
   paperGrid: $('#hw-paper-grid'),
   paperCount: $('#hw-paper-count'),
   fontSize: $('#hw-font-size'),
@@ -72,6 +84,7 @@ const state = {
   text: '',
   font: 'Caveat',
   fontLoaded: false,
+  fontTouched: false,
   fontSize: 34,
   lineHeight: 1.8,
   letterSpacing: 0,
@@ -83,6 +96,8 @@ const state = {
   paper: 'ruled',
   pageSize: 'a4',
   align: 'left',
+  alignTouched: false,
+  direction: 'ltr',
   variation: true,
   zoom: 1,
   fitMode: 'width',
@@ -93,7 +108,11 @@ const state = {
   fontSearch: '',
   rendering: false,
   pendingRender: false,
-  mobileTab: 'write'
+  mobileTab: 'write',
+  customFonts: [],
+  coverage: null,
+  scriptKey: '',
+  companionFonts: []
 };
 
 const measureCanvas = document.createElement('canvas');
@@ -114,7 +133,8 @@ function layoutForPage(pageIndex = 0, totalPages = 1) {
     lineHeight: baseLineHeight(),
     margin: state.margin,
     pageIndex,
-    totalPages
+    totalPages,
+    rtl: documentRtl()
   });
 }
 
@@ -124,21 +144,127 @@ function effectiveInk() {
   return state.ink;
 }
 
-function isRtl(text) {
-  return /[\u0590-\u05ff\u0600-\u06ff\u0750-\u077f\u08a0-\u08ff]/.test(text);
+function documentRtl() {
+  return state.direction === 'rtl';
 }
 
 function isComplex(text) {
   return detectScripts(text).length > 0;
 }
 
-function fontStack(family = state.font) {
-  return `"${family}", "Segoe Script", "Comic Sans MS", cursive`;
+function safeFamily(family) {
+  return String(family || '').replace(/["\\]/g, '').trim();
+}
+
+/* Handwriting families that should accompany the selected family for the
+ * scripts in the current text. This is what keeps a mixed English + Arabic or
+ * Arabic + Hindi paragraph in handwriting instead of dropping the second script
+ * to a printed system font. */
+function companionFamilies(text = state.text, selected = state.font) {
+  const scripts = detectScripts(text);
+  if (!scripts.length) return [];
+  const selectedName = safeFamily(selected);
+  const selectedEntry = HANDWRITING_FONTS.find((font) => font.name === selectedName)
+    || customFontByName(selectedName)
+    || { scripts: ['Latin'] };
+  const needs = (script) => !fontSupportsScript(selectedEntry, script);
+  const families = new Set();
+  /* Two companions per script are enough for a reliable fallback. Loading the
+   * whole list would pull several large CJK fonts into every page. */
+  const add = (list, max = 2) => {
+    for (const name of (list || []).slice(0, max)) {
+      if (name !== selectedName) families.add(name);
+    }
+  };
+  /* Urdu, Persian and Arabic share a script but prefer different handwriting
+   * faces. Put the language-specific suggestion first so a fallback for an
+   * unsupported selection still looks native to the reader. */
+  if (scripts.includes('Arabic') && needs('Arabic')) {
+    const language = detectArabicLanguage(text);
+    add(SCRIPT_FALLBACK_FONTS[language] || SCRIPT_FALLBACK_FONTS.Arabic);
+  }
+  for (const script of scripts) {
+    if (!needs(script)) continue;
+    add(SCRIPT_FALLBACK_FONTS[script]);
+  }
+  /* A non-Latin selection can still contain English words. Add a Latin
+   * handwriting companion so those words do not fall back to a printed face
+   * when the selected family ships no Latin glyphs. */
+  if (/[A-Za-z\u00c0-\u024f]/.test(text) && needs('Latin')) {
+    add(SCRIPT_FALLBACK_FONTS.Latin, 2);
+  }
+  return [...families].filter((name) => HANDWRITING_FONTS.some((font) => font.name === name));
+}
+
+/* Build a per-document font stack. The selected family is first; the detected
+ * scripts add handwriting companions and a broad system fallback guarantees
+ * that a missing glyph is substituted rather than drawn as a blank box. */
+function fontStack(family = state.font, text = state.text) {
+  const selected = safeFamily(family) || 'Caveat';
+  const fallbacks = new Set(companionFamilies(text, selected));
+  for (const fallback of [
+    'Segoe UI', 'Tahoma', 'Arial', 'Nirmala UI', 'Microsoft YaHei',
+    'Malgun Gothic', 'Noto Sans', 'Segoe UI Symbol'
+  ]) {
+    fallbacks.add(fallback);
+  }
+  return `"${selected}", ${Array.from(fallbacks).map((name) => `"${safeFamily(name)}"`).join(', ')}, cursive, sans-serif`;
+}
+
+function fontEntryFor(name) {
+  return HANDWRITING_FONTS.find((font) => font.name === name)
+    || customFontByName(name)
+    || { scripts: ['Latin'] };
+}
+
+/* Pick the family that should actually draw a run of one script. The selected
+ * family wins when it really contains the script. Otherwise the verified
+ * handwriting fallback for that script is used, so a mixed page keeps genuine
+ * handwriting in every script instead of falling back to printed type. */
+function runFamily(script, runText) {
+  const selected = safeFamily(state.font) || 'Caveat';
+  if (!script) return selected;
+  if (fontSupportsScript(fontEntryFor(selected), script)) return selected;
+  if (script === 'Arabic') {
+    const language = detectArabicLanguage(runText);
+    const preferred = SCRIPT_FALLBACK_FONTS[language];
+    if (preferred?.length) return preferred[0];
+  }
+  return SCRIPT_FALLBACK_FONTS[script]?.[0] || selected;
+}
+
+/* A stack for one explicit run: the chosen handwriting family first, then only
+ * system faces. Other handwriting families are left out on purpose so a missing
+ * punctuation mark cannot drag the run into a different script's face. */
+function runFontStack(family) {
+  return `"${safeFamily(family)}", "Segoe UI", Tahoma, Arial, "Nirmala UI", "Microsoft YaHei", "Malgun Gothic", "Noto Sans", "Segoe UI Symbol", cursive, sans-serif`;
+}
+
+function scriptRuns(text) {
+  return splitScriptRuns(text).map((run) => ({
+    ...run,
+    family: runFamily(run.script, run.text)
+  }));
+}
+
+function measureRuns(ctx, runs) {
+  const savedFont = ctx.font;
+  const savedDirection = ctx.direction;
+  let width = 0;
+  for (const run of runs) {
+    ctx.font = `${state.fontSize}px ${runFontStack(run.family)}`;
+    ctx.direction = run.direction;
+    width += ctx.measureText(run.text).width;
+  }
+  ctx.font = savedFont;
+  ctx.direction = savedDirection;
+  return width;
 }
 
 function measureLine(ctx, text) {
   if (!text) return 0;
-  if (isComplex(text) || (!state.letterSpacing && !state.wordSpacing)) {
+  if (isComplex(text)) return measureRuns(ctx, scriptRuns(text));
+  if (!state.letterSpacing && !state.wordSpacing) {
     return ctx.measureText(text).width;
   }
   const words = text.split(' ');
@@ -196,7 +322,7 @@ function buildLines() {
   const layout = layoutForPage();
   const width = Math.max(40, layout.right - layout.left);
   measureCtx.font = `${state.fontSize}px ${fontStack()}`;
-  measureCtx.direction = isRtl(state.text) ? 'rtl' : 'ltr';
+  measureCtx.direction = documentRtl() ? 'rtl' : 'ltr';
   const paragraphs = state.text.replace(/\r\n?/g, '\n').split('\n');
   const lines = [];
   for (const paragraph of paragraphs) {
@@ -219,7 +345,13 @@ function paginate() {
   return { pages, layout, perPage, lineHeight };
 }
 
-function drawLineText(ctx, text, x, baseline, maxWidth) {
+function directionForLine(line, fallback) {
+  const direction = detectDirection(line);
+  if (direction === 'neutral') return fallback ? 'rtl' : 'ltr';
+  return direction;
+}
+
+function drawLineText(ctx, text, x, baseline) {
   if (!text) return;
   const ink = effectiveInk();
   ctx.fillStyle = ink;
@@ -227,16 +359,35 @@ function drawLineText(ctx, text, x, baseline, maxWidth) {
   ctx.lineWidth = Math.max(0, state.penThickness);
   ctx.lineJoin = 'round';
   ctx.lineCap = 'round';
-  const complex = isComplex(text);
-  const rtl = isRtl(text);
-  ctx.direction = rtl ? 'rtl' : 'ltr';
 
   const paint = (value, drawX) => {
     ctx.fillText(value, drawX, baseline);
     if (state.penThickness > 0) ctx.strokeText(value, drawX, baseline);
   };
 
-  if (complex || (!state.letterSpacing && !state.wordSpacing)) {
+  /* Mixed-script lines are painted one script run at a time with that run's own
+   * handwriting family. A single fillText over the whole line lets the browser
+   * resolve per-character fallback, which on a long-lived canvas can pick
+   * different faces for neighbouring characters and overlap the runs. */
+  const runs = scriptRuns(text);
+  const selected = safeFamily(state.font) || 'Caveat';
+  const needsExplicitRuns = runs.length > 1
+    || (runs.length === 1 && runs[0].script && runs[0].family !== selected);
+  if (needsExplicitRuns && runs.length) {
+    drawScriptRuns(ctx, runs, x, baseline, ctx.direction === 'rtl');
+    return;
+  }
+
+  /* The page already prepared the document stack and preserves it with
+   * save()/restore() around each line, so the single-script path can paint
+   * directly without rebuilding the stack. */
+  const complex = isComplex(text);
+  const rtl = ctx.direction === 'rtl';
+
+  /* Complex scripts and every right-to-left line are painted as one string so
+   * the browser can apply Unicode bidi reordering and Arabic/Indic shaping.
+   * Splitting those lines into words or characters would break the joins. */
+  if (complex || rtl || (!state.letterSpacing && !state.wordSpacing)) {
     paint(text, x);
     return;
   }
@@ -258,6 +409,23 @@ function drawLineText(ctx, text, x, baseline, maxWidth) {
   });
 }
 
+/* Draw each run with its own family and direction. The base direction decides
+ * the visual order: a left-to-right line advances the cursor rightwards, a
+ * right-to-left line anchors each run at its right edge and advances leftwards. */
+function drawScriptRuns(ctx, runs, x, baseline, baseRtl) {
+  ctx.textAlign = baseRtl ? 'right' : 'left';
+  let cursor = x;
+  for (const run of runs) {
+    if (!run.text) continue;
+    ctx.font = `${state.fontSize}px ${runFontStack(run.family)}`;
+    ctx.direction = run.direction;
+    const width = ctx.measureText(run.text).width;
+    ctx.fillText(run.text, cursor, baseline);
+    if (state.penThickness > 0) ctx.strokeText(run.text, cursor, baseline);
+    cursor += baseRtl ? -width : width;
+  }
+}
+
 function drawPage(canvas, pageIndex, totalPages) {
   const size = pageSize();
   const paper = getPaper(state.paper);
@@ -271,24 +439,31 @@ function drawPage(canvas, pageIndex, totalPages) {
     lineHeight: layout.lineHeight || baseLineHeight(),
     margin: state.margin,
     pageIndex,
-    totalPages
+    totalPages,
+    rtl: documentRtl()
   });
   ctx.font = `${state.fontSize}px ${fontStack()}`;
   ctx.textBaseline = 'alphabetic';
   const lineHeight = layout.lineHeight || baseLineHeight();
-  const maxWidth = layout.right - layout.left;
-  const rtl = isRtl(state.text);
-  ctx.direction = rtl ? 'rtl' : 'ltr';
+  const maxWidth = Math.max(0, layout.right - layout.left);
+  const docRtl = documentRtl();
   lines.forEach((line, index) => {
     if (!line) return;
     /* The first ruled line is drawn at top + lineHeight, so the first
      * baseline sits exactly on it. Every following baseline lands on the next
      * printed rule, which keeps pen and paper in the same rhythm. */
     const baseline = layout.top + lineHeight * (index + 1);
-    let width = measureLine(ctx, line);
-    let x = layout.left;
-    if (state.align === 'center') x = layout.left + Math.max(0, (maxWidth - width) / 2);
-    else if (state.align === 'right') x = layout.left + Math.max(0, maxWidth - width);
+    const lineDir = directionForLine(line, docRtl);
+    ctx.direction = lineDir;
+    const width = measureLine(ctx, line);
+    let boxLeft = layout.left;
+    if (state.align === 'center') boxLeft = layout.left + Math.max(0, (maxWidth - width) / 2);
+    else if (state.align === 'right') boxLeft = layout.left + Math.max(0, maxWidth - width);
+    /* A right-to-left run is anchored at its right edge; a left-to-right run at
+     * its left edge. This keeps the visual box inside the paper's text area
+     * instead of letting RTL text grow off the left side of the page. */
+    const anchorX = lineDir === 'rtl' ? boxLeft + width : boxLeft;
+    ctx.textAlign = lineDir === 'rtl' ? 'right' : 'left';
     ctx.save();
     if (state.variation) {
       const seed = (index + 1) * 9301 + pageIndex * 49297 + 233280;
@@ -298,7 +473,7 @@ function drawPage(canvas, pageIndex, totalPages) {
       ctx.translate(jitterX, jitterY);
       ctx.rotate(angle);
     }
-    drawLineText(ctx, line, x, baseline, maxWidth);
+    drawLineText(ctx, line, anchorX, baseline);
     ctx.restore();
   });
   return canvas;
@@ -307,7 +482,10 @@ function drawPage(canvas, pageIndex, totalPages) {
 function updatePreviewMeta() {
   if (!els.previewMeta) return;
   const paper = getPaper(state.paper);
-  els.previewMeta.textContent = `${paper.name} · ${pageSize().label} · ${state.font} · ${state.fontSize}px`;
+  const direction = state.direction === 'rtl' ? 'RTL' : 'LTR';
+  const unsupported = detectScripts(state.text).filter((script) => SCRIPT_HANDWRITING_SUPPORT[script] === false);
+  const fallback = unsupported.length ? ` · ${unsupported.map(scriptLanguageLabel).join(' / ')} fallback` : '';
+  els.previewMeta.textContent = `${paper.name} · ${pageSize().label} · ${state.font} · ${state.fontSize}px · ${direction}${fallback}`;
 }
 
 function renderPageStrip() {
@@ -431,20 +609,191 @@ function updateRangeLabels() {
   if (els.penValue) els.penValue.textContent = state.penThickness.toFixed(2);
 }
 
+function updateDirection() {
+  const next = detectDirection(state.text) === 'rtl' ? 'rtl' : 'ltr';
+  const changed = next !== state.direction;
+  state.direction = next;
+
+  if (changed && !state.alignTouched) {
+    state.align = next === 'rtl' ? 'right' : 'left';
+    els.alignButtons?.forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.hwAlign === state.align));
+    });
+  }
+
+  if (els.text) {
+    const scripts = detectScripts(state.text);
+    let lang = 'en';
+    if (scripts.includes('Hebrew')) lang = 'he';
+    else {
+      const arabic = detectArabicLanguage(state.text);
+      if (arabic === 'Urdu') lang = 'ur';
+      else if (arabic === 'Persian') lang = 'fa';
+      else if (arabic === 'Arabic') lang = 'ar';
+    }
+    els.text.dir = next;
+    els.text.lang = lang;
+  }
+
+  if (els.directionStatus) {
+    const scripts = detectScripts(state.text);
+    const arabic = detectArabicLanguage(state.text);
+    const detail = arabic && scripts.includes('Arabic') ? arabic : scripts[0] || '';
+    const label = next === 'rtl' ? 'RTL' : 'LTR';
+    els.directionStatus.textContent = detail ? `${label} · ${detail}` : label;
+    els.directionStatus.dataset.direction = next;
+  }
+  return changed;
+}
+
+function coverageSample() {
+  const scripts = detectScripts(state.text);
+  const samples = scripts.map((script) => SCRIPT_SAMPLES[script] || '').filter(Boolean);
+  const text = `${state.text.slice(0, 120)} ${samples.join(' ')}`.trim();
+  return text || 'Aa Bb Cc 123';
+}
+
+function customFontByName(name) {
+  return state.customFonts.find((font) => font.family === name) || null;
+}
+
+function updateCustomFontControls() {
+  if (els.fontRemove) els.fontRemove.hidden = !customFontByName(state.font);
+}
+
+function updateFontButtons() {
+  $$('[data-font]', els.fontGrid).forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.dataset.font === state.font));
+  });
+}
+
+function renderScriptWarning() {
+  if (!els.scriptWarning) return;
+  if (!state.text.trim()) {
+    els.scriptWarning.hidden = true;
+    els.scriptWarning.innerHTML = '';
+    return;
+  }
+  const scripts = detectScripts(state.text);
+  const unsupported = scripts.filter((script) => SCRIPT_HANDWRITING_SUPPORT[script] === false);
+  const coverage = state.coverage;
+  const missing = coverage?.missing || [];
+  const parts = [];
+
+  /* A script with no verified handwriting family is a real limitation. Say so
+   * before the generic coverage note, and never call the system fallback
+   * handwriting. */
+  if (unsupported.length) {
+    const labels = unsupported.map(scriptLanguageLabel).join(', ');
+    parts.push(`<strong>No verified handwriting font yet:</strong> ${escapeHtml(labels)}. This text is drawn with a system fallback so it stays readable, but it is not genuine handwriting. The other supported scripts on the page still use their handwriting fonts.`);
+  }
+
+  /* A WOFF2 upload keeps its coverage unverified: Brotli is not available to
+   * JavaScript, so the tool cannot promise which characters the file contains.
+   * Say that plainly instead of pretending the check passed. */
+  if (coverage?.unknown && customFontByName(state.font)) {
+    parts.push('<strong>Coverage not verified:</strong> this WOFF2 font’s character map cannot be read in the browser. Any character the font lacks is drawn with a system fallback; check the preview before you export.');
+  }
+
+  if (missing.length) {
+    const suggestion = suggestedFontForText(state.text);
+    const canSuggest = suggestion && suggestion !== state.font && HANDWRITING_FONTS.some((font) => font.name === suggestion);
+    const sample = missing.slice(0, 8).join(' ');
+    const arabicLanguage = detectArabicLanguage(state.text);
+    const scriptLabel = arabicLanguage && scripts.includes('Arabic')
+      ? arabicLanguage
+      : (scripts.length ? scripts.join(', ') : 'this text');
+    const fallbackNote = 'The browser substitutes a fallback so nothing disappears, but the result may not match the selected handwriting.';
+    const action = canSuggest
+      ? ` <button class="doc-btn doc-btn-small hw-suggest-font" type="button" data-hw-suggest-font="${escapeHtml(suggestion)}">Use ${escapeHtml(suggestion)}</button>`
+      : ' Choose a font that covers the script or upload a font that does.';
+    parts.push(`<strong>Font coverage:</strong> “${escapeHtml(state.font)}” is missing ${missing.length} of ${coverage.checked} checked characters in your text (for example ${escapeHtml(sample)}). ${fallbackNote} The text appears to use ${escapeHtml(scriptLabel)}.${action}`);
+  }
+
+  if (!parts.length) {
+    els.scriptWarning.hidden = true;
+    els.scriptWarning.innerHTML = '';
+    return;
+  }
+  els.scriptWarning.hidden = false;
+  els.scriptWarning.innerHTML = `<span aria-hidden="true">⚠</span><span>${parts.join(' ')}</span>`;
+}
+
+const scheduleCoverageCheck = debounce(() => {
+  if (!state.text.trim()) {
+    state.coverage = null;
+    renderScriptWarning();
+    return;
+  }
+  const custom = customFontByName(state.font);
+  const limit = custom ? 160 : 90;
+  state.coverage = findMissingGlyphs(state.font, state.text.slice(0, 4000), limit);
+  renderScriptWarning();
+}, 420);
+
+/* Load the selected family plus every handwriting companion the detected
+ * scripts need. CJK families are split into unicode-range subsets, so the text
+ * itself is passed to document.fonts.load to fetch exactly the subsets the page
+ * will draw. */
+async function loadHandwritingFonts(text = state.text, sample = '') {
+  if (!document.fonts?.load) return false;
+  const selected = safeFamily(state.font);
+  const families = [selected, ...companionFamilies(text, selected)].filter(Boolean);
+  const probe = (sample || text || coverageSample()).slice(0, 20000) || 'Aa Bb Cc';
+  await Promise.allSettled(families.map(async (family) => {
+    if (customFontByName(family)) return true;
+    await loadGoogleFont(family, probe);
+    try {
+      await document.fonts.load(`${state.fontSize}px "${family}"`, probe);
+    } catch { /* A missing subset is reported by the coverage check. */ }
+    return true;
+  }));
+  try { await document.fonts.ready; } catch { /* Font loading is best effort. */ }
+  return true;
+}
+
+/* The first draw can happen before every unicode-range subset has arrived.
+ * Loading against the current text and re-rendering once it settles keeps the
+ * preview honest without blocking typing. */
+const ensureFontForText = debounce(async () => {
+  if (!safeFamily(state.font)) return;
+  try {
+    await loadHandwritingFonts(state.text);
+    scheduleRender();
+  } catch { /* The coverage warning already reports a missing or broken font. */ }
+}, 320);
+
+/* When the text switches to a script the current catalogue family cannot draw,
+ * choose the verified handwriting family for that script instead of leaving the
+ * page in a printed fallback. An uploaded font is never replaced automatically;
+ * its coverage warning explains what is missing. */
+function maybeAutoSelectScriptFont() {
+  const required = requiredScriptsForText(state.text);
+  if (!required.length) return;
+  if (customFontByName(state.font)) return;
+  const current = HANDWRITING_FONTS.find((font) => font.name === state.font);
+  if (!current || fontSupportsAny(current, required)) return;
+  const suggestion = suggestedFontForText(state.text);
+  if (!suggestion || suggestion === state.font) return;
+  const label = requiredScriptLabels(required).join(' / ');
+  selectFont(suggestion, { announce: false });
+  toast(`Switched to ${suggestion} for ${label}.`, 'info');
+}
+
 function updateCounts() {
   if (els.charCount) {
     const words = state.text.trim() ? state.text.trim().split(/\s+/).length : 0;
     els.charCount.textContent = `${state.text.length.toLocaleString()} characters · ${words.toLocaleString()} words`;
   }
-  if (els.scriptWarning) {
-    const scripts = detectScripts(state.text);
-    if (scripts.length) {
-      els.scriptWarning.hidden = false;
-      els.scriptWarning.innerHTML = `<span aria-hidden="true">ⓘ</span><span>Your text contains ${escapeHtml(scripts.join(', '))}. The Latin handwriting fonts in this catalogue cannot shape that script correctly; the browser will fall back to a system font. Use a font that covers the script, or paste Latin text.</span>`;
-    } else {
-      els.scriptWarning.hidden = true;
-    }
+  const scriptKey = requiredScriptsForText(state.text).join(',');
+  if (scriptKey !== state.scriptKey) {
+    state.scriptKey = scriptKey;
+    buildFontGrid();
+    maybeAutoSelectScriptFont();
   }
+  updateDirection();
+  updateCustomFontControls();
+  scheduleCoverageCheck();
 }
 
 function updateFontStatus(message, kind = '') {
@@ -453,59 +802,255 @@ function updateFontStatus(message, kind = '') {
   els.fontStatus.className = `doc-hint${kind === 'error' ? ' doc-notice-danger' : kind === 'warn' ? ' doc-notice-warn' : ''}`;
 }
 
+function setFontUploadStatus(message, kind = '') {
+  if (!els.fontUploadStatus) return;
+  els.fontUploadStatus.textContent = message;
+  els.fontUploadStatus.className = `doc-hint${kind === 'error' ? ' doc-notice-danger' : kind === 'warn' ? ' doc-notice-warn' : kind === 'success' ? ' doc-notice-success' : ''}`;
+}
+
 async function selectFont(name, { announce = true } = {}) {
   state.font = name;
+  state.fontTouched = true;
   updatePreviewMeta();
-  updateFontStatus(`Loading ${name}…`);
-  const ok = await loadGoogleFont(name);
-  state.fontLoaded = ok;
-  if (ok) updateFontStatus(`${name} loaded. It will be embedded in the PDF as rendered pixels.`);
-  else updateFontStatus(`${name} could not be loaded. The preview uses a cursive fallback; check your connection and try again.`, 'error');
-  $$('[data-font]', els.fontGrid).forEach((button) => {
-    button.setAttribute('aria-pressed', String(button.dataset.font === name));
-  });
-  const selected = HANDWRITING_FONTS.find((font) => font.name === name);
-  if (els.fontStatus && selected) {
-    els.fontStatus.dataset.category = selected.category;
+  const custom = customFontByName(name);
+  if (custom) {
+    state.fontLoaded = custom.loaded;
+    clearCoverageCache(name);
+    updateFontStatus(`${custom.displayName} is loaded from this tab. It is never uploaded or saved.`);
+  } else {
+    updateFontStatus(`Loading ${name}…`);
+    const ok = await loadGoogleFont(name, coverageSample());
+    state.fontLoaded = ok;
+    clearCoverageCache(name);
+    if (ok) updateFontStatus(`${name} loaded. It will be embedded in the PDF as rendered pixels.`);
+    else updateFontStatus(`${name} could not be loaded. The preview uses a fallback; check your connection and try again.`, 'error');
   }
+  updateFontButtons();
+  updateCustomFontControls();
+  const selected = HANDWRITING_FONTS.find((font) => font.name === name);
+  if (els.fontStatus && selected) els.fontStatus.dataset.category = selected.category;
+  state.coverage = null;
+  scheduleCoverageCheck();
   scheduleRender();
-  if (announce && !ok) toast(`${name} did not load; a fallback is shown.`, 'error');
+  if (announce && !state.fontLoaded) toast(`${name} did not load; a fallback is shown.`, 'error');
+}
+
+function fontEntries() {
+  const custom = state.customFonts.map((font) => ({
+    name: font.displayName,
+    family: font.family,
+    category: 'Your font',
+    scripts: font.scripts && font.scripts.length ? font.scripts : ['Latin'],
+    custom: true
+  }));
+  const catalogue = HANDWRITING_FONTS.map((font) => ({
+    ...font,
+    family: font.name,
+    scripts: fontScripts(font)
+  }));
+  return [...custom, ...catalogue];
+}
+
+/* Show a sentence in the script the user is actually writing, not the word
+ * "Handwriting" in every card. This makes the preview meaningful for Arabic,
+ * Devanagari, CJK and the rest. */
+function fontPreviewSample() {
+  const scripts = detectScripts(state.text);
+  for (const script of scripts) {
+    const sample = SCRIPT_SAMPLES[script];
+    if (sample) return sample;
+  }
+  return 'Handwriting';
+}
+
+/* Arabic script is shared by Urdu, Persian and Arabic. Show the reader the
+ * language the detector found instead of the generic script name. */
+function requiredScriptLabels(scripts) {
+  const arabicLanguage = scripts.includes('Arabic') ? detectArabicLanguage(state.text) : null;
+  return scripts.map((script) => (
+    script === 'Arabic' && arabicLanguage ? arabicLanguage : scriptLanguageLabel(script)
+  ));
 }
 
 function buildFontGrid() {
   if (!els.fontGrid) return;
   const category = state.fontCategory;
   const needle = state.fontSearch.trim().toLowerCase();
-  const fonts = HANDWRITING_FONTS.filter((font) => {
+  const required = requiredScriptsForText(state.text);
+  const all = fontEntries();
+  /* Uploaded fonts are always listed: the user chose to load them, and the
+   * coverage notice explains which characters they cannot draw. Catalogue
+   * fonts are limited to families that really support a script in the text, so
+   * the selector cannot silently offer printed or non-covering typography. */
+  const compatible = all.filter((font) => font.custom || fontSupportsAny(font, required));
+  const fonts = compatible.filter((font) => {
     if (category !== 'All' && font.category !== category) return false;
     if (needle && !font.name.toLowerCase().includes(needle) && !font.category.toLowerCase().includes(needle)) return false;
     return true;
   });
-  els.fontGrid.innerHTML = fonts.map((font) => `
-    <button class="hw-font-option" type="button" data-font="${escapeHtml(font.name)}" aria-pressed="${font.name === state.font}">
-      <span style="font-family:'${escapeHtml(font.name)}', cursive" data-font-preview="${escapeHtml(font.name)}">Handwriting</span>
-      <small>${escapeHtml(font.category)}</small>
-    </button>`).join('');
-  if (els.fontCount) els.fontCount.textContent = `${HANDWRITING_FONTS.length} fonts`;
+  const sample = fontPreviewSample();
+  els.fontGrid.innerHTML = fonts.map((font) => {
+    const scriptLabel = font.scripts.length
+      ? font.scripts.join(' / ')
+      : (font.custom && font.coverageKnown === false ? 'Coverage unverified' : 'Not in the tested scripts');
+    return `
+    <button class="hw-font-option" type="button" data-font="${escapeHtml(font.family)}" aria-pressed="${font.family === state.font}"${font.custom ? ' data-custom-font="true"' : ''}>
+      <span style="font-family:'${escapeHtml(font.family)}', cursive" data-font-preview="${escapeHtml(font.family)}">${escapeHtml(sample)}</span>
+      <small>${escapeHtml(font.category)} · ${escapeHtml(scriptLabel)}${font.custom ? ' · uploaded' : ''}</small>
+    </button>`;
+  }).join('');
+  const requiredLabels = requiredScriptLabels(required);
+  if (els.fontCount) {
+    const total = all.length;
+    const note = required.length ? ` for ${requiredLabels.join(' / ')}` : '';
+    els.fontCount.textContent = `${fonts.length} of ${total} fonts${note}`;
+  }
+  if (els.fontFilterNote) {
+    const unsupported = required.filter((script) => SCRIPT_HANDWRITING_SUPPORT[script] === false);
+    if (unsupported.length) {
+      els.fontFilterNote.hidden = false;
+      els.fontFilterNote.textContent = `No verified handwriting family exists yet for ${unsupported.map(scriptLanguageLabel).join(', ')}. Those characters use a labelled system fallback; they are not presented as handwriting.`;
+    } else if (required.length) {
+      els.fontFilterNote.hidden = false;
+      els.fontFilterNote.textContent = `Showing families that support ${requiredLabels.join(' / ')}. Mixed-script text automatically loads a handwriting companion for the other scripts.`;
+    } else {
+      els.fontFilterNote.hidden = true;
+      els.fontFilterNote.textContent = '';
+    }
+  }
   $$('[data-font]', els.fontGrid).forEach((button) => {
     button.addEventListener('click', () => selectFont(button.dataset.font));
     const preview = button.querySelector('[data-font-preview]');
-    if (preview) observeFontPreview(preview, button.dataset.font, 'Handwriting');
+    if (preview && !customFontByName(button.dataset.font)) {
+      observeFontPreview(preview, button.dataset.font, sample);
+    }
   });
   if (!fonts.length) {
-    els.fontGrid.innerHTML = '<p class="doc-hint">No handwriting font matches that search.</p>';
+    const unsupported = required.filter((script) => SCRIPT_HANDWRITING_SUPPORT[script] === false);
+    els.fontGrid.innerHTML = unsupported.length
+      ? `<p class="doc-hint">No verified handwriting family for ${escapeHtml(unsupported.map(scriptLanguageLabel).join(', '))} yet. The text stays readable through a system fallback; upload a ${escapeHtml(unsupported.map(scriptLanguageLabel).join(' or '))} handwriting font to use your own.</p>`
+      : '<p class="doc-hint">No handwriting font matches that search. Try clearing the search or choosing another style.</p>';
   }
 }
 
 function buildCategoryChips() {
   const select = els.fontCategory;
   if (!select) return;
-  select.innerHTML = HANDWRITING_CATEGORIES.map((category) => `<option value="${escapeHtml(category)}">${escapeHtml(category)}</option>`).join('');
+  const categories = [...HANDWRITING_CATEGORIES];
+  if (state.customFonts.length && !categories.includes('Your font')) categories.push('Your font');
+  if (!categories.includes(state.fontCategory)) state.fontCategory = 'All';
+  select.innerHTML = categories.map((category) => `<option value="${escapeHtml(category)}">${escapeHtml(category)}</option>`).join('');
   select.value = state.fontCategory;
-  select.addEventListener('change', () => {
+  select.onchange = () => {
     state.fontCategory = select.value;
     buildFontGrid();
-  });
+  };
+}
+
+const FONT_EXTENSIONS = new Set(['ttf', 'otf', 'woff', 'woff2']);
+const MAX_FONT_BYTES = 30 * 1024 * 1024;
+
+function uniqueFontFamily(name) {
+  const base = String(name || 'Custom font')
+    .replace(/\.[^.]+$/, '')
+    .replace(/[^\w\s.-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim() || 'Custom font';
+  const taken = new Set([
+    ...HANDWRITING_FONTS.map((font) => font.name),
+    ...state.customFonts.map((font) => font.family)
+  ]);
+  let family = base;
+  let suffix = 2;
+  while (taken.has(family)) {
+    family = `${base} (${suffix})`;
+    suffix += 1;
+  }
+  return family;
+}
+
+async function handleFontFile(file) {
+  if (!file) return;
+  const name = file.name || 'font';
+  const ext = name.toLowerCase().split('.').pop();
+  if (!FONT_EXTENSIONS.has(ext)) {
+    setFontUploadStatus(`“${name}” is not a supported font file. Use TTF, OTF, WOFF or WOFF2.`, 'error');
+    return;
+  }
+  if (file.size > MAX_FONT_BYTES) {
+    setFontUploadStatus(`“${name}” is ${formatBytes(file.size)}. Font files over 30 MB are not loaded.`, 'error');
+    return;
+  }
+  if (!('FontFace' in window) || !document.fonts) {
+    setFontUploadStatus('This browser cannot load a custom font. Try a current Chrome, Edge, Firefox or Safari.', 'error');
+    return;
+  }
+  setFontUploadStatus(`Loading “${name}” from this tab…`);
+  try {
+    const buffer = await file.arrayBuffer();
+    const family = uniqueFontFamily(name);
+    const face = new FontFace(family, buffer);
+    await face.load();
+    document.fonts.add(face);
+    clearCoverageCache(family);
+    clearFontCoverage(family);
+    /* Read the real character map from the file. This is exact for TTF, OTF
+     * and WOFF and lets the tool name the scripts the upload can really draw.
+     * WOFF2 is Brotli-compressed, which the browser cannot inflate here, so
+     * its coverage stays explicitly unverified instead of guessed. */
+    const codepoints = await readFontCoverage(buffer).catch(() => null);
+    registerFontCoverage(family, codepoints);
+    const coverageKnown = codepoints instanceof Set;
+    const scripts = coverageKnown ? detectFontScripts(family) : [];
+    state.customFonts.push({
+      name: family,
+      displayName: family,
+      family,
+      scripts,
+      coverageKnown,
+      fileName: name,
+      size: file.size,
+      loaded: true,
+      face
+    });
+    buildCategoryChips();
+    state.fontCategory = 'Your font';
+    if (els.fontCategory) els.fontCategory.value = 'Your font';
+    buildFontGrid();
+    const scriptNote = coverageKnown
+      ? (scripts.length
+        ? `Scripts found in the font file: ${scripts.join(', ')}.`
+        : 'The font file does not contain any of the scripts this tool checks.')
+      : 'WOFF2 coverage cannot be read in the browser, so check the preview for substituted characters.';
+    setFontUploadStatus(`“${name}” is loaded from this tab. It is not uploaded and not saved; reloading the page removes it. ${scriptNote}`, 'success');
+    await selectFont(family);
+    toast('Custom font loaded. Check the preview and the coverage note.', 'success');
+  } catch (error) {
+    setFontUploadStatus(`“${name}” could not be read as a font. The file may be damaged or protected. Use a valid TTF, OTF, WOFF or WOFF2 file.`, 'error');
+  }
+}
+
+function removeSelectedCustomFont() {
+  const custom = customFontByName(state.font);
+  if (!custom) {
+    setFontUploadStatus('Select an uploaded font in the grid before removing it.', 'warn');
+    return;
+  }
+  try {
+    document.fonts.delete(custom.face);
+  } catch { /* The font may already be gone; removing it from the list is enough. */ }
+  clearCoverageCache(custom.family);
+  clearFontCoverage(custom.family);
+  state.customFonts = state.customFonts.filter((font) => font !== custom);
+  if (state.fontCategory === 'Your font' && !state.customFonts.length) state.fontCategory = 'All';
+  buildCategoryChips();
+  buildFontGrid();
+  if (state.font === custom.family) {
+    state.font = 'Caveat';
+    selectFont('Caveat', { announce: false });
+  }
+  setFontUploadStatus(`Removed “${custom.displayName}” from this tab.`, 'info');
+  updateCustomFontControls();
 }
 
 function buildPaperGrid() {
@@ -619,13 +1164,13 @@ async function handleFile(file) {
 
 async function exportPdf() {
   if (!state.text.trim()) { toast('Add some text before exporting.', 'error'); return; }
-  /* Measure and draw with the same real font the preview uses. If the request
-   * is still in flight, wait for it instead of silently exporting a fallback. */
+  /* Measure and draw with the same real fonts the preview uses. If a request
+   * is still in flight, wait for it instead of silently exporting a fallback.
+   * The full text is passed so CJK unicode-range subsets that appear later in
+   * the document, and every companion script font, are loaded before the first
+   * page is drawn. */
   try {
-    if (state.fontLoaded && document.fonts?.load) {
-      await document.fonts.load(`${state.fontSize}px "${state.font}"`, state.text.slice(0, 80) || 'Aa Bb Cc');
-      await document.fonts.ready;
-    }
+    await loadHandwritingFonts(state.text);
   } catch { /* A failed font request already falls back honestly in drawPage. */ }
   const { pages } = paginate();
   if (pages.length > 60) {
@@ -687,6 +1232,7 @@ function bindControls() {
     state.text = els.text.value;
     state.pageIndex = 0;
     updateCounts();
+    ensureFontForText();
     scheduleRender();
   });
 
@@ -730,6 +1276,7 @@ function bindControls() {
   els.alignButtons?.forEach((button) => {
     button.addEventListener('click', () => {
       state.align = button.dataset.hwAlign;
+      state.alignTouched = true;
       els.alignButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
       scheduleRender();
     });
@@ -771,6 +1318,16 @@ Handwriting makes a page feel personal. Try changing the pen, the paper and the 
   els.file?.addEventListener('change', () => {
     handleFile(els.file.files?.[0]);
     els.file.value = '';
+  });
+  els.fontFile?.addEventListener('change', () => {
+    handleFontFile(els.fontFile.files?.[0]);
+    els.fontFile.value = '';
+  });
+  els.fontRemove?.addEventListener('click', removeSelectedCustomFont);
+  els.scriptWarning?.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-hw-suggest-font]');
+    if (!button) return;
+    selectFont(button.dataset.hwSuggestFont);
   });
   if (els.dropzone) {
     els.dropzone.addEventListener('click', () => els.file?.click());

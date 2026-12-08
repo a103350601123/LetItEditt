@@ -743,18 +743,29 @@ export async function loadGoogleFont(family, sample = 'Aa Bb Cc 123') {
     document.head.appendChild(link);
     googleFontLinks.set(key, new Promise((resolve) => {
       let settled = false;
-      const done = (ok) => { if (!settled) { settled = true; resolve(ok); } };
+      const done = (ok) => {
+        if (settled) return;
+        settled = true;
+        /* A slow CJK family should not poison the cache: a later attempt or the
+         * PDF export can retry instead of silently using a printed fallback. */
+        if (!ok) googleFontLinks.delete(key);
+        resolve(ok);
+      };
       link.addEventListener('load', async () => {
         try {
           await document.fonts.load(`40px "${key}"`, sample);
           await document.fonts.ready;
-          done(document.fonts.check(`40px "${key}"`));
+          /* Check the same sample that was loaded. A CJK family is split into
+           * unicode-range subsets, so checking the default Latin probe can
+           * report failure even when the requested script is ready. */
+          done(document.fonts.check(`40px "${key}"`, sample));
         } catch {
           done(false);
         }
       }, { once: true });
       link.addEventListener('error', () => done(false), { once: true });
-      setTimeout(() => done(false), 9000);
+      /* Large CJK handwriting families can take longer than a Latin font. */
+      setTimeout(() => done(false), 30000);
     }));
   }
   return googleFontLinks.get(key);

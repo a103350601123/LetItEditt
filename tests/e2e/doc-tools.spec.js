@@ -269,6 +269,181 @@ test.describe('Text to Handwriting Converter', () => {
     await expect(page.locator('#hw-text')).toHaveValue(/Mobile handwriting preview/);
     expect(problems).toEqual([]);
   });
+
+  test('mirrors the page for right-to-left Urdu, Arabic and Persian text', async ({ page }) => {
+    const problems = watchErrors(page);
+    await page.goto('/media-and-motion/text-to-handwriting/');
+    await page.locator('[data-paper="margin"]').click();
+
+    const samples = [
+      ['ur', 'یہ اردو میں لکھا ہوا ایک نمونہ ہے۔ ہم دیکھتے ہیں کہ متن دائیں سے شروع ہوتا ہے اور صفحے کے کنارے پر نہیں جاتا۔'],
+      ['ar', 'هذا نص عربي للاختبار. يجب أن تبدأ الكتابة من اليمين وتنكسر بشكل صحيح على الصفحة.'],
+      ['fa', 'این یک متن فارسی برای آزمایش است. نوشتن باید از سمت راست شروع شود و درست بشکند.']
+    ];
+
+    for (const [lang, text] of samples) {
+      await page.locator('#hw-text').fill(text);
+      await expect(page.locator('#hw-direction-status')).toHaveAttribute('data-direction', 'rtl');
+      await expect(page.locator('#hw-direction-status')).toContainText('RTL');
+      await expect(page.locator('#hw-text')).toHaveAttribute('dir', 'rtl');
+      await page.waitForTimeout(320);
+
+      const geometry = await page.evaluate(async () => {
+        const { PAPER_DESIGNS } = await import('/js/doc-tools/paper.js');
+        const canvas = document.querySelector('#hw-canvas');
+        const ctx = canvas.getContext('2d');
+        const { width, height } = canvas;
+        const half = Math.floor(height * 0.5);
+        const data = ctx.getImageData(0, 0, width, half).data;
+        let minX = width;
+        let maxX = 0;
+        let redX = 0;
+        for (let y = 0; y < half; y += 2) {
+          for (let x = 0; x < width; x += 1) {
+            const i = (y * width + x) * 4;
+            const r = data[i];
+            const g = data[i + 1];
+            const b = data[i + 2];
+            if (r < 90 && g < 90 && b < 90) {
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+            }
+            if (r > 200 && g > 100 && g < 190 && b > 100 && b < 190 && x > redX) redX = x;
+          }
+        }
+        const margin = Number(document.querySelector('#hw-margin').value);
+        const fontSize = Number(document.querySelector('#hw-font-size').value);
+        const lineHeight = Number(document.querySelector('#hw-line-height').value);
+        const design = PAPER_DESIGNS.find((item) => item.id === 'margin');
+        const layout = design.layout(width, height, {
+          lineHeight: fontSize * lineHeight, margin, pageIndex: 0, totalPages: 1, rtl: true
+        });
+        return { width, minX, maxX, redX, ruleX: layout.ruleX, left: layout.left, right: layout.right };
+      });
+
+      expect(geometry.ruleX).toBeGreaterThan(geometry.width / 2);
+      expect(geometry.redX).toBeGreaterThan(geometry.width / 2);
+      expect(geometry.maxX).toBeGreaterThan(geometry.right - 240);
+      expect(geometry.maxX).toBeLessThanOrEqual(geometry.right + 14);
+      expect(geometry.minX).toBeGreaterThanOrEqual(geometry.left - 6);
+      expect(lang).toBeTruthy();
+    }
+
+    expect(problems).toEqual([]);
+  });
+
+  test('keeps left-to-right layout for Chinese, Korean, Hindi, Japanese, Bengali, Punjabi and Russian', async ({ page }) => {
+    const problems = watchErrors(page);
+    await page.goto('/media-and-motion/text-to-handwriting/');
+
+    const samples = [
+      '这是一个中文手写测试。文字应该从左到右排列，并在纸张边缘正确换行。',
+      '這是一個中文手寫測試。文字應該從左到右排列，並在紙張邊緣正確換行。',
+      '이것은 한국어 손글씨 테스트입니다. 텍스트는 왼쪽에서 오른쪽으로 표시되어야 합니다.',
+      'यह हिंदी में एक हस्तलेखन परीक्षण है। पाठ बाएँ से दाएँ लिखा जाना चाहिए।',
+      'これは日本語の手書きテストです。テキストは左から右に表示される必要があります。',
+      'এটি বাংলায় একটি হস্তলিপি পরীক্ষা। পাঠ্যটি বাম থেকে ডানে লেখা উচিত।',
+      'ਇਹ ਪੰਜਾਬੀ ਵਿੱਚ ਇੱਕ ਹੱਥ ਲਿਖਤ ਟੈਸਟ ਹੈ।',
+      'Это тест рукописного текста на русском языке. Текст должен отображаться слева направо.'
+    ];
+
+    for (const text of samples) {
+      await page.locator('#hw-text').fill(text);
+      await expect(page.locator('#hw-direction-status')).toHaveAttribute('data-direction', 'ltr');
+      await expect(page.locator('#hw-direction-status')).toContainText('LTR');
+      await expect(page.locator('#hw-text')).toHaveAttribute('dir', 'ltr');
+    }
+
+    await page.locator('#hw-text').fill('This is an English sentence with one Urdu word کتاب included.');
+    await expect(page.locator('#hw-direction-status')).toHaveAttribute('data-direction', 'ltr');
+
+    await page.locator('#hw-text').fill('یہ ایک اردو جملہ ہے جس میں English word شامل ہے۔');
+    await expect(page.locator('#hw-direction-status')).toHaveAttribute('data-direction', 'rtl');
+
+    expect(problems).toEqual([]);
+  });
+
+  test('filters the selector by script and switches to a verified handwriting family', async ({ page }) => {
+    const problems = watchErrors(page);
+    await page.goto('/media-and-motion/text-to-handwriting/');
+
+    /* Urdu: only Arabic-script families remain, and the default Latin family is
+     * replaced automatically instead of leaving the page in a printed fallback. */
+    await page.locator('#hw-text').fill('یہ اردو میں لکھا ہوا ایک نمونہ ہے۔');
+    await expect(page.locator('#hw-font-status')).toContainText('Noto Nastaliq Urdu', { timeout: 20000 });
+    await expect(page.locator('#hw-font-grid [data-font="Caveat"]')).toHaveCount(0);
+    await expect(page.locator('#hw-font-grid [data-font="Noto Nastaliq Urdu"]')).toHaveCount(1);
+    await expect(page.locator('#hw-font-filter-note')).toContainText('Urdu');
+    const urduCount = await page.locator('#hw-font-grid [data-font]').count();
+    expect(urduCount).toBeGreaterThan(2);
+    expect(urduCount).toBeLessThan(122);
+
+    /* Chinese: Japanese families are valid for kanji, but a Chinese-only
+     * selection must still be present and the Latin catalogue must be gone. */
+    await page.locator('#hw-text').fill('这是一个中文手写测试。');
+    await expect(page.locator('#hw-font-status')).toContainText('Ma Shan Zheng', { timeout: 25000 });
+    await expect(page.locator('#hw-font-grid [data-font="Caveat"]')).toHaveCount(0);
+    await expect(page.locator('#hw-font-grid [data-font="Ma Shan Zheng"]')).toHaveCount(1);
+
+    /* Punjabi has no verified handwriting family. The tool must say so instead
+     * of presenting a printed Gurmukhi face as handwriting. */
+    await page.locator('#hw-text').fill('ਇਹ ਪੰਜਾਬੀ ਵਿੱਚ ਲਿਖਿਆ ਇੱਕ ਨਮੂਨਾ ਹੈ।');
+    await expect(page.locator('#hw-script-warning')).toContainText('No verified handwriting font yet', { timeout: 15000 });
+    await expect(page.locator('#hw-script-warning')).toContainText('Punjabi');
+    await expect(page.locator('#hw-font-filter-note')).toContainText('Punjabi');
+
+    expect(problems).toEqual([]);
+  });
+
+  test('loads a local font upload and removes it without uploading', async ({ page }) => {
+    const problems = watchErrors(page);
+    const fontPath = 'C:\\Windows\\Fonts\\arial.ttf';
+    test.skip(!fs.existsSync(fontPath), 'Arial TTF is not available on this machine');
+
+    await page.goto('/media-and-motion/text-to-handwriting/');
+    await page.locator('#hw-text').fill('Custom font preview sentence for the uploaded handwriting test.');
+    await page.setInputFiles('#hw-font-file', fontPath);
+
+    await expect(page.locator('#hw-font-upload-status')).toContainText('loaded from this tab', { timeout: 15000 });
+    await expect(page.locator('#hw-font-grid [data-custom-font="true"]')).toHaveCount(1);
+    await expect(page.locator('#hw-font-remove')).toBeVisible();
+    await expect(page.locator('#hw-font-status')).toContainText(/arial/i);
+
+    const size = await page.locator('#hw-canvas').evaluate((el) => ({ width: el.width, height: el.height }));
+    expect(size.width).toBeGreaterThan(1000);
+    expect(size.height).toBeGreaterThan(1000);
+
+    /* A Latin-only upload cannot cover Chinese; the tool must warn and suggest
+     * a covering handwriting family instead of showing blank boxes. */
+    await page.locator('#hw-text').fill('这是一个中文手写测试。');
+    await expect(page.locator('#hw-script-warning')).toBeVisible();
+    await expect(page.locator('#hw-script-warning')).toContainText('Font coverage');
+    await expect(page.locator('#hw-script-warning')).toContainText('Ma Shan Zheng');
+
+    /* The uploaded font must also reach the PDF export. */
+    await page.locator('#hw-text').fill('Custom font PDF export sentence.');
+    const pdf = await downloadSize(page, '#hw-export-pdf', 120000);
+    expect(pdf.name).toMatch(/\.pdf$/i);
+    expect(pdf.size).toBeGreaterThan(10000);
+
+    await page.locator('#hw-font-remove').click();
+    await expect(page.locator('#hw-font-grid [data-custom-font="true"]')).toHaveCount(0);
+    await expect(page.locator('#hw-font-remove')).toBeHidden();
+    expect(problems).toEqual([]);
+  });
+
+  test('exports a right-to-left Urdu document to PDF', async ({ page }) => {
+    test.setTimeout(120000);
+    const problems = watchErrors(page);
+    await page.goto('/media-and-motion/text-to-handwriting/');
+    await page.locator('#hw-text').fill('یہ اردو میں لکھا ہوا ایک نمونہ ہے۔ ہم دیکھتے ہیں کہ متن دائیں سے شروع ہوتا ہے اور صفحے کے کنارے پر نہیں جاتا۔');
+    await expect(page.locator('#hw-direction-status')).toHaveAttribute('data-direction', 'rtl');
+
+    const pdf = await downloadSize(page, '#hw-export-pdf', 120000);
+    expect(pdf.name).toMatch(/\.pdf$/i);
+    expect(pdf.size).toBeGreaterThan(10000);
+    expect(problems).toEqual([]);
+  });
 });
 
 test.describe('PDF Editor', () => {

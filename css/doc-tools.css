@@ -545,7 +545,7 @@
 .hw-font-option:hover { border-color: #93c5fd; background: #f8fbff; }
 .hw-font-option[aria-pressed="true"] { border-color: var(--doc-blue); background: var(--doc-pale); box-shadow: 0 0 0 2px rgba(37, 99, 235, .12); }
 .hw-font-option span { color: var(--doc-navy); font-size: 1.15rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hw-font-option small { color: var(--doc-muted); font-size: .64rem; }
+.hw-font-option small { color: var(--doc-muted); font-size: .64rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hw-paper-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 7px; }
 .hw-paper-option {
   display: grid;
