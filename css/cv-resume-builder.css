@@ -945,6 +945,79 @@ body.doc-page.cv-page {
 
 .cv-preview-head .cv-page-label { flex: 0 0 auto; margin-inline-start: auto; }
 
+.cv-preview-head-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+.cv-preview-head-actions .cv-page-label { margin-inline-start: 0; }
+
+.cv-fullscreen-btn { white-space: nowrap; }
+
+.cv-page-dots {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 2px 0;
+}
+
+.cv-page-dots.is-visible { display: flex; }
+
+.cv-page-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #cbd5e1;
+  transition: transform .16s ease, background .16s ease;
+}
+
+.cv-page-dot.is-active {
+  transform: scale(1.35);
+  background: var(--doc-blue, #2563eb);
+}
+
+.cv-preview-panel.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: block;
+  width: auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  background: #eef4fb;
+}
+
+.cv-preview-panel.is-fullscreen .cv-preview-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.cv-preview-panel.is-fullscreen .cv-preview-body {
+  flex: 1 1 auto;
+  align-content: start;
+}
+
+.cv-preview-panel.is-fullscreen .cv-preview-head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+body.cv-preview-open { overflow: hidden; }
+
 .cv-preview-body {
   display: grid;
   gap: 10px;
@@ -1274,6 +1347,8 @@ body.doc-page.cv-page {
 
   .cv-preview-head { flex-wrap: wrap; padding: 12px; }
   .cv-preview-head .cv-page-label { margin-inline-start: 0; }
+  .cv-preview-head-actions { width: 100%; justify-content: space-between; }
+  .cv-fullscreen-btn { min-height: 44px; }
   .cv-preview-title h2 { font-size: .98rem; }
   .cv-preview-meta { font-size: .7rem; }
   .cv-preview-body { gap: 9px; padding: 10px; }
@@ -1281,11 +1356,13 @@ body.doc-page.cv-page {
   .cv-preview-toolbar { gap: 7px; }
   .cv-preview-toolbar .doc-toolbar-group { flex: 1 1 100%; justify-content: space-between; }
   .cv-preview-toolbar .doc-spacer { display: none; }
-  .cv-preview-toolbar .doc-btn { min-height: 42px; font-size: .8rem; }
-  .cv-preview-toolbar .doc-btn-icon { width: 42px; }
+  .cv-preview-toolbar .doc-btn { min-height: 44px; font-size: .8rem; }
+  .cv-preview-toolbar .doc-btn-icon { width: 44px; }
   .cv-page-nav .doc-btn { flex: 1 1 0; }
-  .cv-zoom-group { flex-wrap: wrap; gap: 6px; }
-  .cv-zoom-group .cv-fit-btn { flex: 1 1 104px; }
+  /* Phones fit the page automatically; zoom controls would only add clutter. */
+  .cv-zoom-group { display: none; }
+  .cv-page-dots { padding: 4px 0 2px; }
+  .cv-page-dot { width: 10px; height: 10px; }
 
   .cv-preview-scroll {
     height: auto;

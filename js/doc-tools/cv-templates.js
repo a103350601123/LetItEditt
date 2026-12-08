@@ -370,7 +370,8 @@ const BASE = {
   entryStyle: 'dates-right',
   skillsStyle: 'chips',
   sidebarRatio: 0.32,
-  compact: false
+  compact: false,
+  decor: 'none'
 };
 
 function T(id, name, category, options = {}) {
@@ -379,7 +380,7 @@ function T(id, name, category, options = {}) {
 
 export const CV_TEMPLATES = [
   T('modern-blue', 'Modern Blue', 'Modern', { header: 'banner', columns: 'left', photo: 'circle', sectionStyle: 'bar', skillsStyle: 'chips', accent: '#2563eb', accentSoft: '#eff6ff', sidebarBg: '#0f2a5c' }),
-  T('modern-slate', 'Modern Slate', 'Modern', { header: 'left', columns: 'right', photo: 'rounded', sectionStyle: 'underline', skillsStyle: 'columns', accent: '#334155', accentSoft: '#f1f5f9', sidebarBg: '#1e293b' }),
+  T('modern-slate', 'Modern Slate', 'Modern', { header: 'left', columns: 'right', photo: 'rounded', sectionStyle: 'underline', skillsStyle: 'columns', accent: '#334155', accentSoft: '#f1f5f9', sidebarBg: '#1e293b', decor: 'stripe' }),
   T('modern-mint', 'Modern Mint', 'Modern', { header: 'banner', photo: 'circle', sectionStyle: 'pill', skillsStyle: 'chips', accent: '#0f766e', accentSoft: '#ccfbf1', sidebarBg: '#134e4a' }),
   T('modern-coral', 'Modern Coral', 'Modern', { header: 'centered', photo: 'circle', sectionStyle: 'smallcaps', entryStyle: 'dates-inline', accent: '#e11d48', accentSoft: '#ffe4e6' }),
   T('corporate-navy', 'Corporate Navy', 'Corporate', { header: 'left', columns: 'left', photo: 'square', sectionStyle: 'bar', accent: '#1e3a8a', accentSoft: '#dbeafe', sidebarBg: '#172554', fontHead: 'Georgia, "Times New Roman", serif' }),
@@ -388,31 +389,31 @@ export const CV_TEMPLATES = [
   T('corporate-burgundy', 'Corporate Burgundy', 'Corporate', { header: 'centered', photo: 'none', sectionStyle: 'underline', entryStyle: 'dates-below', accent: '#7f1d1d', accentSoft: '#fee2e2', fontHead: 'Georgia, "Times New Roman", serif' }),
   T('executive-ivory', 'Executive Ivory', 'Executive', { header: 'left', photo: 'none', sectionStyle: 'smallcaps', entryStyle: 'dates-right', accent: '#92400e', accentSoft: '#fef3c7', fontHead: 'Georgia, "Times New Roman", serif', compact: true }),
   T('executive-charcoal', 'Executive Charcoal', 'Executive', { header: 'minimal', photo: 'none', sectionStyle: 'plain', entryStyle: 'dates-inline', accent: '#111827', accentSoft: '#f3f4f6', fontHead: '"Palatino Linotype", Georgia, serif' }),
-  T('executive-gold', 'Executive Gold', 'Executive', { header: 'left', columns: 'left', photo: 'rounded', sectionStyle: 'bar', accent: '#a16207', accentSoft: '#fef9c3', sidebarBg: '#1c1917', fontHead: 'Georgia, "Times New Roman", serif' }),
+  T('executive-gold', 'Executive Gold', 'Executive', { header: 'left', columns: 'left', photo: 'rounded', sectionStyle: 'bar', accent: '#a16207', accentSoft: '#fef9c3', sidebarBg: '#1c1917', fontHead: 'Georgia, "Times New Roman", serif', decor: 'watermark' }),
   T('executive-forest', 'Executive Forest', 'Executive', { header: 'left', columns: 'right', photo: 'circle', sectionStyle: 'smallcaps', accent: '#166534', accentSoft: '#dcfce7', sidebarBg: '#052e16' }),
   T('minimal-white', 'Minimal White', 'Minimal', { header: 'minimal', photo: 'none', sectionStyle: 'plain', entryStyle: 'dates-inline', accent: '#0f172a', accentSoft: '#f8fafc', compact: true }),
   T('minimal-ink', 'Minimal Ink', 'Minimal', { header: 'minimal', photo: 'none', sectionStyle: 'smallcaps', entryStyle: 'dates-right', accent: '#1e293b', accentSoft: '#f1f5f9', compact: true }),
   T('minimal-sand', 'Minimal Sand', 'Minimal', { header: 'centered', photo: 'none', sectionStyle: 'plain', entryStyle: 'dates-below', accent: '#78716c', accentSoft: '#f5f5f4', fontHead: 'Georgia, "Times New Roman", serif' }),
   T('minimal-sky', 'Minimal Sky', 'Minimal', { header: 'left', photo: 'none', sectionStyle: 'underline', entryStyle: 'dates-inline', accent: '#0369a1', accentSoft: '#e0f2fe', compact: true }),
-  T('creative-violet', 'Creative Violet', 'Creative', { header: 'banner', columns: 'left', photo: 'circle', sectionStyle: 'pill', skillsStyle: 'chips', accent: '#7c3aed', accentSoft: '#ede9fe', sidebarBg: '#2e1065' }),
-  T('creative-peach', 'Creative Peach', 'Creative', { header: 'banner', photo: 'rounded', sectionStyle: 'bar', skillsStyle: 'chips', accent: '#c2410c', accentSoft: '#ffedd5' }),
+  T('creative-violet', 'Creative Violet', 'Creative', { header: 'banner', columns: 'left', photo: 'circle', sectionStyle: 'pill', skillsStyle: 'chips', accent: '#7c3aed', accentSoft: '#ede9fe', sidebarBg: '#2e1065', decor: 'frame' }),
+  T('creative-peach', 'Creative Peach', 'Creative', { header: 'banner', photo: 'rounded', sectionStyle: 'bar', skillsStyle: 'chips', accent: '#c2410c', accentSoft: '#ffedd5', decor: 'dots' }),
   T('creative-rose', 'Creative Rose', 'Creative', { header: 'centered', photo: 'circle', sectionStyle: 'pill', entryStyle: 'dates-inline', skillsStyle: 'inline', accent: '#be123c', accentSoft: '#ffe4e6', fontHead: '"Trebuchet MS", Arial, sans-serif' }),
   T('creative-lime', 'Creative Lime', 'Creative', { header: 'left', columns: 'right', photo: 'square', sectionStyle: 'bar', skillsStyle: 'columns', accent: '#4d7c0f', accentSoft: '#ecfccb', sidebarBg: '#1a2e05' }),
   T('elegant-serif', 'Elegant Serif', 'Elegant', { header: 'centered', photo: 'none', sectionStyle: 'smallcaps', entryStyle: 'dates-right', accent: '#1e3a8a', accentSoft: '#eff6ff', fontHead: 'Georgia, "Times New Roman", serif', fontBody: 'Georgia, "Times New Roman", serif' }),
   T('elegant-slate', 'Elegant Slate', 'Elegant', { header: 'left', photo: 'none', sectionStyle: 'underline', entryStyle: 'dates-inline', accent: '#475569', accentSoft: '#f1f5f9', fontHead: '"Palatino Linotype", Georgia, serif' }),
-  T('elegant-wine', 'Elegant Wine', 'Elegant', { header: 'centered', columns: 'left', photo: 'rounded', sectionStyle: 'smallcaps', accent: '#881337', accentSoft: '#ffe4e6', sidebarBg: '#4c0519', fontHead: 'Georgia, "Times New Roman", serif' }),
+  T('elegant-wine', 'Elegant Wine', 'Elegant', { header: 'centered', columns: 'left', photo: 'rounded', sectionStyle: 'smallcaps', accent: '#881337', accentSoft: '#ffe4e6', sidebarBg: '#4c0519', fontHead: 'Georgia, "Times New Roman", serif', decor: 'frame' }),
   T('elegant-sage', 'Elegant Sage', 'Elegant', { header: 'minimal', photo: 'none', sectionStyle: 'plain', entryStyle: 'dates-below', accent: '#3f6212', accentSoft: '#f7fee7', fontHead: 'Georgia, "Times New Roman", serif' }),
   T('academic-oxford', 'Academic Oxford', 'Academic', { header: 'centered', photo: 'none', sectionStyle: 'smallcaps', entryStyle: 'dates-right', accent: '#1e3a8a', accentSoft: '#eff6ff', fontHead: 'Georgia, "Times New Roman", serif', fontBody: 'Georgia, "Times New Roman", serif', compact: true }),
   T('academic-cambridge', 'Academic Cambridge', 'Academic', { header: 'left', photo: 'none', sectionStyle: 'underline', entryStyle: 'dates-inline', accent: '#0f766e', accentSoft: '#ccfbf1', fontHead: '"Palatino Linotype", Georgia, serif', fontBody: 'Georgia, "Times New Roman", serif' }),
   T('academic-modern', 'Academic Modern', 'Academic', { header: 'left', photo: 'none', sectionStyle: 'bar', entryStyle: 'dates-right', accent: '#4338ca', accentSoft: '#e0e7ff' }),
   T('academic-compact', 'Academic Compact', 'Academic', { header: 'minimal', photo: 'none', sectionStyle: 'plain', entryStyle: 'dates-inline', accent: '#334155', accentSoft: '#f8fafc', compact: true }),
-  T('student-fresh', 'Student Fresh', 'Student', { header: 'banner', photo: 'circle', sectionStyle: 'pill', skillsStyle: 'chips', accent: '#0284c7', accentSoft: '#e0f2fe' }),
+  T('student-fresh', 'Student Fresh', 'Student', { header: 'banner', photo: 'circle', sectionStyle: 'pill', skillsStyle: 'chips', accent: '#0284c7', accentSoft: '#e0f2fe', decor: 'dots' }),
   T('student-bright', 'Student Bright', 'Student', { header: 'left', columns: 'left', photo: 'circle', sectionStyle: 'bar', skillsStyle: 'columns', accent: '#ca8a04', accentSoft: '#fef9c3', sidebarBg: '#422006' }),
   T('student-simple', 'Student Simple', 'Student', { header: 'minimal', photo: 'none', sectionStyle: 'underline', entryStyle: 'dates-below', accent: '#0891b2', accentSoft: '#cffafe', compact: true }),
   T('student-grid', 'Student Grid', 'Student', { header: 'left', photo: 'rounded', sectionStyle: 'pill', skillsStyle: 'columns', accent: '#9333ea', accentSoft: '#f3e8ff' }),
   T('technical-mono', 'Technical Mono', 'Technical', { header: 'left', photo: 'none', sectionStyle: 'bar', entryStyle: 'dates-inline', skillsStyle: 'columns', accent: '#0f766e', accentSoft: '#ccfbf1', fontHead: '"Courier New", monospace', fontBody: '"Segoe UI", Arial, sans-serif' }),
   T('technical-blue', 'Technical Blue', 'Technical', { header: 'banner', columns: 'left', photo: 'square', sectionStyle: 'bar', skillsStyle: 'columns', accent: '#1d4ed8', accentSoft: '#dbeafe', sidebarBg: '#172554' }),
-  T('technical-dark', 'Technical Dark', 'Technical', { header: 'left', columns: 'right', photo: 'none', sectionStyle: 'smallcaps', skillsStyle: 'bars', accent: '#38bdf8', accentSoft: '#e0f2fe', sidebarBg: '#0f172a' }),
+  T('technical-dark', 'Technical Dark', 'Technical', { header: 'left', columns: 'right', photo: 'none', sectionStyle: 'smallcaps', skillsStyle: 'bars', accent: '#38bdf8', accentSoft: '#e0f2fe', sidebarBg: '#0f172a', decor: 'dots' }),
   T('technical-clean', 'Technical Clean', 'Technical', { header: 'minimal', photo: 'none', sectionStyle: 'underline', entryStyle: 'dates-right', skillsStyle: 'inline', accent: '#475569', accentSoft: '#f1f5f9', fontHead: '"Courier New", monospace' }),
   T('ats-standard', 'ATS Standard', 'ATS', { header: 'minimal', photo: 'none', sectionStyle: 'plain', entryStyle: 'dates-right', skillsStyle: 'inline', accent: '#111827', accentSoft: '#f8fafc', compact: true }),
   T('ats-compact', 'ATS Compact', 'ATS', { header: 'minimal', photo: 'none', sectionStyle: 'smallcaps', entryStyle: 'dates-inline', skillsStyle: 'inline', accent: '#334155', accentSoft: '#f8fafc', compact: true }),
@@ -430,14 +431,29 @@ export const CV_TEMPLATES = [
   T('designer-bold', 'Designer Bold', 'Designer', { header: 'banner', photo: 'rounded', sectionStyle: 'pill', entryStyle: 'dates-below', skillsStyle: 'chips', accent: '#db2777', accentSoft: '#fce7f3', fontHead: '"Trebuchet MS", Arial, sans-serif' }),
   T('designer-pastel', 'Designer Pastel', 'Designer', { header: 'centered', columns: 'left', photo: 'circle', sectionStyle: 'bar', skillsStyle: 'chips', accent: '#7c3aed', accentSoft: '#ede9fe', sidebarBg: '#3b0764' }),
   T('designer-mono', 'Designer Mono', 'Designer', { header: 'minimal', photo: 'none', sectionStyle: 'smallcaps', entryStyle: 'dates-right', skillsStyle: 'columns', accent: '#111827', accentSoft: '#f3f4f6', fontHead: '"Courier New", monospace' }),
-  T('timeline-blue', 'Timeline Blue', 'Modern', { header: 'left', photo: 'none', sectionStyle: 'bar', entryStyle: 'dates-below', skillsStyle: 'chips', accent: '#2563eb', accentSoft: '#eff6ff', timeline: true }),
+  T('timeline-blue', 'Timeline Blue', 'Modern', { header: 'left', photo: 'none', sectionStyle: 'bar', entryStyle: 'dates-below', skillsStyle: 'chips', accent: '#2563eb', accentSoft: '#eff6ff', timeline: true, decor: 'stripe' }),
   T('timeline-green', 'Timeline Green', 'Modern', { header: 'centered', photo: 'none', sectionStyle: 'bar', entryStyle: 'dates-below', skillsStyle: 'columns', accent: '#15803d', accentSoft: '#dcfce7', timeline: true }),
   T('grid-modern', 'Grid Modern', 'Modern', { header: 'banner', photo: 'circle', sectionStyle: 'pill', skillsStyle: 'columns', accent: '#0f766e', accentSoft: '#ccfbf1', grid: true }),
   T('grid-slate', 'Grid Slate', 'Corporate', { header: 'left', photo: 'none', sectionStyle: 'smallcaps', skillsStyle: 'columns', accent: '#475569', accentSoft: '#f1f5f9', grid: true }),
   T('banner-navy', 'Banner Navy', 'Corporate', { header: 'banner', photo: 'circle', sectionStyle: 'bar', skillsStyle: 'chips', accent: '#1e3a8a', accentSoft: '#dbeafe' }),
   T('banner-coral', 'Banner Coral', 'Creative', { header: 'banner', photo: 'rounded', sectionStyle: 'pill', skillsStyle: 'chips', accent: '#e11d48', accentSoft: '#ffe4e6' }),
   T('sidebar-mint', 'Sidebar Mint', 'Modern', { header: 'left', columns: 'left', photo: 'circle', sectionStyle: 'bar', skillsStyle: 'chips', accent: '#0f766e', accentSoft: '#ccfbf1', sidebarBg: '#134e4a' }),
-  T('sidebar-rose', 'Sidebar Rose', 'Creative', { header: 'left', columns: 'right', photo: 'circle', sectionStyle: 'smallcaps', skillsStyle: 'columns', accent: '#be123c', accentSoft: '#ffe4e6', sidebarBg: '#4c0519' })
+  T('sidebar-rose', 'Sidebar Rose', 'Creative', { header: 'left', columns: 'right', photo: 'circle', sectionStyle: 'smallcaps', skillsStyle: 'columns', accent: '#be123c', accentSoft: '#ffe4e6', sidebarBg: '#4c0519' }),
+
+  /* Signature family: distinct header, heading and page-furniture combinations
+   * that read as separate layouts rather than recolours. */
+  T('signature-aurora', 'Signature Aurora', 'Modern', { header: 'split', sectionStyle: 'tag', skillsStyle: 'pills', accent: '#4f46e5', accentSoft: '#eef2ff', decor: 'corner' }),
+  T('signature-editorial', 'Signature Editorial', 'Elegant', { header: 'editorial', sectionStyle: 'smallcaps', skillsStyle: 'dots', accent: '#111827', accentSoft: '#f3f4f6', fontHead: 'Georgia, "Times New Roman", serif', fontBody: 'Georgia, "Times New Roman", serif', decor: 'watermark', entryStyle: 'dates-inline' }),
+  T('signature-monogram', 'Signature Monogram', 'Modern', { header: 'monogram', photo: 'circle', sectionStyle: 'bar', skillsStyle: 'pills', accent: '#0e7490', accentSoft: '#cffafe', decor: 'frame' }),
+  T('signature-stripe', 'Signature Stripe', 'Corporate', { header: 'left', columns: 'right', photo: 'square', sectionStyle: 'tag', skillsStyle: 'pills', accent: '#b45309', accentSoft: '#fef3c7', sidebarBg: '#1c1917', decor: 'stripe' }),
+  T('signature-halo', 'Signature Halo', 'Creative', { header: 'centered', photo: 'circle', sectionStyle: 'tag', skillsStyle: 'pills', accent: '#be123c', accentSoft: '#ffe4e6', decor: 'dots', entryStyle: 'dates-inline' }),
+  T('editorial-slate', 'Editorial Slate', 'Elegant', { header: 'editorial', sectionStyle: 'plain', entryStyle: 'dates-inline', skillsStyle: 'dots', accent: '#334155', accentSoft: '#f1f5f9', fontHead: 'Georgia, "Times New Roman", serif', decor: 'corner' }),
+  T('editorial-ivory', 'Editorial Ivory', 'Elegant', { header: 'editorial', sectionStyle: 'smallcaps', skillsStyle: 'dots', accent: '#92400e', accentSoft: '#fef3c7', fontHead: 'Georgia, "Times New Roman", serif', decor: 'frame', compact: true }),
+  T('monogram-forest', 'Monogram Forest', 'Executive', { header: 'monogram', columns: 'left', photo: 'circle', sectionStyle: 'bar', skillsStyle: 'chips', accent: '#166534', accentSoft: '#dcfce7', sidebarBg: '#052e16', decor: 'dots' }),
+  T('split-navy', 'Split Navy', 'Corporate', { header: 'split', sectionStyle: 'bar', skillsStyle: 'pills', accent: '#1e3a8a', accentSoft: '#dbeafe', decor: 'corner' }),
+  T('split-amber', 'Split Amber', 'Sales', { header: 'split', sectionStyle: 'tag', skillsStyle: 'pills', accent: '#b45309', accentSoft: '#fef3c7', decor: 'stripe' }),
+  T('frame-plum', 'Frame Plum', 'Creative', { header: 'left', sectionStyle: 'tag', skillsStyle: 'dots', accent: '#7e22ce', accentSoft: '#f3e8ff', decor: 'frame' }),
+  T('watermark-mint', 'Watermark Mint', 'Minimal', { header: 'centered', sectionStyle: 'smallcaps', skillsStyle: 'dots', accent: '#0f766e', accentSoft: '#ccfbf1', decor: 'watermark', compact: true })
 ];
 
 export const TEMPLATE_CATEGORIES = ['All', ...Array.from(new Set(CV_TEMPLATES.map((template) => template.category)))];

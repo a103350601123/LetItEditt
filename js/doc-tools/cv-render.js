@@ -39,6 +39,17 @@ function setFont(ctx, weight, size, family) {
   ctx.font = `${weight} ${Math.max(6, Math.round(size))}px ${family}`;
 }
 
+/* A sparse CV is rendered with slightly larger body type so it fills the page
+ * instead of clustering at the top. Every measurement and drawing helper reads
+ * this multiplier, which keeps preview, PDF and thumbnails in step. */
+function scaleOf(template) {
+  return Number(template && template.scale) || 1;
+}
+
+function scaled(template, value) {
+  return value * scaleOf(template);
+}
+
 function drawAligned(ctx, text, x, y, width, align, rtl) {
   let effective = align || (rtl ? 'right' : 'left');
   if (rtl && align === 'left') effective = 'right';
@@ -255,7 +266,8 @@ export function buildSidebarBlocks(resume, template, language, sidebarTypesOverr
   const lang = getLanguage(language);
   const blocks = [];
   const contact = contactLines(resume.personal);
-  if (contact.length) {
+  /* Split headers already print the contact details in their right column. */
+  if (contact.length && template.header !== 'split') {
     blocks.push({ type: 'sectionTitle', title: lang.labels.contact, style: 'sidebar', sidebar: true, keepWithNext: true });
     contact.forEach((line) => blocks.push({ type: 'contactLine', text: line, sidebar: true }));
   }
@@ -273,17 +285,20 @@ export function buildSidebarBlocks(resume, template, language, sidebarTypesOverr
 /* ------------------------------------------------------------------------- */
 
 function measureSectionTitle(ctx, block, width, template) {
-  if (block.style === 'pill') return template.compact ? 32 : 36;
-  if (block.style === 'sidebar') return 30;
-  return template.compact ? 30 : 34;
+  const sc = scaleOf(template);
+  if (block.style === 'tag') return (template.compact ? 38 : 42) * sc;
+  if (block.style === 'pill') return (template.compact ? 32 : 36) * sc;
+  if (block.style === 'sidebar') return 30 * sc;
+  return (template.compact ? 30 : 34) * sc;
 }
 
 function entryLayout(ctx, block, width, template) {
   const compact = template.compact;
-  const titleSize = block.sidebar ? 13 : (compact ? 14.5 : 16);
-  const subSize = block.sidebar ? 10.5 : (compact ? 11.5 : 12.5);
-  const metaSize = block.sidebar ? 9.5 : (compact ? 10 : 10.5);
-  const indent = block.timeline ? 22 : 0;
+  const sc = scaleOf(template);
+  const titleSize = (block.sidebar ? 13 : (compact ? 14.5 : 16)) * sc;
+  const subSize = (block.sidebar ? 10.5 : (compact ? 11.5 : 12.5)) * sc;
+  const metaSize = (block.sidebar ? 9.5 : (compact ? 10 : 10.5)) * sc;
+  const indent = block.timeline ? 22 * sc : 0;
   const contentWidth = Math.max(40, width - indent);
   const datesRight = Boolean(block.dates) && template.entryStyle === 'dates-right';
   let dateWidth = 0;
@@ -321,22 +336,22 @@ function measureEntryHeader(ctx, block, width, template, lang) {
 }
 
 function measureParagraph(ctx, block, width, template) {
-  const size = block.sidebar ? 11 : (template.compact ? 11.5 : 12.5);
+  const size = scaled(template, block.sidebar ? 11 : (template.compact ? 11.5 : 12.5));
   setFont(ctx, '400', size, template.fontBody);
   const lines = wrapText(ctx, block.text || '', width);
-  return lines.length * (size * 1.45) + 6;
+  return lines.length * (size * 1.45) + scaled(template, 6);
 }
 
 function measureBullet(ctx, block, width, template) {
-  const size = block.sidebar ? 10.5 : (template.compact ? 11 : 12);
+  const size = scaled(template, block.sidebar ? 10.5 : (template.compact ? 11 : 12));
   setFont(ctx, '400', size, template.fontBody);
-  const lines = wrapText(ctx, block.text || '', Math.max(20, width - 16));
-  return lines.length * (size * 1.4) + 5;
+  const lines = wrapText(ctx, block.text || '', Math.max(20, width - scaled(template, 16)));
+  return lines.length * (size * 1.4) + scaled(template, 5);
 }
 
-function chipLayout(ctx, items, width, size) {
-  const gap = 7;
-  const padding = 10;
+function chipLayout(ctx, items, width, size, scale = 1) {
+  const gap = 7 * scale;
+  const padding = 10 * scale;
   const textWidth = Math.max(24, width - padding * 2);
   const rows = [];
   let row = { chips: [], width: 0, height: 0 };
@@ -344,7 +359,7 @@ function chipLayout(ctx, items, width, size) {
     const lines = wrapText(ctx, item, textWidth);
     const widest = lines.reduce((max, line) => Math.max(max, ctx.measureText(line).width), 0);
     const chipWidth = Math.min(width, Math.max(24, widest) + padding * 2);
-    const chipHeight = lines.length * size * 1.2 + 10;
+    const chipHeight = lines.length * size * 1.2 + 10 * scale;
     if (row.chips.length && row.width + gap + chipWidth > width) {
       rows.push(row);
       row = { chips: [], width: 0, height: 0 };
@@ -365,33 +380,37 @@ function chipLayout(ctx, items, width, size) {
 function measureSkills(ctx, block, width, template) {
   const items = block.items || [];
   if (!items.length) return 0;
-  const size = block.sidebar ? 10.5 : (template.compact ? 11 : 12);
+  const sc = scaleOf(template);
+  const size = scaled(template, block.sidebar ? 10.5 : (template.compact ? 11 : 12));
   setFont(ctx, '600', size, template.fontBody);
   const style = block.style;
-  if (style === 'chips') {
-    return chipLayout(ctx, items, width, size).height + 4;
+  if (style === 'chips' || style === 'pills') {
+    return chipLayout(ctx, items, width, size, sc).height + scaled(template, 4);
   }
+  if (style === 'dots') return items.length * (size * 1.8) + scaled(template, 4);
   if (style === 'columns' || style === 'sidebar') {
-    return Math.ceil(items.length / (style === 'sidebar' ? 1 : 2)) * (size * 1.7) + 4;
+    return Math.ceil(items.length / (style === 'sidebar' ? 1 : 2)) * (size * 1.7) + scaled(template, 4);
   }
-  if (style === 'bars') return items.length * (size * 1.9) + 4;
+  if (style === 'bars') return items.length * (size * 1.9) + scaled(template, 4);
   setFont(ctx, '400', size, template.fontBody);
   const lines = wrapText(ctx, items.join(' · '), width);
-  return lines.length * (size * 1.55) + 4;
+  return lines.length * (size * 1.55) + scaled(template, 4);
 }
 
 function measureList(ctx, block, width, template) {
   const items = block.items || [];
   if (!items.length) return 0;
-  const size = block.sidebar ? 10.5 : (template.compact ? 11 : 12);
-  return Math.ceil(items.length / (block.sidebar ? 1 : 2)) * (size * 1.7) + 4;
+  const size = scaled(template, block.sidebar ? 10.5 : (template.compact ? 11 : 12));
+  return Math.ceil(items.length / (block.sidebar ? 1 : 2)) * (size * 1.7) + scaled(template, 4);
 }
 
 function contactLayout(ctx, block, width, template) {
-  setFont(ctx, '400', 10.5, template.fontBody);
+  const sc = scaleOf(template);
+  const size = 10.5 * sc;
+  setFont(ctx, '400', size, template.fontBody);
   const lines = wrapText(ctx, block.text || '', width);
-  const lineHeight = 15;
-  return { lines, lineHeight, height: Math.max(1, lines.length) * lineHeight + 3 };
+  const lineHeight = 15 * sc;
+  return { lines, lineHeight, height: Math.max(1, lines.length) * lineHeight + scaled(template, 3) };
 }
 
 function measureContactLine(ctx, block, width, template) {
@@ -420,70 +439,84 @@ function measureBlock(ctx, block, width, template, lang) {
 function drawSectionTitle(ctx, block, x, y, width, template, lang) {
   const rtl = isRtl(lang);
   const compact = template.compact;
-  const size = block.style === 'sidebar' ? 11 : (compact ? 13 : 14);
+  const sc = scaleOf(template);
+  const size = scaled(template, block.style === 'sidebar' ? 11 : (compact ? 13 : 14));
   const height = measureSectionTitle(ctx, block, width, template);
   const color = block.style === 'sidebar' ? template.sidebarText : template.accent;
   setFont(ctx, '700', size, template.fontHead);
+  if (block.style === 'tag') {
+    const label = fitText(ctx, (block.title || '').toUpperCase(), width - 28 * sc);
+    const tagWidth = Math.min(width, ctx.measureText(label).width + 28 * sc);
+    const tagHeight = height - 8 * sc;
+    ctx.save();
+    ctx.fillStyle = template.accent;
+    roundRect(ctx, x, y + 2 * sc, tagWidth, tagHeight, 7 * sc);
+    ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = '#ffffff';
+    drawAligned(ctx, label, x + 14 * sc, y + 2 * sc + tagHeight * 0.68, tagWidth - 28 * sc, rtl ? 'right' : 'left', rtl);
+    return height;
+  }
   const title = fitText(ctx, block.title || '', width - (block.style === 'pill' ? 24 : block.style === 'bar' ? 18 : 0));
   ctx.fillStyle = color;
   ctx.textBaseline = 'alphabetic';
   if (block.style === 'pill') {
     ctx.save();
     ctx.fillStyle = template.accentSoft;
-    roundRect(ctx, x, y, width, height - 6, 9);
+    roundRect(ctx, x, y, width, height - 6 * sc, 9 * sc);
     ctx.fill();
     ctx.restore();
     ctx.fillStyle = template.accent;
-    drawAligned(ctx, title.toUpperCase(), x + 12, y + height - 14, width - 24, rtl ? 'right' : 'left', rtl);
+    drawAligned(ctx, title.toUpperCase(), x + 12, y + height - 14 * sc, width - 24, rtl ? 'right' : 'left', rtl);
     return height;
   }
   if (block.style === 'bar') {
     ctx.save();
     ctx.fillStyle = template.accent;
     const barX = rtl ? x + width - 4 : x;
-    ctx.fillRect(barX, y + 3, 4, height - 12);
+    ctx.fillRect(barX, y + 3, 4, height - 12 * sc);
     ctx.restore();
-    drawAligned(ctx, title.toUpperCase(), x + (rtl ? 0 : 14), y + height - 12, width - 14, rtl ? 'right' : 'left', rtl);
+    drawAligned(ctx, title.toUpperCase(), x + (rtl ? 0 : 14), y + height - 12 * sc, width - 14, rtl ? 'right' : 'left', rtl);
     return height;
   }
   if (block.style === 'smallcaps') {
     ctx.save();
     if ('letterSpacing' in ctx) ctx.letterSpacing = '1.4px';
-    drawAligned(ctx, title.toUpperCase(), x, y + height - 12, width, rtl ? 'right' : 'left', rtl);
+    drawAligned(ctx, title.toUpperCase(), x, y + height - 12 * sc, width, rtl ? 'right' : 'left', rtl);
     ctx.restore();
     ctx.save();
     ctx.strokeStyle = '#dbe7f4';
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(x, y + height - 4);
-    ctx.lineTo(x + width, y + height - 4);
+    ctx.moveTo(x, y + height - 4 * sc);
+    ctx.lineTo(x + width, y + height - 4 * sc);
     ctx.stroke();
     ctx.restore();
     return height;
   }
   if (block.style === 'plain') {
-    drawAligned(ctx, title.toUpperCase(), x, y + height - 12, width, rtl ? 'right' : 'left', rtl);
+    drawAligned(ctx, title.toUpperCase(), x, y + height - 12 * sc, width, rtl ? 'right' : 'left', rtl);
     return height;
   }
   if (block.style === 'sidebar') {
-    drawAligned(ctx, title.toUpperCase(), x, y + height - 12, width, rtl ? 'right' : 'left', rtl);
+    drawAligned(ctx, title.toUpperCase(), x, y + height - 12 * sc, width, rtl ? 'right' : 'left', rtl);
     ctx.save();
     ctx.strokeStyle = 'rgba(226,232,240,.35)';
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(x, y + height - 4);
-    ctx.lineTo(x + width, y + height - 4);
+    ctx.moveTo(x, y + height - 4 * sc);
+    ctx.lineTo(x + width, y + height - 4 * sc);
     ctx.stroke();
     ctx.restore();
     return height;
   }
-  drawAligned(ctx, title.toUpperCase(), x, y + height - 12, width, rtl ? 'right' : 'left', rtl);
+  drawAligned(ctx, title.toUpperCase(), x, y + height - 12 * sc, width, rtl ? 'right' : 'left', rtl);
   ctx.save();
   ctx.strokeStyle = template.accent;
   ctx.lineWidth = 1.4;
   ctx.beginPath();
-  ctx.moveTo(x, y + height - 4);
-  ctx.lineTo(x + width, y + height - 4);
+  ctx.moveTo(x, y + height - 4 * sc);
+  ctx.lineTo(x + width, y + height - 4 * sc);
   ctx.stroke();
   ctx.restore();
   return height;
@@ -558,50 +591,63 @@ function drawEntryHeader(ctx, block, x, y, width, template, lang) {
 
 function drawParagraph(ctx, block, x, y, width, template, lang) {
   const rtl = isRtl(lang);
-  const size = block.sidebar ? 11 : (template.compact ? 11.5 : 12.5);
+  const sc = scaleOf(template);
+  const size = scaled(template, block.sidebar ? 11 : (template.compact ? 11.5 : 12.5));
   setFont(ctx, '400', size, template.fontBody);
   ctx.fillStyle = block.sidebar ? template.sidebarText : (block.color || template.text);
   const lines = wrapText(ctx, block.text || '', width);
   lines.forEach((line, index) => {
     drawAligned(ctx, line, x, y + size + index * size * 1.45, width, rtl ? 'right' : 'left', rtl);
   });
-  return lines.length * size * 1.45 + 6;
+  return lines.length * size * 1.45 + 6 * sc;
 }
 
 function drawBullet(ctx, block, x, y, width, template, lang) {
   const rtl = isRtl(lang);
-  const size = block.sidebar ? 10.5 : (template.compact ? 11 : 12);
+  const sc = scaleOf(template);
+  const size = scaled(template, block.sidebar ? 10.5 : (template.compact ? 11 : 12));
   setFont(ctx, '400', size, template.fontBody);
   ctx.fillStyle = block.sidebar ? template.sidebarText : template.muted;
-  const lines = wrapText(ctx, block.text || '', Math.max(20, width - 16));
-  const bulletX = rtl ? x + width - 5 : x + 4;
+  const indent = 14 * sc;
+  const lines = wrapText(ctx, block.text || '', Math.max(20, width - 16 * sc));
+  const bulletX = rtl ? x + width - 5 * sc : x + 4 * sc;
   ctx.beginPath();
-  ctx.arc(bulletX, y + size * 0.62, 2.2, 0, Math.PI * 2);
+  ctx.arc(bulletX, y + size * 0.62, 2.2 * sc, 0, Math.PI * 2);
   ctx.fill();
   lines.forEach((line, index) => {
-    drawAligned(ctx, line, rtl ? x : x + 14, y + size + index * size * 1.4, width - 14, rtl ? 'right' : 'left', rtl);
+    drawAligned(ctx, line, rtl ? x : x + indent, y + size + index * size * 1.4, width - indent, rtl ? 'right' : 'left', rtl);
   });
-  return lines.length * size * 1.4 + 5;
+  return lines.length * size * 1.4 + 5 * sc;
 }
 
 function drawSkills(ctx, block, x, y, width, template, lang) {
   const rtl = isRtl(lang);
   const items = block.items || [];
   if (!items.length) return 0;
-  const size = block.sidebar ? 10.5 : (template.compact ? 11 : 12);
+  const sc = scaleOf(template);
+  const size = scaled(template, block.sidebar ? 10.5 : (template.compact ? 11 : 12));
   const style = block.style;
   const color = block.sidebar ? template.sidebarText : template.text;
   setFont(ctx, '600', size, template.fontBody);
-  if (style === 'chips') {
-    const layout = chipLayout(ctx, items, width, size);
+  if (style === 'chips' || style === 'pills') {
+    const layout = chipLayout(ctx, items, width, size, sc);
     let cy = y;
     for (const row of layout.rows) {
       let cx = x;
       for (const chip of row.chips) {
         ctx.save();
-        ctx.fillStyle = block.sidebar ? 'rgba(255,255,255,.12)' : template.accentSoft;
-        roundRect(ctx, cx, cy, chip.width, chip.height, 999);
-        ctx.fill();
+        if (style === 'pills') {
+          ctx.strokeStyle = block.sidebar ? 'rgba(255,255,255,.32)' : template.accent;
+          ctx.lineWidth = 1.2;
+          roundRect(ctx, cx, cy, chip.width, chip.height, 999);
+          ctx.stroke();
+          ctx.fillStyle = block.sidebar ? 'rgba(255,255,255,.06)' : 'rgba(255,255,255,.55)';
+          ctx.fill();
+        } else {
+          ctx.fillStyle = block.sidebar ? 'rgba(255,255,255,.12)' : template.accentSoft;
+          roundRect(ctx, cx, cy, chip.width, chip.height, 999);
+          ctx.fill();
+        }
         ctx.restore();
         ctx.fillStyle = block.sidebar ? template.sidebarText : template.accent;
         chip.lines.forEach((line, index) => {
@@ -611,7 +657,19 @@ function drawSkills(ctx, block, x, y, width, template, lang) {
       }
       cy += row.height + layout.gap;
     }
-    return layout.height + 4;
+    return layout.height + 4 * sc;
+  }
+  if (style === 'dots') {
+    items.forEach((item, index) => {
+      const cy = y + size + index * size * 1.8;
+      ctx.fillStyle = template.accent;
+      ctx.beginPath();
+      ctx.arc(rtl ? x + width - 5 * sc : x + 5 * sc, cy - size * 0.32, 2.6 * sc, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = color;
+      drawAligned(ctx, item, rtl ? x : x + 15 * sc, cy, width - 15 * sc, rtl ? 'right' : 'left', rtl);
+    });
+    return items.length * size * 1.8 + 4 * sc;
   }
   if (style === 'columns') {
     const columnWidth = width / 2;
@@ -622,28 +680,28 @@ function drawSkills(ctx, block, x, y, width, template, lang) {
       const cy = y + size + row * size * 1.7;
       ctx.fillStyle = template.accent;
       ctx.beginPath();
-      ctx.arc(rtl ? cx + columnWidth - 6 : cx + 3, cy - size * 0.35, 2, 0, Math.PI * 2);
+      ctx.arc(rtl ? cx + columnWidth - 6 : cx + 3, cy - size * 0.35, 2 * sc, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = color;
-      drawAligned(ctx, item, rtl ? cx : cx + 12, cy, columnWidth - 12, rtl ? 'right' : 'left', rtl);
+      drawAligned(ctx, item, rtl ? cx : cx + 12 * sc, cy, columnWidth - 12 * sc, rtl ? 'right' : 'left', rtl);
     });
-    return Math.ceil(items.length / 2) * size * 1.7 + 4;
+    return Math.ceil(items.length / 2) * size * 1.7 + 4 * sc;
   }
   if (style === 'bars') {
     items.forEach((item, index) => {
       const cy = y + size + index * size * 1.9;
       ctx.fillStyle = color;
-      drawAligned(ctx, item, x, cy, width - 70, rtl ? 'right' : 'left', rtl);
+      drawAligned(ctx, item, x, cy, width - 70 * sc, rtl ? 'right' : 'left', rtl);
       ctx.save();
       ctx.fillStyle = block.sidebar ? 'rgba(255,255,255,.18)' : template.accentSoft;
-      roundRect(ctx, rtl ? x + 8 : x + width - 58, cy - 7, 50, 5, 999);
+      roundRect(ctx, rtl ? x + 8 : x + width - 58 * sc, cy - 7 * sc, 50 * sc, 5 * sc, 999);
       ctx.fill();
       ctx.fillStyle = template.accent;
-      roundRect(ctx, rtl ? x + 8 : x + width - 58, cy - 7, 32, 5, 999);
+      roundRect(ctx, rtl ? x + 8 : x + width - 58 * sc, cy - 7 * sc, 32 * sc, 5 * sc, 999);
       ctx.fill();
       ctx.restore();
     });
-    return items.length * size * 1.9 + 4;
+    return items.length * size * 1.9 + 4 * sc;
   }
   if (style === 'sidebar') {
     items.forEach((item, index) => {
@@ -651,7 +709,7 @@ function drawSkills(ctx, block, x, y, width, template, lang) {
       ctx.fillStyle = template.sidebarText;
       drawAligned(ctx, `•  ${item}`, x, cy, width, rtl ? 'right' : 'left', rtl);
     });
-    return items.length * size * 1.7 + 4;
+    return items.length * size * 1.7 + 4 * sc;
   }
   setFont(ctx, '400', size, template.fontBody);
   ctx.fillStyle = color;
@@ -659,14 +717,15 @@ function drawSkills(ctx, block, x, y, width, template, lang) {
   lines.forEach((line, index) => {
     drawAligned(ctx, line, x, y + size + index * size * 1.55, width, rtl ? 'right' : 'left', rtl);
   });
-  return lines.length * size * 1.55 + 4;
+  return lines.length * size * 1.55 + 4 * sc;
 }
 
 function drawList(ctx, block, x, y, width, template, lang) {
   const rtl = isRtl(lang);
   const items = block.items || [];
   if (!items.length) return 0;
-  const size = block.sidebar ? 10.5 : (template.compact ? 11 : 12);
+  const sc = scaleOf(template);
+  const size = scaled(template, block.sidebar ? 10.5 : (template.compact ? 11 : 12));
   setFont(ctx, '400', size, template.fontBody);
   const columns = block.sidebar ? 1 : 2;
   const columnWidth = width / columns;
@@ -676,18 +735,19 @@ function drawList(ctx, block, x, y, width, template, lang) {
     const cx = x + column * columnWidth;
     const cy = y + size + row * size * 1.7;
     ctx.fillStyle = block.sidebar ? template.sidebarText : template.text;
-    drawAligned(ctx, item, cx, cy, columnWidth - 8, rtl ? 'right' : 'left', rtl);
+    drawAligned(ctx, item, cx, cy, columnWidth - 8 * sc, rtl ? 'right' : 'left', rtl);
   });
-  return Math.ceil(items.length / columns) * size * 1.7 + 4;
+  return Math.ceil(items.length / columns) * size * 1.7 + 4 * sc;
 }
 
 function drawContactLine(ctx, block, x, y, width, template, lang) {
   const rtl = isRtl(lang);
+  const sc = scaleOf(template);
   const layout = contactLayout(ctx, block, width, template);
-  setFont(ctx, '400', 10.5, template.fontBody);
+  setFont(ctx, '400', 10.5 * sc, template.fontBody);
   ctx.fillStyle = template.sidebarText;
   layout.lines.forEach((line, index) => {
-    drawAligned(ctx, line, x, y + 12 + index * layout.lineHeight, width, rtl ? 'right' : 'left', rtl);
+    drawAligned(ctx, line, x, y + 12 * sc + index * layout.lineHeight, width, rtl ? 'right' : 'left', rtl);
   });
   return layout.height;
 }
@@ -792,21 +852,28 @@ export function drawCvPhoto(ctx, x, y, size, shape, photo, image, accent, accent
 /* ------------------------------------------------------------------------- */
 
 function headerHeight(template) {
-  if (template.header === 'banner') return template.compact ? 170 : 196;
-  if (template.header === 'centered') return template.compact ? 150 : 170;
-  if (template.header === 'minimal') return template.compact ? 112 : 126;
-  return template.compact ? 130 : 148;
+  const sc = scaleOf(template);
+  if (template.header === 'banner') return (template.compact ? 170 : 196) * sc;
+  if (template.header === 'centered') return (template.compact ? 150 : 170) * sc;
+  if (template.header === 'minimal') return (template.compact ? 112 : 126) * sc;
+  if (template.header === 'split') return (template.compact ? 150 : 172) * sc;
+  if (template.header === 'monogram') return (template.compact ? 156 : 178) * sc;
+  if (template.header === 'editorial') return (template.compact ? 168 : 194) * sc;
+  return (template.compact ? 130 : 148) * sc;
 }
 
 function drawHeader(ctx, resume, template, lang, photoImage, x, y, width) {
   const rtl = isRtl(lang);
   const name = resume.personal.fullName || 'Your Name';
   const title = resume.personal.jobTitle || 'Your job title';
+  const contactValues = contactLines(resume.personal);
   const showContact = template.columns === 'none';
-  const contact = showContact ? contactLines(resume.personal).join('  ·  ') : '';
+  const contact = showContact ? contactValues.join('  ·  ') : '';
   const compact = template.compact;
+  const sc = scaleOf(template);
+  const u = (value) => value * sc;
   const height = headerHeight(template);
-  const photoSize = compact ? 100 : 118;
+  const photoSize = u(compact ? 100 : 118);
 
   if (template.header === 'banner') {
     ctx.save();
@@ -816,70 +883,167 @@ function drawHeader(ctx, resume, template, lang, photoImage, x, y, width) {
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, width, height);
     ctx.restore();
-    const textWidth = width - (template.photo !== 'none' ? photoSize + 80 : 0) - 90;
-    setFont(ctx, '700', compact ? 34 : 40, template.fontHead);
+    const textWidth = width - (template.photo !== 'none' ? photoSize + u(80) : 0) - u(90);
+    setFont(ctx, '700', u(compact ? 34 : 40), template.fontHead);
     ctx.fillStyle = '#ffffff';
-    drawAligned(ctx, fitText(ctx, name, textWidth), rtl ? width - 48 : 48, 78, textWidth, rtl ? 'right' : 'left', rtl);
-    setFont(ctx, '600', compact ? 16 : 18, template.fontBody);
+    drawAligned(ctx, fitText(ctx, name, textWidth), rtl ? width - u(48) : u(48), u(78), textWidth, rtl ? 'right' : 'left', rtl);
+    setFont(ctx, '600', u(compact ? 16 : 18), template.fontBody);
     ctx.fillStyle = 'rgba(255,255,255,.88)';
-    drawAligned(ctx, title, rtl ? width - 48 : 48, 110, textWidth, rtl ? 'right' : 'left', rtl);
-    setFont(ctx, '400', compact ? 10.5 : 11.5, template.fontBody);
+    drawAligned(ctx, title, rtl ? width - u(48) : u(48), u(110), textWidth, rtl ? 'right' : 'left', rtl);
+    setFont(ctx, '400', u(compact ? 10.5 : 11.5), template.fontBody);
     ctx.fillStyle = 'rgba(255,255,255,.76)';
-    drawAligned(ctx, contact, rtl ? width - 48 : 48, 142, textWidth, rtl ? 'right' : 'left', rtl);
+    if (contact) drawAligned(ctx, contact, rtl ? width - u(48) : u(48), u(142), textWidth, rtl ? 'right' : 'left', rtl);
     if (template.photo !== 'none') {
-      drawCvPhoto(ctx, rtl ? 40 : width - 40 - photoSize, 34, photoSize, template.photo, resume.photo, photoImage, '#ffffff', 'rgba(255,255,255,.2)', name);
+      drawCvPhoto(ctx, rtl ? u(40) : width - u(40) - photoSize, u(34), photoSize, template.photo, resume.photo, photoImage, '#ffffff', 'rgba(255,255,255,.2)', name);
     }
     return height;
   }
 
-  const photo = template.photo !== 'none';
-  const textWidth = width - (photo ? photoSize + 34 : 0);
-  if (template.header === 'centered') {
-    setFont(ctx, '700', compact ? 30 : 36, template.fontHead);
+  if (template.header === 'split') {
+    const gap = u(34);
+    const half = (width - gap) / 2;
+    const leftX = rtl ? x + width - half : x;
+    const rightX = rtl ? x : x + half + gap;
+    setFont(ctx, '700', u(compact ? 30 : 36), template.fontHead);
     ctx.fillStyle = template.text;
-    drawAligned(ctx, fitText(ctx, name, textWidth), x, y + (compact ? 32 : 38), textWidth, 'center', rtl);
-    setFont(ctx, '600', compact ? 14 : 16, template.fontBody);
+    drawAligned(ctx, fitText(ctx, name, half), leftX, y + u(compact ? 34 : 40), half, rtl ? 'right' : 'left', rtl);
+    setFont(ctx, '600', u(compact ? 14 : 16), template.fontBody);
     ctx.fillStyle = template.accent;
-    drawAligned(ctx, title, x, y + (compact ? 56 : 64), textWidth, 'center', rtl);
-    setFont(ctx, '400', compact ? 9.5 : 10.5, template.fontBody);
-    ctx.fillStyle = template.muted;
-    drawAligned(ctx, contact, x, y + (compact ? 76 : 86), textWidth, 'center', rtl);
+    drawAligned(ctx, title, leftX, y + u(compact ? 58 : 66), half, rtl ? 'right' : 'left', rtl);
     ctx.save();
     ctx.strokeStyle = template.accentSoft;
-    ctx.lineWidth = 2;
+    ctx.lineWidth = u(1.4);
+    const ruleX = rtl ? x + half + gap / 2 : x + half + gap / 2;
     ctx.beginPath();
-    ctx.moveTo(x + textWidth * 0.32, y + (compact ? 92 : 104));
-    ctx.lineTo(x + textWidth * 0.68, y + (compact ? 92 : 104));
+    ctx.moveTo(ruleX, y + u(8));
+    ctx.lineTo(ruleX, y + u(compact ? 96 : 112));
+    ctx.stroke();
+    ctx.restore();
+    if (contactValues.length) {
+      setFont(ctx, '400', u(compact ? 9.5 : 10.5), template.fontBody);
+      ctx.fillStyle = template.muted;
+      contactValues.forEach((line, index) => {
+        drawAligned(ctx, line, rightX, y + u(compact ? 22 : 26) + index * u(16), half, rtl ? 'right' : 'left', rtl);
+      });
+    }
+    return height;
+  }
+
+  if (template.header === 'monogram') {
+    const circle = u(compact ? 92 : 108);
+    const circleX = rtl ? x + width - circle : x;
+    if (template.photo !== 'none') {
+      drawCvPhoto(ctx, circleX, y + u(6), circle, template.photo, resume.photo, photoImage, template.accent, template.accentSoft, name);
+    } else {
+      ctx.save();
+      ctx.fillStyle = template.accent;
+      ctx.beginPath();
+      ctx.arc(circleX + circle / 2, y + u(6) + circle / 2, circle / 2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      setFont(ctx, '700', circle * 0.34, template.fontHead);
+      ctx.fillText(initials(name), circleX + circle / 2, y + u(6) + circle / 2);
+      ctx.restore();
+    }
+    const textX = rtl ? x : x + circle + u(26);
+    const textWidth = width - circle - u(26);
+    setFont(ctx, '700', u(compact ? 30 : 36), template.fontHead);
+    ctx.fillStyle = template.text;
+    drawAligned(ctx, fitText(ctx, name, textWidth), textX, y + u(compact ? 40 : 46), textWidth, rtl ? 'right' : 'left', rtl);
+    setFont(ctx, '600', u(compact ? 14 : 16), template.fontBody);
+    ctx.fillStyle = template.accent;
+    drawAligned(ctx, title, textX, y + u(compact ? 64 : 74), textWidth, rtl ? 'right' : 'left', rtl);
+    if (contact) {
+      setFont(ctx, '400', u(compact ? 9.5 : 10.5), template.fontBody);
+      ctx.fillStyle = template.muted;
+      drawAligned(ctx, contact, x, y + u(compact ? 130 : 148), width, rtl ? 'right' : 'left', rtl);
+    }
+    return height;
+  }
+
+  if (template.header === 'editorial') {
+    ctx.save();
+    ctx.strokeStyle = template.accent;
+    ctx.lineWidth = u(5);
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + width, y);
+    ctx.stroke();
+    ctx.restore();
+    setFont(ctx, '700', u(compact ? 34 : 42), template.fontHead);
+    ctx.fillStyle = template.text;
+    drawAligned(ctx, fitText(ctx, name, width), x, y + u(compact ? 52 : 62), width, rtl ? 'right' : 'left', rtl);
+    setFont(ctx, '600', u(compact ? 12 : 13.5), template.fontBody);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '2.4px';
+    ctx.fillStyle = template.accent;
+    drawAligned(ctx, title.toUpperCase(), x, y + u(compact ? 78 : 92), width, rtl ? 'right' : 'left', rtl);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    if (contact) {
+      setFont(ctx, '400', u(compact ? 9.5 : 10.5), template.fontBody);
+      ctx.fillStyle = template.muted;
+      drawAligned(ctx, contact, x, y + u(compact ? 104 : 120), width, rtl ? 'right' : 'left', rtl);
+    }
+    ctx.save();
+    ctx.strokeStyle = template.accentSoft;
+    ctx.lineWidth = u(1.2);
+    ctx.beginPath();
+    ctx.moveTo(x, y + u(compact ? 124 : 142));
+    ctx.lineTo(x + width, y + u(compact ? 124 : 142));
+    ctx.stroke();
+    ctx.restore();
+    return height;
+  }
+
+  const photo = template.photo !== 'none';
+  const textWidth = width - (photo ? photoSize + u(34) : 0);
+  if (template.header === 'centered') {
+    setFont(ctx, '700', u(compact ? 30 : 36), template.fontHead);
+    ctx.fillStyle = template.text;
+    drawAligned(ctx, fitText(ctx, name, textWidth), x, y + u(compact ? 32 : 38), textWidth, 'center', rtl);
+    setFont(ctx, '600', u(compact ? 14 : 16), template.fontBody);
+    ctx.fillStyle = template.accent;
+    drawAligned(ctx, title, x, y + u(compact ? 56 : 64), textWidth, 'center', rtl);
+    setFont(ctx, '400', u(compact ? 9.5 : 10.5), template.fontBody);
+    ctx.fillStyle = template.muted;
+    if (contact) drawAligned(ctx, contact, x, y + u(compact ? 76 : 86), textWidth, 'center', rtl);
+    ctx.save();
+    ctx.strokeStyle = template.accentSoft;
+    ctx.lineWidth = u(2);
+    ctx.beginPath();
+    ctx.moveTo(x + textWidth * 0.32, y + u(compact ? 92 : 104));
+    ctx.lineTo(x + textWidth * 0.68, y + u(compact ? 92 : 104));
     ctx.stroke();
     ctx.restore();
   } else if (template.header === 'minimal') {
-    setFont(ctx, '700', compact ? 28 : 34, template.fontHead);
+    setFont(ctx, '700', u(compact ? 28 : 34), template.fontHead);
     ctx.fillStyle = template.text;
-    drawAligned(ctx, fitText(ctx, name, textWidth), x, y + (compact ? 30 : 36), textWidth, rtl ? 'right' : 'left', rtl);
-    setFont(ctx, '600', compact ? 13 : 15, template.fontBody);
+    drawAligned(ctx, fitText(ctx, name, textWidth), x, y + u(compact ? 30 : 36), textWidth, rtl ? 'right' : 'left', rtl);
+    setFont(ctx, '600', u(compact ? 13 : 15), template.fontBody);
     ctx.fillStyle = template.accent;
-    drawAligned(ctx, title, x, y + (compact ? 52 : 60), textWidth, rtl ? 'right' : 'left', rtl);
-    setFont(ctx, '400', compact ? 9.5 : 10.5, template.fontBody);
+    drawAligned(ctx, title, x, y + u(compact ? 52 : 60), textWidth, rtl ? 'right' : 'left', rtl);
+    setFont(ctx, '400', u(compact ? 9.5 : 10.5), template.fontBody);
     ctx.fillStyle = template.muted;
-    drawAligned(ctx, contact, x, y + (compact ? 72 : 82), textWidth, rtl ? 'right' : 'left', rtl);
+    if (contact) drawAligned(ctx, contact, x, y + u(compact ? 72 : 82), textWidth, rtl ? 'right' : 'left', rtl);
     ctx.save();
     ctx.strokeStyle = template.accent;
-    ctx.lineWidth = 1.5;
+    ctx.lineWidth = u(1.5);
     ctx.beginPath();
-    ctx.moveTo(x, y + (compact ? 86 : 98));
-    ctx.lineTo(x + width, y + (compact ? 86 : 98));
+    ctx.moveTo(x, y + u(compact ? 86 : 98));
+    ctx.lineTo(x + width, y + u(compact ? 86 : 98));
     ctx.stroke();
     ctx.restore();
   } else {
-    setFont(ctx, '700', compact ? 30 : 36, template.fontHead);
+    setFont(ctx, '700', u(compact ? 30 : 36), template.fontHead);
     ctx.fillStyle = template.text;
-    drawAligned(ctx, fitText(ctx, name, textWidth), x, y + (compact ? 32 : 38), textWidth, rtl ? 'right' : 'left', rtl);
-    setFont(ctx, '600', compact ? 14 : 16, template.fontBody);
+    drawAligned(ctx, fitText(ctx, name, textWidth), x, y + u(compact ? 32 : 38), textWidth, rtl ? 'right' : 'left', rtl);
+    setFont(ctx, '600', u(compact ? 14 : 16), template.fontBody);
     ctx.fillStyle = template.accent;
-    drawAligned(ctx, title, x, y + (compact ? 56 : 64), textWidth, rtl ? 'right' : 'left', rtl);
-    setFont(ctx, '400', compact ? 9.5 : 10.5, template.fontBody);
+    drawAligned(ctx, title, x, y + u(compact ? 56 : 64), textWidth, rtl ? 'right' : 'left', rtl);
+    setFont(ctx, '400', u(compact ? 9.5 : 10.5), template.fontBody);
     ctx.fillStyle = template.muted;
-    drawAligned(ctx, contact, x, y + (compact ? 78 : 88), textWidth, rtl ? 'right' : 'left', rtl);
+    if (contact) drawAligned(ctx, contact, x, y + u(compact ? 78 : 88), textWidth, rtl ? 'right' : 'left', rtl);
   }
   if (photo) {
     drawCvPhoto(ctx, rtl ? x : x + width - photoSize, y, photoSize, template.photo, resume.photo, photoImage, template.accent, template.accentSoft, name);
@@ -889,24 +1053,25 @@ function drawHeader(ctx, resume, template, lang, photoImage, x, y, width) {
 
 function drawContinuationHeader(ctx, resume, template, lang, x, y, width) {
   const rtl = isRtl(lang);
-  setFont(ctx, '700', 14, template.fontHead);
+  const sc = scaleOf(template);
+  setFont(ctx, '700', 14 * sc, template.fontHead);
   ctx.fillStyle = template.text;
-  drawAligned(ctx, resume.personal.fullName || 'Your Name', x, y + 16, width * 0.6, rtl ? 'right' : 'left', rtl);
-  setFont(ctx, '400', 9.5, template.fontBody);
+  drawAligned(ctx, resume.personal.fullName || 'Your Name', x, y + 16 * sc, width * 0.6, rtl ? 'right' : 'left', rtl);
+  setFont(ctx, '400', 9.5 * sc, template.fontBody);
   ctx.fillStyle = template.muted;
-  drawAligned(ctx, 'Curriculum Vitae', x, y + 16, width, rtl ? 'left' : 'right', rtl);
+  drawAligned(ctx, 'Curriculum Vitae', x, y + 16 * sc, width, rtl ? 'left' : 'right', rtl);
   ctx.save();
   ctx.strokeStyle = template.accentSoft;
   ctx.lineWidth = 1;
   ctx.beginPath();
-  ctx.moveTo(x, y + 26);
-  ctx.lineTo(x + width, y + 26);
+  ctx.moveTo(x, y + 26 * sc);
+  ctx.lineTo(x + width, y + 26 * sc);
   ctx.stroke();
   ctx.restore();
-  return 36;
+  return 36 * sc;
 }
 
-function paginateBlocks(blocks, ctx, width, template, lang, firstStart, nextStart, bottom) {
+function paginateBlocks(blocks, ctx, width, template, lang, firstStart, nextStart, bottom, gapUnit = 0) {
   const pages = [];
   let current = { placements: [], y: firstStart };
   const startNew = () => {
@@ -927,74 +1092,258 @@ function paginateBlocks(blocks, ctx, width, template, lang, firstStart, nextStar
         guard += 1;
       }
     }
-    if (current.y + needed > bottom && current.placements.length) {
+    const gap = current.placements.length ? gapUnit * gapWeight(block) : 0;
+    if (current.y + gap + needed > bottom && current.placements.length) {
       startNew();
     }
-    current.placements.push({ block, y: current.y, height });
-    current.y += height;
+    const y = current.y + (current.placements.length ? gap : 0);
+    current.placements.push({ block, y, height });
+    current.y = y + height;
   }
   pages.push(current);
   return pages;
 }
 
+/* Larger gaps go before a new section, smaller ones between bullets. The
+ * weights let a sparse CV breathe evenly instead of leaving one huge void. */
+function gapWeight(block) {
+  if (!block) return 0;
+  switch (block.type) {
+    case 'sectionTitle': return 2.4;
+    case 'entryHeader': return 0.24;
+    default: return 0;
+  }
+}
+
+function lastBottom(page) {
+  if (!page || !page.placements.length) return 0;
+  const last = page.placements[page.placements.length - 1];
+  return last.y + last.height;
+}
+
+function paginateWithBreathing(blocks, ctx, width, template, lang, firstStart, nextStart, bottom) {
+  const sc = scaleOf(template);
+  const pages = paginateBlocks(blocks, ctx, width, template, lang, firstStart, nextStart, bottom, 0);
+  if (pages.length !== 1) return pages;
+  const totalWeight = pages[0].placements.slice(1).reduce((sum, placement) => sum + gapWeight(placement.block), 0);
+  let endY = lastBottom(pages[0]);
+  let leftover = bottom - endY;
+  if (leftover <= 10) return pages;
+  if (!totalWeight) {
+    /* One short section cannot be spread between siblings. Centre it in the
+     * body instead, so the blank space is balanced rather than dumped below. */
+    const topPad = Math.min(leftover * 0.34, 320 * sc);
+    const centred = paginateBlocks(blocks, ctx, width, template, lang, firstStart + topPad, nextStart, bottom, 0);
+    return centred.length === 1 ? centred : pages;
+  }
+  /* Spread the free space evenly. Very small CVs allow generous gaps, but a
+   * cap stops a two-line CV from turning into a poster. */
+  let gapUnit = Math.min(leftover / totalWeight, 300 * sc);
+  let next = paginateBlocks(blocks, ctx, width, template, lang, firstStart, nextStart, bottom, gapUnit);
+  if (next.length > 1) {
+    gapUnit *= 0.55;
+    next = paginateBlocks(blocks, ctx, width, template, lang, firstStart, nextStart, bottom, gapUnit);
+  }
+  if (next.length > 1) return pages;
+  endY = lastBottom(next[0]);
+  leftover = bottom - endY;
+  /* If there is still a lot of blank space, nudge the whole stack down so the
+   * emptiness is balanced between the header and the footer. */
+  if (leftover > 120 * sc) {
+    const topPad = Math.min(leftover * 0.42, 340 * sc);
+    const padded = paginateBlocks(blocks, ctx, width, template, lang, firstStart + topPad, nextStart, bottom, gapUnit);
+    if (padded.length === 1) return padded;
+  }
+  return next;
+}
+
+/* Decorative page furniture gives each signature design a recognisable frame
+ * without putting anything behind the readable text. */
+function drawPageDecor(ctx, layout) {
+  const { template, width, height, mainX, mainWidth, banner, bannerHeight, resume } = layout;
+  const decor = template.decor;
+  const showSparseMark = layout.sparse && decor !== 'watermark' && template.category !== 'ATS';
+  if ((!decor || decor === 'none') && !showSparseMark) return;
+  const rtl = isRtl(layout.lang);
+  ctx.save();
+  if (decor === 'corner') {
+    ctx.fillStyle = template.accentSoft;
+    ctx.beginPath();
+    ctx.moveTo(width - 210, 0);
+    ctx.lineTo(width, 0);
+    ctx.lineTo(width, 190);
+    ctx.closePath();
+    ctx.fill();
+  } else if (decor === 'frame') {
+    ctx.strokeStyle = template.accentSoft;
+    ctx.lineWidth = 2;
+    roundRect(ctx, 24, 24, width - 48, height - 48, 18);
+    ctx.stroke();
+  } else if (decor === 'stripe') {
+    const stripeX = template.columns === 'right' ? 0 : width - 9;
+    ctx.fillStyle = template.accent;
+    ctx.fillRect(stripeX, banner ? bannerHeight : 0, 9, height - (banner ? bannerHeight : 0));
+  } else if (decor === 'dots') {
+    ctx.fillStyle = template.accentSoft;
+    const startX = rtl ? mainX + 16 : mainX + mainWidth - 124;
+    for (let row = 0; row < 6; row += 1) {
+      for (let column = 0; column < 4; column += 1) {
+        ctx.beginPath();
+        ctx.arc(startX + column * 24, height - 150 + row * 22, 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  } else if (decor === 'watermark') {
+    ctx.fillStyle = template.accentSoft;
+    ctx.globalAlpha = 0.65;
+    ctx.textAlign = rtl ? 'left' : 'right';
+    ctx.textBaseline = 'alphabetic';
+    setFont(ctx, '700', 240, template.fontHead);
+    ctx.fillText(initials(resume.personal.fullName || 'Your Name'), rtl ? mainX : mainX + mainWidth, height - 108);
+    ctx.globalAlpha = 1;
+  }
+  /* A one-line CV cannot become dense, but a very light initials mark stops
+   * the lower half from looking unfinished. */
+  if (showSparseMark) {
+    ctx.globalAlpha = 0.07;
+    ctx.fillStyle = template.accent;
+    ctx.textAlign = rtl ? 'left' : 'right';
+    ctx.textBaseline = 'alphabetic';
+    setFont(ctx, '700', 250, template.fontHead);
+    ctx.fillText(initials(resume.personal.fullName || 'Your Name'), rtl ? mainX + 12 : mainX + mainWidth - 12, height - 76);
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+}
+
 export function createResumeLayout({ resume, templateId, language, photoImage, width = CV_PAGE.width, height = CV_PAGE.height }) {
-  const template = getTemplate(templateId || resume.template);
+  const baseTemplate = getTemplate(templateId || resume.template);
   const lang = getLanguage(language || resume.language);
   const ctx = document.createElement('canvas').getContext('2d');
-  const margin = template.compact ? 66 : CV_PAGE.margin;
+  const margin = baseTemplate.compact ? 66 : CV_PAGE.margin;
   const rtl = isRtl(lang);
-  const sidebar = template.columns !== 'none';
-  const sidebarWidth = sidebar ? Math.round(width * template.sidebarRatio) : 0;
+  const sidebar = baseTemplate.columns !== 'none';
+  const sidebarWidth = sidebar ? Math.round(width * baseTemplate.sidebarRatio) : 0;
   const sidebarPadding = 30;
   let sidebarX = 0;
   let sidebarContentX = sidebarPadding;
   let sidebarContentWidth = sidebarWidth - sidebarPadding * 2;
   let mainX = margin;
   let mainWidth = width - margin * 2;
-  if (template.columns === 'left') {
+  if (baseTemplate.columns === 'left') {
     sidebarX = 0;
     sidebarContentX = sidebarPadding;
     sidebarContentWidth = sidebarWidth - sidebarPadding * 2;
     mainX = sidebarWidth + 30;
     mainWidth = width - mainX - margin;
-  } else if (template.columns === 'right') {
+  } else if (baseTemplate.columns === 'right') {
     sidebarX = width - sidebarWidth;
     sidebarContentX = sidebarX + sidebarPadding;
     sidebarContentWidth = sidebarWidth - sidebarPadding * 2;
     mainX = margin;
     mainWidth = sidebarX - 30 - margin;
   }
-  const banner = template.header === 'banner';
-  const bannerHeight = banner ? headerHeight(template) : 0;
-  const mainTop = banner ? bannerHeight + 26 : margin;
-  let sidebarTypes = sidebar ? sidebarSectionTypes(resume, template) : new Set();
-  let mainBlocks = buildMainBlocks(resume, template, language, sidebarTypes);
-  let sidebarBlocks = sidebar ? buildSidebarBlocks(resume, template, language, sidebarTypes) : [];
-  /* Keep the sidebar readable: if its preferred sections overflow the first
-   * page, move the least critical ones back into the main flow rather than
-   * silently clipping skills or certificates. */
-  if (sidebar) {
+
+  const bottom = height - margin - 24;
+
+  /* Build the block lists for a candidate scale and make sure a packed sidebar
+   * can still fit. Keeping this in one helper means the scaled layout and the
+   * safe fallback go through exactly the same placement rules. */
+  const prepare = (tpl) => {
+    let types = sidebar ? sidebarSectionTypes(resume, tpl) : new Set();
+    let main = buildMainBlocks(resume, tpl, language, types);
+    let side = sidebar ? buildSidebarBlocks(resume, tpl, language, types) : [];
+    const isBanner = tpl.header === 'banner';
+    const header = isBanner ? headerHeight(tpl) : 0;
+    const top = isBanner ? header + 26 : margin;
+    if (sidebar) {
+      const sidebarTop = (isBanner ? header : 0) + 34;
+      const sidebarBottom = height - 24;
+      const sidebarHeight = () => side.reduce((sum, block) => (
+        sum + measureBlock(ctx, block, sidebarContentWidth, tpl, lang)
+      ), 0);
+      for (const type of ['certifications', 'languages', 'skills']) {
+        if (sidebarHeight() <= sidebarBottom - sidebarTop) break;
+        if (!types.has(type)) continue;
+        types.delete(type);
+        main = buildMainBlocks(resume, tpl, language, types);
+        side = buildSidebarBlocks(resume, tpl, language, types);
+      }
+    }
+    return { template: tpl, sidebarTypes: types, mainBlocks: main, sidebarBlocks: side, banner: isBanner, bannerHeight: header, mainTop: top };
+  };
+
+  /* First measure the CV exactly as written. A very short CV gets larger type,
+   * which keeps it from looking like a stranded island at the top of an A4. */
+  const initial = prepare(baseTemplate);
+  const baseFirstStart = initial.mainTop + (initial.banner ? 0 : headerHeight(baseTemplate) + 18);
+  const baseHeight = initial.mainBlocks.reduce((sum, block) => sum + measureBlock(ctx, block, mainWidth, baseTemplate, lang), 0);
+  const available = Math.max(1, bottom - baseFirstStart);
+  const ratio = baseHeight / available;
+  let scale = 1;
+  if (baseHeight > 0) {
+    if (ratio < 0.16) scale = 1.46;
+    else if (ratio < 0.26) scale = 1.36;
+    else if (ratio < 0.38) scale = 1.27;
+    else if (ratio < 0.5) scale = 1.18;
+    else if (ratio < 0.62) scale = 1.11;
+    else if (ratio < 0.76) scale = 1.05;
+    else if (ratio < 0.86) scale = 1.02;
+  }
+  let sparse = baseHeight > 0 && ratio < 0.3;
+
+  let state = scale === 1 ? initial : prepare({ ...baseTemplate, scale });
+  let { template, sidebarTypes, mainBlocks, sidebarBlocks, banner, bannerHeight, mainTop } = state;
+  const firstStartFor = () => mainTop + (banner ? 0 : headerHeight(template) + 18);
+  const nextStart = margin + 54;
+  let pages = paginateWithBreathing(mainBlocks, ctx, mainWidth, template, lang, firstStartFor(), nextStart, bottom);
+
+  /* Scaling must never turn a one-page CV into two. If a packed sidebar pushed
+   * enough sections into the main column to overflow, drop back to the written
+   * size and paginate again. */
+  if (scale !== 1 && pages.length > 1) {
+    state = initial;
+    ({ template, sidebarTypes, mainBlocks, sidebarBlocks, banner, bannerHeight, mainTop } = state);
+    scale = 1;
+    sparse = false;
+    pages = paginateWithBreathing(mainBlocks, ctx, mainWidth, template, lang, firstStartFor(), nextStart, bottom);
+  }
+
+  let sidebarPlacements = [];
+  if (sidebar && sidebarBlocks.length) {
     const sidebarTop = (banner ? bannerHeight : 0) + 34;
     const sidebarBottom = height - 24;
-    const sidebarHeight = () => sidebarBlocks.reduce((sum, block) => (
+    const groups = [];
+    sidebarBlocks.forEach((block) => {
+      if (!groups.length || block.type === 'sectionTitle') groups.push([]);
+      groups[groups.length - 1].push(block);
+    });
+    const groupHeights = groups.map((group) => group.reduce((sum, block) => (
       sum + measureBlock(ctx, block, sidebarContentWidth, template, lang)
-    ), 0);
-    for (const type of ['certifications', 'languages', 'skills']) {
-      if (sidebarHeight() <= sidebarBottom - sidebarTop) break;
-      if (!sidebarTypes.has(type)) continue;
-      sidebarTypes.delete(type);
-      mainBlocks = buildMainBlocks(resume, template, language, sidebarTypes);
-      sidebarBlocks = buildSidebarBlocks(resume, template, language, sidebarTypes);
-    }
+    ), 0));
+    const total = groupHeights.reduce((sum, value) => sum + value, 0);
+    const slots = Math.max(0, groups.length - 1);
+    /* Sidebar groups are independent blocks, so they can use the full column
+     * height. A sparse CV then reads as a deliberate column (contact at the
+     * top, skills lower down) instead of one small cluster. */
+    let gap = slots ? (sidebarBottom - sidebarTop - total) / slots : 0;
+    gap = Math.max(0, Math.min(gap, 520 * scaleOf(template)));
+    let sy = sidebarTop;
+    groups.forEach((group, groupIndex) => {
+      if (groupIndex) sy += gap;
+      group.forEach((block) => {
+        const blockHeight = measureBlock(ctx, block, sidebarContentWidth, template, lang);
+        if (sy + blockHeight > sidebarBottom + 2) return;
+        sidebarPlacements.push({ block, y: sy, height: blockHeight });
+        sy += blockHeight;
+      });
+    });
   }
-  const bottom = height - margin - 24;
-  const firstStart = mainTop + (banner ? 0 : headerHeight(template) + 18);
-  const nextStart = margin + 54;
-  const pages = paginateBlocks(mainBlocks, ctx, mainWidth, template, lang, firstStart, nextStart, bottom);
+
   return {
     template, lang, width, height, margin, rtl, sidebar, sidebarWidth, sidebarX,
     sidebarContentX, sidebarContentWidth, mainX, mainWidth, banner, bannerHeight,
-    mainTop, pages, photoImage, resume, sidebarTypes
+    mainTop, pages, photoImage, resume, sidebarTypes, sidebarPlacements, scale, sparse
   };
 }
 
@@ -1020,23 +1369,17 @@ export function drawResumePage(canvas, layout, pageIndex) {
     }
   }
 
+  drawPageDecor(ctx, layout);
+
   if (pageIndex === 0) {
     if (banner) {
       drawHeader(ctx, resume, template, lang, photoImage, mainX, 0, width);
     } else {
       drawHeader(ctx, resume, template, lang, photoImage, mainX, margin, mainWidth);
     }
-    if (sidebar && layout.sidebarBlocks) {
-      /* sidebar blocks are stored on the layout by the caller */
-    }
-    if (sidebar) {
-      let sy = (banner ? bannerHeight : 0) + 34;
-      const sidebarBlocks = layout.sidebarBlocks || [];
-      for (const block of sidebarBlocks) {
-        const h = measureBlock(ctx, block, sidebarContentWidth, template, lang);
-        if (sy + h > height - 24) break;
-        drawBlock(ctx, block, sidebarContentX, sy, sidebarContentWidth, template, lang);
-        sy += h;
+    if (sidebar && layout.sidebarPlacements) {
+      for (const placement of layout.sidebarPlacements) {
+        drawBlock(ctx, placement.block, sidebarContentX, placement.y, sidebarContentWidth, template, lang);
       }
     }
   } else {
@@ -1050,7 +1393,8 @@ export function drawResumePage(canvas, layout, pageIndex) {
 
   /* Footer page number */
   const total = pages.length;
-  setFont(ctx, '400', 8.5, template.fontBody);
+  const sc = scaleOf(template);
+  setFont(ctx, '400', 8.5 * sc, template.fontBody);
   ctx.fillStyle = '#94a3b8';
   const footer = `${lang.labels.page} ${pageIndex + 1} ${lang.labels.of} ${total}`;
   ctx.textAlign = 'center';
@@ -1146,7 +1490,8 @@ export function buildCvDocxBlocks(resume, templateId, language, photoDataUrl) {
   ];
   const contact = contactLines(resume.personal);
   const sidebar = template.columns !== 'none';
-  if (!sidebar && contact.length) headerBlocks.push({ type: 'paragraph', text: contact.join('  ·  '), size: 9.5, color: template.muted, rtl, align: rtl ? 'right' : 'left', font });
+  const contactInHeader = !sidebar || template.header === 'split';
+  if (contactInHeader && contact.length) headerBlocks.push({ type: 'paragraph', text: contact.join('  ·  '), size: 9.5, color: template.muted, rtl, align: rtl ? 'right' : 'left', font });
   const summaryBlocks = [];
   if (String(resume.personal.summary || '').trim()) {
     summaryBlocks.push({ type: 'heading', text: lang.labels.summary, size: 12.5, color: template.accent, borderBottom: template.sectionStyle === 'underline', rtl, align: rtl ? 'right' : 'left', font: headingFont });
@@ -1168,7 +1513,7 @@ export function buildCvDocxBlocks(resume, templateId, language, photoDataUrl) {
   const sidebarSections = (resume.sections || []).filter((section) => sidebarTypes.has(section.type));
   const sidebarBlocks = [
     ...(photoDataUrl ? [{ type: 'image', dataUrl: photoDataUrl, widthInches: 1.05, heightInches: 1.05, align: 'center' }] : []),
-    ...docxContactBlock(resume.personal, template, lang, rtl),
+    ...(template.header === 'split' ? [] : docxContactBlock(resume.personal, template, lang, rtl)),
     ...sidebarSections.flatMap((section) => docxSectionBlocks(section, template, lang, rtl))
   ].map((block) => ({ ...block, font: block.font || (block.type === 'heading' ? headingFont : font) }));
 

@@ -91,8 +91,11 @@ const els = {
   previewMeta: $('#cv-preview-meta'),
   pageLabel: $('#cv-page-label'),
   pageStrip: $('#cv-page-strip'),
+  pageDots: $('#cv-page-dots'),
   prevPage: $('#cv-prev-page'),
   nextPage: $('#cv-next-page'),
+  previewFull: $('#cv-preview-full'),
+  previewPanel: $('#cv-preview-panel'),
   zoomOut: $('#cv-zoom-out'),
   zoomIn: $('#cv-zoom-in'),
   zoomLabel: $('#cv-zoom-label'),
@@ -282,10 +285,14 @@ function traitsFor(template) {
   else parts.push('Single column');
   if (template.header === 'banner') parts.push('Banner header');
   else if (template.header === 'centered') parts.push('Centred header');
+  else if (template.header === 'split') parts.push('Split header');
+  else if (template.header === 'monogram') parts.push('Monogram header');
+  else if (template.header === 'editorial') parts.push('Editorial header');
   if (template.photo && template.photo !== 'none') parts.push('Photo');
   if (/mono|courier/i.test(template.fontHead)) parts.push('Monospace type');
-  else if (/serif|georgia|palatino|times/i.test(`${template.fontHead} ${template.fontBody}`)) parts.push('Serif type');
+  else if (/georgia|palatino|times new roman|"serif"/i.test(`${template.fontHead} ${template.fontBody}`)) parts.push('Serif type');
   else parts.push('Sans type');
+  if (['corner', 'frame', 'stripe', 'dots', 'watermark'].includes(template.decor)) parts.push('Page decoration');
   return parts.slice(0, 3).join(' · ');
 }
 
@@ -1324,6 +1331,42 @@ function setMobileView(view, { scroll = true } = {}) {
   });
 }
 
+function goToPreviewPage(nextIndex) {
+  const target = clamp(Number(nextIndex), 0, Math.max(0, state.previewPages - 1));
+  if (target === state.previewPage) return;
+  state.previewPage = target;
+  refreshPreview();
+}
+
+function renderPageDots() {
+  if (!els.pageDots) return;
+  const total = state.previewPages;
+  els.pageDots.classList.toggle('is-visible', total > 1);
+  if (total <= 1) {
+    els.pageDots.innerHTML = '';
+    return;
+  }
+  els.pageDots.innerHTML = Array.from({ length: total }, (_, index) => (
+    `<button type="button" class="cv-page-dot${index === state.previewPage ? ' is-active' : ''}" data-page-dot="${index}" aria-label="Show page ${index + 1} of ${total}"${index === state.previewPage ? ' aria-current="page"' : ''}></button>`
+  )).join('');
+  $$('[data-page-dot]', els.pageDots).forEach((dot) => {
+    dot.addEventListener('click', () => goToPreviewPage(Number(dot.dataset.pageDot)));
+  });
+}
+
+function setPreviewFullscreen(active) {
+  if (!els.previewPanel) return;
+  const next = Boolean(active);
+  els.previewPanel.classList.toggle('is-fullscreen', next);
+  document.body.classList.toggle('cv-preview-open', next);
+  els.previewFull?.setAttribute('aria-pressed', String(next));
+  if (els.previewFull) els.previewFull.textContent = next ? '✕ Exit full screen' : '⛶ Full screen';
+  requestAnimationFrame(() => {
+    applyZoom();
+    if (next) els.previewStage?.scrollTo({ top: 0, left: 0 });
+  });
+}
+
 function updatePageStripSelection() {
   if (!els.pageStrip) return;
   $$('[data-page]', els.pageStrip).forEach((button) => {
@@ -1393,6 +1436,7 @@ async function refreshPreview() {
     if (els.pageLabel) els.pageLabel.textContent = `Page ${state.previewPage + 1} of ${state.previewPages}`;
     if (els.prevPage) els.prevPage.disabled = state.previewPage <= 0;
     if (els.nextPage) els.nextPage.disabled = state.previewPage >= state.previewPages - 1;
+    renderPageDots();
     applyZoom();
     updatePageStripSelection();
     schedulePageStrip(layout);
@@ -1665,19 +1709,31 @@ function bindToolbar() {
     state.templateSearch = els.templateSearch.value;
     renderTemplateGrid();
   }, 180));
-  els.prevPage?.addEventListener('click', () => {
-    state.previewPage = Math.max(0, state.previewPage - 1);
-    refreshPreview();
+  els.prevPage?.addEventListener('click', () => goToPreviewPage(state.previewPage - 1));
+  els.nextPage?.addEventListener('click', () => goToPreviewPage(state.previewPage + 1));
+  els.previewFull?.addEventListener('click', () => setPreviewFullscreen(!els.previewPanel?.classList.contains('is-fullscreen')));
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (els.previewPanel?.classList.contains('is-fullscreen')) setPreviewFullscreen(false);
   });
-  els.nextPage?.addEventListener('click', () => {
-    state.previewPage = Math.min(state.previewPages - 1, state.previewPage + 1);
-    refreshPreview();
-  });
+  let swipeStart = null;
+  els.previewStage?.addEventListener('touchstart', (event) => {
+    if (event.touches.length !== 1) { swipeStart = null; return; }
+    swipeStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+  }, { passive: true });
+  els.previewStage?.addEventListener('touchend', (event) => {
+    if (!swipeStart) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - swipeStart.x;
+    const dy = touch.clientY - swipeStart.y;
+    swipeStart = null;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    goToPreviewPage(state.previewPage + (dx < 0 ? 1 : -1));
+  }, { passive: true });
   els.pageStrip?.addEventListener('click', (event) => {
     const button = event.target.closest('[data-page]');
     if (!button) return;
-    state.previewPage = clamp(Number(button.dataset.page), 0, state.previewPages - 1);
-    refreshPreview();
+    goToPreviewPage(Number(button.dataset.page));
   });
   els.zoomOut?.addEventListener('click', () => setZoom(state.zoom - 0.1));
   els.zoomIn?.addEventListener('click', () => setZoom(state.zoom + 0.1));

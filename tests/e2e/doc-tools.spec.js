@@ -272,7 +272,7 @@ test.describe('Text to Handwriting Converter', () => {
 });
 
 test.describe('CV & Resume Builder', () => {
-  test('shows a design-first gallery with all 60 templates and 14 categories', async ({ page }) => {
+  test('shows a design-first gallery with all 72 templates and 14 categories', async ({ page }) => {
     test.setTimeout(120000);
     const problems = watchErrors(page);
     await page.goto('/media-and-motion/cv-resume-builder/');
@@ -283,7 +283,7 @@ test.describe('CV & Resume Builder', () => {
     expect(await page.locator('#cv-gate-language option').count()).toBe(12);
 
     const cards = page.locator('#cv-gate-grid [data-design-card]');
-    await expect(cards).toHaveCount(60);
+    await expect(cards).toHaveCount(72);
     const categoryButtons = page.locator('#cv-gate-categories [data-gate-category]');
     expect(await categoryButtons.count()).toBe(15);
     expect(await categoryButtons.evaluateAll((buttons) => buttons.filter((button) => button.dataset.gateCategory !== 'All').length)).toBe(14);
@@ -291,7 +291,7 @@ test.describe('CV & Resume Builder', () => {
     await expect.poll(async () => page.evaluate(() => Array.from(document.querySelectorAll('#cv-gate-grid canvas')).filter((canvas) => {
       const data = canvas.getContext('2d').getImageData(0, 0, 1, 1).data;
       return data[3] !== 0;
-    }).length), { timeout: 30000 }).toBe(60);
+    }).length), { timeout: 30000 }).toBe(72);
 
     await expect(page.locator('#cv-gate-start')).toBeDisabled();
     await cards.nth(2).locator('[data-design-select]').click();
@@ -688,6 +688,14 @@ test.describe('CV & Resume Builder', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator('[data-cv-view="preview"]').click();
     await expect(page.locator('#cv-preview-panel')).toBeVisible();
+    /* Phones get a full-page view without zoom clutter, plus an immersive
+     * full-screen mode that Escape closes. */
+    await expect(page.locator('.cv-zoom-group')).toBeHidden();
+    await page.locator('#cv-preview-full').click();
+    await expect(page.locator('#cv-preview-panel')).toHaveClass(/is-fullscreen/);
+    await expect(page.locator('#cv-preview-full')).toHaveAttribute('aria-pressed', 'true');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#cv-preview-panel')).not.toHaveClass(/is-fullscreen/);
     await page.evaluate(() => {
       const panel = document.querySelector('#cv-preview-panel');
       window.scrollTo({ top: panel.getBoundingClientRect().top + window.scrollY - 80, behavior: 'instant' });
