@@ -1,65 +1,60 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<script>
-  /* Load Tag Manager after the page is usable. Events pushed to dataLayer
-     before it arrives are processed once it starts, so tracking is kept.
-     Loading is triggered by the first real interaction, with a long fallback
-     for passive readers. This keeps the cold-start container evaluation out
-     of the initial paint and out of lab TBT without dropping analytics. */
-  (function () {
-    function loadGtm() {
-      if (document.querySelector('script[data-gtm-loader]')) return;
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
-      s.setAttribute('data-gtm-loader', '');
-      document.head.appendChild(s);
-    }
-    function schedule() {
-      var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
-      function once() {
-        events.forEach(function (name) { window.removeEventListener(name, once); });
-        loadGtm();
+  <script>
+    (function () {
+      function loadGtm() {
+        if (document.querySelector('script[data-gtm-loader]')) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+        s.setAttribute('data-gtm-loader', '');
+        document.head.appendChild(s);
       }
-      events.forEach(function (name) {
-        window.addEventListener(name, once, { passive: true });
-      });
-      setTimeout(loadGtm, 12000);
-    }
-    if (document.readyState === 'complete') schedule();
-    else window.addEventListener('load', schedule, { once: true });
-  })();
-</script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blog — LetitEdit Guides</title>
-<meta name="description" content="LetitEdit articles and guides about browser-side processing, privacy and the site categories.">
-<meta name="theme-color" content="#2563EB">
-<link rel="canonical" href="https://letitedit.com/blog/">
-<meta property="og:image" content="https://letitedit.com/assets/og-letitedit.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="LetitEdit — free browser tools for images, video and audio">
-<meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
-<meta name="twitter:image:alt" content="LetitEdit — free browser tools for images, video and audio">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Blog — LetitEdit Guides">
-<meta property="og:description" content="LetitEdit articles and guides about browser-side processing, privacy and the site categories.">
-<meta property="og:url" content="https://letitedit.com/blog/">
-<meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary_large_image">
-
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563EB'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../css/site.css">
-
-
+      function schedule() {
+        var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+        function once() {
+          events.forEach(function (name) { window.removeEventListener(name, once); });
+          loadGtm();
+        }
+        events.forEach(function (name) {
+          window.addEventListener(name, once, { passive: true });
+        });
+        setTimeout(loadGtm, 12000);
+      }
+      if (document.readyState === 'complete') schedule();
+      else window.addEventListener('load', schedule, { once: true });
+    })();
+  </script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog — Practical Guides for Real File Tasks | LetitEdit</title>
+  <meta name="description" content="Original, practical guides for compressing images, trimming video, editing audio, working with PDFs and keeping files private. Every guide links to a free browser tool.">
+  <meta name="theme-color" content="#2563EB">
+  <link rel="canonical" href="https://letitedit.com/blog/">
+  <link rel="alternate" type="application/rss+xml" title="LetitEdit Blog" href="https://letitedit.com/feed.xml">
+  <meta property="og:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LetitEdit — free browser tools and practical guides">
+  <meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+  <meta name="twitter:image:alt" content="LetitEdit — free browser tools and practical guides">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Blog — Practical Guides for Real File Tasks | LetitEdit">
+  <meta property="og:description" content="Original, practical guides for compressing images, trimming video, editing audio, working with PDFs and keeping files private. Every guide links to a free browser tool.">
+  <meta property="og:url" content="https://letitedit.com/blog/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://letitedit.com/blog/"}]},{"@type":"CollectionPage","name":"LetitEdit Blog","description":"Original, practical guides for images, video, audio, documents and privacy.","url":"https://letitedit.com/blog/"},{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"JPEG vs PNG vs WebP: Which Image Format Should You Use?","url":"https://letitedit.com/blog/jpeg-vs-png-vs-webp/"},{"@type":"ListItem","position":2,"name":"How to Compress Images Without Losing Quality","url":"https://letitedit.com/blog/compress-images-without-losing-quality/"},{"@type":"ListItem","position":3,"name":"How to Convert a Video to MP4 (and When Not To)","url":"https://letitedit.com/blog/convert-video-to-mp4/"},{"@type":"ListItem","position":4,"name":"Passport Photo Sizes by Country: A 2026 Reference","url":"https://letitedit.com/blog/passport-photo-sizes-by-country/"},{"@type":"ListItem","position":5,"name":"How to Merge Video Clips Into One File","url":"https://letitedit.com/blog/merge-video-clips/"},{"@type":"ListItem","position":6,"name":"How to Take a Passport Photo at Home With a Phone","url":"https://letitedit.com/blog/take-passport-photo-at-home/"},{"@type":"ListItem","position":7,"name":"How to Blur Faces Before Sharing a Photo","url":"https://letitedit.com/blog/blur-faces-before-sharing/"},{"@type":"ListItem","position":8,"name":"How to Record Your Screen and Webcam in a Browser","url":"https://letitedit.com/blog/record-screen-and-webcam/"},{"@type":"ListItem","position":9,"name":"How to Make a Transparent PNG for a Logo or Product","url":"https://letitedit.com/blog/make-transparent-png/"},{"@type":"ListItem","position":10,"name":"How to Convert Audio to MP3 Without Uploading It","url":"https://letitedit.com/blog/convert-audio-to-mp3/"},{"@type":"ListItem","position":11,"name":"How to Trim a Video Online Without Uploading It","url":"https://letitedit.com/blog/trim-video-online/"},{"@type":"ListItem","position":12,"name":"Compress a Video for WhatsApp Without Ruining It","url":"https://letitedit.com/blog/compress-video-for-whatsapp/"},{"@type":"ListItem","position":13,"name":"How to Crop a Video for TikTok, Reels and Shorts","url":"https://letitedit.com/blog/crop-video-for-tiktok/"},{"@type":"ListItem","position":14,"name":"Remove a Product Photo Background for Online Listings","url":"https://letitedit.com/blog/remove-product-photo-background/"},{"@type":"ListItem","position":15,"name":"How to Merge Audio for a Podcast Intro or Episode","url":"https://letitedit.com/blog/merge-audio-for-podcast/"},{"@type":"ListItem","position":16,"name":"How to Improve a Noisy Voice Recording (Honestly)","url":"https://letitedit.com/blog/improve-noisy-voice-recording/"},{"@type":"ListItem","position":17,"name":"Resize a Video for TikTok, Reels and YouTube","url":"https://letitedit.com/blog/resize-video-for-social-media/"},{"@type":"ListItem","position":18,"name":"How to Edit a PDF Without Printing or Re-Scanning It","url":"https://letitedit.com/blog/edit-pdf-without-printing/"},{"@type":"ListItem","position":19,"name":"How to Count Words in a PDF or Word Document","url":"https://letitedit.com/blog/count-words-in-pdf/"},{"@type":"ListItem","position":20,"name":"Text to Handwriting: What It Can and Cannot Do","url":"https://letitedit.com/blog/text-to-handwriting-guide/"},{"@type":"ListItem","position":21,"name":"How to Prepare Photos for an Online Application","url":"https://letitedit.com/blog/prepare-photos-for-online-application/"},{"@type":"ListItem","position":22,"name":"What “Runs in Your Browser” Actually Means","url":"https://letitedit.com/blog/what-runs-in-your-browser-means/"},{"@type":"ListItem","position":23,"name":"A Smaller, Category-First LetitEdit — and What Came Next","url":"https://letitedit.com/blog/a-smaller-category-first-letitedit/"}]}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -68,6 +63,7 @@
     <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
     <div class="nav-links" id="primary-links">
       <a href="/categories/">Categories</a>
+      <a href="/how-to/">How-to</a>
       <a href="/blog/" aria-current="page">Blog</a>
       <a href="/news/">News</a>
       <a href="/faq/">FAQ</a>
@@ -88,64 +84,16 @@
       <button class="icon-button" type="button" data-menu-close aria-label="Close menu">✕</button>
     </div>
     <button class="mobile-search" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog">
-      <span aria-hidden="true">🔍</span><span>Search categories and tools</span>
+      <span aria-hidden="true">🔍</span><span>Search tools, categories and articles</span>
     </button>
     <nav class="mobile-nav" aria-label="Mobile navigation">
       <div class="mobile-primary">
         <a href="/categories/">Categories</a>
+        <a href="/how-to/">How-to</a>
         <a href="/blog/" aria-current="page">Blog</a>
         <a href="/news/">News</a>
         <a href="/faq/">FAQ</a>
       </div>
-      <p class="mobile-nav-title">All 28 categories</p>
-      <details class="mobile-group">
-        <summary><span>Media &amp; Motion</span><span class="mobile-group-count">8</span></summary>
-        <ul>
-          <li><a href="/categories/image-photo-editing/"><span class="mobile-cat-icon" aria-hidden="true">🖼️</span><span>Image &amp; Photo Editing</span></a></li>
-          <li><a href="/categories/video-editing/"><span class="mobile-cat-icon" aria-hidden="true">🎬</span><span>Video Editing</span></a></li>
-          <li><a href="/categories/audio-music-editing/"><span class="mobile-cat-icon" aria-hidden="true">🎧</span><span>Audio &amp; Music Editing</span></a></li>
-          <li><a href="/categories/face-portrait-editing/"><span class="mobile-cat-icon" aria-hidden="true">👤</span><span>Face &amp; Portrait Editing</span></a></li>
-          <li><a href="/categories/ai-image-enhancement-restoration/"><span class="mobile-cat-icon" aria-hidden="true">✨</span><span>AI Image Enhancement &amp; Restoration</span></a></li>
-          <li><a href="/categories/animation-motion-graphics/"><span class="mobile-cat-icon" aria-hidden="true">🎞️</span><span>Animation &amp; Motion Graphics</span></a></li>
-          <li><a href="/categories/screenshot-screen-image-editing/"><span class="mobile-cat-icon" aria-hidden="true">🖥️</span><span>Screenshot &amp; Screen Image Editing</span></a></li>
-          <li><a href="/categories/sound-effects-voice-design/"><span class="mobile-cat-icon" aria-hidden="true">🔊</span><span>Sound Effects &amp; Voice Design</span></a></li>
-        </ul>
-      </details>
-      <details class="mobile-group">
-        <summary><span>Design &amp; Branding</span><span class="mobile-group-count">7</span></summary>
-        <ul>
-          <li><a href="/categories/graphic-design-creative-editing/"><span class="mobile-cat-icon" aria-hidden="true">🎨</span><span>Graphic Design &amp; Creative Editing</span></a></li>
-          <li><a href="/categories/font-typography-editing/"><span class="mobile-cat-icon" aria-hidden="true">🔤</span><span>Font &amp; Typography Editing</span></a></li>
-          <li><a href="/categories/color-gradient-tools/"><span class="mobile-cat-icon" aria-hidden="true">🌈</span><span>Color &amp; Gradient Tools</span></a></li>
-          <li><a href="/categories/logo-branding-tools/"><span class="mobile-cat-icon" aria-hidden="true">💠</span><span>Logo &amp; Branding Tools</span></a></li>
-          <li><a href="/categories/social-media-design-tools/"><span class="mobile-cat-icon" aria-hidden="true">📱</span><span>Social Media Design Tools</span></a></li>
-          <li><a href="/categories/print-marketing-material-design/"><span class="mobile-cat-icon" aria-hidden="true">🖨️</span><span>Print &amp; Marketing Material Design</span></a></li>
-          <li><a href="/categories/digital-drawing-illustration/"><span class="mobile-cat-icon" aria-hidden="true">🖌️</span><span>Digital Drawing &amp; Illustration</span></a></li>
-        </ul>
-      </details>
-      <details class="mobile-group">
-        <summary><span>Documents &amp; Publishing</span><span class="mobile-group-count">6</span></summary>
-        <ul>
-          <li><a href="/categories/pdf-document-editing/"><span class="mobile-cat-icon" aria-hidden="true">📄</span><span>PDF &amp; Document Editing</span></a></li>
-          <li><a href="/categories/text-writing-editing/"><span class="mobile-cat-icon" aria-hidden="true">✍️</span><span>Text &amp; Writing Editing</span></a></li>
-          <li><a href="/categories/ebook-publishing-tools/"><span class="mobile-cat-icon" aria-hidden="true">📚</span><span>eBook &amp; Publishing Tools</span></a></li>
-          <li><a href="/categories/email-newsletter-design/"><span class="mobile-cat-icon" aria-hidden="true">✉️</span><span>Email &amp; Newsletter Design</span></a></li>
-          <li><a href="/categories/signature-document-annotation/"><span class="mobile-cat-icon" aria-hidden="true">🖋️</span><span>Signature &amp; Document Annotation</span></a></li>
-          <li><a href="/categories/metadata-file-information-editing/"><span class="mobile-cat-icon" aria-hidden="true">🏷️</span><span>Metadata &amp; File Information Editing</span></a></li>
-        </ul>
-      </details>
-      <details class="mobile-group">
-        <summary><span>Web, Data &amp; Technical</span><span class="mobile-group-count">7</span></summary>
-        <ul>
-          <li><a href="/categories/web-code-editing/"><span class="mobile-cat-icon" aria-hidden="true">💻</span><span>Web &amp; Code Editing</span></a></li>
-          <li><a href="/categories/diagram-presentation-productivity-design/"><span class="mobile-cat-icon" aria-hidden="true">🧩</span><span>Diagram, Presentation &amp; Productivity Design</span></a></li>
-          <li><a href="/categories/qr-barcode-utility-design/"><span class="mobile-cat-icon" aria-hidden="true">🔳</span><span>QR, Barcode &amp; Utility Design</span></a></li>
-          <li><a href="/categories/3d-design-model-editing/"><span class="mobile-cat-icon" aria-hidden="true">🧊</span><span>3D Design &amp; Model Editing</span></a></li>
-          <li><a href="/categories/data-visualization-infographic-editing/"><span class="mobile-cat-icon" aria-hidden="true">📊</span><span>Data Visualization &amp; Infographic Editing</span></a></li>
-          <li><a href="/categories/cad-technical-drawing/"><span class="mobile-cat-icon" aria-hidden="true">📐</span><span>CAD &amp; Technical Drawing</span></a></li>
-          <li><a href="/categories/ui-ux-website-design-tools/"><span class="mobile-cat-icon" aria-hidden="true">🧭</span><span>UI/UX &amp; Website Design Tools</span></a></li>
-        </ul>
-      </details>
       <div class="mobile-secondary">
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a>
@@ -163,47 +111,247 @@
       <button class="icon-button" type="button" data-search-close aria-label="Close search">✕</button>
     </div>
     <form class="search-form" role="search" data-search-form>
-      <label class="visually-hidden" for="site-search">Search tools and categories</label>
-      <input id="site-search" name="q" type="search" placeholder="Try “upscale”, “PDF” or “gradient”" autocomplete="off" enterkeyhint="search">
+      <label class="visually-hidden" for="site-search">Search tools, categories and articles</label>
+      <input id="site-search" name="q" type="search" placeholder="Try “compress”, “PDF” or “handwriting”" autocomplete="off" enterkeyhint="search">
       <button class="btn btn-hero-primary" type="submit">Search</button>
     </form>
-    <p class="search-hint">Search every category and planned tool. Published tools are marked separately once they go live.</p>
+    <p class="search-hint">Search every category, live tool and published article.</p>
     <p class="search-status" role="status" aria-live="polite"></p>
     <div class="search-results" id="search-results"></div>
   </div>
 </div>
 <main id="main-content">
-<nav class="container breadcrumbs" aria-label="Breadcrumb">
-  <a href="../">Home</a><span aria-hidden="true">/</span>
-  <span aria-current="page">Blog</span>
-</nav>
-<section class="container page-head">
-  <span class="eyebrow">Articles and guides</span>
-  <h1>Blog</h1>
-  <p>Notes about browser-side processing, privacy and the site categories.</p>
-</section>
-<section class="section"><div class="container">
-  <div class="grid article-grid"><a class="card article-card-list" href="/blog/a-smaller-category-first-letitedit/">
-    
-    <time datetime="2026-11-21">2026-11-21</time>
-    <h2>A smaller, category-first LetitEdit</h2>
-    <p>The tool library has been removed while the site is rebuilt around nine clear categories.</p>
-    <span class="card-tag">Site update</span>
-  </a></div>
-</div></section>
+  <nav class="container breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a><span aria-hidden="true">/</span>
+    <span aria-current="page">Blog</span>
+  </nav>
+
+  <section class="container page-head">
+    <span class="eyebrow">Original guides</span>
+    <h1>Practical guides for real file tasks</h1>
+    <p>Clear explanations for the jobs people actually search for: hitting an upload limit, cropping a video, cleaning up a voice note, editing a PDF or sharing a photo without exposing a face. No padding, no copied articles.</p>
+  </section>
+
+  <section class="section blog-hub">
+    <div class="container">
+      <div class="blog-start">
+        <div class="blog-start-copy">
+          <span class="eyebrow">Start here</span>
+          <h2>Fix the file, not just the settings</h2>
+          <p>Each guide explains what the format or tool can actually do, where the limits are, and which output to choose. Tool links open the free browser workspace.</p>
+        </div>
+        <div class="blog-start-list">
+          <a class="card article-card-list" href="/blog/jpeg-vs-png-vs-webp/" data-track="blog_card_click" data-track-post="jpeg-vs-png-vs-webp">
+  <time datetime="2026-12-12">12 December 2026</time>
+  <h2>JPEG vs PNG vs WebP: Which Image Format Should You Use?</h2>
+  <p>A plain-English comparison of the three formats most people actually choose between, with a decision list for photos, logos, screenshots and application forms.</p>
+  <span class="card-tag">Image &amp; Photo Editing</span>
+</a>
+<a class="card article-card-list" href="/blog/compress-images-without-losing-quality/" data-track="blog_card_click" data-track-post="compress-images-without-losing-quality">
+  <time datetime="2026-12-11">11 December 2026</time>
+  <h2>How to Compress Images Without Losing Quality</h2>
+  <p>The honest guide to smaller image files: what “visually lossless” means, the four levers that control size, and the mistakes that make files bigger.</p>
+  <span class="card-tag">Image &amp; Photo Editing</span>
+</a>
+<a class="card article-card-list" href="/blog/convert-video-to-mp4/" data-track="blog_card_click" data-track-post="convert-video-to-mp4">
+  <time datetime="2026-12-10">10 December 2026</time>
+  <h2>How to Convert a Video to MP4 (and When Not To)</h2>
+  <p>A container is not a codec, and converting is not free. Here is how to pick an output that the destination will actually accept.</p>
+  <span class="card-tag">Video Editing</span>
+</a>
+        </div>
+      </div>
+
+      <section class="blog-group" aria-labelledby="group-images-and-photos">
+        <div class="blog-group-head">
+          <h2 id="group-images-and-photos">Images &amp; photos</h2>
+          <span>8 articles</span>
+        </div>
+        <div class="grid article-grid">
+          <a class="card article-card-list" href="/blog/jpeg-vs-png-vs-webp/" data-track="blog_card_click" data-track-post="jpeg-vs-png-vs-webp">
+  <time datetime="2026-12-12">12 December 2026</time>
+  <h2>JPEG vs PNG vs WebP: Which Image Format Should You Use?</h2>
+  <p>A plain-English comparison of the three formats most people actually choose between, with a decision list for photos, logos, screenshots and application forms.</p>
+  <span class="card-tag">Image &amp; Photo Editing</span>
+</a>
+<a class="card article-card-list" href="/blog/compress-images-without-losing-quality/" data-track="blog_card_click" data-track-post="compress-images-without-losing-quality">
+  <time datetime="2026-12-11">11 December 2026</time>
+  <h2>How to Compress Images Without Losing Quality</h2>
+  <p>The honest guide to smaller image files: what “visually lossless” means, the four levers that control size, and the mistakes that make files bigger.</p>
+  <span class="card-tag">Image &amp; Photo Editing</span>
+</a>
+<a class="card article-card-list" href="/blog/passport-photo-sizes-by-country/" data-track="blog_card_click" data-track-post="passport-photo-sizes-by-country">
+  <time datetime="2026-12-09">9 December 2026</time>
+  <h2>Passport Photo Sizes by Country: A 2026 Reference</h2>
+  <p>A practical reference table for the most common passport and visa photo sizes, with the head-height and background details that cause most rejections.</p>
+  <span class="card-tag">Face &amp; Portrait Editing</span>
+</a>
+<a class="card article-card-list" href="/blog/take-passport-photo-at-home/" data-track="blog_card_click" data-track-post="take-passport-photo-at-home">
+  <time datetime="2026-12-08">8 December 2026</time>
+  <h2>How to Take a Passport Photo at Home With a Phone</h2>
+  <p>You do not need a studio for a valid passport photo. Here is the setup, the shot list and the editing rules that keep a home photo within the rules.</p>
+  <span class="card-tag">Face &amp; Portrait Editing</span>
+</a>
+<a class="card article-card-list" href="/blog/blur-faces-before-sharing/" data-track="blog_card_click" data-track-post="blur-faces-before-sharing">
+  <time datetime="2026-12-06">6 December 2026</time>
+  <h2>How to Blur Faces Before Sharing a Photo</h2>
+  <p>A practical privacy guide: what face blur can protect, what it cannot, and how to check a photo before it goes into a group chat or a public post.</p>
+  <span class="card-tag">Face &amp; Portrait Editing</span>
+</a>
+<a class="card article-card-list" href="/blog/make-transparent-png/" data-track="blog_card_click" data-track-post="make-transparent-png">
+  <time datetime="2026-12-05">5 December 2026</time>
+  <h2>How to Make a Transparent PNG for a Logo or Product</h2>
+  <p>Transparency is more than deleting a white background. Here is how to make a clean cut-out, fix halos and confirm the PNG really has an alpha channel.</p>
+  <span class="card-tag">Image &amp; Photo Editing</span>
+</a>
+<a class="card article-card-list" href="/blog/remove-product-photo-background/" data-track="blog_card_click" data-track-post="remove-product-photo-background">
+  <time datetime="2026-12-02">2 December 2026</time>
+  <h2>Remove a Product Photo Background for Online Listings</h2>
+  <p>A clean cutout is mostly a lighting problem. Here is how to shoot for segmentation, refine the edges and export the file a marketplace expects.</p>
+  <span class="card-tag">Image &amp; Photo Editing</span>
+</a>
+<a class="card article-card-list" href="/blog/prepare-photos-for-online-application/" data-track="blog_card_click" data-track-post="prepare-photos-for-online-application">
+  <time datetime="2026-11-26">26 November 2026</time>
+  <h2>How to Prepare Photos for an Online Application</h2>
+  <p>Most rejected uploads fail on a rule that was written on the form. This checklist covers size, format, background and the final verification step.</p>
+  <span class="card-tag">Face &amp; Portrait Editing</span>
+</a>
+        </div>
+      </section>
+<section class="blog-group" aria-labelledby="group-video-and-audio">
+        <div class="blog-group-head">
+          <h2 id="group-video-and-audio">Video &amp; audio</h2>
+          <span>10 articles</span>
+        </div>
+        <div class="grid article-grid">
+          <a class="card article-card-list" href="/blog/convert-video-to-mp4/" data-track="blog_card_click" data-track-post="convert-video-to-mp4">
+  <time datetime="2026-12-10">10 December 2026</time>
+  <h2>How to Convert a Video to MP4 (and When Not To)</h2>
+  <p>A container is not a codec, and converting is not free. Here is how to pick an output that the destination will actually accept.</p>
+  <span class="card-tag">Video Editing</span>
+</a>
+<a class="card article-card-list" href="/blog/merge-video-clips/" data-track="blog_card_click" data-track-post="merge-video-clips">
+  <time datetime="2026-12-08">8 December 2026</time>
+  <h2>How to Merge Video Clips Into One File</h2>
+  <p>Joining clips sounds trivial until the sources differ in size, rotation or audio rate. Here is what a browser merger can normalise, and what it cannot.</p>
+  <span class="card-tag">Video Editing</span>
+</a>
+<a class="card article-card-list" href="/blog/record-screen-and-webcam/" data-track="blog_card_click" data-track-post="record-screen-and-webcam">
+  <time datetime="2026-12-06">6 December 2026</time>
+  <h2>How to Record Your Screen and Webcam in a Browser</h2>
+  <p>A browser recorder can capture a tab, a window or the whole screen. Audio and format support are decided by the browser, not the page.</p>
+  <span class="card-tag">Video Editing</span>
+</a>
+<a class="card article-card-list" href="/blog/convert-audio-to-mp3/" data-track="blog_card_click" data-track-post="convert-audio-to-mp3">
+  <time datetime="2026-12-04">4 December 2026</time>
+  <h2>How to Convert Audio to MP3 Without Uploading It</h2>
+  <p>MP3 is still the format every device accepts. The useful question is which bitrate, sample rate and channel layout the destination actually needs.</p>
+  <span class="card-tag">Audio &amp; Music Editing</span>
+</a>
+<a class="card article-card-list" href="/blog/trim-video-online/" data-track="blog_card_click" data-track-post="trim-video-online">
+  <time datetime="2026-12-04">4 December 2026</time>
+  <h2>How to Trim a Video Online Without Uploading It</h2>
+  <p>A practical guide to cutting a clip without sending it to a server, including exact time entry, keep-or-remove mode and the browser limits that matter.</p>
+  <span class="card-tag">Video Editing</span>
+</a>
+<a class="card article-card-list" href="/blog/compress-video-for-whatsapp/" data-track="blog_card_click" data-track-post="compress-video-for-whatsapp">
+  <time datetime="2026-12-03">3 December 2026</time>
+  <h2>Compress a Video for WhatsApp Without Ruining It</h2>
+  <p>WhatsApp re-compresses what you send. A little preparation before the upload keeps faces, text and motion readable on the other side.</p>
+  <span class="card-tag">Video Editing</span>
+</a>
+<a class="card article-card-list" href="/blog/crop-video-for-tiktok/" data-track="blog_card_click" data-track-post="crop-video-for-tiktok">
+  <time datetime="2026-12-02">2 December 2026</time>
+  <h2>How to Crop a Video for TikTok, Reels and Shorts</h2>
+  <p>A 16:9 video does not become a good vertical clip by squeezing it. Here is how to choose the crop, protect the subject and export a clean 1080×1920 file.</p>
+  <span class="card-tag">Video Editing</span>
+</a>
+<a class="card article-card-list" href="/blog/merge-audio-for-podcast/" data-track="blog_card_click" data-track-post="merge-audio-for-podcast">
+  <time datetime="2026-12-01">1 December 2026</time>
+  <h2>How to Merge Audio for a Podcast Intro or Episode</h2>
+  <p>A merged episode should sound like one recording, not a pile of files. Here is how to order tracks, set transitions and keep levels consistent.</p>
+  <span class="card-tag">Audio &amp; Music Editing</span>
+</a>
+<a class="card article-card-list" href="/blog/improve-noisy-voice-recording/" data-track="blog_card_click" data-track-post="improve-noisy-voice-recording">
+  <time datetime="2026-11-30">30 November 2026</time>
+  <h2>How to Improve a Noisy Voice Recording (Honestly)</h2>
+  <p>Noise reduction is not a magic cleanup button. Here is a realistic workflow for fans, traffic, room echo and the hiss behind a phone recording.</p>
+  <span class="card-tag">Audio &amp; Music Editing</span>
+</a>
+<a class="card article-card-list" href="/blog/resize-video-for-social-media/" data-track="blog_card_click" data-track-post="resize-video-for-social-media">
+  <time datetime="2026-11-30">30 November 2026</time>
+  <h2>Resize a Video for TikTok, Reels and YouTube</h2>
+  <p>Changing the resolution is not the same as changing the shape. Pick the frame first, then decide whether to pad or crop.</p>
+  <span class="card-tag">Video Editing</span>
+</a>
+        </div>
+      </section>
+<section class="blog-group" aria-labelledby="group-documents-and-text">
+        <div class="blog-group-head">
+          <h2 id="group-documents-and-text">Documents &amp; text</h2>
+          <span>3 articles</span>
+        </div>
+        <div class="grid article-grid">
+          <a class="card article-card-list" href="/blog/edit-pdf-without-printing/" data-track="blog_card_click" data-track-post="edit-pdf-without-printing">
+  <time datetime="2026-11-29">29 November 2026</time>
+  <h2>How to Edit a PDF Without Printing or Re-Scanning It</h2>
+  <p>A practical guide to fixing a PDF without the print-sign-scan loop, including the difference between covering text and truly removing it.</p>
+  <span class="card-tag">PDF &amp; Document Editing</span>
+</a>
+<a class="card article-card-list" href="/blog/count-words-in-pdf/" data-track="blog_card_click" data-track-post="count-words-in-pdf">
+  <time datetime="2026-11-28">28 November 2026</time>
+  <h2>How to Count Words in a PDF or Word Document</h2>
+  <p>A word count should be simple, but PDFs, hyphenated words and East Asian text make it messy. Here is how to get a useful number and interpret it.</p>
+  <span class="card-tag">Text &amp; Writing Editing</span>
+</a>
+<a class="card article-card-list" href="/blog/text-to-handwriting-guide/" data-track="blog_card_click" data-track-post="text-to-handwriting-guide">
+  <time datetime="2026-11-27">27 November 2026</time>
+  <h2>Text to Handwriting: What It Can and Cannot Do</h2>
+  <p>A realistic look at text-to-handwriting tools: open-licence fonts, multi-script layout, page rendering and the things a generated page cannot fake.</p>
+  <span class="card-tag">Text &amp; Writing Editing</span>
+</a>
+        </div>
+      </section>
+<section class="blog-group" aria-labelledby="group-site-notes">
+        <div class="blog-group-head">
+          <h2 id="group-site-notes">Site notes</h2>
+          <span>2 articles</span>
+        </div>
+        <div class="grid article-grid">
+          <a class="card article-card-list" href="/blog/what-runs-in-your-browser-means/" data-track="blog_card_click" data-track-post="what-runs-in-your-browser-means">
+  <time datetime="2026-11-25">25 November 2026</time>
+  <h2>What “Runs in Your Browser” Actually Means</h2>
+  <p>“No upload” is a useful claim, but it is not the same as “no network” or “no data collection”. Here is how to read the fine print without a security team.</p>
+  <span class="card-tag">Site notes</span>
+</a>
+<a class="card article-card-list" href="/blog/a-smaller-category-first-letitedit/" data-track="blog_card_click" data-track-post="a-smaller-category-first-letitedit">
+  <time datetime="2026-11-21">21 November 2026</time>
+  <h2>A Smaller, Category-First LetitEdit — and What Came Next</h2>
+  <p>An updated launch note: the site was rebuilt category-first, the unfinished tools were removed, and a smaller set of tested tools and original guides has since returned.</p>
+  <span class="card-tag">Site notes</span>
+</a>
+        </div>
+      </section>
+
+      <div class="blog-feed-note">
+        <p><strong>23 original articles and counting.</strong> Subscribe with <a href="/feed.xml">the RSS feed</a> or browse the <a href="/how-to/">task guides</a>.</p>
+      </div>
+    </div>
+  </section>
 </main>
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="footer-logo" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
-        <p>A category-led home for guides, updates and carefully built browser-side tools. Every live tool documents its formats, limits and privacy behaviour.</p>
+        <p>Free browser tools and plain-English guides for images, video, audio and documents. Every live tool documents its formats, limits and privacy behaviour.</p>
         <a class="footer-contact" href="mailto:info@letitedit.com">info@letitedit.com</a>
       </div>
       <div class="footer-column">
         <h3>Explore</h3>
         <ul>
           <li><a href="/categories/">Categories</a></li>
+          <li><a href="/how-to/">How-to guides</a></li>
           <li><a href="/blog/">Blog</a></li>
           <li><a href="/news/">News</a></li>
           <li><a href="/faq/">FAQ</a></li>
@@ -212,13 +360,12 @@
       <div class="footer-column">
         <h3>Popular tools</h3>
         <ul>
-          <li><a href="/media-and-motion/image-photo-editor/">Image &amp; Photo Editor</a></li>
-          <li><a href="/media-and-motion/background-remover/">AI Background Remover</a></li>
           <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
-          <li><a href="/media-and-motion/video-editor/">Video Editor</a></li>
           <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
           <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
-          <li><a href="/media-and-motion/screen-recorder/">Screen Recorder</a></li>
+          <li><a href="/media-and-motion/pdf-editor/">PDF Editor</a></li>
+          <li><a href="/media-and-motion/word-counter/">Word Counter</a></li>
+          <li><a href="/media-and-motion/text-to-handwriting/">Text to Handwriting</a></li>
         </ul>
       </div>
       <div class="footer-column">
@@ -231,52 +378,13 @@
         </ul>
       </div>
     </div>
-    <div class="footer-categories">
-      <h3>All categories</h3>
-      <ul class="footer-category-list">
-        <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
-          <li><a href="/categories/video-editing/">Video Editing</a></li>
-          <li><a href="/categories/audio-music-editing/">Audio &amp; Music Editing</a></li>
-          <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
-          <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
-          <li><a href="/categories/graphic-design-creative-editing/">Graphic Design &amp; Creative Editing</a></li>
-          <li><a href="/categories/web-code-editing/">Web &amp; Code Editing</a></li>
-          <li><a href="/categories/diagram-presentation-productivity-design/">Diagram, Presentation &amp; Productivity Design</a></li>
-          <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
-          <li><a href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></li>
-          <li><a href="/categories/ai-image-enhancement-restoration/">AI Image Enhancement &amp; Restoration</a></li>
-          <li><a href="/categories/3d-design-model-editing/">3D Design &amp; Model Editing</a></li>
-          <li><a href="/categories/animation-motion-graphics/">Animation &amp; Motion Graphics</a></li>
-          <li><a href="/categories/font-typography-editing/">Font &amp; Typography Editing</a></li>
-          <li><a href="/categories/color-gradient-tools/">Color &amp; Gradient Tools</a></li>
-          <li><a href="/categories/logo-branding-tools/">Logo &amp; Branding Tools</a></li>
-          <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a></li>
-          <li><a href="/categories/screenshot-screen-image-editing/">Screenshot &amp; Screen Image Editing</a></li>
-          <li><a href="/categories/data-visualization-infographic-editing/">Data Visualization &amp; Infographic Editing</a></li>
-          <li><a href="/categories/ebook-publishing-tools/">eBook &amp; Publishing Tools</a></li>
-          <li><a href="/categories/email-newsletter-design/">Email &amp; Newsletter Design</a></li>
-          <li><a href="/categories/sound-effects-voice-design/">Sound Effects &amp; Voice Design</a></li>
-          <li><a href="/categories/cad-technical-drawing/">CAD &amp; Technical Drawing</a></li>
-          <li><a href="/categories/signature-document-annotation/">Signature &amp; Document Annotation</a></li>
-          <li><a href="/categories/ui-ux-website-design-tools/">UI/UX &amp; Website Design Tools</a></li>
-          <li><a href="/categories/print-marketing-material-design/">Print &amp; Marketing Material Design</a></li>
-          <li><a href="/categories/metadata-file-information-editing/">Metadata &amp; File Information Editing</a></li>
-          <li><a href="/categories/digital-drawing-illustration/">Digital Drawing &amp; Illustration</a></li>
-      </ul>
-      <a class="footer-all-categories" href="/categories/">Browse all 28 categories →</a>
-    </div>
-    <div class="footer-promise">
-      <span aria-hidden="true">🔒</span>
-      <p><strong>Privacy by design.</strong> Most tools keep files in your browser. The Background Remover uploads one image to Cloudflare Images only after you consent.</p>
-    </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> LetitEdit.com</span>
-      <span>Built for privacy, accuracy and plain-English tooling.</span>
+      <span>Original guides, written and reviewed for accuracy.</span>
     </div>
   </div>
 </footer>
-<script src="../js/search-index.js"></script>
-<script src="../js/site.js"></script>
-
+<script src="/js/search-index.js"></script>
+<script src="/js/site.js"></script>
 </body>
 </html>

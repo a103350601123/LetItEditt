@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <script>
+    (function () {
+      function loadGtm() {
+        if (document.querySelector('script[data-gtm-loader]')) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+        s.setAttribute('data-gtm-loader', '');
+        document.head.appendChild(s);
+      }
+      function schedule() {
+        var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+        function once() {
+          events.forEach(function (name) { window.removeEventListener(name, once); });
+          loadGtm();
+        }
+        events.forEach(function (name) {
+          window.addEventListener(name, once, { passive: true });
+        });
+        setTimeout(loadGtm, 12000);
+      }
+      if (document.readyState === 'complete') schedule();
+      else window.addEventListener('load', schedule, { once: true });
+    })();
+  </script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compress a Video for WhatsApp Without Ruining It | LetitEdit</title>
+  <meta name="description" content="Make a video small enough to send on WhatsApp without turning it into a blocky mess. Learn resolution, bitrate, length and the settings that matter.">
+  <meta name="theme-color" content="#2563EB">
+  <link rel="canonical" href="https://letitedit.com/blog/compress-video-for-whatsapp/">
+  <link rel="alternate" type="application/rss+xml" title="LetitEdit Blog" href="https://letitedit.com/feed.xml">
+  <meta property="og:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LetitEdit — free browser tools and practical guides">
+  <meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+  <meta name="twitter:image:alt" content="LetitEdit — free browser tools and practical guides">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Compress a Video for WhatsApp Without Ruining It | LetitEdit">
+  <meta property="og:description" content="Make a video small enough to send on WhatsApp without turning it into a blocky mess. Learn resolution, bitrate, length and the settings that matter.">
+  <meta property="og:url" content="https://letitedit.com/blog/compress-video-for-whatsapp/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://letitedit.com/blog/"},{"@type":"ListItem","position":3,"name":"Compress a Video for WhatsApp Without Ruining It","item":"https://letitedit.com/blog/compress-video-for-whatsapp/"}]},{"@type":"BlogPosting","headline":"Compress a Video for WhatsApp Without Ruining It","description":"Make a video small enough to send on WhatsApp without turning it into a blocky mess. Learn resolution, bitrate, length and the settings that matter.","datePublished":"2026-12-03","dateModified":"2026-12-03","mainEntityOfPage":"https://letitedit.com/blog/compress-video-for-whatsapp/","url":"https://letitedit.com/blog/compress-video-for-whatsapp/","image":"https://letitedit.com/assets/og-letitedit.jpg","articleSection":"Video Editing","keywords":"Video compression, WhatsApp, Sharing","wordCount":609,"timeRequired":"PT3M","author":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/about/"},"publisher":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/","logo":{"@type":"ImageObject","url":"https://letitedit.com/assets/og-letitedit.jpg"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the best video size for WhatsApp?","acceptedAnswer":{"@type":"Answer","text":"There is no single number because the app and the receiving device change the limit. For a short clip, 720p at a moderate bitrate is a reliable balance between size and clarity."}},{"@type":"Question","name":"Does WhatsApp compress videos again?","acceptedAnswer":{"@type":"Answer","text":"Yes. WhatsApp may reduce the resolution and re-encode the file after you send it. Preparing a clean, reasonably sized source gives it less to damage."}},{"@type":"Question","name":"Is the video uploaded to LetitEdit?","acceptedAnswer":{"@type":"Answer","text":"No. The compressor decodes and re-encodes the video inside your browser tab. Nothing is sent to LetitEdit."}},{"@type":"Question","name":"Why is my compressed video still large?","acceptedAnswer":{"@type":"Answer","text":"Length, resolution and frame rate all contribute. Trim the clip, reduce the resolution and check that the audio bitrate is not unnecessarily high."}}]}]}</script>
+</head>
+<body class="blog-article-page">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="topbar">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+    <div class="nav-links" id="primary-links">
+      <a href="/categories/">Categories</a>
+      <a href="/how-to/">How-to</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+      <a href="/news/">News</a>
+      <a href="/faq/">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="search-button" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog" aria-label="Search">
+        <span class="search-button-icon" aria-hidden="true">🔍</span><span class="search-button-label">Search</span>
+      </button>
+      <button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false">Menu</button>
+    </div>
+  </nav>
+</header>
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <div class="mobile-menu-backdrop" data-menu-close></div>
+  <div class="mobile-menu-panel" role="dialog" aria-modal="true" aria-label="Site menu">
+    <div class="mobile-menu-head">
+      <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+      <button class="icon-button" type="button" data-menu-close aria-label="Close menu">✕</button>
+    </div>
+    <button class="mobile-search" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog">
+      <span aria-hidden="true">🔍</span><span>Search tools, categories and articles</span>
+    </button>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <div class="mobile-primary">
+        <a href="/categories/">Categories</a>
+        <a href="/how-to/">How-to</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/news/">News</a>
+        <a href="/faq/">FAQ</a>
+      </div>
+      <div class="mobile-secondary">
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy</a>
+        <a href="/terms-of-service/">Terms</a>
+      </div>
+    </nav>
+  </div>
+</div>
+<div class="search-dialog" id="search-dialog" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="search-head">
+      <h2 id="search-title">Search LetitEdit</h2>
+      <button class="icon-button" type="button" data-search-close aria-label="Close search">✕</button>
+    </div>
+    <form class="search-form" role="search" data-search-form>
+      <label class="visually-hidden" for="site-search">Search tools, categories and articles</label>
+      <input id="site-search" name="q" type="search" placeholder="Try “compress”, “PDF” or “handwriting”" autocomplete="off" enterkeyhint="search">
+      <button class="btn btn-hero-primary" type="submit">Search</button>
+    </form>
+    <p class="search-hint">Search every category, live tool and published article.</p>
+    <p class="search-status" role="status" aria-live="polite"></p>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+<main id="main-content">
+  <nav class="container breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a><span aria-hidden="true">/</span>
+    <a href="/blog/">Blog</a><span aria-hidden="true">/</span>
+    <span aria-current="page">Compress a Video for WhatsApp Without Ruining It</span>
+  </nav>
+
+  <section class="container page-head blog-post-head">
+    <span class="eyebrow">Video Editing</span>
+    <h1>Compress a Video for WhatsApp Without Ruining It</h1>
+    <p>WhatsApp re-compresses what you send. A little preparation before the upload keeps faces, text and motion readable on the other side.</p>
+    <p class="article-meta blog-meta-row">
+      <time datetime="2026-12-03">3 December 2026</time>
+      <span aria-hidden="true">·</span>
+      <span>3 min read</span>
+      <span aria-hidden="true">·</span>
+      <span>By LetitEdit</span>
+      
+    </p>
+  </section>
+
+  <section class="section blog-section">
+    <div class="container blog-layout">
+      <article class="article-card blog-article">
+        <p>Sending a video on WhatsApp is a negotiation with a compression pipeline you do not control. The app may cap the file size, reduce the resolution and re-encode the video again. If your file is already heavily compressed, that second pass can turn faces into smears and small text into noise.</p>
+<p>The goal is not the smallest possible file. It is a file that arrives readable after WhatsApp has done its own processing. That usually means starting with a reasonable resolution, a sensible bitrate and a shorter clip.</p>
+<h2 id="the-three-levers-that-matter">The three levers that matter</h2>
+<ol>
+  <li><strong>Length.</strong> A 30-second clip can be twice the size of a 15-second clip at the same quality. Trim before you compress.</li>
+  <li><strong>Resolution.</strong> 1080p is more than most phone screens need for a chat video. 720p is often enough for a message, and 480p is acceptable for a quick update.</li>
+  <li><strong>Bitrate.</strong> A lower bitrate makes a smaller file but removes detail. For talking-head video, 1.5–2.5 Mbps at 720p is a practical starting range. For fast motion, go higher.</li>
+</ol>
+<h2 id="a-repeatable-whatsapp-workflow">A repeatable WhatsApp workflow</h2>
+<ol>
+  <li>Trim the clip to the part that matters. Use the <a href="/media-and-motion/video-trimmer/">Video Trimmer</a> if the original is much longer than the message.</li>
+  <li>Open the <a href="/media-and-motion/video-compressor/">Video Compressor</a> and add the trimmed file. The video stays in your browser.</li>
+  <li>Choose a preset. “Balanced” is a sensible first attempt; “Smallest file” is for a clip where size matters more than detail.</li>
+  <li>If the result is still too large, lower the resolution before dropping the bitrate to an extreme value. A clean 720p clip usually looks better than a 1080p clip at a very low bitrate.</li>
+  <li>Export and check the result on a phone, not only on a desktop monitor. Small screens hide artifacts, but they also make text harder to read.</li>
+  <li>Send a short test to yourself or a second device before sending it to a group.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Content</th><th scope="col">Suggested long edge</th><th scope="col">Suggested bitrate</th><th scope="col">Notes</th></tr></thead>
+<tbody>
+<tr><td>Talking head</td><td>1280 px</td><td>1.5–2.5 Mbps</td><td>Keep the audio intact; speech clarity matters more than fine detail</td></tr>
+<tr><td>Screen recording with text</td><td>Original or 1080p</td><td>2.5–4 Mbps</td><td>Text is the first thing to break down</td></tr>
+<tr><td>Fast motion or sport</td><td>1280 px</td><td>3–5 Mbps</td><td>Low bitrates cause visible blocking</td></tr>
+<tr><td>Short status update</td><td>854 px</td><td>1–2 Mbps</td><td>A smaller frame is usually enough</td></tr>
+<tr><td>Clip for a group chat</td><td>1280 px</td><td>1.5–2.5 Mbps</td><td>Trim first; length is the biggest size lever</td></tr>
+</tbody>
+</table></div>
+<h2 id="why-the-result-may-still-look-soft">Why the result may still look soft</h2>
+<p>WhatsApp applies its own compression after you send. You cannot prevent that, but you can avoid making it worse. Uploading a file that is already at the edge of acceptability gives the app very little room. Start from the best original you have, keep the frame rate close to the source, and do not upscale a small video before compressing it.</p>
+<h2 id="audio-is-part-of-the-file-size">Audio is part of the file size</h2>
+<p>A video with stereo music at a high bitrate uses more space than a mono voice recording. If the clip is speech, a mono or lower-bitrate audio track is usually fine. If it is a performance or a music clip, keep enough audio quality that the result does not sound metallic or muffled.</p>
+<aside class="callout"><strong>Keep in mind:</strong> The compressor writes MP4 or WebM only when the browser can actually encode the chosen codec. If an option is disabled, choose another format or a smaller resolution instead of forcing an output the browser cannot produce.</aside>
+<h2 id="when-to-send-a-link-instead">When to send a link instead</h2>
+<p>A long video, a high-resolution screen recording or anything that needs to stay sharp is a poor fit for a chat attachment. Upload it to a file-sharing service or a private cloud folder and send the link. That preserves the original and avoids the double-compression problem entirely.</p>
+        <h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<details class="faq-item"><summary>What is the best video size for WhatsApp?</summary><p>There is no single number because the app and the receiving device change the limit. For a short clip, 720p at a moderate bitrate is a reliable balance between size and clarity.</p></details>
+<details class="faq-item"><summary>Does WhatsApp compress videos again?</summary><p>Yes. WhatsApp may reduce the resolution and re-encode the file after you send it. Preparing a clean, reasonably sized source gives it less to damage.</p></details>
+<details class="faq-item"><summary>Is the video uploaded to LetitEdit?</summary><p>No. The compressor decodes and re-encodes the video inside your browser tab. Nothing is sent to LetitEdit.</p></details>
+<details class="faq-item"><summary>Why is my compressed video still large?</summary><p>Length, resolution and frame rate all contribute. Trim the clip, reduce the resolution and check that the audio bitrate is not unnecessarily high.</p></details>
+        <div class="blog-tags" aria-label="Topics"><span class="blog-tag">Video compression</span> <span class="blog-tag">WhatsApp</span> <span class="blog-tag">Sharing</span></div>
+        <div class="blog-reviewed">
+          <strong>Written and reviewed by the LetitEdit team.</strong>
+          <p>This guide is original content based on the behaviour of the tools on this site. It is not copied from another publication. Test your own file before relying on any preset for an official submission.</p>
+        </div>
+      </article>
+
+      <aside class="blog-aside" aria-label="Article sidebar">
+        <div class="blog-side-card blog-tool-card">
+        <span class="eyebrow">Try it</span>
+        <h2>Video Compressor</h2>
+        <p>Use the free browser tool for this job. No account and no installation.</p>
+        <a class="btn btn-primary btn-small" href="/media-and-motion/video-compressor/" data-track="blog_tool_click" data-track-post="compress-video-for-whatsapp">Open the tool</a>
+      </div>
+        <nav class="blog-side-card" aria-label="On this page">
+          <h2>On this page</h2>
+          <ol class="blog-toc"><li><a href="#the-three-levers-that-matter">The three levers that matter</a></li>
+<li><a href="#a-repeatable-whatsapp-workflow">A repeatable WhatsApp workflow</a></li>
+<li><a href="#why-the-result-may-still-look-soft">Why the result may still look soft</a></li>
+<li><a href="#audio-is-part-of-the-file-size">Audio is part of the file size</a></li>
+<li><a href="#when-to-send-a-link-instead">When to send a link instead</a></li></ol>
+        </nav>
+        <div class="blog-side-card">
+          <h2>Related guides</h2>
+          <ul class="blog-related-list"><li><a class="blog-related-link" href="/blog/trim-video-online/"><span>How to Trim a Video Online Without Uploading It</span></a></li>
+<li><a class="blog-related-link" href="/blog/crop-video-for-tiktok/"><span>How to Crop a Video for TikTok, Reels and Shorts</span></a></li>
+<li><a class="blog-related-link" href="/blog/convert-video-to-mp4/"><span>How to Convert a Video to MP4 (and When Not To)</span></a></li></ul>
+          <p><a class="text-link" href="/blog/">Browse all articles →</a></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+        <p>Free browser tools and plain-English guides for images, video, audio and documents. Every live tool documents its formats, limits and privacy behaviour.</p>
+        <a class="footer-contact" href="mailto:info@letitedit.com">info@letitedit.com</a>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/categories/">Categories</a></li>
+          <li><a href="/how-to/">How-to guides</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/news/">News</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Popular tools</h3>
+        <ul>
+          <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
+          <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
+          <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
+          <li><a href="/media-and-motion/pdf-editor/">PDF Editor</a></li>
+          <li><a href="/media-and-motion/word-counter/">Word Counter</a></li>
+          <li><a href="/media-and-motion/text-to-handwriting/">Text to Handwriting</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Trust &amp; policies</h3>
+        <ul>
+          <li><a href="/about/">About LetitEdit</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> LetitEdit.com</span>
+      <span>Original guides, written and reviewed for accuracy.</span>
+    </div>
+  </div>
+</footer>
+<script src="/js/search-index.js"></script>
+<script src="/js/site.js"></script>
+</body>
+</html>

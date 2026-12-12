@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <script>
+    (function () {
+      function loadGtm() {
+        if (document.querySelector('script[data-gtm-loader]')) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+        s.setAttribute('data-gtm-loader', '');
+        document.head.appendChild(s);
+      }
+      function schedule() {
+        var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+        function once() {
+          events.forEach(function (name) { window.removeEventListener(name, once); });
+          loadGtm();
+        }
+        events.forEach(function (name) {
+          window.addEventListener(name, once, { passive: true });
+        });
+        setTimeout(loadGtm, 12000);
+      }
+      if (document.readyState === 'complete') schedule();
+      else window.addEventListener('load', schedule, { once: true });
+    })();
+  </script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Count Words in a PDF or Word Document | LetitEdit</title>
+  <meta name="description" content="Count words, characters and paragraphs in a PDF, DOCX or TXT file without uploading it. Learn why different tools report different totals.">
+  <meta name="theme-color" content="#2563EB">
+  <link rel="canonical" href="https://letitedit.com/blog/count-words-in-pdf/">
+  <link rel="alternate" type="application/rss+xml" title="LetitEdit Blog" href="https://letitedit.com/feed.xml">
+  <meta property="og:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LetitEdit — free browser tools and practical guides">
+  <meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+  <meta name="twitter:image:alt" content="LetitEdit — free browser tools and practical guides">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Count Words in a PDF or Word Document | LetitEdit">
+  <meta property="og:description" content="Count words, characters and paragraphs in a PDF, DOCX or TXT file without uploading it. Learn why different tools report different totals.">
+  <meta property="og:url" content="https://letitedit.com/blog/count-words-in-pdf/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://letitedit.com/blog/"},{"@type":"ListItem","position":3,"name":"How to Count Words in a PDF or Word Document","item":"https://letitedit.com/blog/count-words-in-pdf/"}]},{"@type":"BlogPosting","headline":"How to Count Words in a PDF or Word Document","description":"Count words, characters and paragraphs in a PDF, DOCX or TXT file without uploading it. Learn why different tools report different totals.","datePublished":"2026-11-28","dateModified":"2026-11-28","mainEntityOfPage":"https://letitedit.com/blog/count-words-in-pdf/","url":"https://letitedit.com/blog/count-words-in-pdf/","image":"https://letitedit.com/assets/og-letitedit.jpg","articleSection":"Text & Writing Editing","keywords":"Word count, PDF, Writing","wordCount":536,"timeRequired":"PT2M","author":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/about/"},"publisher":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/","logo":{"@type":"ImageObject","url":"https://letitedit.com/assets/og-letitedit.jpg"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I count words in a scanned PDF?","acceptedAnswer":{"@type":"Answer","text":"Not directly. A scanned PDF has no text layer. Run OCR first, then import the searchable PDF or paste the recognised text."}},{"@type":"Question","name":"Why is the count different from Microsoft Word?","acceptedAnswer":{"@type":"Answer","text":"Different tools define word boundaries differently. Hyphenated compounds, numbers, URLs and East Asian text are common sources of disagreement."}},{"@type":"Question","name":"Does the counter upload my document?","acceptedAnswer":{"@type":"Answer","text":"No. The file is read and analysed in your browser tab. Nothing is sent to LetitEdit."}},{"@type":"Question","name":"Can I count only part of the text?","acceptedAnswer":{"@type":"Answer","text":"Yes. Select a passage and choose the selected-text option to analyse only that section."}}]}]}</script>
+</head>
+<body class="blog-article-page">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="topbar">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+    <div class="nav-links" id="primary-links">
+      <a href="/categories/">Categories</a>
+      <a href="/how-to/">How-to</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+      <a href="/news/">News</a>
+      <a href="/faq/">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="search-button" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog" aria-label="Search">
+        <span class="search-button-icon" aria-hidden="true">🔍</span><span class="search-button-label">Search</span>
+      </button>
+      <button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false">Menu</button>
+    </div>
+  </nav>
+</header>
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <div class="mobile-menu-backdrop" data-menu-close></div>
+  <div class="mobile-menu-panel" role="dialog" aria-modal="true" aria-label="Site menu">
+    <div class="mobile-menu-head">
+      <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+      <button class="icon-button" type="button" data-menu-close aria-label="Close menu">✕</button>
+    </div>
+    <button class="mobile-search" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog">
+      <span aria-hidden="true">🔍</span><span>Search tools, categories and articles</span>
+    </button>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <div class="mobile-primary">
+        <a href="/categories/">Categories</a>
+        <a href="/how-to/">How-to</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/news/">News</a>
+        <a href="/faq/">FAQ</a>
+      </div>
+      <div class="mobile-secondary">
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy</a>
+        <a href="/terms-of-service/">Terms</a>
+      </div>
+    </nav>
+  </div>
+</div>
+<div class="search-dialog" id="search-dialog" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="search-head">
+      <h2 id="search-title">Search LetitEdit</h2>
+      <button class="icon-button" type="button" data-search-close aria-label="Close search">✕</button>
+    </div>
+    <form class="search-form" role="search" data-search-form>
+      <label class="visually-hidden" for="site-search">Search tools, categories and articles</label>
+      <input id="site-search" name="q" type="search" placeholder="Try “compress”, “PDF” or “handwriting”" autocomplete="off" enterkeyhint="search">
+      <button class="btn btn-hero-primary" type="submit">Search</button>
+    </form>
+    <p class="search-hint">Search every category, live tool and published article.</p>
+    <p class="search-status" role="status" aria-live="polite"></p>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+<main id="main-content">
+  <nav class="container breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a><span aria-hidden="true">/</span>
+    <a href="/blog/">Blog</a><span aria-hidden="true">/</span>
+    <span aria-current="page">How to Count Words in a PDF or Word Document</span>
+  </nav>
+
+  <section class="container page-head blog-post-head">
+    <span class="eyebrow">Text &amp; Writing Editing</span>
+    <h1>How to Count Words in a PDF or Word Document</h1>
+    <p>A word count should be simple, but PDFs, hyphenated words and East Asian text make it messy. Here is how to get a useful number and interpret it.</p>
+    <p class="article-meta blog-meta-row">
+      <time datetime="2026-11-28">28 November 2026</time>
+      <span aria-hidden="true">·</span>
+      <span>2 min read</span>
+      <span aria-hidden="true">·</span>
+      <span>By LetitEdit</span>
+      
+    </p>
+  </section>
+
+  <section class="section blog-section">
+    <div class="container blog-layout">
+      <article class="article-card blog-article">
+        <p>Word counts matter when a form says “500 words maximum”, a journal says “8,000 words including references”, or a client pays by the thousand words. They are also surprisingly inconsistent. Two tools can look at the same document and disagree by dozens of words without either one being broken.</p>
+<p>The <a href="/media-and-motion/word-counter/">Word Counter &amp; Text Analyzer</a> reads TXT, Markdown, CSV, DOCX and text-based PDF files up to 30 MB, counts words, characters, sentences and paragraphs, and runs a deeper analysis of repetition and approximate parts of speech. The file stays in your browser.</p>
+<h2 id="why-counts-differ">Why counts differ</h2>
+<ul>
+  <li>Some tools split on whitespace; others also split hyphenated compounds or URLs.</li>
+  <li>PDF extraction may merge or separate lines differently from the original document.</li>
+  <li>Headers, footers, footnotes, captions and text boxes may or may not be included.</li>
+  <li>Chinese, Japanese and Thai do not use spaces between words, so a whitespace split counts characters or runs rather than dictionary words.</li>
+  <li>Smart quotes, em dashes and non-breaking spaces can affect how tokens are separated.</li>
+</ul>
+<h2 id="count-a-pdf-correctly">Count a PDF correctly</h2>
+<ol>
+  <li>Open the word counter and choose the PDF import option.</li>
+  <li>Wait for the text layer to be extracted. A scanned PDF has no selectable text and will not produce a useful count.</li>
+  <li>Check the first page and the last page. If the import includes page numbers or running headers, decide whether they belong in the count.</li>
+  <li>Select only the body text if the destination excludes references, appendices or captions.</li>
+  <li>Read the reported word count and compare it with the limit. Leave a small margin rather than submitting exactly at the ceiling.</li>
+  <li>Export the TXT or PDF report if you need a record of the analysis.</li>
+</ol>
+<h2 id="what-to-do-with-a-scanned-pdf">What to do with a scanned PDF</h2>
+<p>A scanned PDF is a set of images. The counter can only read a text layer, so run OCR first and then import the searchable PDF. OCR is not perfect: it may split words, merge columns or turn punctuation into letters. Skim the extracted text before trusting the total, especially for a legal or academic submission.</p>
+<h2 id="which-number-should-you-submit">Which number should you submit?</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Destination</th><th scope="col">Usual basis</th><th scope="col">Practical advice</th></tr></thead>
+<tbody>
+<tr><td>University essay</td><td>Body text, sometimes excluding references</td><td>Read the rubric; keep a copy of the count you used</td></tr>
+<tr><td>Journal article</td><td>Abstract and main text separately</td><td>Follow the journal’s own definition</td></tr>
+<tr><td>Grant application</td><td>Often includes everything in the form</td><td>Count the whole field, not just the prose</td></tr>
+<tr><td>Client invoice</td><td>Words delivered</td><td>Agree whether headings and captions count</td></tr>
+<tr><td>Social media post</td><td>Characters, not words</td><td>Use the character count, not the word count</td></tr>
+</tbody>
+</table></div>
+<p>If the limit is close, cut rather than gamble. A paragraph you can remove is better than a submission that is rejected by an automated form.</p>
+<aside class="callout"><strong>Keep in mind:</strong> The parts-of-speech figures are estimates from an English lexicon, not a grammar checker. Use them to spot repetition or compare drafts, not to grade writing.</aside>
+<h2 id="a-quick-pre-submission-check">A quick pre-submission check</h2>
+<ul>
+  <li>Confirm the file type the destination accepts: PDF, DOCX or plain text.</li>
+  <li>Check that the count includes or excludes the sections the instructions mention.</li>
+  <li>Search the document for placeholder text, tracked changes and comments.</li>
+  <li>Open the exported PDF and confirm the page count and the final paragraph are present.</li>
+  <li>Keep the original editable file in case the destination asks for a correction.</li>
+</ul>
+        <h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<details class="faq-item"><summary>Can I count words in a scanned PDF?</summary><p>Not directly. A scanned PDF has no text layer. Run OCR first, then import the searchable PDF or paste the recognised text.</p></details>
+<details class="faq-item"><summary>Why is the count different from Microsoft Word?</summary><p>Different tools define word boundaries differently. Hyphenated compounds, numbers, URLs and East Asian text are common sources of disagreement.</p></details>
+<details class="faq-item"><summary>Does the counter upload my document?</summary><p>No. The file is read and analysed in your browser tab. Nothing is sent to LetitEdit.</p></details>
+<details class="faq-item"><summary>Can I count only part of the text?</summary><p>Yes. Select a passage and choose the selected-text option to analyse only that section.</p></details>
+        <div class="blog-tags" aria-label="Topics"><span class="blog-tag">Word count</span> <span class="blog-tag">PDF</span> <span class="blog-tag">Writing</span></div>
+        <div class="blog-reviewed">
+          <strong>Written and reviewed by the LetitEdit team.</strong>
+          <p>This guide is original content based on the behaviour of the tools on this site. It is not copied from another publication. Test your own file before relying on any preset for an official submission.</p>
+        </div>
+      </article>
+
+      <aside class="blog-aside" aria-label="Article sidebar">
+        <div class="blog-side-card blog-tool-card">
+        <span class="eyebrow">Try it</span>
+        <h2>Word Counter &amp; Text Analyzer</h2>
+        <p>Use the free browser tool for this job. No account and no installation.</p>
+        <a class="btn btn-primary btn-small" href="/media-and-motion/word-counter/" data-track="blog_tool_click" data-track-post="count-words-in-pdf">Open the tool</a>
+      </div>
+        <nav class="blog-side-card" aria-label="On this page">
+          <h2>On this page</h2>
+          <ol class="blog-toc"><li><a href="#why-counts-differ">Why counts differ</a></li>
+<li><a href="#count-a-pdf-correctly">Count a PDF correctly</a></li>
+<li><a href="#what-to-do-with-a-scanned-pdf">What to do with a scanned PDF</a></li>
+<li><a href="#which-number-should-you-submit">Which number should you submit?</a></li>
+<li><a href="#a-quick-pre-submission-check">A quick pre-submission check</a></li></ol>
+        </nav>
+        <div class="blog-side-card">
+          <h2>Related guides</h2>
+          <ul class="blog-related-list"><li><a class="blog-related-link" href="/blog/edit-pdf-without-printing/"><span>How to Edit a PDF Without Printing or Re-Scanning It</span></a></li>
+<li><a class="blog-related-link" href="/blog/text-to-handwriting-guide/"><span>Text to Handwriting: What It Can and Cannot Do</span></a></li>
+<li><a class="blog-related-link" href="/blog/prepare-photos-for-online-application/"><span>How to Prepare Photos for an Online Application</span></a></li></ul>
+          <p><a class="text-link" href="/blog/">Browse all articles →</a></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+        <p>Free browser tools and plain-English guides for images, video, audio and documents. Every live tool documents its formats, limits and privacy behaviour.</p>
+        <a class="footer-contact" href="mailto:info@letitedit.com">info@letitedit.com</a>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/categories/">Categories</a></li>
+          <li><a href="/how-to/">How-to guides</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/news/">News</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Popular tools</h3>
+        <ul>
+          <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
+          <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
+          <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
+          <li><a href="/media-and-motion/pdf-editor/">PDF Editor</a></li>
+          <li><a href="/media-and-motion/word-counter/">Word Counter</a></li>
+          <li><a href="/media-and-motion/text-to-handwriting/">Text to Handwriting</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Trust &amp; policies</h3>
+        <ul>
+          <li><a href="/about/">About LetitEdit</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> LetitEdit.com</span>
+      <span>Original guides, written and reviewed for accuracy.</span>
+    </div>
+  </div>
+</footer>
+<script src="/js/search-index.js"></script>
+<script src="/js/site.js"></script>
+</body>
+</html>

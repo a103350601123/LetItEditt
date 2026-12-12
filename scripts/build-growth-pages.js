@@ -15,6 +15,7 @@
 const fs = require('fs');
 const path = require('path');
 const { SITE, pages } = require('./growth-content');
+const blogPosts = require('./blog-content');
 
 const ROOT = path.resolve(__dirname, '..');
 const TODAY = new Date().toLocaleDateString('en-CA');
@@ -29,8 +30,7 @@ const CORE_PAGES = [
   '/about/',
   '/contact/',
   '/privacy-policy/',
-  '/terms-of-service/',
-  '/blog/a-smaller-category-first-letitedit/'
+  '/terms-of-service/'
 ];
 
 const CATEGORY_NAV = [
@@ -537,20 +537,23 @@ function applyCategoryIndexing(index) {
 }
 
 function writeSitemap(index) {
-  const urls = [];
-  const add = (url) => {
-    if (!urls.includes(url)) urls.push(url);
+  const urls = new Map();
+  const add = (url, lastmod = TODAY) => {
+    if (!urls.has(url)) urls.set(url, lastmod);
   };
 
-  CORE_PAGES.forEach(add);
+  CORE_PAGES.forEach((url) => add(url));
   categoriesWithTools(index).forEach((category) => add(category.path));
   index.tools.forEach((tool) => add(tool.path));
   pages.forEach((page) => add(`/how-to/${page.slug}/`));
+  blogPosts.forEach((post) =>
+    add(`/blog/${post.slug}/`, post.updated || post.date)
+  );
 
-  const body = urls
+  const body = [...urls.entries()]
     .map(
-      (url) =>
-        `  <url><loc>${SITE}${url}</loc><lastmod>${TODAY}</lastmod></url>`
+      ([url, lastmod]) =>
+        `  <url><loc>${SITE}${url}</loc><lastmod>${lastmod}</lastmod></url>`
     )
     .join('\n');
 
@@ -560,7 +563,7 @@ ${body}
 </urlset>
 `;
   write(path.join(ROOT, 'sitemap.xml'), xml);
-  return urls.length;
+  return urls.size;
 }
 
 function linkGuidesFromTools() {
@@ -610,10 +613,18 @@ function writeLlms(index) {
   const guides = pages
     .map((page) => `- [${page.h1}](${SITE}/how-to/${page.slug}/): ${page.lede}`)
     .join('\n');
+  const articles = blogPosts
+    .slice()
+    .sort((a, b) => (a.date < b.date ? 1 : -1))
+    .map(
+      (post) =>
+        `- [${post.h1}](${SITE}/blog/${post.slug}/): ${post.description}`
+    )
+    .join('\n');
 
   const content = `# LetitEdit
 
-> LetitEdit is a free, browser-based tool site for editing images, video, audio, documents, animated text and screen recordings. The ${index.tools.length} published tools need no account. Most process files entirely in the browser; the AI Background Remover sends one image to Cloudflare Images only after explicit consent. The site also publishes ${live.length} live category hubs. Roadmap categories are noindexed until a tool ships.
+> LetitEdit is a free, browser-based tool site for editing images, video, audio, documents, animated text and screen recordings. The ${index.tools.length} published tools need no account. Most process files entirely in the browser; the AI Background Remover sends one image to Cloudflare Images only after explicit consent. The site also publishes ${live.length} live category hubs and ${blogPosts.length} original guides. Roadmap categories are noindexed until a tool ships.
 
 Canonical site: ${SITE}/
 
@@ -629,13 +640,18 @@ ${categories}
 
 ${guides}
 
+## Blog articles
+
+${articles}
+
 ## Site pages
 
 - [All categories](${SITE}/categories/): Directory of the category pages.
 - [How-to guides](${SITE}/how-to/): Practical task guides for images, audio and video.
 - [About LetitEdit](${SITE}/about/): How the site is organised and how the tools are built.
 - [FAQ](${SITE}/faq/): Answers about accounts, file handling and tool availability.
-- [Blog](${SITE}/blog/): Notes about privacy, browser-side processing and releases.
+- [Blog](${SITE}/blog/): Original guides for file tasks, formats and privacy.
+- [RSS feed](${SITE}/feed.xml): Latest blog articles.
 - [News](${SITE}/news/): Site updates.
 - [Contact](${SITE}/contact/): Contact information.
 - [Privacy Policy](${SITE}/privacy-policy/): How data is handled.

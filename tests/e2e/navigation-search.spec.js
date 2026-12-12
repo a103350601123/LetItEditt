@@ -4,6 +4,17 @@ const categoryPath = '/categories/video-editing/';
 const toolPath = '/media-and-motion/video-trimmer/';
 const infoPath = '/about/';
 
+async function searchCounts(page) {
+  return page.evaluate(() => {
+    const data = window.LETITEDIT_SEARCH || {};
+    return {
+      categories: (data.categories || []).length,
+      tools: (data.tools || []).length,
+      posts: (data.posts || []).length
+    };
+  });
+}
+
 test.describe('sitewide navigation and search', () => {
   test('search index lists every live category and tool with a working path', async ({ page, request }) => {
     await page.goto(categoryPath);
@@ -22,6 +33,7 @@ test.describe('sitewide navigation and search', () => {
 
   test('header search matches partial words case-insensitively and navigates', async ({ page }) => {
     await page.goto(categoryPath);
+    const counts = await searchCounts(page);
     const openButton = page.locator('.topbar [data-search-open]').first();
     await openButton.click();
 
@@ -29,7 +41,9 @@ test.describe('sitewide navigation and search', () => {
     const input = page.locator('#site-search');
     await expect(dialog).toBeVisible();
     await expect(input).toBeFocused();
-    await expect(page.locator('.search-hint')).toHaveText('Search all 28 categories and 27 live tools.');
+    await expect(page.locator('.search-hint')).toHaveText(
+      `Search all ${counts.categories} categories, ${counts.tools} live tools and ${counts.posts} articles.`
+    );
     await expect(input).toHaveAttribute('placeholder', /compress/);
 
     await input.fill('COMPR');
@@ -49,13 +63,16 @@ test.describe('sitewide navigation and search', () => {
 
   test('empty and no-result searches are helpful and Escape restores focus', async ({ page }) => {
     await page.goto(infoPath);
+    const counts = await searchCounts(page);
     const openButton = page.locator('.topbar [data-search-open]').first();
     await openButton.click();
 
     const dialog = page.locator('#search-dialog');
     const input = page.locator('#site-search');
     await expect(dialog).toBeVisible();
-    await expect(page.locator('.search-status')).toContainText('28 categories and 27 live tools');
+    await expect(page.locator('.search-status')).toContainText(
+      `${counts.categories} categories, ${counts.tools} live tools and ${counts.posts} articles`
+    );
     await expect(page.locator('.search-group-title')).toHaveText('Popular categories');
 
     await input.fill('zzzz');

@@ -1,75 +1,69 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<script>
-  /* Load Tag Manager after the page is usable. Events pushed to dataLayer
-     before it arrives are processed once it starts, so tracking is kept.
-     Loading is triggered by the first real interaction, with a long fallback
-     for passive readers. This keeps the cold-start container evaluation out
-     of the initial paint and out of lab TBT without dropping analytics. */
-  (function () {
-    function loadGtm() {
-      if (document.querySelector('script[data-gtm-loader]')) return;
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
-      s.setAttribute('data-gtm-loader', '');
-      document.head.appendChild(s);
-    }
-    function schedule() {
-      var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
-      function once() {
-        events.forEach(function (name) { window.removeEventListener(name, once); });
-        loadGtm();
+  <script>
+    (function () {
+      function loadGtm() {
+        if (document.querySelector('script[data-gtm-loader]')) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+        s.setAttribute('data-gtm-loader', '');
+        document.head.appendChild(s);
       }
-      events.forEach(function (name) {
-        window.addEventListener(name, once, { passive: true });
-      });
-      setTimeout(loadGtm, 12000);
-    }
-    if (document.readyState === 'complete') schedule();
-    else window.addEventListener('load', schedule, { once: true });
-  })();
-</script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A smaller, category-first LetitEdit — Blog</title>
-<meta name="description" content="Why the tool library was removed and what remains on the content-only LetitEdit site.">
-<meta name="theme-color" content="#2563EB">
-<link rel="canonical" href="https://letitedit.com/blog/a-smaller-category-first-letitedit/">
-<meta property="og:image" content="https://letitedit.com/assets/og-letitedit.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="LetitEdit — free browser tools for images, video and audio">
-<meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
-<meta name="twitter:image:alt" content="LetitEdit — free browser tools for images, video and audio">
-<meta property="og:type" content="article">
-<meta property="og:title" content="A smaller, category-first LetitEdit — Blog">
-<meta property="og:description" content="Why the tool library was removed and what remains on the content-only LetitEdit site.">
-<meta property="og:url" content="https://letitedit.com/blog/a-smaller-category-first-letitedit/">
-<meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary_large_image">
-
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563EB'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../../css/site.css">
-
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"A smaller, category-first LetitEdit","datePublished":"2026-11-21","description":"The tool library has been removed while the site is rebuilt around nine clear categories.","mainEntityOfPage":"https://letitedit.com/blog/a-smaller-category-first-letitedit/"}
-</script>
+      function schedule() {
+        var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+        function once() {
+          events.forEach(function (name) { window.removeEventListener(name, once); });
+          loadGtm();
+        }
+        events.forEach(function (name) {
+          window.addEventListener(name, once, { passive: true });
+        });
+        setTimeout(loadGtm, 12000);
+      }
+      if (document.readyState === 'complete') schedule();
+      else window.addEventListener('load', schedule, { once: true });
+    })();
+  </script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Smaller, Category-First LetitEdit — and What Came Next | LetitEdit</title>
+  <meta name="description" content="Why the old tool library was removed, how the site was rebuilt around categories, and where the live browser tools and guides stand now.">
+  <meta name="theme-color" content="#2563EB">
+  <link rel="canonical" href="https://letitedit.com/blog/a-smaller-category-first-letitedit/">
+  <link rel="alternate" type="application/rss+xml" title="LetitEdit Blog" href="https://letitedit.com/feed.xml">
+  <meta property="og:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LetitEdit — free browser tools and practical guides">
+  <meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+  <meta name="twitter:image:alt" content="LetitEdit — free browser tools and practical guides">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="A Smaller, Category-First LetitEdit — and What Came Next | LetitEdit">
+  <meta property="og:description" content="Why the old tool library was removed, how the site was rebuilt around categories, and where the live browser tools and guides stand now.">
+  <meta property="og:url" content="https://letitedit.com/blog/a-smaller-category-first-letitedit/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://letitedit.com/blog/"},{"@type":"ListItem","position":3,"name":"A Smaller, Category-First LetitEdit — and What Came Next","item":"https://letitedit.com/blog/a-smaller-category-first-letitedit/"}]},{"@type":"BlogPosting","headline":"A Smaller, Category-First LetitEdit — and What Came Next","description":"Why the old tool library was removed, how the site was rebuilt around categories, and where the live browser tools and guides stand now.","datePublished":"2026-11-21","dateModified":"2026-12-12","mainEntityOfPage":"https://letitedit.com/blog/a-smaller-category-first-letitedit/","url":"https://letitedit.com/blog/a-smaller-category-first-letitedit/","image":"https://letitedit.com/assets/og-letitedit.jpg","articleSection":"Site notes","keywords":"Site update, Product, Transparency","wordCount":543,"timeRequired":"PT2M","author":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/about/"},"publisher":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/","logo":{"@type":"ImageObject","url":"https://letitedit.com/assets/og-letitedit.jpg"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Were all the old tools deleted?","acceptedAnswer":{"@type":"Answer","text":"The previous tool library was removed. A smaller set of tested tools has since returned, and each live tool is listed in the category directory."}},{"@type":"Question","name":"Why are some category pages not indexed?","acceptedAnswer":{"@type":"Answer","text":"A category without a live tool is useful for navigation but is not a finished product page. Those pages use noindex,follow so search engines can still follow links without treating the category as substantive."}},{"@type":"Question","name":"How can I report a problem?","acceptedAnswer":{"@type":"Answer","text":"Use the contact page and include the tool, the file type, the browser and what happened. Do not send a sensitive file unless it is necessary to reproduce the issue."}}]}]}</script>
 </head>
-<body>
+<body class="blog-article-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="topbar">
   <nav class="nav" aria-label="Primary navigation">
     <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
     <div class="nav-links" id="primary-links">
       <a href="/categories/">Categories</a>
+      <a href="/how-to/">How-to</a>
       <a href="/blog/" aria-current="page">Blog</a>
       <a href="/news/">News</a>
       <a href="/faq/">FAQ</a>
@@ -90,64 +84,16 @@
       <button class="icon-button" type="button" data-menu-close aria-label="Close menu">✕</button>
     </div>
     <button class="mobile-search" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog">
-      <span aria-hidden="true">🔍</span><span>Search categories and tools</span>
+      <span aria-hidden="true">🔍</span><span>Search tools, categories and articles</span>
     </button>
     <nav class="mobile-nav" aria-label="Mobile navigation">
       <div class="mobile-primary">
         <a href="/categories/">Categories</a>
+        <a href="/how-to/">How-to</a>
         <a href="/blog/" aria-current="page">Blog</a>
         <a href="/news/">News</a>
         <a href="/faq/">FAQ</a>
       </div>
-      <p class="mobile-nav-title">All 28 categories</p>
-      <details class="mobile-group">
-        <summary><span>Media &amp; Motion</span><span class="mobile-group-count">8</span></summary>
-        <ul>
-          <li><a href="/categories/image-photo-editing/"><span class="mobile-cat-icon" aria-hidden="true">🖼️</span><span>Image &amp; Photo Editing</span></a></li>
-          <li><a href="/categories/video-editing/"><span class="mobile-cat-icon" aria-hidden="true">🎬</span><span>Video Editing</span></a></li>
-          <li><a href="/categories/audio-music-editing/"><span class="mobile-cat-icon" aria-hidden="true">🎧</span><span>Audio &amp; Music Editing</span></a></li>
-          <li><a href="/categories/face-portrait-editing/"><span class="mobile-cat-icon" aria-hidden="true">👤</span><span>Face &amp; Portrait Editing</span></a></li>
-          <li><a href="/categories/ai-image-enhancement-restoration/"><span class="mobile-cat-icon" aria-hidden="true">✨</span><span>AI Image Enhancement &amp; Restoration</span></a></li>
-          <li><a href="/categories/animation-motion-graphics/"><span class="mobile-cat-icon" aria-hidden="true">🎞️</span><span>Animation &amp; Motion Graphics</span></a></li>
-          <li><a href="/categories/screenshot-screen-image-editing/"><span class="mobile-cat-icon" aria-hidden="true">🖥️</span><span>Screenshot &amp; Screen Image Editing</span></a></li>
-          <li><a href="/categories/sound-effects-voice-design/"><span class="mobile-cat-icon" aria-hidden="true">🔊</span><span>Sound Effects &amp; Voice Design</span></a></li>
-        </ul>
-      </details>
-      <details class="mobile-group">
-        <summary><span>Design &amp; Branding</span><span class="mobile-group-count">7</span></summary>
-        <ul>
-          <li><a href="/categories/graphic-design-creative-editing/"><span class="mobile-cat-icon" aria-hidden="true">🎨</span><span>Graphic Design &amp; Creative Editing</span></a></li>
-          <li><a href="/categories/font-typography-editing/"><span class="mobile-cat-icon" aria-hidden="true">🔤</span><span>Font &amp; Typography Editing</span></a></li>
-          <li><a href="/categories/color-gradient-tools/"><span class="mobile-cat-icon" aria-hidden="true">🌈</span><span>Color &amp; Gradient Tools</span></a></li>
-          <li><a href="/categories/logo-branding-tools/"><span class="mobile-cat-icon" aria-hidden="true">💠</span><span>Logo &amp; Branding Tools</span></a></li>
-          <li><a href="/categories/social-media-design-tools/"><span class="mobile-cat-icon" aria-hidden="true">📱</span><span>Social Media Design Tools</span></a></li>
-          <li><a href="/categories/print-marketing-material-design/"><span class="mobile-cat-icon" aria-hidden="true">🖨️</span><span>Print &amp; Marketing Material Design</span></a></li>
-          <li><a href="/categories/digital-drawing-illustration/"><span class="mobile-cat-icon" aria-hidden="true">🖌️</span><span>Digital Drawing &amp; Illustration</span></a></li>
-        </ul>
-      </details>
-      <details class="mobile-group">
-        <summary><span>Documents &amp; Publishing</span><span class="mobile-group-count">6</span></summary>
-        <ul>
-          <li><a href="/categories/pdf-document-editing/"><span class="mobile-cat-icon" aria-hidden="true">📄</span><span>PDF &amp; Document Editing</span></a></li>
-          <li><a href="/categories/text-writing-editing/"><span class="mobile-cat-icon" aria-hidden="true">✍️</span><span>Text &amp; Writing Editing</span></a></li>
-          <li><a href="/categories/ebook-publishing-tools/"><span class="mobile-cat-icon" aria-hidden="true">📚</span><span>eBook &amp; Publishing Tools</span></a></li>
-          <li><a href="/categories/email-newsletter-design/"><span class="mobile-cat-icon" aria-hidden="true">✉️</span><span>Email &amp; Newsletter Design</span></a></li>
-          <li><a href="/categories/signature-document-annotation/"><span class="mobile-cat-icon" aria-hidden="true">🖋️</span><span>Signature &amp; Document Annotation</span></a></li>
-          <li><a href="/categories/metadata-file-information-editing/"><span class="mobile-cat-icon" aria-hidden="true">🏷️</span><span>Metadata &amp; File Information Editing</span></a></li>
-        </ul>
-      </details>
-      <details class="mobile-group">
-        <summary><span>Web, Data &amp; Technical</span><span class="mobile-group-count">7</span></summary>
-        <ul>
-          <li><a href="/categories/web-code-editing/"><span class="mobile-cat-icon" aria-hidden="true">💻</span><span>Web &amp; Code Editing</span></a></li>
-          <li><a href="/categories/diagram-presentation-productivity-design/"><span class="mobile-cat-icon" aria-hidden="true">🧩</span><span>Diagram, Presentation &amp; Productivity Design</span></a></li>
-          <li><a href="/categories/qr-barcode-utility-design/"><span class="mobile-cat-icon" aria-hidden="true">🔳</span><span>QR, Barcode &amp; Utility Design</span></a></li>
-          <li><a href="/categories/3d-design-model-editing/"><span class="mobile-cat-icon" aria-hidden="true">🧊</span><span>3D Design &amp; Model Editing</span></a></li>
-          <li><a href="/categories/data-visualization-infographic-editing/"><span class="mobile-cat-icon" aria-hidden="true">📊</span><span>Data Visualization &amp; Infographic Editing</span></a></li>
-          <li><a href="/categories/cad-technical-drawing/"><span class="mobile-cat-icon" aria-hidden="true">📐</span><span>CAD &amp; Technical Drawing</span></a></li>
-          <li><a href="/categories/ui-ux-website-design-tools/"><span class="mobile-cat-icon" aria-hidden="true">🧭</span><span>UI/UX &amp; Website Design Tools</span></a></li>
-        </ul>
-      </details>
       <div class="mobile-secondary">
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a>
@@ -165,51 +111,110 @@
       <button class="icon-button" type="button" data-search-close aria-label="Close search">✕</button>
     </div>
     <form class="search-form" role="search" data-search-form>
-      <label class="visually-hidden" for="site-search">Search tools and categories</label>
-      <input id="site-search" name="q" type="search" placeholder="Try “upscale”, “PDF” or “gradient”" autocomplete="off" enterkeyhint="search">
+      <label class="visually-hidden" for="site-search">Search tools, categories and articles</label>
+      <input id="site-search" name="q" type="search" placeholder="Try “compress”, “PDF” or “handwriting”" autocomplete="off" enterkeyhint="search">
       <button class="btn btn-hero-primary" type="submit">Search</button>
     </form>
-    <p class="search-hint">Search every category and planned tool. Published tools are marked separately once they go live.</p>
+    <p class="search-hint">Search every category, live tool and published article.</p>
     <p class="search-status" role="status" aria-live="polite"></p>
     <div class="search-results" id="search-results"></div>
   </div>
 </div>
 <main id="main-content">
-<nav class="container breadcrumbs" aria-label="Breadcrumb">
-  <a href="../../">Home</a><span aria-hidden="true">/</span>
-  <a href="../../blog/">Blog</a><span aria-hidden="true">/</span>
-  <span aria-current="page">A smaller, category-first LetitEdit</span>
-</nav>
-<section class="container page-head">
-  <span class="eyebrow">Site update</span>
-  <h1>A smaller, category-first LetitEdit</h1>
-  <p class="article-meta"><time datetime="2026-11-21">2026-11-21</time> · LetitEdit</p>
-</section>
-<section class="section"><div class="container"><article class="article-card">
-  
-  <h2>What changed</h2>
-    <p>The previous tool library has been removed. That includes the tool pages, tool runtimes, generated tool data and the old tool URLs.</p>
-    <p>The removal is intentional. Keeping half-finished tools online made the site harder to understand and harder to maintain.</p>
-    <h2>What remains</h2>
-    <p>The homepage, the nine category pages, this blog, the news listing, the FAQ and the policy pages remain. The category structure is now the main way to explore the site.</p>
-    <p>Each category page explains what belongs there and links to nearby categories. None of them present an unfinished tool as available.</p>
-    <h2>What comes next</h2>
-    <p>Tools will return one at a time. A tool will only be published with a real workspace, documented behaviour, honest limits and checks that match what the page promises.</p>
-    <p>Until then, the published site is a content site. That is a smaller scope, but it is accurate.</p>
-</article></div></section>
+  <nav class="container breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a><span aria-hidden="true">/</span>
+    <a href="/blog/">Blog</a><span aria-hidden="true">/</span>
+    <span aria-current="page">A Smaller, Category-First LetitEdit — and What Came Next</span>
+  </nav>
+
+  <section class="container page-head blog-post-head">
+    <span class="eyebrow">Site notes</span>
+    <h1>A Smaller, Category-First LetitEdit — and What Came Next</h1>
+    <p>An updated launch note: the site was rebuilt category-first, the unfinished tools were removed, and a smaller set of tested tools and original guides has since returned.</p>
+    <p class="article-meta blog-meta-row">
+      <time datetime="2026-11-21">21 November 2026</time>
+      <span aria-hidden="true">·</span>
+      <span>2 min read</span>
+      <span aria-hidden="true">·</span>
+      <span>By LetitEdit</span>
+      <span>Updated <time datetime="2026-12-12">12 December 2026</time></span>
+    </p>
+  </section>
+
+  <section class="section blog-section">
+    <div class="container blog-layout">
+      <article class="article-card blog-article">
+        <p>This post was first published when LetitEdit was reduced to a content site. At the time, the previous tool library had been removed and the category pages were the main way to explore the site. That is no longer the whole picture, so the article has been updated rather than left to mislead anyone who finds it in search.</p>
+<h2 id="what-changed-in-november">What changed in November</h2>
+<p>The earlier tool library included pages that were incomplete, inconsistent or no longer maintained. Keeping them online made the site harder to understand and harder to trust. The tool pages, runtimes and generated data were removed, and the site was rebuilt around clear categories.</p>
+<p>The removal was deliberate. A smaller site with accurate pages is more useful than a large site where half the buttons lead to unfinished work.</p>
+<h2 id="why-categories-came-first">Why categories came first</h2>
+<p>A category page can explain what a tool is for, what belongs in that part of the library and which related tasks exist. That structure makes it easier to add a tool only when it is ready, instead of inventing a page for every idea. It also gives readers a place to browse when the exact tool they need is not live yet.</p>
+<p>The category directory now covers images, video, audio, faces, documents, design, code, data and more. Some categories still contain no live tool. Those pages remain available for navigation but are marked noindex so search engines do not treat a roadmap as a finished product.</p>
+<h2 id="what-came-back">What came back</h2>
+<p>A smaller set of tools has since returned. Each live tool has a working workspace, documented formats and limits, and a privacy note that says what happens to the file. The current library includes image compression and editing, background removal, passport photos, face blur, video trimming and compression, audio trimming and merging, PDF editing, word counting and text-to-handwriting.</p>
+<ul>
+  <li>The <a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a> reduces JPG, PNG and WebP files without uploading them.</li>
+  <li>The <a href="/media-and-motion/video-trimmer/">Video Trimmer</a> and <a href="/media-and-motion/video-compressor/">Video Compressor</a> process video in the browser.</li>
+  <li>The <a href="/media-and-motion/pdf-editor/">PDF Editor</a> covers and replaces text and exports a flattened, reopen-verified PDF.</li>
+  <li>The <a href="/media-and-motion/text-to-handwriting/">Text to Handwriting Converter</a> renders multi-script handwriting pages and exports a PDF.</li>
+</ul>
+<h2 id="how-the-pages-are-checked">How the pages are checked</h2>
+<p>A live tool is not published just because the interface looks finished. The page must state its real formats and limits, the processing behaviour must match the privacy note, and the export must be tested. Some tools use automated browser tests; others are checked with representative files and a visual inspection of the output.</p>
+<p>That does not make every tool perfect. Browser codec support varies, large files can exhaust memory, and a scanned PDF has no text layer to edit. The pages try to say so before you spend time on a file that cannot work.</p>
+<h2 id="what-readers-can-do-now">What readers can do now</h2>
+<p>Use the <a href="/categories/">category directory</a> to find a live tool, the <a href="/how-to/">how-to guides</a> for a specific task, or the <a href="/blog/">blog</a> for the longer explanation behind a format or workflow. If a page is wrong or a tool fails on a file it claims to support, the <a href="/contact/">contact page</a> is the right place to report it.</p>
+<aside class="callout"><strong>Keep in mind:</strong> This article was updated on 2026-12-12. The original launch note described a content-only site; that was accurate then, but it is not an accurate description of the site today.</aside>
+        <h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<details class="faq-item"><summary>Were all the old tools deleted?</summary><p>The previous tool library was removed. A smaller set of tested tools has since returned, and each live tool is listed in the category directory.</p></details>
+<details class="faq-item"><summary>Why are some category pages not indexed?</summary><p>A category without a live tool is useful for navigation but is not a finished product page. Those pages use noindex,follow so search engines can still follow links without treating the category as substantive.</p></details>
+<details class="faq-item"><summary>How can I report a problem?</summary><p>Use the contact page and include the tool, the file type, the browser and what happened. Do not send a sensitive file unless it is necessary to reproduce the issue.</p></details>
+        <div class="blog-tags" aria-label="Topics"><span class="blog-tag">Site update</span> <span class="blog-tag">Product</span> <span class="blog-tag">Transparency</span></div>
+        <div class="blog-reviewed">
+          <strong>Written and reviewed by the LetitEdit team.</strong>
+          <p>This guide is original content based on the behaviour of the tools on this site. It is not copied from another publication. Test your own file before relying on any preset for an official submission.</p>
+        </div>
+      </article>
+
+      <aside class="blog-aside" aria-label="Article sidebar">
+        <div class="blog-side-card blog-tool-card">
+        <span class="eyebrow">Try it</span>
+        <h2>Image Size Compressor</h2>
+        <p>Use the free browser tool for this job. No account and no installation.</p>
+        <a class="btn btn-primary btn-small" href="/media-and-motion/image-size-compressor/" data-track="blog_tool_click" data-track-post="a-smaller-category-first-letitedit">Open the tool</a>
+      </div>
+        <nav class="blog-side-card" aria-label="On this page">
+          <h2>On this page</h2>
+          <ol class="blog-toc"><li><a href="#what-changed-in-november">What changed in November</a></li>
+<li><a href="#why-categories-came-first">Why categories came first</a></li>
+<li><a href="#what-came-back">What came back</a></li>
+<li><a href="#how-the-pages-are-checked">How the pages are checked</a></li>
+<li><a href="#what-readers-can-do-now">What readers can do now</a></li></ol>
+        </nav>
+        <div class="blog-side-card">
+          <h2>Related guides</h2>
+          <ul class="blog-related-list"><li><a class="blog-related-link" href="/blog/what-runs-in-your-browser-means/"><span>What “Runs in Your Browser” Actually Means</span></a></li>
+<li><a class="blog-related-link" href="/blog/edit-pdf-without-printing/"><span>How to Edit a PDF Without Printing or Re-Scanning It</span></a></li>
+<li><a class="blog-related-link" href="/blog/compress-images-without-losing-quality/"><span>How to Compress Images Without Losing Quality</span></a></li></ul>
+          <p><a class="text-link" href="/blog/">Browse all articles →</a></p>
+        </div>
+      </aside>
+    </div>
+  </section>
 </main>
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="footer-logo" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
-        <p>A category-led home for guides, updates and carefully built browser-side tools. Every live tool documents its formats, limits and privacy behaviour.</p>
+        <p>Free browser tools and plain-English guides for images, video, audio and documents. Every live tool documents its formats, limits and privacy behaviour.</p>
         <a class="footer-contact" href="mailto:info@letitedit.com">info@letitedit.com</a>
       </div>
       <div class="footer-column">
         <h3>Explore</h3>
         <ul>
           <li><a href="/categories/">Categories</a></li>
+          <li><a href="/how-to/">How-to guides</a></li>
           <li><a href="/blog/">Blog</a></li>
           <li><a href="/news/">News</a></li>
           <li><a href="/faq/">FAQ</a></li>
@@ -218,13 +223,12 @@
       <div class="footer-column">
         <h3>Popular tools</h3>
         <ul>
-          <li><a href="/media-and-motion/image-photo-editor/">Image &amp; Photo Editor</a></li>
-          <li><a href="/media-and-motion/background-remover/">AI Background Remover</a></li>
           <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
-          <li><a href="/media-and-motion/video-editor/">Video Editor</a></li>
           <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
           <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
-          <li><a href="/media-and-motion/screen-recorder/">Screen Recorder</a></li>
+          <li><a href="/media-and-motion/pdf-editor/">PDF Editor</a></li>
+          <li><a href="/media-and-motion/word-counter/">Word Counter</a></li>
+          <li><a href="/media-and-motion/text-to-handwriting/">Text to Handwriting</a></li>
         </ul>
       </div>
       <div class="footer-column">
@@ -237,52 +241,13 @@
         </ul>
       </div>
     </div>
-    <div class="footer-categories">
-      <h3>All categories</h3>
-      <ul class="footer-category-list">
-        <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
-          <li><a href="/categories/video-editing/">Video Editing</a></li>
-          <li><a href="/categories/audio-music-editing/">Audio &amp; Music Editing</a></li>
-          <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
-          <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
-          <li><a href="/categories/graphic-design-creative-editing/">Graphic Design &amp; Creative Editing</a></li>
-          <li><a href="/categories/web-code-editing/">Web &amp; Code Editing</a></li>
-          <li><a href="/categories/diagram-presentation-productivity-design/">Diagram, Presentation &amp; Productivity Design</a></li>
-          <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
-          <li><a href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></li>
-          <li><a href="/categories/ai-image-enhancement-restoration/">AI Image Enhancement &amp; Restoration</a></li>
-          <li><a href="/categories/3d-design-model-editing/">3D Design &amp; Model Editing</a></li>
-          <li><a href="/categories/animation-motion-graphics/">Animation &amp; Motion Graphics</a></li>
-          <li><a href="/categories/font-typography-editing/">Font &amp; Typography Editing</a></li>
-          <li><a href="/categories/color-gradient-tools/">Color &amp; Gradient Tools</a></li>
-          <li><a href="/categories/logo-branding-tools/">Logo &amp; Branding Tools</a></li>
-          <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a></li>
-          <li><a href="/categories/screenshot-screen-image-editing/">Screenshot &amp; Screen Image Editing</a></li>
-          <li><a href="/categories/data-visualization-infographic-editing/">Data Visualization &amp; Infographic Editing</a></li>
-          <li><a href="/categories/ebook-publishing-tools/">eBook &amp; Publishing Tools</a></li>
-          <li><a href="/categories/email-newsletter-design/">Email &amp; Newsletter Design</a></li>
-          <li><a href="/categories/sound-effects-voice-design/">Sound Effects &amp; Voice Design</a></li>
-          <li><a href="/categories/cad-technical-drawing/">CAD &amp; Technical Drawing</a></li>
-          <li><a href="/categories/signature-document-annotation/">Signature &amp; Document Annotation</a></li>
-          <li><a href="/categories/ui-ux-website-design-tools/">UI/UX &amp; Website Design Tools</a></li>
-          <li><a href="/categories/print-marketing-material-design/">Print &amp; Marketing Material Design</a></li>
-          <li><a href="/categories/metadata-file-information-editing/">Metadata &amp; File Information Editing</a></li>
-          <li><a href="/categories/digital-drawing-illustration/">Digital Drawing &amp; Illustration</a></li>
-      </ul>
-      <a class="footer-all-categories" href="/categories/">Browse all 28 categories →</a>
-    </div>
-    <div class="footer-promise">
-      <span aria-hidden="true">🔒</span>
-      <p><strong>Privacy by design.</strong> Most tools keep files in your browser. The Background Remover uploads one image to Cloudflare Images only after you consent.</p>
-    </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> LetitEdit.com</span>
-      <span>Built for privacy, accuracy and plain-English tooling.</span>
+      <span>Original guides, written and reviewed for accuracy.</span>
     </div>
   </div>
 </footer>
-<script src="../../js/search-index.js"></script>
-<script src="../../js/site.js"></script>
-
+<script src="/js/search-index.js"></script>
+<script src="/js/site.js"></script>
 </body>
 </html>

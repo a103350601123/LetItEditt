@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <script>
+    (function () {
+      function loadGtm() {
+        if (document.querySelector('script[data-gtm-loader]')) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+        s.setAttribute('data-gtm-loader', '');
+        document.head.appendChild(s);
+      }
+      function schedule() {
+        var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+        function once() {
+          events.forEach(function (name) { window.removeEventListener(name, once); });
+          loadGtm();
+        }
+        events.forEach(function (name) {
+          window.addEventListener(name, once, { passive: true });
+        });
+        setTimeout(loadGtm, 12000);
+      }
+      if (document.readyState === 'complete') schedule();
+      else window.addEventListener('load', schedule, { once: true });
+    })();
+  </script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Blur Faces Before Sharing a Photo | LetitEdit</title>
+  <meta name="description" content="Blur faces in a photo before posting it publicly. Learn the difference between blur, pixelation and a black box, and how to check the result for leaks.">
+  <meta name="theme-color" content="#2563EB">
+  <link rel="canonical" href="https://letitedit.com/blog/blur-faces-before-sharing/">
+  <link rel="alternate" type="application/rss+xml" title="LetitEdit Blog" href="https://letitedit.com/feed.xml">
+  <meta property="og:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LetitEdit — free browser tools and practical guides">
+  <meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+  <meta name="twitter:image:alt" content="LetitEdit — free browser tools and practical guides">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Blur Faces Before Sharing a Photo | LetitEdit">
+  <meta property="og:description" content="Blur faces in a photo before posting it publicly. Learn the difference between blur, pixelation and a black box, and how to check the result for leaks.">
+  <meta property="og:url" content="https://letitedit.com/blog/blur-faces-before-sharing/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://letitedit.com/blog/"},{"@type":"ListItem","position":3,"name":"How to Blur Faces Before Sharing a Photo","item":"https://letitedit.com/blog/blur-faces-before-sharing/"}]},{"@type":"BlogPosting","headline":"How to Blur Faces Before Sharing a Photo","description":"Blur faces in a photo before posting it publicly. Learn the difference between blur, pixelation and a black box, and how to check the result for leaks.","datePublished":"2026-12-06","dateModified":"2026-12-06","mainEntityOfPage":"https://letitedit.com/blog/blur-faces-before-sharing/","url":"https://letitedit.com/blog/blur-faces-before-sharing/","image":"https://letitedit.com/assets/og-letitedit.jpg","articleSection":"Face & Portrait Editing","keywords":"Privacy, Face blur, Photo sharing","wordCount":685,"timeRequired":"PT3M","author":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/about/"},"publisher":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/","logo":{"@type":"ImageObject","url":"https://letitedit.com/assets/og-letitedit.jpg"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is blurring a face enough to make someone anonymous?","acceptedAnswer":{"@type":"Answer","text":"Not always. A strong blur removes facial detail, but clothing, location, tattoos and other context can still identify a person. Remove other identifying details as well."}},{"@type":"Question","name":"Can a blurred face be unblurred?","acceptedAnswer":{"@type":"Answer","text":"A strong blur applied to a flattened export destroys the original detail and cannot be perfectly reversed. A weak blur may be partially defeated by enhancement tools, so use a strong setting."}},{"@type":"Question","name":"Does the Face Blur tool upload my photo?","acceptedAnswer":{"@type":"Answer","text":"No. The Face Blur tool processes the image in your browser. The separate Background Remover uses a consented upload, but face blurring does not."}},{"@type":"Question","name":"Should I blur the background too?","acceptedAnswer":{"@type":"Answer","text":"If the background contains a house number, school name, workplace badge or other identifying detail, yes. Blur or crop those details before sharing."}}]}]}</script>
+</head>
+<body class="blog-article-page">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="topbar">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+    <div class="nav-links" id="primary-links">
+      <a href="/categories/">Categories</a>
+      <a href="/how-to/">How-to</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+      <a href="/news/">News</a>
+      <a href="/faq/">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="search-button" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog" aria-label="Search">
+        <span class="search-button-icon" aria-hidden="true">🔍</span><span class="search-button-label">Search</span>
+      </button>
+      <button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false">Menu</button>
+    </div>
+  </nav>
+</header>
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <div class="mobile-menu-backdrop" data-menu-close></div>
+  <div class="mobile-menu-panel" role="dialog" aria-modal="true" aria-label="Site menu">
+    <div class="mobile-menu-head">
+      <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+      <button class="icon-button" type="button" data-menu-close aria-label="Close menu">✕</button>
+    </div>
+    <button class="mobile-search" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog">
+      <span aria-hidden="true">🔍</span><span>Search tools, categories and articles</span>
+    </button>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <div class="mobile-primary">
+        <a href="/categories/">Categories</a>
+        <a href="/how-to/">How-to</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/news/">News</a>
+        <a href="/faq/">FAQ</a>
+      </div>
+      <div class="mobile-secondary">
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy</a>
+        <a href="/terms-of-service/">Terms</a>
+      </div>
+    </nav>
+  </div>
+</div>
+<div class="search-dialog" id="search-dialog" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="search-head">
+      <h2 id="search-title">Search LetitEdit</h2>
+      <button class="icon-button" type="button" data-search-close aria-label="Close search">✕</button>
+    </div>
+    <form class="search-form" role="search" data-search-form>
+      <label class="visually-hidden" for="site-search">Search tools, categories and articles</label>
+      <input id="site-search" name="q" type="search" placeholder="Try “compress”, “PDF” or “handwriting”" autocomplete="off" enterkeyhint="search">
+      <button class="btn btn-hero-primary" type="submit">Search</button>
+    </form>
+    <p class="search-hint">Search every category, live tool and published article.</p>
+    <p class="search-status" role="status" aria-live="polite"></p>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+<main id="main-content">
+  <nav class="container breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a><span aria-hidden="true">/</span>
+    <a href="/blog/">Blog</a><span aria-hidden="true">/</span>
+    <span aria-current="page">How to Blur Faces Before Sharing a Photo</span>
+  </nav>
+
+  <section class="container page-head blog-post-head">
+    <span class="eyebrow">Face &amp; Portrait Editing</span>
+    <h1>How to Blur Faces Before Sharing a Photo</h1>
+    <p>A practical privacy guide: what face blur can protect, what it cannot, and how to check a photo before it goes into a group chat or a public post.</p>
+    <p class="article-meta blog-meta-row">
+      <time datetime="2026-12-06">6 December 2026</time>
+      <span aria-hidden="true">·</span>
+      <span>3 min read</span>
+      <span aria-hidden="true">·</span>
+      <span>By LetitEdit</span>
+      
+    </p>
+  </section>
+
+  <section class="section blog-section">
+    <div class="container blog-layout">
+      <article class="article-card blog-article">
+        <p>Blurring a face is a small act with a real privacy benefit. It keeps a bystander out of a public post, protects a child’s identity in a school photo, or hides a customer’s face in a screenshot of a review. It is also easy to do badly: a thin blur can be reversed with enough effort, and a careless crop can leave the original face in the file’s metadata or in another part of the frame.</p>
+<h2 id="what-face-blur-can-and-cannot-do">What face blur can and cannot do</h2>
+<p>A strong blur removes the fine detail needed to recognise a person at a glance. It does not make a person anonymous in every sense. Clothing, tattoos, a distinctive background, a name badge or the original photo elsewhere online can still identify them. Treat blur as one layer of privacy, not a guarantee.</p>
+<ul>
+  <li>Use a strong blur or a solid block over the entire face, including ears and hairline where recognition cues remain.</li>
+  <li>Blur every copy of the face in the image. A reflection, a phone screen or a mirror can contain a second view.</li>
+  <li>Do not rely on a mosaic so fine that the eyes and mouth are still readable.</li>
+  <li>Remove or avoid metadata that could contain a name, location or device identifier.</li>
+  <li>Keep an unblurred original privately if you may need it later. Never upload that original to the same public post.</li>
+</ul>
+<h2 id="blur-pixelate-or-cover">Blur, pixelate or cover?</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Method</th><th scope="col">Best for</th><th scope="col">Watch out for</th></tr></thead>
+<tbody>
+<tr><td>Gaussian blur</td><td>A natural-looking privacy edit</td><td>A light radius can leave features recognisable</td></tr>
+<tr><td>Pixelation</td><td>Small faces in screenshots and group photos</td><td>Large blocks can still hint at the face shape</td></tr>
+<tr><td>Solid shape</td><td>Forms, documents and formal images</td><td>It looks deliberate, which is often better for privacy</td></tr>
+<tr><td>Crop</td><td>Removing a bystander entirely</td><td>Cropping can change the composition and cut important context</td></tr>
+</tbody>
+</table></div>
+<h2 id="blur-a-face-in-the-browser">Blur a face in the browser</h2>
+<ol>
+  <li>Open the <a href="/media-and-motion/face-blur/">Face Blur</a> tool and add the photo. The file is processed on your device; nothing is uploaded for this tool.</li>
+  <li>Wait for the face detection boxes to appear. Check that every face you intended to hide has a box, including small faces in the background.</li>
+  <li>Choose a blur strength. Start strong enough that the eyes, nose and mouth are no longer distinguishable at normal viewing size.</li>
+  <li>Add a manual blur or solid cover over any face the detector missed. Automatic detection is helpful, not perfect.</li>
+  <li>Zoom in and inspect the edges. Hair, ears, glasses and the neck can reveal more than expected.</li>
+  <li>Export a new copy, reopen it, and check the downloaded file rather than only the preview.</li>
+</ol>
+<h2 id="check-the-whole-image-not-just-the-face">Check the whole image, not just the face</h2>
+<p>Look at the background before you publish. A street sign, a school uniform, a house number, a delivery label or a computer screen can identify the person or location even when the face is hidden. If the point of the post is the scene, crop tighter or cover the identifying details too.</p>
+<p>Screenshots deserve extra care. Chat apps often show a name at the top, a profile photo in the corner and a timestamp that narrows down who was involved. Blur the name and avatar as well as the face, and check that the notification bar does not reveal a phone number or location.</p>
+<h2 id="metadata-and-the-original-file">Metadata and the original file</h2>
+<p>A blurred export is a new image, but the export can still carry metadata from the editing app. Some social platforms strip metadata automatically; many chat apps and email attachments do not. If location privacy matters, use an export setting that removes metadata or share a screenshot of the finished image instead of the original file.</p>
+<aside class="callout"><strong>Keep in mind:</strong> Blur is not reversible in a flattened export, but a weak blur can still be defeated by enhancement tools. Use more blur than looks necessary, then inspect the result at 100%.</aside>
+<h2 id="when-not-to-share-the-photo-at-all">When not to share the photo at all</h2>
+<p>If the image shows a child in a identifiable setting, a medical document, a private address or someone who has not consented, the safest option may be not to publish it. Blurring reduces risk; it does not create consent. For workplace or school images, follow the organisation’s policy before posting.</p>
+        <h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<details class="faq-item"><summary>Is blurring a face enough to make someone anonymous?</summary><p>Not always. A strong blur removes facial detail, but clothing, location, tattoos and other context can still identify a person. Remove other identifying details as well.</p></details>
+<details class="faq-item"><summary>Can a blurred face be unblurred?</summary><p>A strong blur applied to a flattened export destroys the original detail and cannot be perfectly reversed. A weak blur may be partially defeated by enhancement tools, so use a strong setting.</p></details>
+<details class="faq-item"><summary>Does the Face Blur tool upload my photo?</summary><p>No. The Face Blur tool processes the image in your browser. The separate Background Remover uses a consented upload, but face blurring does not.</p></details>
+<details class="faq-item"><summary>Should I blur the background too?</summary><p>If the background contains a house number, school name, workplace badge or other identifying detail, yes. Blur or crop those details before sharing.</p></details>
+        <div class="blog-tags" aria-label="Topics"><span class="blog-tag">Privacy</span> <span class="blog-tag">Face blur</span> <span class="blog-tag">Photo sharing</span></div>
+        <div class="blog-reviewed">
+          <strong>Written and reviewed by the LetitEdit team.</strong>
+          <p>This guide is original content based on the behaviour of the tools on this site. It is not copied from another publication. Test your own file before relying on any preset for an official submission.</p>
+        </div>
+      </article>
+
+      <aside class="blog-aside" aria-label="Article sidebar">
+        <div class="blog-side-card blog-tool-card">
+        <span class="eyebrow">Try it</span>
+        <h2>Face Blur</h2>
+        <p>Use the free browser tool for this job. No account and no installation.</p>
+        <a class="btn btn-primary btn-small" href="/media-and-motion/face-blur/" data-track="blog_tool_click" data-track-post="blur-faces-before-sharing">Open the tool</a>
+      </div>
+        <nav class="blog-side-card" aria-label="On this page">
+          <h2>On this page</h2>
+          <ol class="blog-toc"><li><a href="#what-face-blur-can-and-cannot-do">What face blur can and cannot do</a></li>
+<li><a href="#blur-pixelate-or-cover">Blur, pixelate or cover?</a></li>
+<li><a href="#blur-a-face-in-the-browser">Blur a face in the browser</a></li>
+<li><a href="#check-the-whole-image-not-just-the-face">Check the whole image, not just the face</a></li>
+<li><a href="#metadata-and-the-original-file">Metadata and the original file</a></li>
+<li><a href="#when-not-to-share-the-photo-at-all">When not to share the photo at all</a></li></ol>
+        </nav>
+        <div class="blog-side-card">
+          <h2>Related guides</h2>
+          <ul class="blog-related-list"><li><a class="blog-related-link" href="/blog/passport-photo-sizes-by-country/"><span>Passport Photo Sizes by Country: A 2026 Reference</span></a></li>
+<li><a class="blog-related-link" href="/blog/take-passport-photo-at-home/"><span>How to Take a Passport Photo at Home With a Phone</span></a></li>
+<li><a class="blog-related-link" href="/blog/make-transparent-png/"><span>How to Make a Transparent PNG for a Logo or Product</span></a></li></ul>
+          <p><a class="text-link" href="/blog/">Browse all articles →</a></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+        <p>Free browser tools and plain-English guides for images, video, audio and documents. Every live tool documents its formats, limits and privacy behaviour.</p>
+        <a class="footer-contact" href="mailto:info@letitedit.com">info@letitedit.com</a>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/categories/">Categories</a></li>
+          <li><a href="/how-to/">How-to guides</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/news/">News</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Popular tools</h3>
+        <ul>
+          <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
+          <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
+          <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
+          <li><a href="/media-and-motion/pdf-editor/">PDF Editor</a></li>
+          <li><a href="/media-and-motion/word-counter/">Word Counter</a></li>
+          <li><a href="/media-and-motion/text-to-handwriting/">Text to Handwriting</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Trust &amp; policies</h3>
+        <ul>
+          <li><a href="/about/">About LetitEdit</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> LetitEdit.com</span>
+      <span>Original guides, written and reviewed for accuracy.</span>
+    </div>
+  </div>
+</footer>
+<script src="/js/search-index.js"></script>
+<script src="/js/site.js"></script>
+</body>
+</html>

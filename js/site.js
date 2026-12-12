@@ -143,16 +143,17 @@
     var searchReturnFocus = null;
     var index = (window.LETITEDIT_SEARCH && window.LETITEDIT_SEARCH.categories) || [];
     var publishedTools = (window.LETITEDIT_SEARCH && window.LETITEDIT_SEARCH.tools) || [];
+    var articles = (window.LETITEDIT_SEARCH && window.LETITEDIT_SEARCH.posts) || [];
     var categoryTerms = index.map(function (item) {
       return normalize([item.name, item.short, item.group, item.description, [].concat(item.keywords || []).join(' ')].join(' '));
     });
 
     var searchHint = search ? search.querySelector('.search-hint') : null;
-    if (searchHint && searchHint.textContent.indexOf('planned tool') !== -1) {
-      searchHint.textContent = 'Search all ' + index.length + ' categories and ' + publishedTools.length + ' live tools.';
+    if (searchHint) {
+      searchHint.textContent = 'Search all ' + index.length + ' categories, ' + publishedTools.length + ' live tools and ' + articles.length + ' articles.';
     }
     if (searchInput && searchInput.placeholder.indexOf('upscale') !== -1) {
-      searchInput.placeholder = 'Try “compress”, “PDF” or “gradient”';
+      searchInput.placeholder = 'Try “compress”, “PDF” or “handwriting”';
     }
 
     function resultIcon(icon) {
@@ -201,6 +202,25 @@
       return link;
     }
 
+    function articleResult(post) {
+      var link = document.createElement('a');
+      link.className = 'search-result search-result-link';
+      link.href = post.path;
+      var body = document.createElement('span');
+      body.className = 'search-result-main';
+      var title = document.createElement('span');
+      title.className = 'search-result-title';
+      title.textContent = post.name;
+      var meta = document.createElement('span');
+      meta.className = 'search-result-meta';
+      meta.textContent = post.category + ' · Article';
+      body.appendChild(title);
+      body.appendChild(meta);
+      link.appendChild(resultIcon(post.icon || '📝'));
+      link.appendChild(body);
+      return link;
+    }
+
     function addHeading(text) {
       var heading = document.createElement('p');
       heading.className = 'search-group-title';
@@ -215,7 +235,7 @@
       title.className = 'search-empty-title';
       title.textContent = 'No matches for “' + query + '”';
       var copy = document.createElement('p');
-      copy.textContent = 'Try a broader word such as photo, PDF or design, or browse the full category directory.';
+      copy.textContent = 'Try a broader word such as photo, PDF or handwriting, or browse the full category directory.';
       var link = document.createElement('a');
       link.className = 'btn btn-secondary btn-small';
       link.href = '/categories/';
@@ -232,7 +252,7 @@
       clear(resultsList);
 
       if (!query) {
-        if (statusEl) statusEl.textContent = 'Search ' + index.length + ' categories and ' + publishedTools.length + ' live tools.';
+        if (statusEl) statusEl.textContent = 'Search ' + index.length + ' categories, ' + publishedTools.length + ' live tools and ' + articles.length + ' articles.';
         addHeading('Popular categories');
         index.slice(0, 6).forEach(function (item) {
           resultsList.appendChild(categoryResult(item));
@@ -246,8 +266,11 @@
       var toolMatches = publishedTools.filter(function (tool) {
         return matchesQuery(normalize([tool.name, tool.category, tool.description, [].concat(tool.keywords || []).join(' ')].join(' ')), query);
       });
+      var articleMatches = articles.filter(function (post) {
+        return matchesQuery(normalize([post.name, post.category, post.description, [].concat(post.keywords || []).join(' ')].join(' ')), query);
+      });
 
-      var total = categoryMatches.length + toolMatches.length;
+      var total = categoryMatches.length + toolMatches.length + articleMatches.length;
       if (statusEl) {
         statusEl.textContent = total === 0
           ? 'No results for “' + rawQuery.trim() + '”'
@@ -263,6 +286,12 @@
         addHeading('Live tools');
         toolMatches.slice(0, 8).forEach(function (tool) {
           resultsList.appendChild(toolResult(tool));
+        });
+      }
+      if (articleMatches.length) {
+        addHeading('Guides & articles');
+        articleMatches.slice(0, 8).forEach(function (post) {
+          resultsList.appendChild(articleResult(post));
         });
       }
       if (categoryMatches.length) {

@@ -4,7 +4,8 @@
   "private": true,
   "description": "LetitEdit — free browser tools for images, video and audio, with practical how-to guides.",
   "scripts": {
-    "build": "npm run build:growth && npm run build:pages",
+    "build": "npm run build:blog && npm run build:growth && npm run build:pages",
+    "build:blog": "node scripts/build-blog.js",
     "build:growth": "node scripts/build-growth-pages.js",
     "build:pages": "node scripts/build-pages.js",
     "benchmark:images": "node scripts/image-compression-benchmark.js",

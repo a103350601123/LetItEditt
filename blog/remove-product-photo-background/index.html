@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <script>
+    (function () {
+      function loadGtm() {
+        if (document.querySelector('script[data-gtm-loader]')) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+        s.setAttribute('data-gtm-loader', '');
+        document.head.appendChild(s);
+      }
+      function schedule() {
+        var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+        function once() {
+          events.forEach(function (name) { window.removeEventListener(name, once); });
+          loadGtm();
+        }
+        events.forEach(function (name) {
+          window.addEventListener(name, once, { passive: true });
+        });
+        setTimeout(loadGtm, 12000);
+      }
+      if (document.readyState === 'complete') schedule();
+      else window.addEventListener('load', schedule, { once: true });
+    })();
+  </script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Remove a Product Photo Background for Online Listings | LetitEdit</title>
+  <meta name="description" content="Cut out a product photo background for a transparent PNG, white studio or colour backdrop. Where the AI edges work and need cleanup.">
+  <meta name="theme-color" content="#2563EB">
+  <link rel="canonical" href="https://letitedit.com/blog/remove-product-photo-background/">
+  <link rel="alternate" type="application/rss+xml" title="LetitEdit Blog" href="https://letitedit.com/feed.xml">
+  <meta property="og:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LetitEdit — free browser tools and practical guides">
+  <meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+  <meta name="twitter:image:alt" content="LetitEdit — free browser tools and practical guides">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Remove a Product Photo Background for Online Listings | LetitEdit">
+  <meta property="og:description" content="Cut out a product photo background for a transparent PNG, white studio or colour backdrop. Where the AI edges work and need cleanup.">
+  <meta property="og:url" content="https://letitedit.com/blog/remove-product-photo-background/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://letitedit.com/blog/"},{"@type":"ListItem","position":3,"name":"Remove a Product Photo Background for Online Listings","item":"https://letitedit.com/blog/remove-product-photo-background/"}]},{"@type":"BlogPosting","headline":"Remove a Product Photo Background for Online Listings","description":"Cut out a product photo background for a transparent PNG, white studio or colour backdrop. Where the AI edges work and need cleanup.","datePublished":"2026-12-02","dateModified":"2026-12-02","mainEntityOfPage":"https://letitedit.com/blog/remove-product-photo-background/","url":"https://letitedit.com/blog/remove-product-photo-background/","image":"https://letitedit.com/assets/og-letitedit.jpg","articleSection":"Image & Photo Editing","keywords":"Product photos, Background removal, E-commerce","wordCount":710,"timeRequired":"PT3M","author":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/about/"},"publisher":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/","logo":{"@type":"ImageObject","url":"https://letitedit.com/assets/og-letitedit.jpg"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the image uploaded?","acceptedAnswer":{"@type":"Answer","text":"Only after you consent. Each image prompts separately, and declining leaves it on your device. The upload goes to Cloudflare Images for foreground segmentation; LetitEdit does not store it."}},{"@type":"Question","name":"Can I keep the original resolution?","acceptedAnswer":{"@type":"Answer","text":"Yes, up to 6000 pixels on the long edge and about 24 megapixels. Larger images are capped for browser memory safety, not upscaled."}},{"@type":"Question","name":"Which export should I use for a marketplace?","acceptedAnswer":{"@type":"Answer","text":"Check the listing rules. Many require a white JPG at a minimum size; others accept PNG with transparency. WebP is convenient for your own site but less widely accepted."}},{"@type":"Question","name":"Why are the edges imperfect?","acceptedAnswer":{"@type":"Answer","text":"Low contrast, motion blur, transparent materials and very fine hair are hard for segmentation. Refine with Erase and Restore, or reshoot against a contrasting background."}}]}]}</script>
+</head>
+<body class="blog-article-page">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="topbar">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+    <div class="nav-links" id="primary-links">
+      <a href="/categories/">Categories</a>
+      <a href="/how-to/">How-to</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+      <a href="/news/">News</a>
+      <a href="/faq/">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="search-button" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog" aria-label="Search">
+        <span class="search-button-icon" aria-hidden="true">🔍</span><span class="search-button-label">Search</span>
+      </button>
+      <button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false">Menu</button>
+    </div>
+  </nav>
+</header>
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <div class="mobile-menu-backdrop" data-menu-close></div>
+  <div class="mobile-menu-panel" role="dialog" aria-modal="true" aria-label="Site menu">
+    <div class="mobile-menu-head">
+      <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+      <button class="icon-button" type="button" data-menu-close aria-label="Close menu">✕</button>
+    </div>
+    <button class="mobile-search" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog">
+      <span aria-hidden="true">🔍</span><span>Search tools, categories and articles</span>
+    </button>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <div class="mobile-primary">
+        <a href="/categories/">Categories</a>
+        <a href="/how-to/">How-to</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/news/">News</a>
+        <a href="/faq/">FAQ</a>
+      </div>
+      <div class="mobile-secondary">
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy</a>
+        <a href="/terms-of-service/">Terms</a>
+      </div>
+    </nav>
+  </div>
+</div>
+<div class="search-dialog" id="search-dialog" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="search-head">
+      <h2 id="search-title">Search LetitEdit</h2>
+      <button class="icon-button" type="button" data-search-close aria-label="Close search">✕</button>
+    </div>
+    <form class="search-form" role="search" data-search-form>
+      <label class="visually-hidden" for="site-search">Search tools, categories and articles</label>
+      <input id="site-search" name="q" type="search" placeholder="Try “compress”, “PDF” or “handwriting”" autocomplete="off" enterkeyhint="search">
+      <button class="btn btn-hero-primary" type="submit">Search</button>
+    </form>
+    <p class="search-hint">Search every category, live tool and published article.</p>
+    <p class="search-status" role="status" aria-live="polite"></p>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+<main id="main-content">
+  <nav class="container breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a><span aria-hidden="true">/</span>
+    <a href="/blog/">Blog</a><span aria-hidden="true">/</span>
+    <span aria-current="page">Remove a Product Photo Background for Online Listings</span>
+  </nav>
+
+  <section class="container page-head blog-post-head">
+    <span class="eyebrow">Image &amp; Photo Editing</span>
+    <h1>Remove a Product Photo Background for Online Listings</h1>
+    <p>A clean cutout is mostly a lighting problem. Here is how to shoot for segmentation, refine the edges and export the file a marketplace expects.</p>
+    <p class="article-meta blog-meta-row">
+      <time datetime="2026-12-02">2 December 2026</time>
+      <span aria-hidden="true">·</span>
+      <span>3 min read</span>
+      <span aria-hidden="true">·</span>
+      <span>By LetitEdit</span>
+      
+    </p>
+  </section>
+
+  <section class="section blog-section">
+    <div class="container blog-layout">
+      <article class="article-card blog-article">
+        <p>Marketplace listings look more consistent when the product sits on a clean white or transparent background. The usual advice is “just remove the background”, but the result depends heavily on the source photo: a hard shadow, a cluttered desk or a product the same colour as the wall will defeat any automatic cutout.</p>
+<p>The <a href="/media-and-motion/background-remover/">AI Background Remover</a> sends one image to Cloudflare Images for foreground segmentation only after you confirm a consent dialog. Cloudflare returns a transparent PNG, and the editor then lets you refine edges, erase or restore areas, and place the product on white, a colour, a gradient, an image or a studio backdrop. The export can be PNG, JPG or WebP.</p>
+<h2 id="shoot-for-the-cutout-not-just-for-the-product">Shoot for the cutout, not just for the product</h2>
+<ul>
+  <li>Use even, diffuse light. A window with a white sheet or a softbox is better than direct sun.</li>
+  <li>Separate the product from the background in tone. A dark bottle on a dark table is hard; a mid-grey sweep is easier.</li>
+  <li>Keep the product sharp. Motion blur and missed focus make the edge ambiguous.</li>
+  <li>Avoid transparent glass, smoke and very fine mesh if you need a clean automatic mask.</li>
+  <li>Photograph one main subject. The model is designed around a primary foreground object, not a busy scene.</li>
+  <li>Shoot slightly above the product so the base and shadow are visible, rather than flattening it into the background.</li>
+</ul>
+<h2 id="edges-are-the-whole-job">Edges are the whole job</h2>
+<p>Segmentation produces a soft alpha matte, then the editor composites the original pixels through it. That is why hair, fur and soft fabric can look natural. It is also why a hard, low-contrast edge can leave a halo. Zoom to 100% and inspect the outline, especially where the product meets a similar colour. Use Erase to remove leftover background and Restore to bring back a piece of the product that the model removed.</p>
+<p>A little contact shadow often makes a product look grounded rather than pasted in. The studio backdrop can add a shadow and a floor reflection; for a marketplace that requires pure white, those effects may violate the rules. Check the listing requirements before adding them.</p>
+<h2 id="choose-the-background-by-destination">Choose the background by destination</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Output</th><th scope="col">Use it for</th><th scope="col">Caveat</th></tr></thead>
+<tbody>
+<tr><td>Transparent PNG</td><td>Your own site, design work, layered composites</td><td>Some marketplaces reject transparency</td></tr>
+<tr><td>White JPG</td><td>Listings that require a white background</td><td>Transparency becomes white; shadows may be cropped</td></tr>
+<tr><td>Colour or gradient</td><td>Brand pages and social posts</td><td>Keep enough contrast with the product</td></tr>
+<tr><td>Studio white</td><td>Premium-looking catalogue images</td><td>The contact shadow is part of the image</td></tr>
+<tr><td>WebP</td><td>Web pages where size matters</td><td>Not every marketplace accepts it</td></tr>
+</tbody>
+</table></div>
+<h2 id="step-by-step">Step by step</h2>
+<ol>
+  <li>Open the image. JPG, PNG, WebP and AVIF are accepted where the browser supports them, and EXIF orientation is respected.</li>
+  <li>Select Remove background and read the consent dialog. The image is uploaded only if you choose Send to Cloudflare.</li>
+  <li>Wait for the cutout, then compare it with the original. Check thin parts, handles and the base.</li>
+  <li>Refine with Erase and Restore at a high zoom. Undo and redo rather than starting over.</li>
+  <li>Choose the background and adjust its colour, blur or shadow. Keep the product’s own colour accurate.</li>
+  <li>Export at the largest size the marketplace accepts, then check the file size and dimensions. Images up to 6000 pixels on the long edge keep their dimensions; larger ones are capped for browser memory safety.</li>
+</ol>
+<h2 id="what-it-will-not-fix">What it will not fix</h2>
+<p>The tool does not increase resolution or invent missing detail. It can struggle with transparent glass, smoke, very fine hair, heavy motion blur, low contrast and scenes with several subjects. It also cannot correct a colour cast or a blown highlight; those are lighting and editing problems. If the product shape is wrong in the source, a cutout will preserve the wrong shape.</p>
+<h2 id="marketplace-rules-come-first">Marketplace rules come first</h2>
+<p>Some categories require an unedited photo, a pure white background, a minimum pixel size or no added shadow. Others allow lifestyle scenes. Read the current rules for the specific marketplace and category, and keep the original photo in case the edited version is rejected. For identification documents or applications, never use a generated or heavily edited image.</p>
+<aside class="callout"><strong>Keep in mind:</strong> The upload is real: one image goes to Cloudflare Images after your consent. Do not use the tool for a confidential image unless you are comfortable with that transfer.</aside>
+        <h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<details class="faq-item"><summary>Is the image uploaded?</summary><p>Only after you consent. Each image prompts separately, and declining leaves it on your device. The upload goes to Cloudflare Images for foreground segmentation; LetitEdit does not store it.</p></details>
+<details class="faq-item"><summary>Can I keep the original resolution?</summary><p>Yes, up to 6000 pixels on the long edge and about 24 megapixels. Larger images are capped for browser memory safety, not upscaled.</p></details>
+<details class="faq-item"><summary>Which export should I use for a marketplace?</summary><p>Check the listing rules. Many require a white JPG at a minimum size; others accept PNG with transparency. WebP is convenient for your own site but less widely accepted.</p></details>
+<details class="faq-item"><summary>Why are the edges imperfect?</summary><p>Low contrast, motion blur, transparent materials and very fine hair are hard for segmentation. Refine with Erase and Restore, or reshoot against a contrasting background.</p></details>
+        <div class="blog-tags" aria-label="Topics"><span class="blog-tag">Product photos</span> <span class="blog-tag">Background removal</span> <span class="blog-tag">E-commerce</span></div>
+        <div class="blog-reviewed">
+          <strong>Written and reviewed by the LetitEdit team.</strong>
+          <p>This guide is original content based on the behaviour of the tools on this site. It is not copied from another publication. Test your own file before relying on any preset for an official submission.</p>
+        </div>
+      </article>
+
+      <aside class="blog-aside" aria-label="Article sidebar">
+        <div class="blog-side-card blog-tool-card">
+        <span class="eyebrow">Try it</span>
+        <h2>AI Background Remover</h2>
+        <p>Use the free browser tool for this job. No account and no installation.</p>
+        <a class="btn btn-primary btn-small" href="/media-and-motion/background-remover/" data-track="blog_tool_click" data-track-post="remove-product-photo-background">Open the tool</a>
+      </div>
+        <nav class="blog-side-card" aria-label="On this page">
+          <h2>On this page</h2>
+          <ol class="blog-toc"><li><a href="#shoot-for-the-cutout-not-just-for-the-product">Shoot for the cutout, not just for the product</a></li>
+<li><a href="#edges-are-the-whole-job">Edges are the whole job</a></li>
+<li><a href="#choose-the-background-by-destination">Choose the background by destination</a></li>
+<li><a href="#step-by-step">Step by step</a></li>
+<li><a href="#what-it-will-not-fix">What it will not fix</a></li>
+<li><a href="#marketplace-rules-come-first">Marketplace rules come first</a></li></ol>
+        </nav>
+        <div class="blog-side-card">
+          <h2>Related guides</h2>
+          <ul class="blog-related-list"><li><a class="blog-related-link" href="/blog/make-transparent-png/"><span>How to Make a Transparent PNG for a Logo or Product</span></a></li>
+<li><a class="blog-related-link" href="/blog/compress-images-without-losing-quality/"><span>How to Compress Images Without Losing Quality</span></a></li>
+<li><a class="blog-related-link" href="/blog/prepare-photos-for-online-application/"><span>How to Prepare Photos for an Online Application</span></a></li></ul>
+          <p><a class="text-link" href="/blog/">Browse all articles →</a></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+        <p>Free browser tools and plain-English guides for images, video, audio and documents. Every live tool documents its formats, limits and privacy behaviour.</p>
+        <a class="footer-contact" href="mailto:info@letitedit.com">info@letitedit.com</a>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/categories/">Categories</a></li>
+          <li><a href="/how-to/">How-to guides</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/news/">News</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Popular tools</h3>
+        <ul>
+          <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
+          <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
+          <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
+          <li><a href="/media-and-motion/pdf-editor/">PDF Editor</a></li>
+          <li><a href="/media-and-motion/word-counter/">Word Counter</a></li>
+          <li><a href="/media-and-motion/text-to-handwriting/">Text to Handwriting</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Trust &amp; policies</h3>
+        <ul>
+          <li><a href="/about/">About LetitEdit</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> LetitEdit.com</span>
+      <span>Original guides, written and reviewed for accuracy.</span>
+    </div>
+  </div>
+</footer>
+<script src="/js/search-index.js"></script>
+<script src="/js/site.js"></script>
+</body>
+</html>

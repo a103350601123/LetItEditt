@@ -1,6 +1,6 @@
 # LetitEdit
 
-> LetitEdit is a free, browser-based tool site for editing images, video, audio, documents, animated text and screen recordings. The 27 published tools need no account. Most process files entirely in the browser; the AI Background Remover sends one image to Cloudflare Images only after explicit consent. The site also publishes 7 live category hubs. Roadmap categories are noindexed until a tool ships.
+> LetitEdit is a free, browser-based tool site for editing images, video, audio, documents, animated text and screen recordings. The 27 published tools need no account. Most process files entirely in the browser; the AI Background Remover sends one image to Cloudflare Images only after explicit consent. The site also publishes 7 live category hubs and 23 original guides. Roadmap categories are noindexed until a tool ships.
 
 Canonical site: https://letitedit.com/
 
@@ -32,7 +32,7 @@ Canonical site: https://letitedit.com/
 - [Animated Text Generator](https://letitedit.com/media-and-motion/animated-text-generator/): Create animated text in your browser with multiple layers, 131 presets, 140 fonts and 34 templates. Export GIF, WebM, MP4 where supported, PNG, SVG or a PNG sequence. No upload.
 - [PDF Editor](https://letitedit.com/media-and-motion/pdf-editor/): Edit a PDF in your browser. Cover text and add replacement text, highlight, underline, strike, draw freehand ink and add shapes, lines and arrows. Detect page fonts, move and resize edits, undo and redo, then export a flattened PDF that is reopened and verified.
 - [Word Counter & Text Analyzer](https://letitedit.com/media-and-motion/word-counter/): Count words, characters, sentences and paragraphs as you type, or import TXT, DOCX and PDF files. Analyse selected text, repeated words, vocabulary frequency and approximate parts of speech, then download a TXT or PDF report. Processing stays in the browser.
-- [Text to Handwriting Converter](https://letitedit.com/media-and-motion/text-to-handwriting/): Turn typed text into handwriting on lined, grid, dotted or blank paper. Choose from 122 handwriting fonts and 20 paper designs, write in Arabic, Urdu, Persian, Hebrew, Chinese, Japanese, Korean, Hindi, Bengali, Russian and more with automatic right-to-left layout, upload your own font, preview every page, and export a multi-page PDF that matches the preview. Import TXT, DOCX or PDF text, all processed locally. Punjabi (Gurmukhi) is detected but still uses a labelled system fallback because no verified handwriting family is available yet.
+- [Text to Handwriting Converter](https://letitedit.com/media-and-motion/text-to-handwriting/): Turn typed text into handwriting on lined, grid, dotted or blank paper. Choose from 108 handwriting fonts and 20 paper designs, write in Arabic, Urdu, Persian, Hebrew, Chinese, Japanese, Korean, Hindi, Bengali, Punjabi, Russian and more with automatic right-to-left layout, preview every page, and export a multi-page PDF that matches the preview. Import TXT, DOCX or PDF text, or upload your own font, all processed locally.
 
 ## Live categories
 
@@ -57,13 +57,40 @@ Canonical site: https://letitedit.com/
 - [Remove the Background From a Logo](https://letitedit.com/how-to/remove-background-from-logo/): A logo with a white box around it is hard to place on a website, a slide or a product mockup. This guide shows how to cut it out and export a transparent PNG, and where the AI approach still struggles.
 - [Compress a Video for WhatsApp](https://letitedit.com/how-to/compress-video-for-whatsapp/): WhatsApp rejects or heavily re-compresses large videos. A smaller, correctly sized MP4 is more likely to arrive intact. The Video Compressor can shrink it locally, with a target size or a quality preset.
 
+## Blog articles
+
+- [JPEG vs PNG vs WebP: Which Image Format Should You Use?](https://letitedit.com/blog/jpeg-vs-png-vs-webp/): JPEG, PNG and WebP solve different problems. Compare transparency, file size, quality and support, then pick the right format for photos, logos and uploads.
+- [How to Compress Images Without Losing Quality](https://letitedit.com/blog/compress-images-without-losing-quality/): Learn why compression is a trade-off, which settings preserve the look of a photo, and a repeatable workflow for smaller files that still pass a visual check.
+- [How to Convert a Video to MP4 (and When Not To)](https://letitedit.com/blog/convert-video-to-mp4/): Convert a video to MP4, WebM, MOV or MKV in your browser. Understand codecs, quality loss, audio extraction and when not to re-encode.
+- [Passport Photo Sizes by Country: A 2026 Reference](https://letitedit.com/blog/passport-photo-sizes-by-country/): Common passport and visa photo sizes for the US, UK, Canada, Australia, India, China, Japan and the Schengen area, plus head-height and background rules.
+- [How to Merge Video Clips Into One File](https://letitedit.com/blog/merge-video-clips/): Combine several clips into one video without uploading them. Learn clip order, mixed sizes, audio normalisation and browser limits.
+- [How to Take a Passport Photo at Home With a Phone](https://letitedit.com/blog/take-passport-photo-at-home/): A step-by-step guide to shooting a passport or visa photo at home: lighting, background, distance, expression, cropping and the mistakes that cause rejection.
+- [How to Record Your Screen and Webcam in a Browser](https://letitedit.com/blog/record-screen-and-webcam/): Record a screen, tab or window with microphone, system audio and a webcam overlay. What the browser can capture, and what it cannot.
+- [How to Blur Faces Before Sharing a Photo](https://letitedit.com/blog/blur-faces-before-sharing/): Blur faces in a photo before posting it publicly. Learn the difference between blur, pixelation and a black box, and how to check the result for leaks.
+- [How to Make a Transparent PNG for a Logo or Product](https://letitedit.com/blog/make-transparent-png/): Create a transparent PNG from a logo, signature or product photo. Learn how transparency works, how to clean up edges and how to verify the alpha channel.
+- [How to Convert Audio to MP3 Without Uploading It](https://letitedit.com/blog/convert-audio-to-mp3/): Convert WAV, FLAC, M4A or OGG to MP3 in your browser. Choose a bitrate that fits, batch up to 20 files and avoid losing quality twice.
+- [How to Trim a Video Online Without Uploading It](https://letitedit.com/blog/trim-video-online/): Cut the start, end or middle out of a video in your browser. Learn frame-accurate timing, keep-or-remove mode and how to avoid a failed export.
+- [Compress a Video for WhatsApp Without Ruining It](https://letitedit.com/blog/compress-video-for-whatsapp/): Make a video small enough to send on WhatsApp without turning it into a blocky mess. Learn resolution, bitrate, length and the settings that matter.
+- [Remove a Product Photo Background for Online Listings](https://letitedit.com/blog/remove-product-photo-background/): Cut out a product photo background for a transparent PNG, white studio or colour backdrop. Where the AI edges work and need cleanup.
+- [How to Crop a Video for TikTok, Reels and Shorts](https://letitedit.com/blog/crop-video-for-tiktok/): Crop a horizontal video into a vertical 9:16 clip for TikTok, Instagram Reels or YouTube Shorts without stretching faces or losing the subject.
+- [How to Merge Audio for a Podcast Intro or Episode](https://letitedit.com/blog/merge-audio-for-podcast/): Join an intro, interview and outro into one audio file with clean gaps or crossfades. Learn level matching, export formats and the mistakes that sound bad.
+- [Resize a Video for TikTok, Reels and YouTube](https://letitedit.com/blog/resize-video-for-social-media/): Resize a video for TikTok, Reels, Shorts or YouTube with the right frame, fit mode and resolution. Learn when to crop instead of resize.
+- [How to Improve a Noisy Voice Recording (Honestly)](https://letitedit.com/blog/improve-noisy-voice-recording/): Reduce background noise in a voice note or interview without making it sound robotic. Learn what noise reduction can fix and what it cannot.
+- [How to Edit a PDF Without Printing or Re-Scanning It](https://letitedit.com/blog/edit-pdf-without-printing/): Change text, cover mistakes and add annotations to a PDF in your browser. Learn what a cover-and-replace edit can do and what it cannot redact.
+- [How to Count Words in a PDF or Word Document](https://letitedit.com/blog/count-words-in-pdf/): Count words, characters and paragraphs in a PDF, DOCX or TXT file without uploading it. Learn why different tools report different totals.
+- [Text to Handwriting: What It Can and Cannot Do](https://letitedit.com/blog/text-to-handwriting-guide/): Turn typed text into handwritten pages for notes, cards or assignments. Learn how the fonts, paper and PDF export work, and where the limits are.
+- [How to Prepare Photos for an Online Application](https://letitedit.com/blog/prepare-photos-for-online-application/): Get a photo ready for a visa, job, school or benefit application: correct size, file format, background and a file that survives the upload.
+- [What “Runs in Your Browser” Actually Means](https://letitedit.com/blog/what-runs-in-your-browser-means/): Browser-based tools can still use the network. Learn what local processing does and does not guarantee, and how to check a privacy claim before uploading.
+- [A Smaller, Category-First LetitEdit — and What Came Next](https://letitedit.com/blog/a-smaller-category-first-letitedit/): Why the old tool library was removed, how the site was rebuilt around categories, and where the live browser tools and guides stand now.
+
 ## Site pages
 
 - [All categories](https://letitedit.com/categories/): Directory of the category pages.
 - [How-to guides](https://letitedit.com/how-to/): Practical task guides for images, audio and video.
 - [About LetitEdit](https://letitedit.com/about/): How the site is organised and how the tools are built.
 - [FAQ](https://letitedit.com/faq/): Answers about accounts, file handling and tool availability.
-- [Blog](https://letitedit.com/blog/): Notes about privacy, browser-side processing and releases.
+- [Blog](https://letitedit.com/blog/): Original guides for file tasks, formats and privacy.
+- [RSS feed](https://letitedit.com/feed.xml): Latest blog articles.
 - [News](https://letitedit.com/news/): Site updates.
 - [Contact](https://letitedit.com/contact/): Contact information.
 - [Privacy Policy](https://letitedit.com/privacy-policy/): How data is handled.

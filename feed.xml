@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>LetitEdit Blog</title>
+    <link>https://letitedit.com/blog/</link>
+    <description>Original guides for images, video, audio, documents and private file handling.</description>
+    <language>en</language>
+    <lastBuildDate>Sat, 12 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <atom:link href="https://letitedit.com/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>JPEG vs PNG vs WebP: Which Image Format Should You Use?</title>
+      <link>https://letitedit.com/blog/jpeg-vs-png-vs-webp/</link>
+      <guid isPermaLink="true">https://letitedit.com/blog/jpeg-vs-png-vs-webp/</guid>
+      <pubDate>Sat, 12 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Image &amp; Photo Editing</category>
+      <description>A plain-English comparison of the three formats most people actually choose between, with a decision list for photos, logos, screenshots and application forms.</description>
+    </item>
+    <item>
+      <title>How to Compress Images Without Losing Quality</title>
+      <link>https://letitedit.com/blog/compress-images-without-losing-quality/</link>
+      <guid isPermaLink="true">https://letitedit.com/blog/compress-images-without-losing-quality/</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Image &amp; Photo Editing</category>
+      <description>The honest guide to smaller image files: what “visually lossless” means, the four levers that control size, and the mistakes that make files bigger.</description>
+    </item>
+    <item>
+      <title>How to Convert a Video to MP4 (and When Not To)</title>
+      <link>https://letitedit.com/blog/convert-video-to-mp4/</link>
+      <guid isPermaLink="true">https://letitedit.com/blog/convert-video-to-mp4/</guid>
+      <pubDate>Thu, 10 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Video Editing</category>
+      <description>A container is not a codec, and converting is not free. Here is how to pick an output that the destination will actually accept.</description>
+    </item>
+    <item>
+      <title>Passport Photo Sizes by Country: A 2026 Reference</title>
+      <link>https://letitedit.com/blog/passport-photo-sizes-by-country/</link>
+      <guid isPermaLink="true">https://letitedit.com/blog/passport-photo-sizes-by-country/</guid>
+      <pubDate>Wed, 09 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Face &amp; Portrait Editing</category>
+      <description>A practical reference table for the most common passport and visa photo sizes, with the head-height and background details that cause most rejections.</description>
+    </item>
+    <item>
+      <title>How to Merge Video Clips Into One File</title>
+      <link>https://letitedit.com/blog/merge-video-clips/</link>
+      <guid isPermaLink="true">https://letitedit.com/blog/merge-video-clips/</guid>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Video Editing</category>
+      <description>Joining clips sounds trivial until the sources differ in size, rotation or audio rate. Here is what a browser merger can normalise, and what it cannot.</description>
+    </item>
+    <item>
+      <title>How to Take a Passport Photo at Home With a Phone</title>
+      <link>https://letitedit.com/blog/take-passport-photo-at-home/</link>
+      <guid isPermaLink="true">https://letitedit.com/blog/take-passport-photo-at-home/</guid>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Face &amp; Portrait Editing</category>
+      <description>You do not need a studio for a valid passport photo. Here is the setup, the shot list and the editing rules that keep a home photo within the rules.</description>
+    </item>
+    <item>
+      <title>How to Blur Faces Before Sharing a Photo</title>
+      <link>https://letitedit.com/blog/blur-faces-before-sharing/</link>
+      <guid isPermaLink="true">https://letitedit.com/blog/blur-faces-before-sharing/</guid>
+      <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Face &amp; Portrait Editing</category>
+      <description>A practical privacy guide: what face blur can protect, what it cannot, and how to check a photo before it goes into a group chat or a public post.</description>
+    </item>
+    <item>
+      <title>How to Record Your Screen and Webcam in a Browser</title>
+      <link>https://letitedit.com/blog/record-screen-and-webcam/</link>
+      <guid isPermaLink="true">https://letitedit.com/blog/record-screen-and-webcam/</guid>
+      <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Video Editing</category>
+      <description>A browser recorder can capture a tab, a window or the whole screen. Audio and format support are decided by the browser, not the page.</description>
+    </item>
+    <item>
+      <title>How to Make a Transparent PNG for a Logo or Product</title>
+      <link>https://letitedit.com/blog/make-transparent-png/</link>
+      <guid isPermaLink="true">https://letitedit.com/blog/make-transparent-png/</guid>
+      <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Image &amp; Photo Editing</category>
+      <description>Transparency is more than deleting a white background. Here is how to make a clean cut-out, fix halos and confirm the PNG really has an alpha channel.</description>
+    </item>
+    <item>
+      <title>How to Convert Audio to MP3 Without Uploading It</title>
+      <link>https://letitedit.com/blog/convert-audio-to-mp3/</link>
+      <guid isPermaLink="true">https://letitedit.com/blog/convert-audio-to-mp3/</guid>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Audio &amp; Music Editing</category>
+      <description>MP3 is still the format every device accepts. The useful question is which bitrate, sample rate and channel layout the destination actually needs.</description>
+    </item>
+    <item>
+      <title>How to Trim a Video Online Without Uploading It</title>
+      <link>https://letitedit.com/blog/trim-video-online/</link>
+      <guid isPermaLink="true">https://letitedit.com/blog/trim-video-online/</guid>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Video Editing</category>
+      <description>A practical guide to cutting a clip without sending it to a server, including exact time entry, keep-or-remove mode and the browser limits that matter.</description>
+    </item>
+    <item>
+      <title>Compress a Video for WhatsApp Without Ruining It</title>
+      <link>https://letitedit.com/blog/compress-video-for-whatsapp/</link>
+      <guid isPermaLink="true">https://letitedit.com/blog/compress-video-for-whatsapp/</guid>
+      <pubDate>Thu, 03 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Video Editing</category>
+      <description>WhatsApp re-compresses what you send. A little preparation before the upload keeps faces, text and motion readable on the other side.</description>
+    </item>
+    <item>
+      <title>How to Crop a Video for TikTok, Reels and Shorts</title>
+      <link>https://letitedit.com/blog/crop-video-for-tiktok/</link>
+      <guid isPermaLink="true">https://letitedit.com/blog/crop-video-for-tiktok/</guid>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Video Editing</category>
+      <description>A 16:9 video does not become a good vertical clip by squeezing it. Here is how to choose the crop, protect the subject and export a clean 1080×1920 file.</description>
+    </item>
+    <item>
+      <title>Remove a Product Photo Background for Online Listings</title>
+      <link>https://letitedit.com/blog/remove-product-photo-background/</link>
+      <guid isPermaLink="true">https://letitedit.com/blog/remove-product-photo-background/</guid>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Image &amp; Photo Editing</category>
+      <description>A clean cutout is mostly a lighting problem. Here is how to shoot for segmentation, refine the edges and export the file a marketplace expects.</description>
+    </item>
+    <item>
+      <title>How to Merge Audio for a Podcast Intro or Episode</title>
+      <link>https://letitedit.com/blog/merge-audio-for-podcast/</link>
+      <guid isPermaLink="true">https://letitedit.com/blog/merge-audio-for-podcast/</guid>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Audio &amp; Music Editing</category>
+      <description>A merged episode should sound like one recording, not a pile of files. Here is how to order tracks, set transitions and keep levels consistent.</description>
+    </item>
+    <item>
+      <title>How to Improve a Noisy Voice Recording (Honestly)</title>
+      <link>https://letitedit.com/blog/improve-noisy-voice-recording/</link>
+      <guid isPermaLink="true">https://letitedit.com/blog/improve-noisy-voice-recording/</guid>
+      <pubDate>Mon, 30 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Audio &amp; Music Editing</category>
+      <description>Noise reduction is not a magic cleanup button. Here is a realistic workflow for fans, traffic, room echo and the hiss behind a phone recording.</description>
+    </item>
+    <item>
+      <title>Resize a Video for TikTok, Reels and YouTube</title>
+      <link>https://letitedit.com/blog/resize-video-for-social-media/</link>
+      <guid isPermaLink="true">https://letitedit.com/blog/resize-video-for-social-media/</guid>
+      <pubDate>Mon, 30 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Video Editing</category>
+      <description>Changing the resolution is not the same as changing the shape. Pick the frame first, then decide whether to pad or crop.</description>
+    </item>
+    <item>
+      <title>How to Edit a PDF Without Printing or Re-Scanning It</title>
+      <link>https://letitedit.com/blog/edit-pdf-without-printing/</link>
+      <guid isPermaLink="true">https://letitedit.com/blog/edit-pdf-without-printing/</guid>
+      <pubDate>Sun, 29 Nov 2026 09:00:00 GMT</pubDate>
+      <category>PDF &amp; Document Editing</category>
+      <description>A practical guide to fixing a PDF without the print-sign-scan loop, including the difference between covering text and truly removing it.</description>
+    </item>
+    <item>
+      <title>How to Count Words in a PDF or Word Document</title>
+      <link>https://letitedit.com/blog/count-words-in-pdf/</link>
+      <guid isPermaLink="true">https://letitedit.com/blog/count-words-in-pdf/</guid>
+      <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Text &amp; Writing Editing</category>
+      <description>A word count should be simple, but PDFs, hyphenated words and East Asian text make it messy. Here is how to get a useful number and interpret it.</description>
+    </item>
+    <item>
+      <title>Text to Handwriting: What It Can and Cannot Do</title>
+      <link>https://letitedit.com/blog/text-to-handwriting-guide/</link>
+      <guid isPermaLink="true">https://letitedit.com/blog/text-to-handwriting-guide/</guid>
+      <pubDate>Fri, 27 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Text &amp; Writing Editing</category>
+      <description>A realistic look at text-to-handwriting tools: open-licence fonts, multi-script layout, page rendering and the things a generated page cannot fake.</description>
+    </item>
+    <item>
+      <title>How to Prepare Photos for an Online Application</title>
+      <link>https://letitedit.com/blog/prepare-photos-for-online-application/</link>
+      <guid isPermaLink="true">https://letitedit.com/blog/prepare-photos-for-online-application/</guid>
+      <pubDate>Thu, 26 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Face &amp; Portrait Editing</category>
+      <description>Most rejected uploads fail on a rule that was written on the form. This checklist covers size, format, background and the final verification step.</description>
+    </item>
+    <item>
+      <title>What “Runs in Your Browser” Actually Means</title>
+      <link>https://letitedit.com/blog/what-runs-in-your-browser-means/</link>
+      <guid isPermaLink="true">https://letitedit.com/blog/what-runs-in-your-browser-means/</guid>
+      <pubDate>Wed, 25 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Site notes</category>
+      <description>“No upload” is a useful claim, but it is not the same as “no network” or “no data collection”. Here is how to read the fine print without a security team.</description>
+    </item>
+    <item>
+      <title>A Smaller, Category-First LetitEdit — and What Came Next</title>
+      <link>https://letitedit.com/blog/a-smaller-category-first-letitedit/</link>
+      <guid isPermaLink="true">https://letitedit.com/blog/a-smaller-category-first-letitedit/</guid>
+      <pubDate>Sat, 21 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Site notes</category>
+      <description>An updated launch note: the site was rebuilt category-first, the unfinished tools were removed, and a smaller set of tested tools and original guides has since returned.</description>
+    </item>
+  </channel>
+</rss>
