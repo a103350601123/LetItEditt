@@ -58,7 +58,7 @@ describe('site accuracy', () => {
     const categories = searchIndex.categories.length;
 
     expect(liveTools).toBe(196);
-    expect(categories).toBe(30);
+    expect(categories).toBe(12); // live categories only
 
     const about = read('about/index.html');
     expect(about).toContain(`${liveTools} free tools`);
