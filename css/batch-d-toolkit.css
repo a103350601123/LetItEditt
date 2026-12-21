@@ -45,3 +45,16 @@
 .bd-favicon-row{display:flex;align-items:center;gap:14px;padding:10px 0}
 .bd-favicon-img{width:48px;height:48px;object-fit:contain}
 @media(prefers-reduced-motion:reduce){.bd-btn:hover{transform:none}}
+.bd-canvas{max-width:100%;height:auto;border-radius:16px;border:1px solid var(--border,#e2e8f0);background:#fff;touch-action:none}
+.bd-video{max-width:100%;border-radius:16px;background:#000}
+.bd-terminal{background:#0f172a;color:#a5f3fc;font-family:Consolas,monospace;font-size:14px;padding:16px;border-radius:16px;max-height:320px;overflow:auto;white-space:pre-wrap}
+.bd-frame{width:100%;min-height:320px;border:1px solid var(--border,#e2e8f0);border-radius:16px;background:#fff}
+.bd-preview-img{max-width:100%;border-radius:16px}
+.bd-cell-input{width:100%;min-width:90px;border:0;background:transparent;font:inherit;color:inherit}
+.bd-check{display:flex;gap:8px;align-items:center;min-height:44px}
+.bd-svg-row{display:flex;gap:16px;align-items:center;margin:8px 0}
+.bd-svg-preview svg{width:64px;height:64px}
+.bd-post-preview{border:1px solid var(--border,#e2e8f0);border-radius:16px;padding:16px;white-space:pre-wrap}
+.bd-craft-grid{display:flex;flex-wrap:wrap;gap:10px}
+.bd-craft-item{min-height:48px}
+.bd-craft-selected{outline:3px solid #2563eb}
