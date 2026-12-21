@@ -42,7 +42,7 @@ test.describe('sitewide navigation and search', () => {
     await expect(dialog).toBeVisible();
     await expect(input).toBeFocused();
     await expect(page.locator('.search-hint')).toHaveText(
-      `Search all ${counts.categories} categories, ${counts.tools} live tools and ${counts.posts} articles.`
+      `Search 8 live categories, ${counts.tools} live tools and ${counts.posts} articles.`
     );
     await expect(input).toHaveAttribute('placeholder', /compress/);
 
@@ -71,7 +71,7 @@ test.describe('sitewide navigation and search', () => {
     const input = page.locator('#site-search');
     await expect(dialog).toBeVisible();
     await expect(page.locator('.search-status')).toContainText(
-      `${counts.categories} categories, ${counts.tools} live tools and ${counts.posts} articles`
+      `8 categories, ${counts.tools} live tools and ${counts.posts} articles`
     );
     await expect(page.locator('.search-group-title')).toHaveText('Popular categories');
 

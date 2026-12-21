@@ -339,4 +339,27 @@ test.describe('face and portrait tools', () => {
     });
     expect(Math.min(...tapTargets)).toBeGreaterThanOrEqual(34);
   });
+
+  test('Pakistan preset exports 413x531 under 50 KB plus a 4x6 sheet', async ({ page }) => {
+    test.setTimeout(180000);
+    await openTool(page, TOOLS[0]);
+    await expect(page.locator('option[value="pk"]')).toHaveCount(1);
+    await uploadPortrait(page);
+    await page.selectOption('[data-preset]', 'pk');
+    await page.selectOption('[data-max-kb]', '50');
+    await expect(page.locator('[data-meta]')).toContainText('413 × 531 px');
+    const single = await saveDownload(page, 'letitedit-pk-passport-413x531.jpg', 'image/jpeg');
+    expect(single.dimensions).toEqual({ width: 413, height: 531 });
+    expect(single.buffer.length).toBeLessThanOrEqual(50000);
+    // JFIF density units=1 (dpi), x/y density 300
+    expect(single.buffer[13]).toBe(1);
+    expect(single.buffer.readUInt16BE(14)).toBe(300);
+    expect(single.buffer.readUInt16BE(16)).toBe(300);
+    const pending = page.waitForEvent('download');
+    await page.click('[data-download-sheet]');
+    const sheetDownload = await pending;
+    expect(sheetDownload.suggestedFilename()).toBe('letitedit-pk-passport-4x6-sheet.jpg');
+    const sheet = await decodeDownload(page, sheetDownload, 'image/jpeg');
+    expect(sheet.dimensions).toEqual({ width: 1200, height: 1800 });
+  });
 });

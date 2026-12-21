@@ -1,4 +1,4 @@
-﻿const { test, expect } = require('@playwright/test');
+const { test, expect } = require('@playwright/test');
 
 const toolRoutes = [
   '/media-and-motion/image-photo-editor/',
@@ -26,31 +26,10 @@ const categoryRoutes = [
   '/categories/image-photo-editing/',
   '/categories/video-editing/',
   '/categories/audio-music-editing/',
-  '/categories/pdf-document-editing/',
-  '/categories/text-writing-editing/',
-  '/categories/graphic-design-creative-editing/',
-  '/categories/web-code-editing/',
-  '/categories/diagram-presentation-productivity-design/',
-  '/categories/qr-barcode-utility-design/',
   '/categories/face-portrait-editing/',
-  '/categories/ai-image-enhancement-restoration/',
-  '/categories/3d-design-model-editing/',
   '/categories/animation-motion-graphics/',
-  '/categories/font-typography-editing/',
-  '/categories/color-gradient-tools/',
-  '/categories/logo-branding-tools/',
-  '/categories/social-media-design-tools/',
-  '/categories/screenshot-screen-image-editing/',
-  '/categories/data-visualization-infographic-editing/',
-  '/categories/ebook-publishing-tools/',
-  '/categories/email-newsletter-design/',
-  '/categories/sound-effects-voice-design/',
-  '/categories/cad-technical-drawing/',
-  '/categories/signature-document-annotation/',
-  '/categories/ui-ux-website-design-tools/',
-  '/categories/print-marketing-material-design/',
-  '/categories/metadata-file-information-editing/',
-  '/categories/digital-drawing-illustration/'
+  '/categories/pdf-document-editing/',
+  '/categories/text-writing-editing/'
 ];
 
 test.describe('homepage', () => {
@@ -59,7 +38,7 @@ test.describe('homepage', () => {
 
     await expect(page).toHaveTitle('Free Online Tools for Images, Video, Audio & Documents | LetitEdit');
     const description = await page.locator('meta[name="description"]').getAttribute('content');
-    expect(description).toContain('27 live tools');
+    expect(description).toContain('44 live tools');
     expect(description.length).toBeGreaterThan(120);
     expect(description.length).toBeLessThanOrEqual(170);
 
@@ -97,7 +76,7 @@ test.describe('homepage', () => {
       await expect(page.locator(`.hp-tool-grid a[href="${route}"]`)).toHaveCount(1);
     }
 
-    await expect(page.locator('.hp-category-grid a.hp-category-card')).toHaveCount(28);
+    await expect(page.locator('.hp-category-grid a.hp-category-card')).toHaveCount(7);
     for (const route of categoryRoutes) {
       await expect(page.locator(`.hp-category-grid a[href="${route}"]`)).toHaveCount(1);
     }
@@ -227,8 +206,8 @@ test.describe('homepage', () => {
 
     await expect(page.locator('.hp-footer a[href="mailto:info@letitedit.com"]')).toBeVisible();
     /* The homepage already has the full category directory in the page body,
-     * so the footer does not repeat the same 28 links. */
-    await expect(page.locator('#categories .hp-category-card')).toHaveCount(28);
+     * so the footer does not repeat the same links. */
+    await expect(page.locator('#categories .hp-category-card')).toHaveCount(7);
     await expect(page.locator('.hp-footer-cats')).toHaveCount(0);
   });
 

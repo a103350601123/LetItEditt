@@ -166,7 +166,7 @@ const posts = [
       'A practical reference table for the most common passport and visa photo sizes, with the head-height and background details that cause most rejections.',
     tool: {
       name: 'Passport Photo Maker',
-      path: '/media-and-motion/passport-photo-maker/'
+      path: '/media-and-motion/image-photo-editor/'
     },
     related: [
       { label: 'Take a passport photo at home with a phone', path: '/blog/take-passport-photo-at-home/' },
@@ -213,7 +213,7 @@ const posts = [
         `Keep the original untouched photo in case the application asks for a different crop.`
       ] },
       { h: `Make the crop in your browser` },
-      { p: `The <a href="/media-and-motion/passport-photo-maker/">Passport Photo Maker</a> detects the face, offers common passport and visa presets, checks head height and exports a 300 DPI JPEG. You can also use the <a href="/media-and-motion/image-photo-editor/">Image &amp; Photo Editor</a> for a manual crop, but the passport tool is faster when you need a standard size.` }
+      { p: `The detects the face, offers common passport and visa presets, checks head height and exports a 300 DPI JPEG. You can also use the <a href="/media-and-motion/image-photo-editor/">Image &amp; Photo Editor</a> for a manual crop, but the passport tool is faster when you need a standard size.` }
     ],
     faq: [
       { q: 'Can I take my own passport photo?', a: 'Many countries allow it if the photo meets every rule. Use even lighting, a plain background, a neutral expression and the correct crop. Some paper applications still require a professional stamp.' },
@@ -236,7 +236,7 @@ const posts = [
       'You do not need a studio for a valid passport photo. Here is the setup, the shot list and the editing rules that keep a home photo within the rules.',
     tool: {
       name: 'Passport Photo Maker',
-      path: '/media-and-motion/passport-photo-maker/'
+      path: '/media-and-motion/image-photo-editor/'
     },
     related: [
       { label: 'Passport photo sizes by country', path: '/blog/passport-photo-sizes-by-country/' },
@@ -282,7 +282,7 @@ const posts = [
         `The photo is older than the allowed period, or it does not match the current appearance.`
       ] },
       { h: `Crop with the passport tool` },
-      { p: `The <a href="/media-and-motion/passport-photo-maker/">Passport Photo Maker</a> detects the face and offers US, UK, Canada, Australia, ICAO and India presets. It checks head height and exports a 300 DPI JPEG. If you prefer a manual crop, the <a href="/media-and-motion/image-photo-editor/">Image &amp; Photo Editor</a> can do it, but you will need to measure the head height yourself.` },
+      { p: `The detects the face and offers US, UK, Canada, Australia, ICAO and India presets. It checks head height and exports a 300 DPI JPEG. If you prefer a manual crop, the <a href="/media-and-motion/image-photo-editor/">Image &amp; Photo Editor</a> can do it, but you will need to measure the head height yourself.` },
       { callout: `Keep the original, unedited photo. If the application asks for a different crop or a larger file, you can start again without reshooting.` }
     ],
     faq: [
