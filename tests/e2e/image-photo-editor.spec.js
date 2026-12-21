@@ -539,7 +539,7 @@ test.describe('Image & Photo Editor', () => {
     expect(scripts.workerLoader).toBe(0);
     expect(scripts.processing).toBe(1);
     expect(scripts.site).toBe(1);
-    expect(scripts.search).toBe(1);
+    expect(scripts.search).toBe(0); // search index is lazy-loaded on first search open (Group 6)
   });
 
   test('keeps exactly one GTM container and one gtag bootstrap', async ({ page }) => {

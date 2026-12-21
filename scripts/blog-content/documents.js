@@ -221,7 +221,7 @@ const posts = [
       'Most rejected uploads fail on a rule that was written on the form. This checklist covers size, format, background and the final verification step.',
     tool: {
       name: 'Passport Photo Maker',
-      path: '/media-and-motion/passport-photo-maker/'
+      path: '/media-and-motion/image-photo-editor/'
     },
     related: [
       { label: 'Passport photo sizes by country', path: '/blog/passport-photo-sizes-by-country/' },
@@ -252,7 +252,7 @@ const posts = [
       ] },
       { h: `Crop, resize, then compress` },
       { ol: [
-        `Crop to the required aspect ratio. Use the <a href="/media-and-motion/passport-photo-maker/">Passport Photo Maker</a> for a standard passport or visa size; it detects the face and checks head height.`,
+        `Crop to the required aspect ratio. Use the for a standard passport or visa size; it detects the face and checks head height.`,
         `Resize to the required pixel dimensions. Do not upscale a tiny image and expect more detail.`,
         `Export a JPEG at the quality the form accepts. If the limit is tight, use the <a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a> to reduce the file size.`,
         `Reopen the downloaded file and check its dimensions and size in the file properties.`,

@@ -37,9 +37,12 @@
   gtag('js', new Date());
 </script>
 <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Online Video Compressor – Reduce Video File Size | LetitEdit</title>
-<meta name="description" content="Compress MP4, WebM, MOV, M4V and MKV in your browser. Choose a preset or target size, resize, keep audio and download a re-encoded file. No upload.">
+<title>Compress Video to 25MB / Exact MB for Discord, WhatsApp, Email | LetitEdit</title>
+<meta name="description" content="Compress video to an exact MB target — 8, 10, 16, 25 or 50 MB presets for Discord-size, WhatsApp-size and email-safe sharing, or a custom size. MP4, WebM, MOV, M4V and MKV re-encoded in your browser. No upload.">
 <meta name="theme-color" content="#2563EB">
 <link rel="canonical" href="https://letitedit.com/media-and-motion/video-compressor/">
 <meta property="og:image" content="https://letitedit.com/assets/og-letitedit.jpg">
@@ -50,8 +53,8 @@
 <meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
 <meta name="twitter:image:alt" content="LetitEdit — free browser tools for images, video and audio">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Free Online Video Compressor – Reduce Video File Size | LetitEdit">
-<meta property="og:description" content="Compress MP4, WebM, MOV, M4V and MKV videos in your browser. Choose a quality mode, target bitrate or file size, resize, keep the audio and download a real MP4 or WebM file. Processing stays on your device.">
+<meta property="og:title" content="Compress Video to 25MB / Exact MB for Discord, WhatsApp, Email | LetitEdit">
+<meta property="og:description" content="Pick an exact-MB target (8/10/16/25/50 MB or custom) for Discord-size, WhatsApp-size or email-safe sharing, or use a quality preset. MP4, WebM, MOV, M4V and MKV are re-encoded on your device; nothing is uploaded.">
 <meta property="og:url" content="https://letitedit.com/media-and-motion/video-compressor/">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
@@ -76,15 +79,17 @@
     },
     {
       "@type": "SoftwareApplication",
-      "name": "Free Online Video Compressor",
+      "name": "Compress Video to Exact MB (25MB, 16MB, 10MB)",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "Any modern browser",
       "url": "https://letitedit.com/media-and-motion/video-compressor/",
-      "description": "Compress a video in the browser with High quality, Balanced, Smallest file or advanced bitrate, target-size, CRF, frame-rate, resolution and audio controls. Export a genuinely re-encoded MP4 or WebM file. Files are processed locally and are not uploaded.",
+      "description": "Compress a video to an exact-MB target with 8, 10, 16, 25 and 50 MB presets plus a custom target, or use High quality, Balanced, Smallest file and advanced bitrate, CRF, frame-rate, resolution and audio controls. Export a genuinely re-encoded MP4 or WebM file. Files are processed locally and are not uploaded.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "featureList": [
         "High Quality, Balanced and Smallest File compression modes",
+        "Exact-MB target presets (8/10/16/25/50 MB) plus a custom target size",
         "Advanced bitrate, target file size and constant-quality controls",
+        "Step-down resolution and frame-rate recommendation when a target is too tight for the current size",
         "Resolution presets from 4K to 360p plus custom dimensions",
         "Optional frame-rate cap that drops frames without duplicating them",
         "Keep or remove audio with a selectable audio bitrate",
@@ -145,12 +150,23 @@
           "@type": "Question",
           "name": "Why is an output format or codec disabled?",
           "acceptedAnswer": { "@type": "Answer", "text": "The tool asks the browser which codecs it can actually encode at the chosen resolution. A format or codec that is unavailable is disabled with an explanation instead of producing a broken file." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I compress a video to 25MB or another exact MB size?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Add the video, then press an exact-MB preset (8, 10, 16, 25 or 50 MB) or Custom. The tool switches to Advanced target-size mode and converts the target into a video bitrate for the clip duration. It is a goal, not a guarantee: the result panel shows the target MB against the measured final MB and warns clearly if the file came out over target." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which target should I pick for Discord, WhatsApp or email?",
+          "acceptedAnswer": { "@type": "Answer", "text": "As commonly requested starting points: 16 MB is a WhatsApp-size target, 25 MB is a Discord-size target and 10 MB is an email-safe target. Limits checked Dec 2026 and change often — verify in the app; custom target overrides. If an app rejects the file, re-compress with a slightly lower custom target." }
         }
       ]
     }
   ]
 }
 </script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="vc-page saas-tool">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -181,11 +197,12 @@
   <div class="container">
     <div class="tool-hero-copy">
       <span class="eyebrow">Media &amp; Motion · Video Editing · Live tool</span>
-    <h1>Free Online Video Compressor</h1>
-    <p>Reduce a video's real file size by decoding and re-encoding it with settings you control. Pick High Quality, Balanced or Smallest File, or open the advanced controls for bitrate, target size, CRF, resolution, frame rate and audio. The compressed MP4 or WebM is created on your device and never uploaded.</p>
+    <h1>Compress Video to 25MB / Exact MB for Discord, WhatsApp, Email</h1>
+    <p>Need a video under a specific size? Pick an exact-MB target — 8, 10, 16, 25 or 50 MB, or your own custom size — and this tool converts it into an encoder bitrate for your clip, then reports the measured final size against the target. Quality presets (High Quality, Balanced, Smallest File) and advanced bitrate, CRF, resolution, frame-rate and audio controls are still here. The compressed MP4 or WebM is created on your device and never uploaded.</p>
     <ul class="vc-hero-points saas-hero-points">
       <li>Runs on your device</li>
       <li>Real re-encoding</li>
+      <li>Exact-MB target presets</li>
       <li>Honest before-and-after sizes</li>
       <li>MP4 and WebM output</li>
     </ul>
@@ -249,7 +266,7 @@
 
       <div class="vc-editor" data-editor hidden>
         <div class="vc-filebar">
-          <div class="vc-file-thumb"><img data-file-thumb alt="" hidden></div>
+          <div class="vc-file-thumb"><img decoding="async" data-file-thumb alt="" hidden></div>
           <div class="vc-file-info">
             <strong data-file-name>—</strong>
             <p data-file-meta>—</p>
@@ -327,6 +344,20 @@
 
           <aside class="vc-side" aria-labelledby="settings-title">
             <h3 id="settings-title">Compression settings</h3>
+
+            <fieldset class="vc-fieldset vc-target-presets">
+              <legend>Exact-MB target</legend>
+              <p class="vc-hint">One tap switches to Advanced target-size mode with that goal. The final size is measured after export and compared with the target.</p>
+              <div class="vc-preset-grid" role="group" aria-label="Exact megabyte target presets">
+                <button class="vc-preset-btn" type="button" data-target-preset="8" aria-pressed="false"><strong>8 MB</strong><small>small attachment</small></button>
+                <button class="vc-preset-btn" type="button" data-target-preset="10" aria-pressed="false"><strong>10 MB</strong><small>email-safe target</small></button>
+                <button class="vc-preset-btn" type="button" data-target-preset="16" aria-pressed="false"><strong>16 MB</strong><small>WhatsApp-size target</small></button>
+                <button class="vc-preset-btn" type="button" data-target-preset="25" aria-pressed="false"><strong>25 MB</strong><small>Discord-size target, commonly requested</small></button>
+                <button class="vc-preset-btn" type="button" data-target-preset="50" aria-pressed="false"><strong>50 MB</strong><small>larger share</small></button>
+                <button class="vc-preset-btn" type="button" data-target-custom aria-pressed="false"><strong>Custom</strong><small>type your own MB</small></button>
+              </div>
+              <p class="vc-hint">Limits checked Dec 2026 and change often — verify in the app; custom target overrides.</p>
+            </fieldset>
 
             <fieldset class="vc-fieldset">
               <legend>Compression mode</legend>
@@ -473,6 +504,10 @@
               <p class="vc-export-note" data-export-note>Upload a video to enable compression.</p>
               <p class="vc-hint" data-output-summary>Add a video to see the compression plan.</p>
               <p class="vc-hint vc-target-hint" data-target-hint hidden></p>
+              <div class="vc-stepdown" data-stepdown hidden>
+                <p data-stepdown-text></p>
+                <button class="vc-btn vc-btn-secondary vc-btn-small" type="button" data-apply-stepdown>Apply step-down</button>
+              </div>
             </div>
           </aside>
         </div>
@@ -498,6 +533,7 @@
             <div class="vc-compare-saved"><span data-result-saved>— saved</span><strong data-result-percent>—</strong></div>
           </div>
           <p class="vc-result-warning" data-result-warning hidden></p>
+          <p class="vc-result-warning vc-result-target-warning" data-result-target-warning hidden></p>
           <video class="vc-result-video" data-result-video controls playsinline aria-label="Compressed video preview"></video>
           <dl class="vc-result-meta">
             <div><dt>File</dt><dd data-result-name>—</dd></div>
@@ -506,6 +542,7 @@
             <div><dt>Duration</dt><dd data-result-duration>—</dd></div>
             <div><dt>Audio</dt><dd data-result-audio>—</dd></div>
             <div><dt>Mode</dt><dd data-result-mode>—</dd></div>
+            <div data-result-target-row hidden><dt>Target vs final</dt><dd data-result-target>—</dd></div>
             <div><dt>Size saved</dt><dd data-result-saved-bytes>—</dd></div>
             <div><dt>Reduction</dt><dd data-result-reduction>—</dd></div>
           </dl>
@@ -541,6 +578,26 @@
         <li><strong>Compress and wait for real progress.</strong> The worker reports the video, audio and finalizing stages. You can cancel safely while it runs.</li>
         <li><strong>Check the measured result.</strong> Compare before and after, read the saved bytes and percentage, preview the compressed video, then download it.</li>
       </ol>
+
+      <h2>Compress to an exact MB: 25MB, 16MB, 10MB and custom targets</h2>
+      <p>This page is the exact-MB tool: you give it a size goal and it works out the video bitrate that goal allows for your clip's duration, after reserving room for audio and container overhead. Pressing a preset switches you into Advanced target-size mode so you can see and adjust that number. For a step-by-step walkthrough aimed at one app, see the separate guide linked under Related; this page is where the size maths happens.</p>
+      <p>A target is a goal, not a guarantee. Scene complexity and encoder behaviour mean the measured file can land a little above or below it, which is why the result panel shows <strong>target MB vs final MB</strong> and warns in plain language when the result is over target. If that happens, re-compress with a slightly lower custom target, step the resolution or frame rate down, or remove the audio.</p>
+      <p>When a target leaves too few bits per pixel for the current resolution and frame rate, the plan shows a step-down recommendation — a lower resolution tier and, where it helps, a frame-rate cap — with a one-click apply button. A smaller frame at the same bitrate usually looks cleaner than a large frame starved of bits.</p>
+      <div class="vc-table-wrap">
+        <table class="vc-table">
+          <caption>Exact-MB presets on this page. Limits checked Dec 2026 and change often — verify in the app; custom target overrides.</caption>
+          <thead><tr><th scope="col">Preset</th><th scope="col">Commonly requested for</th><th scope="col">Note</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">8 MB</th><td>Small attachments and strict upload forms</td><td>Expect a visible quality drop on long or detailed clips; consider 480p.</td></tr>
+            <tr><th scope="row">10 MB</th><td>Email-safe target</td><td>A cautious size for mailboxes and forms that reject large attachments.</td></tr>
+            <tr><th scope="row">16 MB</th><td>WhatsApp-size target</td><td>A commonly requested size for chat sharing; verify the current limit in the app.</td></tr>
+            <tr><th scope="row">25 MB</th><td>Discord-size target, commonly requested</td><td>Verify your current upload allowance in the app before relying on it.</td></tr>
+            <tr><th scope="row">50 MB</th><td>Larger shares and cloud links</td><td>Keeps more detail on longer clips while staying easy to send.</td></tr>
+            <tr><th scope="row">Custom</th><td>Any exact MB goal</td><td>Overrides every preset; use it when an app states its own limit.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Limits checked Dec 2026 and change often — verify in the app; custom target overrides.</p>
 
       <h2>Compression modes explained</h2>
       <ul>
@@ -606,6 +663,8 @@
         <details class="faq-item"><summary>Can I remove the audio to make the file smaller?</summary><p>Yes. Choose Remove audio in the advanced settings. The exported file then has no audio track. Leaving audio enabled preserves it and lets you pick an audio bitrate from 64 to 256 kbps.</p></details>
         <details class="faq-item"><summary>Will compressing improve the quality?</summary><p>No. Compression removes data to make the file smaller, so quality can stay close to the source but cannot improve. Upscaling the resolution also cannot add real detail. Keep the original resolution and a high bitrate when quality matters most.</p></details>
         <details class="faq-item"><summary>Why is an output format or codec disabled?</summary><p>The tool asks the browser which codecs it can actually encode at the chosen resolution. A format or codec that is unavailable is disabled with an explanation instead of producing a broken file.</p></details>
+        <details class="faq-item"><summary>How do I compress a video to 25MB or another exact MB size?</summary><p>Add the video, then press an exact-MB preset (8, 10, 16, 25 or 50 MB) or Custom. The tool switches to Advanced target-size mode and converts the target into a video bitrate for the clip duration. It is a goal, not a guarantee: the result panel shows the target MB against the measured final MB and warns clearly if the file came out over target.</p></details>
+        <details class="faq-item"><summary>Which target should I pick for Discord, WhatsApp or email?</summary><p>As commonly requested starting points: 16 MB is a WhatsApp-size target, 25 MB is a Discord-size target and 10 MB is an email-safe target. Limits checked Dec 2026 and change often — verify in the app; custom target overrides. If an app rejects the file, re-compress with a slightly lower custom target.</p></details>
       </div>
     </article>
 
@@ -616,6 +675,7 @@
           <li>Input <span>MP4, MOV, M4V, WebM, MKV*</span></li>
           <li>Output <span>MP4 (H.264/AAC), WebM (VP9/VP8/Opus)</span></li>
           <li>Modes <span>High, Balanced, Smallest, Advanced</span></li>
+          <li>Exact-MB presets <span>8 / 10 / 16 / 25 / 50 MB + custom</span></li>
           <li>Resolution <span>Original, 4K–360p, custom</span></li>
           <li>Rate control <span>Bitrate, target size or CRF</span></li>
           <li>Frame rate <span>Original or capped at 60/50/30/25/24</span></li>
@@ -629,15 +689,15 @@
       <div class="info-card">
         <h2>Related</h2>
         <ul class="related-list">
-          <li><a href="/how-to/compress-video-for-whatsapp/"><span class="related-icon" aria-hidden="true">📉</span><span>How to: Compress a Video for WhatsApp</span></a></li>
+          <li><a href="/how-to/compress-video-for-whatsapp/"><span class="related-icon" aria-hidden="true">📉</span><span>How to: Compress a Video for WhatsApp (step-by-step guide)</span></a></li>
           <li><a href="/media-and-motion/video-trimmer/"><span class="related-icon" aria-hidden="true">✂️</span><span>Video Trimmer</span></a></li>
           <li><a href="/media-and-motion/video-cropper/"><span class="related-icon" aria-hidden="true">🔲</span><span>Video Cropper</span></a></li>
           <li><a href="/media-and-motion/video-resizer/"><span class="related-icon" aria-hidden="true">↔️</span><span>Video Resizer</span></a></li>
           <li><a href="/media-and-motion/video-merger/"><span class="related-icon" aria-hidden="true">🔗</span><span>Video Merger</span></a></li>
           <li><a href="/categories/video-editing/"><span class="related-icon" aria-hidden="true">🎬</span><span>Video Editing category</span></a></li>
-          <li><a href="/categories/"><span class="related-icon" aria-hidden="true">🧭</span><span>All categories</span></a></li>
+          <li><a href="/categories/"><span class="related-icon" aria-hidden="true">🧭</span><span>Live categories</span></a></li>
         </ul>
-        <p><a class="text-link" href="/categories/">Browse all 28 categories →</a></p>
+        <p><a class="text-link" href="/categories/">Browse live categories →</a></p>
       </div>
     </aside>
   </div>
@@ -680,42 +740,23 @@
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-categories">
-      <h3>All categories</h3>
+      <h3>Live categories</h3>
       <ul class="footer-category-list">
         <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
         <li><a href="/categories/video-editing/">Video Editing</a></li>
         <li><a href="/categories/audio-music-editing/">Audio &amp; Music Editing</a></li>
         <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
         <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
-        <li><a href="/categories/graphic-design-creative-editing/">Graphic Design &amp; Creative Editing</a></li>
-        <li><a href="/categories/web-code-editing/">Web &amp; Code Editing</a></li>
-        <li><a href="/categories/diagram-presentation-productivity-design/">Diagram, Presentation &amp; Productivity Design</a></li>
-        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
         <li><a href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></li>
-        <li><a href="/categories/ai-image-enhancement-restoration/">AI Image Enhancement &amp; Restoration</a></li>
-        <li><a href="/categories/3d-design-model-editing/">3D Design &amp; Model Editing</a></li>
         <li><a href="/categories/animation-motion-graphics/">Animation &amp; Motion Graphics</a></li>
-        <li><a href="/categories/font-typography-editing/">Font &amp; Typography Editing</a></li>
-        <li><a href="/categories/color-gradient-tools/">Color &amp; Gradient Tools</a></li>
-        <li><a href="/categories/logo-branding-tools/">Logo &amp; Branding Tools</a></li>
-        <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a></li>
-        <li><a href="/categories/screenshot-screen-image-editing/">Screenshot &amp; Screen Image Editing</a></li>
-        <li><a href="/categories/data-visualization-infographic-editing/">Data Visualization &amp; Infographic Editing</a></li>
-        <li><a href="/categories/ebook-publishing-tools/">eBook &amp; Publishing Tools</a></li>
-        <li><a href="/categories/email-newsletter-design/">Email &amp; Newsletter Design</a></li>
-        <li><a href="/categories/sound-effects-voice-design/">Sound Effects &amp; Voice Design</a></li>
-        <li><a href="/categories/cad-technical-drawing/">CAD &amp; Technical Drawing</a></li>
-        <li><a href="/categories/signature-document-annotation/">Signature &amp; Document Annotation</a></li>
-        <li><a href="/categories/ui-ux-website-design-tools/">UI/UX &amp; Website Design Tools</a></li>
-        <li><a href="/categories/print-marketing-material-design/">Print &amp; Marketing Material Design</a></li>
-        <li><a href="/categories/metadata-file-information-editing/">Metadata &amp; File Information Editing</a></li>
-        <li><a href="/categories/digital-drawing-illustration/">Digital Drawing &amp; Illustration</a></li>
+          <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
       </ul>
-      <a class="footer-all-categories" href="/categories/">Browse all 28 categories →</a>
+      <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
     </div>
     <div class="footer-promise">
       <span aria-hidden="true">🔒</span>
@@ -728,7 +769,9 @@
   </div>
 </footer>
 
-<script src="../../js/inline-nav.js"></script>
+<script src="../../js/inline-nav.js" defer></script>
 <script type="module" src="../../js/video-compressor.js"></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>

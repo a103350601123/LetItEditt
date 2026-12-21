@@ -32,6 +32,9 @@
     gtag('js', new Date());
   </script>
   <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How-to Guides for Images, Audio &amp; Video | LetitEdit</title>
   <meta name="description" content="Practical guides for compressing, trimming, converting and resizing images, audio and video in your browser. Each guide links to a free tool with no upload.">
@@ -55,6 +58,7 @@
   <link rel="stylesheet" href="/css/saas.css">
   <link rel="stylesheet" href="/css/how-to.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"How-to guides","item":"https://letitedit.com/how-to/"}]},{"@type":"CollectionPage","name":"How-to guides for real file tasks","description":"Practical guides for compressing, trimming, converting and resizing images, audio and video in your browser.","url":"https://letitedit.com/how-to/"},{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Compress a JPG to 100 KB","url":"https://letitedit.com/how-to/compress-jpg-to-100kb/"},{"@type":"ListItem","position":2,"name":"Compress an Image to 200 KB","url":"https://letitedit.com/how-to/compress-image-to-200kb/"},{"@type":"ListItem","position":3,"name":"Trim an MP3 Online","url":"https://letitedit.com/how-to/trim-mp3-online/"},{"@type":"ListItem","position":4,"name":"Merge Audio Files Online","url":"https://letitedit.com/how-to/merge-audio-files-online/"},{"@type":"ListItem","position":5,"name":"Convert WAV to MP3","url":"https://letitedit.com/how-to/convert-wav-to-mp3/"},{"@type":"ListItem","position":6,"name":"Enhance a Voice Recording","url":"https://letitedit.com/how-to/enhance-voice-recording/"},{"@type":"ListItem","position":7,"name":"Trim a Video Online","url":"https://letitedit.com/how-to/trim-video-online/"},{"@type":"ListItem","position":8,"name":"Resize a Video for TikTok","url":"https://letitedit.com/how-to/resize-video-for-tiktok/"},{"@type":"ListItem","position":9,"name":"Remove the Background From a Logo","url":"https://letitedit.com/how-to/remove-background-from-logo/"},{"@type":"ListItem","position":10,"name":"Compress a Video for WhatsApp","url":"https://letitedit.com/how-to/compress-video-for-whatsapp/"}]}]}</script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="howto-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -192,7 +196,7 @@
 
   <section class="cat-cta" aria-label="Browse tools">
     <div class="container cat-cta-inner">
-      <div><span class="eyebrow">Prefer the tool?</span><h2>Browse all 27 live tools.</h2><p>Every tool page documents formats, limits and how files are handled.</p></div>
+      <div><span class="eyebrow">Prefer the tool?</span><h2>Browse all 225 live tools.</h2><p>Every tool page documents formats, limits and how files are handled.</p></div>
       <div class="cat-cta-actions"><a class="btn btn-primary" href="/categories/">Browse categories</a><a class="btn btn-ghost" href="/">Home</a></div>
     </div>
   </section>
@@ -233,8 +237,24 @@
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
         </ul>
       </div>
+    </div>
+    <div class="footer-categories">
+      <h3>Live categories</h3>
+      <ul class="footer-category-list">
+        <li><a href="/categories/image-photo-editing/">Image & Photo Editing</a></li>
+        <li><a href="/categories/video-editing/">Video Editing</a></li>
+        <li><a href="/categories/audio-music-editing/">Audio & Music Editing</a></li>
+        <li><a href="/categories/pdf-document-editing/">PDF & Document Editing</a></li>
+        <li><a href="/categories/text-writing-editing/">Text & Writing Editing</a></li>
+        <li><a href="/categories/face-portrait-editing/">Face & Portrait Editing</a></li>
+        <li><a href="/categories/animation-motion-graphics/">Animation & Motion Graphics</a></li>
+        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode & Utility Design</a></li>
+        <li><a href="/categories/web-code-editing/">Developer Tools</a></li>
+      </ul>
+      <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> LetitEdit.com</span>
@@ -242,7 +262,8 @@
     </div>
   </div>
 </footer>
-<script src="/js/search-index.js"></script>
-<script src="/js/site.js"></script>
+<script src="/js/site.js" defer></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>

@@ -894,3 +894,14 @@
   .fx-btn, .fx-drop, .fx-related-card, .face-tool-card { transition: none; }
   .fx-spinner { animation-duration: 2s; }
 }
+
+/* Group 1: mobile touch targets on face tools */
+.fx-btn, .fx-select, .fx-check { min-height: 44px; }
+.fx-check { display: flex; align-items: center; }
+.fx-swatch { min-width: 44px; min-height: 44px; }
+.fx-canvas-wrap canvas { max-width: 100%; height: auto; touch-action: none; }
+.fx-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 680px) {
+  .fx-bottom-actions { flex-wrap: wrap; }
+  .fx-bottom-actions .fx-btn { flex: 1 1 100%; }
+}

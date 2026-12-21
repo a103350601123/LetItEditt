@@ -757,3 +757,10 @@
   .bgr-progress-bar { transition: none; }
   .bgr-progress-bar.is-indeterminate { animation: none; }
 }
+
+.bgr-compare-slider {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: .85rem; color: #334155; min-height: 44px;
+}
+.bgr-compare-slider input[type="range"] { width: 130px; min-height: 44px; accent-color: #2563eb; }
+@media (max-width: 560px) { .bgr-compare-slider input[type="range"] { width: 90px; } }

@@ -1,0 +1,118 @@
+/* Media toolkit (Group 4): MP4 to MP3, Video to GIF.
+   Builds on doc-tools.css panels/buttons. Brand: #2563eb primary,
+   #60a5fa accent, #eff6ff soft surface, #0f172a ink.
+   All interactive targets are at least 44px; layout must not
+   overflow horizontally at 320px. */
+
+.med-drop {
+  border: 2px dashed #60a5fa;
+  border-radius: 16px;
+  background: #eff6ff;
+  padding: 28px 18px;
+  text-align: center;
+  cursor: pointer;
+  min-height: 44px;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.med-drop:hover, .med-drop:focus-visible { border-color: #2563eb; outline: none; }
+.med-drop.is-dragover { background: #dbeafe; border-color: #2563eb; }
+.med-drop strong { display: block; color: #0f172a; font-size: 1.05rem; margin-bottom: 6px; }
+.med-drop span { color: #475569; font-size: .92rem; overflow-wrap: anywhere; }
+
+.med-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 14px;
+}
+.med-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.med-field > span, .med-field > label { font-weight: 600; color: #0f172a; font-size: .92rem; }
+.med-field select, .med-field input[type="number"] {
+  min-height: 44px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font: inherit;
+  background: #fff;
+  color: #0f172a;
+  width: 100%;
+  box-sizing: border-box;
+}
+.med-field select:focus-visible, .med-field input[type="number"]:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 1px;
+  border-color: #2563eb;
+}
+.med-field select:disabled, .med-field input:disabled { opacity: .55; }
+
+.med-file {
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: #fff;
+  min-width: 0;
+}
+.med-file strong { display: block; color: #0f172a; overflow-wrap: anywhere; }
+.med-file span { color: #475569; font-size: .9rem; overflow-wrap: anywhere; }
+
+.med-stage {
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #0f172a;
+  padding: 10px;
+  text-align: center;
+  overflow: hidden;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.med-stage video, .med-stage img {
+  max-width: 100%;
+  height: auto;
+  max-height: 420px;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto;
+}
+.med-stage.is-light { background: #eff6ff; }
+.med-preview-meta { color: #475569; font-size: .92rem; margin-top: 10px; overflow-wrap: anywhere; }
+.med-preview-meta strong { color: #0f172a; }
+
+.med-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.med-actions .doc-btn { min-height: 48px; flex: 1 1 180px; justify-content: center; }
+.med-actions .doc-btn:disabled { opacity: .55; cursor: not-allowed; }
+
+.med-status { min-height: 1.4em; color: #334155; overflow-wrap: anywhere; }
+.med-status.is-error { color: #b91c1c; font-weight: 600; }
+.med-note { color: #475569; font-size: .92rem; overflow-wrap: anywhere; }
+.med-note strong { color: #0f172a; }
+
+.med-result {
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  border-radius: 14px;
+  padding: 14px 16px;
+  color: #0f172a;
+  overflow-wrap: anywhere;
+}
+.med-result a { color: #2563eb; font-weight: 600; }
+
+.med-progress { display: flex; flex-direction: column; gap: 6px; }
+.med-progress-track {
+  height: 12px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+.med-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
+  transition: width .2s ease;
+}
+.med-progress-label { color: #334155; font-size: .92rem; }
+
+@media (max-width: 560px) {
+  .med-actions .doc-btn { flex-basis: 100%; }
+  .med-drop { padding: 22px 12px; }
+}

@@ -32,6 +32,9 @@
     gtag('js', new Date());
   </script>
   <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How to Improve a Noisy Voice Recording (Honestly) | LetitEdit</title>
   <meta name="description" content="Reduce background noise in a voice note or interview without making it sound robotic. Learn what noise reduction can fix and what it cannot.">
@@ -55,6 +58,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/css/site.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://letitedit.com/blog/"},{"@type":"ListItem","position":3,"name":"How to Improve a Noisy Voice Recording (Honestly)","item":"https://letitedit.com/blog/improve-noisy-voice-recording/"}]},{"@type":"BlogPosting","headline":"How to Improve a Noisy Voice Recording (Honestly)","description":"Reduce background noise in a voice note or interview without making it sound robotic. Learn what noise reduction can fix and what it cannot.","datePublished":"2026-11-30","dateModified":"2026-11-30","mainEntityOfPage":"https://letitedit.com/blog/improve-noisy-voice-recording/","url":"https://letitedit.com/blog/improve-noisy-voice-recording/","image":"https://letitedit.com/assets/og-letitedit.jpg","articleSection":"Audio & Music Editing","keywords":"Voice recording, Noise reduction, Audio quality","wordCount":554,"timeRequired":"PT3M","author":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/about/"},"publisher":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/","logo":{"@type":"ImageObject","url":"https://letitedit.com/assets/og-letitedit.jpg"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the voice enhancer upload my recording?","acceptedAnswer":{"@type":"Answer","text":"No. The RNNoise model runs locally in your browser and the enhanced WAV is created on your device."}},{"@type":"Question","name":"Can it remove echo?","acceptedAnswer":{"@type":"Answer","text":"Only a little. Echo is a room problem and is much harder to remove than steady background noise. Recording closer to the microphone in a softer room gives a better result."}},{"@type":"Question","name":"Will it make my voice sound robotic?","acceptedAnswer":{"@type":"Answer","text":"Aggressive settings can. Use a moderate setting, compare the original and enhanced versions, and check consonants on headphones."}},{"@type":"Question","name":"Does it work on music?","acceptedAnswer":{"@type":"Answer","text":"It is designed for speech. Music and sound effects may lose detail or change character, so use a music-specific tool instead."}}]}]}</script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="blog-article-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -256,8 +260,23 @@
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
         </ul>
       </div>
+    </div>
+    <div class="footer-categories">
+      <h3>Live categories</h3>
+      <ul class="footer-category-list">
+        <li><a href="/categories/image-photo-editing/">Image & Photo Editing</a></li>
+        <li><a href="/categories/video-editing/">Video Editing</a></li>
+        <li><a href="/categories/audio-music-editing/">Audio & Music Editing</a></li>
+        <li><a href="/categories/pdf-document-editing/">PDF & Document Editing</a></li>
+        <li><a href="/categories/text-writing-editing/">Text & Writing Editing</a></li>
+        <li><a href="/categories/face-portrait-editing/">Face & Portrait Editing</a></li>
+        <li><a href="/categories/animation-motion-graphics/">Animation & Motion Graphics</a></li>
+        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode & Utility Design</a></li>
+      </ul>
+      <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> LetitEdit.com</span>
@@ -265,7 +284,8 @@
     </div>
   </div>
 </footer>
-<script src="/js/search-index.js"></script>
-<script src="/js/site.js"></script>
+<script src="/js/site.js" defer></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>

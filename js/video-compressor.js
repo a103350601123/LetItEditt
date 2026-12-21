@@ -101,6 +101,7 @@
     setupDropzone();
     setupPlayer();
     setupModes();
+    setupTargetPresets();
     setupFormatAndCodec();
     setupResolution();
     setupRateControl();
@@ -195,6 +196,9 @@
       exportNote: '[data-export-note]',
       outputSummary: '[data-output-summary]',
       targetHint: '[data-target-hint]',
+      stepdown: '[data-stepdown]',
+      stepdownText: '[data-stepdown-text]',
+      applyStepdown: '[data-apply-stepdown]',
       progress: '[data-progress]',
       progressTrack: '[data-progress-track]',
       progressBar: '[data-progress-bar]',
@@ -210,6 +214,9 @@
       resultSaved: '[data-result-saved]',
       resultPercent: '[data-result-percent]',
       resultWarning: '[data-result-warning]',
+      resultTargetWarning: '[data-result-target-warning]',
+      resultTargetRow: '[data-result-target-row]',
+      resultTarget: '[data-result-target]',
       resultVideo: '[data-result-video]',
       resultName: '[data-result-name]',
       resultFormat: '[data-result-format]',
@@ -417,6 +424,52 @@
         setMode(input.value);
       });
     });
+  }
+
+  function setupTargetPresets() {
+    document.querySelectorAll('[data-target-preset]').forEach((button) => {
+      button.addEventListener('click', () => applyTargetPreset(Number(button.dataset.targetPreset)));
+    });
+    const custom = document.querySelector('[data-target-custom]');
+    if (custom) {
+      custom.addEventListener('click', () => {
+        applyTargetPreset(state.targetMB, true);
+        if (els.targetSize) {
+          els.targetSize.focus();
+          els.targetSize.select();
+        }
+      });
+    }
+    if (els.applyStepdown) {
+      els.applyStepdown.addEventListener('click', applyStepDown);
+    }
+  }
+
+  /* Exact-MB presets: switch to Advanced + target-size mode and set the
+   * goal. CRF is turned off because constant quality ignores the size
+   * goal; the bitrate derived from the target must be what runs. */
+  function applyTargetPreset(mb, custom) {
+    if (state.exporting) return false;
+    const value = Number(mb);
+    if (!Number.isFinite(value) || value <= 0) return false;
+    state.advancedTouched = true;
+    state.rateMode = 'size';
+    state.targetMB = value;
+    state.crfEnabled = false;
+    if (els.targetSize) els.targetSize.value = String(value);
+    if (els.rateMode) els.rateMode.value = 'size';
+    if (els.crfEnabled) els.crfEnabled.checked = false;
+    clearTargetValidation();
+    setMode('advanced');
+    updateRateUi();
+    updatePlan();
+    updateExportState();
+    document.querySelectorAll('[data-target-preset]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(!custom && Number(button.dataset.targetPreset) === value));
+    });
+    const customButton = document.querySelector('[data-target-custom]');
+    if (customButton) customButton.setAttribute('aria-pressed', String(Boolean(custom)));
+    return true;
   }
 
   function setupFormatAndCodec() {
@@ -1429,6 +1482,113 @@
     return `${mbps} Mbps`;
   }
 
+  /* Below roughly the Smallest File bits-per-pixel floor, a target starves
+   * the current frame size: recommend a resolution tier (and fps cap)
+   * that brings the plan back to that floor, when one exists. */
+  const STEPDOWN_BPP_FLOOR = 0.04;
+  let pendingStepDown = null;
+
+  function targetStepDown() {
+    if (!state.meta || state.mode !== 'advanced' || state.rateMode !== 'size') return null;
+    const bitrate = targetVideoBitrate();
+    if (!Number.isFinite(bitrate) || bitrate < 20000) return null;
+    const pixels = Math.max(2, state.width) * Math.max(2, state.height);
+    const fps = effectiveFps();
+    const bpp = bitrate / (pixels * fps);
+    if (bpp >= STEPDOWN_BPP_FLOOR) return null;
+
+    const fpsOptions = [];
+    for (const cap of [30, 25, 24]) {
+      if (cap < fps - 0.01 && !fpsOptions.includes(cap)) fpsOptions.push(cap);
+    }
+    const tiers = ['1080', '720', '480', '360'];
+    let best = null;
+    for (const tier of tiers) {
+      const dims = dimsFromTier(PRESETS[tier], sourceAspect());
+      const tierPixels = dims.width * dims.height;
+      if (tierPixels >= pixels * 0.95) continue;
+      for (const cap of [0, ...fpsOptions]) {
+        const nextFps = cap > 0 ? Math.min(fps, cap) : fps;
+        const nextBpp = bitrate / (tierPixels * nextFps);
+        const candidate = {
+          resolution: tier,
+          width: dims.width,
+          height: dims.height,
+          fpsCap: cap,
+          fps: nextFps,
+          bpp,
+          nextBpp,
+          meetsFloor: nextBpp >= STEPDOWN_BPP_FLOOR
+        };
+        if (candidate.meetsFloor) return candidate;
+        if (!best || nextBpp > best.nextBpp) best = candidate;
+      }
+    }
+    if (best) return best;
+    /* Already at the smallest tier: an fps cap may still help. */
+    for (const cap of fpsOptions) {
+      const nextBpp = bitrate / (pixels * cap);
+      if (nextBpp > bpp) {
+        return {
+          resolution: null,
+          width: state.width,
+          height: state.height,
+          fpsCap: cap,
+          fps: cap,
+          bpp,
+          nextBpp,
+          meetsFloor: nextBpp >= STEPDOWN_BPP_FLOOR
+        };
+      }
+    }
+    return { resolution: null, width: state.width, height: state.height, fpsCap: 0, fps, bpp, nextBpp: bpp, meetsFloor: false };
+  }
+
+  function updateStepDown() {
+    if (!els.stepdown) return;
+    pendingStepDown = targetStepDown();
+    if (!pendingStepDown) {
+      els.stepdown.hidden = true;
+      if (els.stepdownText) els.stepdownText.textContent = '';
+      return;
+    }
+    const rec = pendingStepDown;
+    const sizeLabel = rec.resolution
+      ? `${PRESET_LABELS[rec.resolution] || rec.resolution} (${rec.width} × ${rec.height})`
+      : `${rec.width} × ${rec.height}`;
+    const fpsLabel = rec.fpsCap ? ` and cap the frame rate at ${rec.fpsCap} fps` : '';
+    els.stepdownText.textContent =
+      `This ${state.targetMB} MB target allows only about ${rec.bpp.toFixed(3)} bits per pixel per frame ` +
+      `at ${state.width} × ${state.height} and ~${Math.round(effectiveFps())} fps, which usually looks soft or blocky. ` +
+      (rec.resolution || rec.fpsCap
+        ? `Stepping down to ${sizeLabel}${fpsLabel} would give about ${rec.nextBpp.toFixed(3)} bits per pixel` +
+          (rec.meetsFloor ? '.' : ' — still tight, so a shorter clip or a larger target would help more.')
+        : 'No smaller tier is available here; a shorter clip, removing audio or a larger target would help more.');
+    if (els.applyStepdown) {
+      els.applyStepdown.hidden = !(rec.resolution || rec.fpsCap);
+      els.applyStepdown.textContent =
+        'Apply ' + sizeLabel + (rec.fpsCap ? ` + ${rec.fpsCap} fps cap` : '');
+    }
+    els.stepdown.hidden = false;
+  }
+
+  function applyStepDown() {
+    const rec = pendingStepDown || targetStepDown();
+    if (!rec || state.exporting) return false;
+    state.advancedTouched = true;
+    if (rec.fpsCap) {
+      state.fpsCap = rec.fpsCap;
+      if (els.fpsCap) els.fpsCap.value = String(rec.fpsCap);
+      updateFpsNote();
+    }
+    if (rec.resolution) {
+      setResolution(rec.resolution);
+    }
+    updatePlan();
+    updateExportState();
+    return true;
+  }
+
   function updatePlan() {
     if (!state.meta || !state.file) {
       els.planOriginal.textContent = '—';
@@ -1437,6 +1597,7 @@
       els.planAudio.textContent = '—';
       els.outputSummary.textContent = 'Add a video to see the compression plan.';
       els.targetHint.hidden = true;
+      updateStepDown();
       return;
     }
 
@@ -1465,6 +1626,14 @@
       els.targetHint.hidden = true;
       els.targetHint.textContent = '';
     }
+    document.querySelectorAll('[data-target-preset]').forEach((button) => {
+      const active =
+        state.mode === 'advanced' &&
+        state.rateMode === 'size' &&
+        Number(button.dataset.targetPreset) === state.targetMB;
+      button.setAttribute('aria-pressed', String(active));
+    });
+    updateStepDown();
   }
 
   function videoSupported(format, codec) {
@@ -1822,6 +1991,29 @@
       els.resultWarning.textContent = '';
     }
 
+    const inSizeMode = state.mode === 'advanced' && state.rateMode === 'size';
+    if (els.resultTargetRow) els.resultTargetRow.hidden = !inSizeMode;
+    if (inSizeMode && els.resultTarget) {
+      const targetBytes = state.targetMB * 1024 * 1024;
+      const finalMB = after / (1024 * 1024);
+      els.resultTarget.textContent =
+        `${state.targetMB} MB target → ${finalMB.toFixed(2)} MB final (${formatBytes(after)})`;
+      if (after > targetBytes) {
+        const overMB = (after - targetBytes) / (1024 * 1024);
+        els.resultTargetWarning.hidden = false;
+        els.resultTargetWarning.textContent =
+          `Over target: the final file is ${finalMB.toFixed(2)} MB, about ${overMB.toFixed(2)} MB above your ` +
+          `${state.targetMB} MB target. To get under it, compress again with a slightly lower custom target, ` +
+          'step the resolution or frame rate down, or remove the audio.';
+      } else {
+        els.resultTargetWarning.hidden = true;
+        els.resultTargetWarning.textContent = '';
+      }
+    } else if (els.resultTargetWarning) {
+      els.resultTargetWarning.hidden = true;
+      els.resultTargetWarning.textContent = '';
+    }
+
     els.resultName.textContent = output.filename;
     els.resultFormat.textContent = `${formatLabel(output.extension)} · ${resultFormatDetail(output)}`;
     els.resultResolution.textContent = `${output.width} × ${output.height}`;
@@ -1877,6 +2069,11 @@
     }
     els.download.disabled = true;
     delete els.download.dataset.filename;
+    if (els.resultTargetRow) els.resultTargetRow.hidden = true;
+    if (els.resultTargetWarning) {
+      els.resultTargetWarning.hidden = true;
+      els.resultTargetWarning.textContent = '';
+    }
     if (els.compare) els.compare.classList.remove('is-increase');
   }
 
@@ -1986,6 +2183,11 @@
     });
     if (els.replace) els.replace.disabled = disabled;
     if (els.remove) els.remove.disabled = disabled;
+    els.editor
+      .querySelectorAll('[data-target-preset], [data-target-custom], [data-apply-stepdown]')
+      .forEach((button) => {
+        button.disabled = disabled;
+      });
     els.editor.classList.toggle('is-busy', disabled);
     if (!disabled) {
       updateAudioUi();
@@ -2210,7 +2412,12 @@
           plan: {
             videoBitrate: activeVideoBitrate(),
             audioBitrate: activeAudioBitrate(),
-            targetVideoBitrate: state.mode === 'advanced' && state.rateMode === 'size' ? targetVideoBitrate() : null
+            targetVideoBitrate: state.mode === 'advanced' && state.rateMode === 'size' ? targetVideoBitrate() : null,
+            bitsPerPixel:
+              state.mode === 'advanced' && state.rateMode === 'size' && state.width && state.height
+                ? targetVideoBitrate() / (state.width * state.height * effectiveFps())
+                : null,
+            stepDown: targetStepDown()
           },
           supportChecked: state.supportChecked,
           supportPending: state.supportPending,
@@ -2315,6 +2522,12 @@
         updatePlan();
         updateExportState();
         return true;
+      },
+      applyTargetPreset(mb) {
+        return applyTargetPreset(mb);
+      },
+      applyStepDown() {
+        return applyStepDown();
       },
       setTargetSize(mb) {
         const value = Number(mb);

@@ -1,48 +1,254 @@
 # LetitEdit
 
-> LetitEdit is a free, browser-based tool site for editing images, video, audio, documents, animated text and screen recordings. The 27 published tools need no account. Most process files entirely in the browser; the AI Background Remover sends one image to Cloudflare Images only after explicit consent. The site also publishes 7 live category hubs and 23 original guides. Roadmap categories are noindexed until a tool ships.
+> LetitEdit is a free, browser-based tool site for editing images, video, audio, documents, animated text and screen recordings. The 225 published tools need no account. Most process files entirely in the browser; the AI Background Remover sends one image to Cloudflare Images only after explicit consent. The site also publishes 15 live category hubs and 23 original guides. Roadmap categories are noindexed until a tool ships.
 
 Canonical site: https://letitedit.com/
 
 ## Live tools
 
 - [AI Voice Enhancer](https://letitedit.com/media-and-motion/voice-enhancer/): Reduce background noise and clarify spoken audio with the RNNoise neural network running locally in the browser. Compare the original and enhanced recording, then download a 48 kHz WAV. No upload and no account.
-- [Audio Converter](https://letitedit.com/media-and-motion/audio-converter/): Convert audio files in your browser: MP3, WAV, FLAC, M4A/AAC, OGG/Opus and AIFF. Batch convert, choose bitrate and sample rate, and download real files. Consent before upload.
+- [Audio Converter](https://letitedit.com/media-and-motion/audio-converter/): Convert audio in your browser: M4A, Opus, OGG, WAV, FLAC to MP3 and more. Batch convert, choose bitrate and sample rate. No upload.
 - [Audio Merger](https://letitedit.com/media-and-motion/audio-merger/): Merge audio files online for free. Combine MP3, WAV, M4A, AAC, OGG or FLAC tracks in your browser, reorder them, add gaps or equal-power crossfades, and download a real WAV or MP3 file. Consent before upload.
 - [Audio Trimmer](https://letitedit.com/media-and-motion/audio-trimmer/): Trim audio in your browser for free. Drag start and end handles on the waveform, preview the selection and download a real trimmed WAV or MP3 file. No upload, no account.
 - [Image & Photo Editor](https://letitedit.com/media-and-motion/image-photo-editor/): Edit photos online with LetitEdit. Crop, resize, compress, rotate, adjust colours, add text and shapes, apply filters, and export images in popular formats.
 - [Image Size Compressor](https://letitedit.com/media-and-motion/image-size-compressor/): Compress JPG, PNG and WebP images in your browser. Reduce file size, keep dimensions and transparency, and download results free — no upload.
 - [AI Background Remover](https://letitedit.com/media-and-motion/background-remover/): Remove image backgrounds with Cloudflare AI. Keep hair detail, add transparent, white, colour or studio backgrounds, refine edges and download PNG, JPG or WebP. Consent before upload.
+- [Image Resizer](https://letitedit.com/media-and-motion/image-resizer/): Resize images to exact pixel sizes for social media, forms and documents. Batch processing with ZIP download, fit/fill/stretch modes and JPG, PNG or WebP output. No upload.
+- [Image Converter](https://letitedit.com/media-and-motion/image-converter/): Convert images between JPG, PNG and WebP in batch with quality control, transparency background choice and ZIP download. Runs locally in your browser, no upload.
+- [HEIC to JPG Converter](https://letitedit.com/media-and-motion/heic-to-jpg/): Convert HEIC/HEIF iPhone photos to JPG or PNG in batch using native browser decoding, with ZIP download and honest unsupported-browser guidance. No upload.
 - [Image to Video Generator](https://letitedit.com/media-and-motion/image-to-video/): Turn photos into a video with music in your browser. Choose a Reels, TikTok, Shorts, feed, square or YouTube size, set photo timing, motion and transitions, add music, and export a real MP4 or WebM file locally. No upload.
-- [Screen Recorder](https://letitedit.com/media-and-motion/screen-recorder/): Record your screen, browser tab or application window in your browser. Add microphone or system audio and a webcam overlay, pause and resume, then preview and download the recording. Consent before upload.
-- [Video Compressor](https://letitedit.com/media-and-motion/video-compressor/): Compress MP4, WebM, MOV, M4V and MKV videos in your browser. Choose High, Balanced or Smallest File, set a target bitrate or file size, resize, keep the audio and download a genuinely re-encoded MP4 or WebM file. Consent before upload.
+- [Screen Recorder](https://letitedit.com/media-and-motion/screen-recorder/): Record your screen on desktop, or webcam-only and voice-only on any device including phones. Local preview and download, no upload.
+- [Video Compressor](https://letitedit.com/media-and-motion/video-compressor/): Compress video to an exact MB target for Discord, WhatsApp or email, or by quality mode. Re-encoded MP4 or WebM locally, no upload.
 - [Video Converter](https://letitedit.com/media-and-motion/video-converter/): Convert video to MP4, WebM, MOV or MKV, or extract MP3 audio in your browser. Choose codec, resolution, quality and audio settings, then download a genuinely re-encoded file. No upload, no account.
 - [Video Cropper](https://letitedit.com/media-and-motion/video-cropper/): Crop videos online for free. Select custom crop areas or use aspect ratio presets for YouTube, Instagram and TikTok. Preview and download your cropped video.
 - [Video Editor](https://letitedit.com/media-and-motion/video-editor/): A simple, touch-first video editor in your browser. Upload a video, pick a moment, add text, music, filters or motion, then export a real MP4 or WebM. Files never leave your device.
 - [Video Merger](https://letitedit.com/media-and-motion/video-merger/): Merge multiple videos online for free. Upload, reorder and combine video clips into one file with adjustable output settings. No installation required.
 - [Video Resizer](https://letitedit.com/media-and-motion/video-resizer/): Resize videos online for free. Change a video to 4K, 1440p, 1080p, 720p, 480p or a custom resolution with fit or fill, keep the audio and download a real MP4 or WebM file. Processing stays in your browser.
 - [Video Trimmer](https://letitedit.com/media-and-motion/video-trimmer/): Trim videos online for free. Select exact start and end times, preview your video and download the trimmed result. No installation required.
-- [Passport Photo Maker](https://letitedit.com/media-and-motion/passport-photo-maker/): Make a passport or visa photo in your browser. Detect the face, auto-crop to US, UK, Canada, Australia, ICAO or India sizes, check head height and download a 300 DPI JPEG. No upload.
 - [Face Blur](https://letitedit.com/media-and-motion/face-blur/): Blur or pixelate faces in a photo in your browser. Detect several faces at once, adjust the strength, add a missed face manually and download a PNG. No upload.
 - [Portrait Background Blur](https://letitedit.com/media-and-motion/portrait-background-blur/): Blur the background of a portrait in your browser. Local person segmentation keeps the subject sharp, with adjustable blur, dim, bloom and edge feather. No upload.
 - [Background Replacer](https://letitedit.com/media-and-motion/background-replacer/): Replace a photo background in your browser. Cut out the subject with local segmentation, then add a colour, gradient, another image or a transparent background. No upload.
-- [Profile Picture Auto-Crop](https://letitedit.com/media-and-motion/profile-picture-auto-crop/): Crop a profile picture around the face in your browser. Choose Facebook, LinkedIn, Instagram, X or WhatsApp sizes, adjust the zoom and download a square JPEG. No upload.
-- [Photo to Avatar](https://letitedit.com/media-and-motion/photo-to-avatar/): Turn a portrait into a flat illustrated avatar in your browser. Real segmentation, face-aware cropping and four posterised styles. Honest non-generative output, no upload.
-- [Photo to Profile Picture](https://letitedit.com/media-and-motion/photo-to-profile-picture/): Convert a photo into a profile picture in your browser. Face-aware crop, platform sizes, colour or transparent background, circle PNG and light enhancement. No upload.
 - [Animated Text Generator](https://letitedit.com/media-and-motion/animated-text-generator/): Create animated text in your browser with multiple layers, 131 presets, 140 fonts and 34 templates. Export GIF, WebM, MP4 where supported, PNG, SVG or a PNG sequence. No upload.
 - [PDF Editor](https://letitedit.com/media-and-motion/pdf-editor/): Edit a PDF in your browser. Cover text and add replacement text, highlight, underline, strike, draw freehand ink and add shapes, lines and arrows. Detect page fonts, move and resize edits, undo and redo, then export a flattened PDF that is reopened and verified.
+- [PDF Merger](https://letitedit.com/media-and-motion/pdf-merger/): Merge multiple PDF files into one document in your browser. Reorder files, keep selectable text and download the combined PDF. No upload and no account.
+- [PDF Splitter](https://letitedit.com/media-and-motion/pdf-splitter/): Split a PDF by page ranges, extract selected pages into one PDF, or save every page as its own PDF in a ZIP. Runs locally in your browser with no upload.
+- [PDF Compressor](https://letitedit.com/media-and-motion/pdf-compressor/): Compress a PDF to a target size such as 100KB, 200KB, 500KB or 1MB in your browser. Efficient re-save keeps selectable text; image rebuilds are clearly labelled. No upload.
+- [PDF Organizer](https://letitedit.com/media-and-motion/pdf-organizer/): Reorder, rotate and delete PDF pages in your browser with thumbnails and touch-friendly controls. Download a reorganized PDF with selectable text kept. No upload.
 - [Word Counter & Text Analyzer](https://letitedit.com/media-and-motion/word-counter/): Count words, characters, sentences and paragraphs as you type, or import TXT, DOCX and PDF files. Analyse selected text, repeated words, vocabulary frequency and approximate parts of speech, then download a TXT or PDF report. Processing stays in the browser.
 - [Text to Handwriting Converter](https://letitedit.com/media-and-motion/text-to-handwriting/): Turn typed text into handwriting on lined, grid, dotted or blank paper. Choose from 108 handwriting fonts and 20 paper designs, write in Arabic, Urdu, Persian, Hebrew, Chinese, Japanese, Korean, Hindi, Bengali, Punjabi, Russian and more with automatic right-to-left layout, preview every page, and export a multi-page PDF that matches the preview. Import TXT, DOCX or PDF text, or upload your own font, all processed locally.
+- [MP4 to MP3 Converter](https://letitedit.com/media-and-motion/mp4-to-mp3/): Extract audio from MP4, MOV, WebM or MKV video to MP3, WAV or M4A in your browser. Bitrate and trim controls, no upload.
+- [Video to GIF Maker](https://letitedit.com/media-and-motion/video-to-gif/): Turn a short video clip into an animated GIF in your browser. Trim start and duration, set fps and width, preview and download. No upload.
+- [QR Code Generator](https://letitedit.com/media-and-motion/qr-code-generator/): Create static QR codes for URLs, Wi-Fi, contact cards, WhatsApp, email and SMS in your browser. No expiry, no tracking, PNG and SVG download.
+- [Resume Builder](https://letitedit.com/media-and-motion/resume-builder/): ATS-friendly resume builder with three templates and free real-text PDF and DOCX export. No sign-up, data stays in your browser.
+- [JSON Formatter & Validator](https://letitedit.com/media-and-motion/json-formatter/): Format, validate, minify and sort JSON locally with line and column error locations. No upload.
+- [Case Converter](https://letitedit.com/media-and-motion/case-converter/): Free Case Converter: convert text between UPPER, lower, Title, camelCase, snake_case and more. Local browser processing, no sign-up.
+- [Lorem Ipsum Generator](https://letitedit.com/media-and-motion/lorem-ipsum-generator/): Free Lorem Ipsum Generator: generate placeholder paragraphs, sentences, words or list items. Local browser processing, no sign-up.
+- [Text Cleaner & Formatter](https://letitedit.com/media-and-motion/text-cleaner/): Free Text Cleaner & Formatter: remove extra spaces, blank lines, emojis, punctuation and HTML tags. Local browser processing, no sign-up.
+- [Find and Replace Text](https://letitedit.com/media-and-motion/find-and-replace/): Free Find and Replace Text: find and replace text with optional case-insensitivity and regex. Local browser processing, no sign-up.
+- [Morse Code Translator](https://letitedit.com/media-and-motion/morse-code-translator/): Free Morse Code Translator: translate text to Morse code and back, with audio playback. Local browser processing, no sign-up.
+- [Slug Generator](https://letitedit.com/media-and-motion/slug-generator/): Free Slug Generator: turn titles into clean URL slugs with hyphens or underscores. Local browser processing, no sign-up.
+- [Text Reverser](https://letitedit.com/media-and-motion/text-reverser/): Free Text Reverser: reverse text by characters, words or lines. Local browser processing, no sign-up.
+- [Word Frequency Counter](https://letitedit.com/media-and-motion/word-frequency-counter/): Free Word Frequency Counter: count word frequency and keyword density with a ranked table. Local browser processing, no sign-up.
+- [Remove Line Breaks](https://letitedit.com/media-and-motion/remove-line-breaks/): Free Remove Line Breaks: join wrapped lines into flowing paragraphs or a single line. Local browser processing, no sign-up.
+- [Strikethrough Text Generator](https://letitedit.com/media-and-motion/strikethrough-text-generator/): Free Strikethrough Text Generator: create strikethrough, underline and slash-through Unicode text. Local browser processing, no sign-up.
+- [Base64 Encoder & Decoder](https://letitedit.com/media-and-motion/base64-encoder-decoder/): Free Base64 Encoder & Decoder: encode text or files to Base64 and decode them back, URL-safe included. Local browser processing, no sign-up.
+- [URL Encoder & Decoder](https://letitedit.com/media-and-motion/url-encoder-decoder/): Free URL Encoder & Decoder: percent-encode and decode URLs and query strings safely. Local browser processing, no sign-up.
+- [HTML Entities Encoder & Decoder](https://letitedit.com/media-and-motion/html-entities-encoder-decoder/): Free HTML Entities Encoder & Decoder: escape and unescape HTML entities, named or numeric. Local browser processing, no sign-up.
+- [Hash Generator](https://letitedit.com/media-and-motion/hash-generator/): Free Hash Generator: generate SHA-1/256/384/512 and MD5 hashes, with optional HMAC. Local browser processing, no sign-up.
+- [UUID Generator](https://letitedit.com/media-and-motion/uuid-generator/): Free UUID Generator: generate random version-4 UUIDs in bulk. Local browser processing, no sign-up.
+- [Strong Password Generator](https://letitedit.com/media-and-motion/password-generator/): Free Strong Password Generator: generate strong random passwords with an entropy meter. Local browser processing, no sign-up.
+- [JWT Decoder & Verifier](https://letitedit.com/media-and-motion/jwt-decoder/): Free JWT Decoder & Verifier: decode JWT header and payload, check expiry, verify HS256 signatures. Local browser processing, no sign-up.
+- [Color Converter](https://letitedit.com/media-and-motion/color-converter/): Free Color Converter: convert colors between HEX, RGB, HSL, HSV and CMYK. Local browser processing, no sign-up.
+- [Box Shadow Generator](https://letitedit.com/media-and-motion/box-shadow-generator/): Free Box Shadow Generator: design CSS box shadows with offset, blur, spread and opacity. Local browser processing, no sign-up.
+- [CSS Grid Generator](https://letitedit.com/media-and-motion/css-grid-generator/): Free CSS Grid Generator: build CSS grid layouts visually with columns, rows and gap. Local browser processing, no sign-up.
+- [Flexbox Generator](https://letitedit.com/media-and-motion/flexbox-generator/): Free Flexbox Generator: design flexbox layouts with direction, justify, align and gap. Local browser processing, no sign-up.
+- [Dummy Data Generator](https://letitedit.com/media-and-motion/dummy-data-generator/): Free Dummy Data Generator: generate realistic fake users as JSON, CSV or SQL inserts. Local browser processing, no sign-up.
+- [Code Formatter & Minifier](https://letitedit.com/media-and-motion/code-formatter/): Free Code Formatter & Minifier: beautify or minify JSON, HTML, CSS, JavaScript, XML and SQL. Local browser processing, no sign-up.
+- [Photo Collage Maker](https://letitedit.com/media-and-motion/photo-collage-maker/): Create photo collages from 2–9 photos with layouts, spacing, corner radius and background controls. Local processing, no upload.
+- [Add Text to Photo](https://letitedit.com/media-and-motion/add-text-to-photo/): Add styled text to photos with fonts, colour, outline, shadow and drag positioning. Full-resolution download, local processing.
+- [Add Logo / Watermark to Photo](https://letitedit.com/media-and-motion/add-logo-watermark/): Add a logo or watermark to photos in batch with position, size and opacity controls. ZIP download, local processing.
+- [Blur / Pixelate Image](https://letitedit.com/media-and-motion/image-blur-pixelate/): Brush-blur or pixelate selected areas of an image, or the whole photo, with strength control. Local processing, no upload.
+- [Rotate & Flip Image](https://letitedit.com/media-and-motion/rotate-flip-image/): Rotate images by 90/180/custom angles and flip horizontally or vertically, in batch with ZIP download. Local processing.
+- [Favicon Generator](https://letitedit.com/media-and-motion/favicon-generator/): Generate ICO and PNG favicons in all standard sizes from one image, with HTML snippet and ZIP download. Local processing.
+- [Screenshot Beautifier](https://letitedit.com/media-and-motion/screenshot-beautifier/): Beautify screenshots with gradient backgrounds, padding, rounded corners, shadow and title bar. Local processing.
+- [Black & White / Sepia / Invert](https://letitedit.com/media-and-motion/black-and-white-converter/): Convert images to grayscale, sepia or inverted colours in batch with ZIP download. Local processing.
+- [Image to ASCII Art](https://letitedit.com/media-and-motion/image-to-ascii/): Convert images to ASCII art with charset, width and invert controls. Copy text or download TXT/PNG, locally.
+- [Draw Online / Whiteboard](https://letitedit.com/media-and-motion/draw-whiteboard/): Touch-friendly online whiteboard with pen, eraser, colours, undo and PNG export. No sign-up, local processing.
+- [Add Border to Image](https://letitedit.com/media-and-motion/add-border-to-image/): Add borders and rounded corners to images in batch with width and colour controls. ZIP download, local processing.
+- [Photo Merger](https://letitedit.com/media-and-motion/photo-merger/): Merge up to 6 photos horizontally, vertically or in a grid with spacing control. Local processing, no upload.
+- [OCR — Image to Text](https://letitedit.com/media-and-motion/ocr-image-to-text/): On-device OCR with Tesseract: extract English and Urdu text from images, with confidence score and copy/download. Images never upload.
+- [Voice Recorder](https://letitedit.com/media-and-motion/voice-recorder/): Record voice with live waveform, trim ends, download MP3/WebM. Local processing, no upload.
+- [Subtitle Generator (SRT / VTT)](https://letitedit.com/media-and-motion/subtitle-generator/): Manual subtitle editor with video preview, cue timing, and SRT/WebVTT import/export. Local processing.
+- [YouTube Thumbnail Downloader](https://letitedit.com/media-and-motion/youtube-thumbnail-downloader/): Preview and download YouTube thumbnails in all public sizes from a URL or video ID.
+- [Instagram Font Generator](https://letitedit.com/media-and-motion/instagram-font-generator/): Generate fancy Unicode font styles for Instagram bios and captions with tap-to-copy.
+- [Social Post Formatter](https://letitedit.com/media-and-motion/social-post-formatter/): Format social posts with preserved line breaks and character counts for Instagram, LinkedIn and X.
+- [X / Twitter Character Counter](https://letitedit.com/media-and-motion/twitter-character-counter/): Weighted X/Twitter character counter with URL and wide-character rules, live remaining count.
+- [Invoice Generator](https://letitedit.com/media-and-motion/invoice-generator/): Free Invoice Generator: create a clean invoice with items, tax and discount, then download it as a PDF. Local browser processing, no sign-up.
+- [Quotation Generator](https://letitedit.com/media-and-motion/quotation-generator/): Free Quotation Generator: create a professional quotation with items, tax and discount, then download it as a PDF. Local browser processing, no sign-up.
+- [Business Identity Generator](https://letitedit.com/media-and-motion/business-identity-generator/): Free Business Identity Generator: generate a business name, tagline, monogram and color palette for a new brand idea. Local browser processing, no sign-up.
+- [Advanced Random Number Generator](https://letitedit.com/media-and-motion/random-number-generator/): Free Advanced Random Number Generator: generate random numbers in any range, with decimals, unique values and sorting. Local browser processing, no sign-up.
+- [Random Word Generator](https://letitedit.com/media-and-motion/random-word-generator/): Free Random Word Generator: generate random English words for games, prompts, passwords ideas and brainstorming. Local browser processing, no sign-up.
+- [Random Word Generator from Text](https://letitedit.com/media-and-motion/random-word-from-text-generator/): Free Random Word Generator from Text: pick random words from your own pasted text. Local browser processing, no sign-up.
+- [Random Name Drawing Generator](https://letitedit.com/media-and-motion/random-name-drawing-generator/): Free Random Name Drawing Generator: draw a fair random winner from a list of names. Local browser processing, no sign-up.
+- [Random Phone Number Generator](https://letitedit.com/media-and-motion/random-phone-number-generator/): Free Random Phone Number Generator: generate fictional phone numbers for forms, mockups and testing. Local browser processing, no sign-up.
+- [California Street Address Generator](https://letitedit.com/media-and-motion/california-street-address-generator/): Free California Street Address Generator: generate fictional California street addresses for testing and mockups. Local browser processing, no sign-up.
+- [Japanese Username Generator](https://letitedit.com/media-and-motion/japanese-username-generator/): Free Japanese Username Generator: generate cute Japanese-style usernames for games and social profiles. Local browser processing, no sign-up.
+- [Xbox Gamertag Generator](https://letitedit.com/media-and-motion/xbox-gamertag-generator/): Free Xbox Gamertag Generator: generate Xbox-style gamertag ideas. Local browser processing, no sign-up.
+- [Godly Name Generator](https://letitedit.com/media-and-motion/godly-name-generator/): Free Godly Name Generator: generate majestic god and goddess names for stories and games. Local browser processing, no sign-up.
+- [Flag Maker](https://letitedit.com/media-and-motion/flag-maker/): Free Flag Maker: design your own flag with stripes, a cross or a circle and download it as PNG. Local browser processing, no sign-up.
+- [Pictionary Word Generator](https://letitedit.com/media-and-motion/pictionary-word-generator/): Free Pictionary Word Generator: get a random word to draw for Pictionary and guessing games. Local browser processing, no sign-up.
+- [Random Anime Character Generator](https://letitedit.com/media-and-motion/random-anime-character-generator/): Free Random Anime Character Generator: generate an original anime character with a name, role and power. Local browser processing, no sign-up.
+- [Random Art Drawing Generator](https://letitedit.com/media-and-motion/random-art-drawing-generator/): Free Random Art Drawing Generator: generate random abstract art and download it as PNG. Local browser processing, no sign-up.
+- [AI Prompt Generator](https://letitedit.com/media-and-motion/ai-prompt-generator/): Free AI Prompt Generator: turn a topic into a clear, ready-to-paste prompt for AI chat tools. Local browser processing, no sign-up.
+- [Tally Counter](https://letitedit.com/media-and-motion/tally-counter/): Free Tally Counter: count anything with big tap targets and keyboard support. Local browser processing, no sign-up.
+- [Automatic Counter](https://letitedit.com/media-and-motion/automatic-counter/): Free Automatic Counter: count up automatically at any speed and step size. Local browser processing, no sign-up.
+- [Digit Counter](https://letitedit.com/media-and-motion/digit-counter/): Free Digit Counter: count digits, letters, words and characters in any text. Local browser processing, no sign-up.
+- [Naam Japa Counter](https://letitedit.com/media-and-motion/naam-japa-counter/): Free Naam Japa Counter: count naam japa repetitions toward a 108 mala. Local browser processing, no sign-up.
+- [Radha Naam Jap Counter](https://letitedit.com/media-and-motion/radha-naam-jap-counter/): Free Radha Naam Jap Counter: count Radha naam jap toward a 108 mala. Local browser processing, no sign-up.
+- [Rosary Prayer Counter](https://letitedit.com/media-and-motion/rosary-prayer-counter/): Free Rosary Prayer Counter: count rosary prayers toward 53 Hail Marys. Local browser processing, no sign-up.
+- [Calculate Year of Birth by Age](https://letitedit.com/media-and-motion/birth-year-calculator/): Free Calculate Year of Birth by Age: work out a birth year from an age. Local browser processing, no sign-up.
+- [Lucky Number Calculator by Name](https://letitedit.com/media-and-motion/lucky-number-calculator/): Free Lucky Number Calculator by Name: find a lucky number from a name using letter values. Local browser processing, no sign-up.
+- [Spin The Wheel](https://letitedit.com/media-and-motion/spin-the-wheel/): Free Spin The Wheel: spin a wheel to pick a random winner from your entries. Local browser processing, no sign-up.
+- [Dice Roller](https://letitedit.com/media-and-motion/dice-roller/): Free Dice Roller: roll one or more six-sided dice. Local browser processing, no sign-up.
+- [D20 Dice Roller](https://letitedit.com/media-and-motion/d20-dice-roller/): Free D20 Dice Roller: roll a twenty-sided die for tabletop games. Local browser processing, no sign-up.
+- [DnD Dice Roller](https://letitedit.com/media-and-motion/dnd-dice-roller/): Free DnD Dice Roller: roll D4 to D100 dice with modifiers for tabletop role-playing. Local browser processing, no sign-up.
+- [D2 Dice Roller](https://letitedit.com/media-and-motion/d2-dice-roller/): Free D2 Dice Roller: roll a two-sided die — a fair 1 or 2. Local browser processing, no sign-up.
+- [Heads or Tails Coin Flip](https://letitedit.com/media-and-motion/heads-or-tails-coin-flip/): Free Heads or Tails Coin Flip: flip a coin and settle a decision. Local browser processing, no sign-up.
+- [Flip an Indian Coin](https://letitedit.com/media-and-motion/flip-indian-coin/): Free Flip an Indian Coin: flip an Indian rupee coin — heads or tails. Local browser processing, no sign-up.
+- [Secret Santa Generator](https://letitedit.com/media-and-motion/secret-santa-generator/): Free Secret Santa Generator: pair everyone for Secret Santa so nobody draws themselves. Local browser processing, no sign-up.
+- [Typing Hacker](https://letitedit.com/media-and-motion/typing-hacker/): Free Typing Hacker: type anything and watch hacker-style code appear on screen. Local browser processing, no sign-up.
+- [Missile Interceptor Game](https://letitedit.com/media-and-motion/missile-interceptor-game/): Free Missile Interceptor Game: intercept incoming missiles and protect the city. Local browser processing, no sign-up.
+- [Computer Mouse Simulator](https://letitedit.com/media-and-motion/mouse-simulator/): Free Computer Mouse Simulator: simulate mouse movement and clicks in a safe practice pad. Local browser processing, no sign-up.
+- [Keyboard Simulator](https://letitedit.com/media-and-motion/keyboard-simulator/): Free Keyboard Simulator: type with an on-screen keyboard. Local browser processing, no sign-up.
+- [Tetris](https://letitedit.com/media-and-motion/tetris-game/): Free Tetris: play the classic falling-blocks game in your browser. Local browser processing, no sign-up.
+- [Keyboard Tester](https://letitedit.com/media-and-motion/keyboard-tester/): Free Keyboard Tester: test every key on your keyboard and see its code. Local browser processing, no sign-up.
+- [Mouse Tester](https://letitedit.com/media-and-motion/mouse-tester/): Free Mouse Tester: test mouse buttons, double-click, scroll and movement. Local browser processing, no sign-up.
+- [Phone Vibration Tester](https://letitedit.com/media-and-motion/phone-vibration-tester/): Free Phone Vibration Tester: test your phone vibration motor with different patterns. Local browser processing, no sign-up.
+- [What Is My Display Type](https://letitedit.com/media-and-motion/display-type-checker/): Free What Is My Display Type: see your screen resolution, pixel ratio, color depth and gamut. Local browser processing, no sign-up.
+- [Location Checker](https://letitedit.com/media-and-motion/location-checker/): Free Location Checker: check your current GPS location and accuracy. Local browser processing, no sign-up.
+- [Open Graph Data Preview & Generator](https://letitedit.com/media-and-motion/open-graph-preview/): Free Open Graph Data Preview & Generator: preview how a page looks when shared and generate its Open Graph meta tags. Local browser processing, no sign-up.
+- [UTM Link Generator](https://letitedit.com/media-and-motion/utm-link-generator/): Free UTM Link Generator: build campaign URLs with UTM parameters for analytics. Local browser processing, no sign-up.
+- [Google Drive Direct Download Link Generator](https://letitedit.com/media-and-motion/google-drive-direct-download/): Free Google Drive Direct Download Link Generator: turn a Drive sharing link into a direct download link. Local browser processing, no sign-up.
+- [Domain Extractor from Webpage](https://letitedit.com/media-and-motion/domain-extractor/): Free Domain Extractor from Webpage: extract every unique domain from pasted text, HTML or link lists. Local browser processing, no sign-up.
+- [Favicon Extractor](https://letitedit.com/media-and-motion/favicon-extractor/): Free Favicon Extractor: find and preview the favicon of any website. Local browser processing, no sign-up.
+- [QR Code Scanner Online](https://letitedit.com/media-and-motion/qr-code-scanner/): Free QR Code Scanner Online: scan a QR code with your camera or from an image. Local browser processing, no sign-up.
+- [URL to QR Code](https://letitedit.com/media-and-motion/url-to-qr-code/): Free URL to QR Code: turn any URL into a downloadable QR code. Local browser processing, no sign-up.
+- [Bank Statement Converter](https://letitedit.com/media-and-motion/bank-statement-converter/): Convert a bank statement CSV or pasted transactions into a clean table with totals and a downloadable CSV.
+- [Redact Text Online](https://letitedit.com/media-and-motion/redact-text-online/): Black out emails, phone numbers and chosen words before sharing text.
+- [Bionic Reading Converter](https://letitedit.com/media-and-motion/bionic-reading-converter/): Bold the first half of every word to guide your eyes while reading.
+- [Find the Adjectives in the Sentence](https://letitedit.com/media-and-motion/find-adjectives/): Highlight and list the adjectives in any sentence or paragraph.
+- [Rich Text to Markdown Converter](https://letitedit.com/media-and-motion/rich-text-to-markdown/): Paste rich text or HTML and convert it to clean Markdown.
+- [Dictation Online](https://letitedit.com/media-and-motion/dictation-online/): Speak and watch your words become text you can copy or download.
+- [Spanish Dictation Online](https://letitedit.com/media-and-motion/spanish-dictation-online/): Dictate in Spanish and get clean Spanish text.
+- [Split Text Online](https://letitedit.com/media-and-motion/split-text-online/): Split long text into parts by characters, words or lines.
+- [Word Wrap Online](https://letitedit.com/media-and-motion/word-wrap-online/): Wrap text to a fixed line width for emails, code comments and plain-text files.
+- [Straight Quotes to Curly Quotes](https://letitedit.com/media-and-motion/straight-to-curly-quotes/): Convert straight quotes, dashes and ellipses into proper typographic characters.
+- [Text to List Converter](https://letitedit.com/media-and-motion/text-to-list-converter/): Turn lines into a bulleted, numbered, checklist or HTML list.
+- [Add Prefix or Suffix](https://letitedit.com/media-and-motion/add-prefix-or-suffix/): Add a prefix, suffix or both to every line of text.
+- [Prefix & Suffix Generator Online](https://letitedit.com/media-and-motion/prefix-suffix-generator/): Generate numbered or lettered prefixes and suffixes for every line.
+- [Text Filter Online](https://letitedit.com/media-and-motion/text-filter-online/): Keep only lines that contain, exclude or start with your keywords.
+- [HAR Viewer](https://letitedit.com/media-and-motion/har-viewer/): Open a HAR file and inspect every request with status, time and size.
+- [HAR Sanitizer](https://letitedit.com/media-and-motion/har-sanitizer/): Remove cookies, tokens and passwords from a HAR file before sharing it.
+- [Code to Image Converter](https://letitedit.com/media-and-motion/code-to-image-converter/): Turn code into a beautiful shareable image with syntax colors.
+- [Large CSV File Viewer and Editor](https://letitedit.com/media-and-motion/large-csv-viewer-editor/): View, search, edit and download large CSV files in the browser.
+- [CSS Specificity Calculator](https://letitedit.com/media-and-motion/css-specificity-calculator/): Calculate the specificity score of any CSS selector.
+- [Programming Bug Generator](https://letitedit.com/media-and-motion/programming-bug-generator/): Get a random classic programming bug with its symptom and fix.
+- [Git Simulator Online](https://letitedit.com/media-and-motion/git-simulator-online/): Practice common Git commands in a safe simulated terminal.
+- [Pixel Width Calculator for Text](https://letitedit.com/media-and-motion/pixel-width-calculator/): Estimate how wide text will render in pixels at any font size.
+- [Convert External CSS to Inline CSS](https://letitedit.com/media-and-motion/external-css-to-inline-css/): Inline your stylesheet rules into HTML style attributes for email.
+- [Aspect Ratio to Pixel Converter](https://letitedit.com/media-and-motion/aspect-ratio-to-pixel-converter/): Convert an aspect ratio and one side into exact pixel dimensions.
+- [Remove Duplicate CSS](https://letitedit.com/media-and-motion/remove-duplicate-css/): Remove duplicate CSS rules and repeated declarations.
+- [SVG Extractor](https://letitedit.com/media-and-motion/svg-extractor/): Extract every inline SVG from pasted HTML and download them.
+- [SVG To CSS Converter](https://letitedit.com/media-and-motion/svg-to-css-converter/): Convert SVG markup into a CSS background-image data URI.
+- [Image Placeholder Generator](https://letitedit.com/media-and-motion/image-placeholder-generator/): Generate placeholder images in any size and color for mockups.
+- [Image To Data URI Converter](https://letitedit.com/media-and-motion/image-to-data-uri-converter/): Convert an image into a Base64 data URI for HTML and CSS.
+- [Image To HTML Link Generator](https://letitedit.com/media-and-motion/image-to-html-link-generator/): Turn an image into a ready-to-paste HTML img tag with data URI.
+- [Image to Base64 Encoder](https://letitedit.com/media-and-motion/image-to-base64-encoder/): Encode any image file to a Base64 string.
+- [HTML Editor](https://letitedit.com/media-and-motion/html-editor/): Write HTML with a live preview and download the result.
+- [JSON to Table Converter](https://letitedit.com/media-and-motion/json-to-table-converter/): Convert a JSON array into a readable table and CSV.
+- [CSV to Chart](https://letitedit.com/media-and-motion/csv-to-chart/): Turn CSV data into a bar, line or pie chart image.
+- [XML to Chart](https://letitedit.com/media-and-motion/xml-to-chart/): Turn simple XML label/value pairs into a chart image.
+- [CSV to Insert SQL](https://letitedit.com/media-and-motion/csv-to-insert-sql/): Convert CSV rows into SQL INSERT statements.
+- [String Art Generator](https://letitedit.com/media-and-motion/string-art-generator/): Turn a photo into string-art lines between pins around a circle.
+- [Paint by Numbers Generator](https://letitedit.com/media-and-motion/paint-by-numbers-generator/): Convert a photo into a numbered paint-by-numbers template.
+- [Cross Stitch Pattern Maker](https://letitedit.com/media-and-motion/cross-stitch-pattern-maker/): Convert a photo into a cross-stitch grid with thread colors.
+- [Bead Pattern Maker](https://letitedit.com/media-and-motion/bead-pattern-maker/): Convert a photo into a bead pattern grid.
+- [Brick Mosaic Maker](https://letitedit.com/media-and-motion/brick-mosaic-maker/): Convert a photo into a brick mosaic made of colored studs.
+- [CRT Monitor Effect](https://letitedit.com/media-and-motion/crt-monitor-effect/): Give any photo a retro CRT monitor look with scanlines and glow.
+- [Image Dithering](https://letitedit.com/media-and-motion/image-dithering/): Apply classic ordered dithering to any image.
+- [Add Happy Birthday Text to Photo](https://letitedit.com/media-and-motion/add-happy-birthday-text-to-photo/): Add festive Happy Birthday text to a photo.
+- [Add Signature to Photo](https://letitedit.com/media-and-motion/add-signature-to-photo/): Draw or type a signature and place it on a photo.
+- [Add Sticker to Photo](https://letitedit.com/media-and-motion/add-sticker-to-photo/): Add fun emoji stickers to a photo and drag them into place.
+- [Add Christmas Hat to Photo](https://letitedit.com/media-and-motion/add-christmas-hat-to-photo/): Put a Santa hat on any photo and drag it into place.
+- [Add Emoji To Photo](https://letitedit.com/media-and-motion/add-emoji-to-photo/): Add big emoji overlays to a photo.
+- [Add Name and Date on Photo](https://letitedit.com/media-and-motion/add-name-and-date-on-photo/): Stamp a name and date onto a photo for documents and records.
+- [Image To SVG Code Converter](https://letitedit.com/media-and-motion/image-to-svg-converter/): Convert an image into SVG code made of colored shapes.
+- [Image To QR Code](https://letitedit.com/media-and-motion/image-to-qr-code/): Decode a QR code from an image and show its content.
+- [Audio & Video Transcription](https://letitedit.com/media-and-motion/audio-video-transcription/): Transcribe speech to text with timestamps you can copy or download.
+- [Video Background Remover](https://letitedit.com/media-and-motion/video-background-remover/): Remove or blur a video background using chroma key or blur.
+- [Remove Text from Video](https://letitedit.com/media-and-motion/remove-text-from-video/): Cover burned-in text or logos in a video with a blur region.
+- [Add Music to Photo](https://letitedit.com/media-and-motion/add-music-to-photo/): Combine a photo and an audio file into a shareable video.
+- [YouTube Playlist ID Extractor](https://letitedit.com/media-and-motion/youtube-playlist-id-extractor/): Extract the playlist ID from any YouTube playlist URL.
+- [Youtube Lookup](https://letitedit.com/media-and-motion/youtube-lookup/): Look up a YouTube video title, author and thumbnail from its URL.
+- [Bold Text Generator](https://letitedit.com/media-and-motion/bold-text-generator/): Generate bold, italic and fancy Unicode text for social posts.
+- [Facebook Bold Text](https://letitedit.com/media-and-motion/facebook-bold-text/): Make bold text that works in Facebook posts and comments.
+- [Twitter Font Generator](https://letitedit.com/media-and-motion/twitter-font-generator/): Generate stylish fonts for X (Twitter) posts and bios.
+- [Free Fire Bold Text Generator](https://letitedit.com/media-and-motion/free-fire-bold-text-generator/): Generate bold stylish names for Free Fire profiles.
+- [Reddit Text Formatter](https://letitedit.com/media-and-motion/reddit-text-formatter/): Format text with Reddit markdown: bold, italic, spoilers and quotes.
+- [WhatsApp Link Generator](https://letitedit.com/media-and-motion/whatsapp-link-generator/): Create a wa.me chat link with a pre-filled message.
+- [Instagram Post Editor](https://letitedit.com/media-and-motion/instagram-post-editor/): Write and preview an Instagram caption with line breaks and hashtags.
+- [LinkedIn Post Editor](https://letitedit.com/media-and-motion/linkedin-post-editor/): Write and preview a LinkedIn post with formatting.
+- [LinkedIn Text Formatter](https://letitedit.com/media-and-motion/linkedin-text-formatter/): Make bold and italic Unicode text for LinkedIn posts.
+- [ChatGPT Prompt Generator](https://letitedit.com/media-and-motion/chatgpt-prompt-generator/): Turn a topic into a strong ready-to-paste ChatGPT prompt.
+- [ChatGPT Prompt Generator for Coders](https://letitedit.com/media-and-motion/chatgpt-prompt-generator-for-coders/): Generate coding prompts with requirements and test steps.
+- [Poe Prompt Generator](https://letitedit.com/media-and-motion/poe-prompt-generator/): Generate clear prompts for Poe AI chat.
+- [Infinite Craft](https://letitedit.com/media-and-motion/infinite-craft/): Combine elements to discover new ones, starting from water, fire, earth and air.
+- [Internet Provider Detector](https://letitedit.com/media-and-motion/internet-provider-detector/): Detect your public IP address and internet provider.
+- [HTML Beautifier](https://letitedit.com/media-and-motion/html-beautifier/): Beautify messy HTML with clean indentation, or minify it.
+- [CSS Beautifier](https://letitedit.com/media-and-motion/css-beautifier/): Beautify compressed CSS into readable rules, or minify it.
+- [JavaScript Beautifier](https://letitedit.com/media-and-motion/javascript-beautifier/): Beautify JavaScript with brace-based indentation, or compact blank lines.
+- [JSON Beautifier](https://letitedit.com/media-and-motion/json-beautifier/): Beautify JSON with two-space indentation, or minify it to one line.
+- [GraphQL Beautifier](https://letitedit.com/media-and-motion/graphql-beautifier/): Beautify GraphQL queries and schemas with clean indentation.
+- [XML Beautifier](https://letitedit.com/media-and-motion/xml-beautifier/): Beautify XML with nested indentation, or minify it.
+- [TypeScript Beautifier](https://letitedit.com/media-and-motion/typescript-beautifier/): Beautify TypeScript interfaces and code with clean indentation.
+- [SCSS Beautifier](https://letitedit.com/media-and-motion/scss-beautifier/): Beautify SCSS with nested-rule indentation, or minify it.
+- [Babel Beautifier](https://letitedit.com/media-and-motion/babel-beautifier/): Beautify modern JavaScript (ES6+/Babel syntax) with clean indentation.
+- [Markdown Beautifier](https://letitedit.com/media-and-motion/markdown-beautifier/): Tidy Markdown spacing: collapse extra blank lines and trailing spaces.
+- [YAML Beautifier](https://letitedit.com/media-and-motion/yaml-beautifier/): Tidy YAML indentation and spacing without changing values.
+- [Elixir Code Beautifier](https://letitedit.com/media-and-motion/elixir-beautifier/): Beautify Elixir modules and functions with clean indentation.
+- [PL/SQL Beautifier](https://letitedit.com/media-and-motion/plsql-beautifier/): Beautify PL/SQL and SQL queries with keyword line breaks.
+- [CSS Minifier](https://letitedit.com/media-and-motion/css-minifier/): Minify CSS by removing comments and whitespace for faster pages.
+- [HTML Minifier](https://letitedit.com/media-and-motion/html-minifier/): Minify HTML by collapsing whitespace between tags.
+- [SHA-224 Hash Generator](https://letitedit.com/media-and-motion/sha-224-hash-generator/): Generate a SHA-224 hash of any text instantly.
+- [SHA-256 Hash Generator](https://letitedit.com/media-and-motion/sha-256-hash-generator/): Generate a SHA-256 hash, with optional HMAC key.
+- [SHA-384 Hash Generator](https://letitedit.com/media-and-motion/sha-384-hash-generator/): Generate a SHA-384 hash, with optional HMAC key.
+- [SHA-512 Hash Generator](https://letitedit.com/media-and-motion/sha-512-hash-generator/): Generate a SHA-512 hash, with optional HMAC key.
+- [SHA-1 Hash Generator](https://letitedit.com/media-and-motion/sha-1-hash-generator/): Generate a SHA-1 hash for legacy checksums.
+- [MD5 Hash Generator with Salt](https://letitedit.com/media-and-motion/md5-hash-generator/): Generate an MD5 hash with an optional salt before or after your text.
+- [Camel Case Converter](https://letitedit.com/media-and-motion/camel-case-converter/): Convert any text to camelCase for variables and keys.
+- [Constant Case Converter](https://letitedit.com/media-and-motion/constant-case-converter/): Convert any text to CONSTANT_CASE for constants and env vars.
+- [Dot Case Converter](https://letitedit.com/media-and-motion/dot-case-converter/): Convert any text to dot.case for config keys.
+- [Snake Case Converter](https://letitedit.com/media-and-motion/snake-case-converter/): Convert any text to snake_case for Python, SQL and filenames.
+- [AP Case Converter](https://letitedit.com/media-and-motion/ap-case-converter/): Convert headlines to AP title case, keeping small words lowercase.
+- [Handwriting to Font Converter](https://letitedit.com/media-and-motion/handwriting-to-font-converter/): Draw each letter in your own handwriting and export a letter sheet, SVG sprite and stroke data.
 
 ## Live categories
 
-- [Image & Photo Editing](https://letitedit.com/categories/image-photo-editing/): Compress, edit, resize and clean up images in your browser. Photo editing, image compression and AI background removal, with documented limits and consent before upload.
+- [Image & Photo Editing](https://letitedit.com/categories/image-photo-editing/): Edit, compress, resize and convert images in your browser: photo editor, exact-KB compressor, signature resizer, batch resizer and converter, HEIC to JPG and AI background removal with consent before upload.
 - [Video Editing](https://letitedit.com/categories/video-editing/): Explore LetitEdit video editing tools. Trim a video in your browser, keep or remove a section, and download a real MP4 or WebM file without uploading it.
 - [Audio & Music Editing](https://letitedit.com/categories/audio-music-editing/): Trim, merge and convert audio in your browser. Cut a waveform, join tracks with gaps or crossfades, or convert to MP3, WAV, FLAC, M4A, OGG or AIFF. Consent before upload.
 - [Face & Portrait Editing](https://letitedit.com/categories/face-portrait-editing/): Seven free on-device tools for passport photos, face blur, portrait background blur and replacement, profile crops, illustrated avatars and profile pictures.
 - [Animation & Motion Graphics](https://letitedit.com/categories/animation-motion-graphics/): Create animated text and motion graphics in your browser. Explore live tools, honest export limits and practical guides for GIF, WebM and kinetic typography.
-- [PDF & Document Editing](https://letitedit.com/categories/pdf-document-editing/): Edit and annotate PDFs in your browser. Cover text, add replacement text, highlight, underline, strike, draw freehand ink and add shapes, then export a flattened PDF. Font detection and a reopen-verified export.
-- [Text & Writing Editing](https://letitedit.com/categories/text-writing-editing/): Count and analyse words in TXT, DOCX and PDF files, and convert text into handwriting on 20 paper designs. All processing stays in the browser.
+- [Social Media Design Tools](https://letitedit.com/categories/social-media-design-tools/): Eight live social media tools: YouTube thumbnail downloader and title generator, Instagram fonts, hashtag generator, post formatter, emoji picker, X character counter and TikTok captions.
+- [PDF & Document Editing](https://letitedit.com/categories/pdf-document-editing/): Eight live PDF and document tools: editor, merger, splitter, compressor, organizer, JPG-to-PDF, PDF-to-JPG and an ATS-friendly resume builder with PDF and DOCX export. All in your browser.
+- [Text & Writing Editing](https://letitedit.com/categories/text-writing-editing/): Twenty-two free text tools in your browser: word counter, case converter, text cleaner, diff checker, Morse and Braille translators, slug generator, handwriting converter and more.
+- [Developer Tools](https://letitedit.com/categories/web-code-editing/): Format, encode, hash, convert and debug code in your browser: Base64, JWT, regex, cron, color, CSS generators, JSON/CSV/XML/YAML converters and more. Local processing, no sign-up.
+- [QR, Barcode & Utility Design](https://letitedit.com/categories/qr-barcode-utility-design/): Four live browser utilities: a static QR code generator for Wi-Fi, vCard and WhatsApp, a JSON formatter and validator, an exact age calculator and a credit-weighted CGPA calculator. All local, no account.
+- [Generators](https://letitedit.com/categories/generators/): Invoices, quotations, random names, numbers, words and identities — generated instantly in your browser.
+- [Counters & Calculators](https://letitedit.com/categories/counters-calculators/): Tally, prayer and automatic counters plus small everyday calculators that work with one tap.
+- [Games & Fun](https://letitedit.com/categories/games-fun/): Dice, coins, a spinning wheel, Tetris-style blocks and other quick browser games — no download, no sign-up.
+- [Device Testers](https://letitedit.com/categories/device-testers/): Test your keyboard, mouse, vibration, display and location right in the browser.
+- [Website & SEO Tools](https://letitedit.com/categories/website-seo-tools/): Open Graph previews, UTM links, domain extraction, favicons and QR tools for website owners.
 
 ## How-to guides
 
@@ -85,7 +291,7 @@ Canonical site: https://letitedit.com/
 
 ## Site pages
 
-- [All categories](https://letitedit.com/categories/): Directory of the category pages.
+- [Live categories](https://letitedit.com/categories/): Directory of categories with live tools.
 - [How-to guides](https://letitedit.com/how-to/): Practical task guides for images, audio and video.
 - [About LetitEdit](https://letitedit.com/about/): How the site is organised and how the tools are built.
 - [FAQ](https://letitedit.com/faq/): Answers about accounts, file handling and tool availability.
@@ -95,10 +301,11 @@ Canonical site: https://letitedit.com/
 - [Contact](https://letitedit.com/contact/): Contact information.
 - [Privacy Policy](https://letitedit.com/privacy-policy/): How data is handled.
 - [Terms of Service](https://letitedit.com/terms-of-service/): Terms for using the site.
+- [Open-source licences](https://letitedit.com/licenses/): Third-party libraries and models used by the tools, with licences.
 
 ## Notes
 
 - Tool pages document their own formats, limits and processing behaviour.
-- 27 tools are live across 7 categories. Roadmap categories remain public for navigation but are not indexed until they contain a live tool.
+- 225 tools are live across 15 categories. Roadmap categories are not promoted in navigation and are not indexed until they contain a live tool.
 - XML sitemap: https://letitedit.com/sitemap.xml
 - Robots policy: https://letitedit.com/robots.txt

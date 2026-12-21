@@ -37,6 +37,9 @@
   gtag('js', new Date());
 </script>
 <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Audio Converter - MP3, WAV, FLAC, M4A &amp; OGG | LetitEdit</title>
 <meta name="description" content="Convert audio in your browser: MP3, WAV, FLAC, M4A/AAC, OGG/Opus and AIFF. Batch convert, choose bitrate and sample rate. No upload.">
@@ -55,8 +58,9 @@
 <link rel="stylesheet" href="../../css/saas.css">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Audio & Music Editing","item":"https://letitedit.com/categories/audio-music-editing/"},{"@type":"ListItem","position":4,"name":"Audio Converter","item":"https://letitedit.com/media-and-motion/audio-converter/"}]},{"@type":"SoftwareApplication","name":"Free Online Audio Converter","applicationCategory":"MultimediaApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/audio-converter/","description":"Convert audio files between MP3, WAV, FLAC, M4A/AAC, OGG/Opus and AIFF in the browser. Batch conversion, bitrate, sample rate and channel controls, real encoders and local processing without uploads.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Browser-side audio conversion","Multi-file picker and drag-and-drop","Batch conversion with a combined ZIP download","MP3 output through a real LAME encoder","WAV and AIFF 16-bit PCM output","Lossless FLAC output","M4A/AAC and OGG/Opus output through WebCodecs","Bitrate presets from 64 to 320 kbps","22.05, 44.1 and 48 kHz sample rates","Mono or stereo output","Per-file preview and download","Real progress and cancellation","Local processing with no upload"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the audio converter upload my files?","acceptedAnswer":{"@type":"Answer","text":"No. Files are read, decoded, resampled and encoded inside your browser tab. Nothing is sent to LetitEdit or to a third-party service, and no account is required."}},{"@type":"Question","name":"Which formats can I convert from and to?","acceptedAnswer":{"@type":"Answer","text":"Input depends on the browser decoder: MP3, WAV, AIFF/AIFC, FLAC, OGG/Opus, M4A/AAC and WebM audio usually work. Output is MP3, WAV, FLAC, M4A/AAC, OGG/Opus or AIFF. WMA is not supported."}},{"@type":"Question","name":"Does converting MP3 to WAV improve quality?","acceptedAnswer":{"@type":"Answer","text":"No. Decoding an MP3 to WAV preserves what is already there and adds no new detail. The lost frequencies cannot be reconstructed. WAV is useful for editing because it is uncompressed, not because it sounds better than the original MP3."}},{"@type":"Question","name":"Is it safe to convert audio online here?","acceptedAnswer":{"@type":"Answer","text":"The conversion runs locally, so your audio never leaves the device. The page loads its code and encoder libraries from the same site, does not use an upload endpoint and does not require an account."}},{"@type":"Question","name":"What bitrate should I use for MP3?","acceptedAnswer":{"@type":"Answer","text":"For speech and podcasts, 64 to 96 kbps mono is often enough. For music, 192 kbps is a good balance, and 256 to 320 kbps is appropriate for critical listening or archiving. Higher bitrates cannot restore detail that a lossy source already lost."}},{"@type":"Question","name":"Can I convert several files at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add up to 20 files, choose one output format, and convert them in a single batch. Each finished file gets its own download link, and the whole batch can be downloaded as one ZIP archive."}},{"@type":"Question","name":"Why is M4A or OGG disabled?","acceptedAnswer":{"@type":"Answer","text":"M4A/AAC and OGG/Opus output use the browser WebCodecs audio encoder. When the browser does not expose a working encoder for the selected rate and channel count, the option is disabled instead of producing a file with the wrong contents."}},{"@type":"Question","name":"Are the output files real conversions?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every output is decoded to samples, resampled and mixed when needed, and then encoded with the matching encoder. The tool never renames a file to pretend it is another format."}}]},{"@type":"HowTo","name":"How to convert an audio file in the browser","step":[{"@type":"HowToStep","name":"Add audio files","text":"Drag files onto the page or use Browse audio files. Up to 20 files can be queued."},{"@type":"HowToStep","name":"Choose the output format","text":"Select MP3, WAV, FLAC, M4A, OGG or AIFF and set the bitrate, sample rate and channels."},{"@type":"HowToStep","name":"Convert and download","text":"Press Convert and download. The page reports real progress and creates a local download when each file is complete."}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Audio & Music Editing","item":"https://letitedit.com/categories/audio-music-editing/"},{"@type":"ListItem","position":4,"name":"Audio Converter","item":"https://letitedit.com/media-and-motion/audio-converter/"}]},{"@type":"SoftwareApplication","name":"Free Online Audio Converter","applicationCategory":"MultimediaApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/audio-converter/","description":"Convert audio files between MP3, WAV, FLAC, M4A/AAC, OGG/Opus and AIFF in the browser. Batch conversion, bitrate, sample rate and channel controls, real encoders and local processing without uploads.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Browser-side audio conversion","Multi-file picker and drag-and-drop","Batch conversion with a combined ZIP download","MP3 output through a real LAME encoder","WAV and AIFF 16-bit PCM output","Lossless FLAC output","M4A/AAC and OGG/Opus output through WebCodecs","Bitrate presets from 64 to 320 kbps","22.05, 44.1 and 48 kHz sample rates","Mono or stereo output","Per-file preview and download","Real progress and cancellation","Local processing with no upload"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the audio converter upload my files?","acceptedAnswer":{"@type":"Answer","text":"No. Files are read, decoded, resampled and encoded inside your browser tab. Nothing is sent to LetitEdit or to a third-party service, and no account is required."}},{"@type":"Question","name":"Which formats can I convert from and to?","acceptedAnswer":{"@type":"Answer","text":"Input depends on the browser decoder: MP3, WAV, AIFF/AIFC, FLAC, OGG/Opus, M4A/AAC and WebM audio usually work. Output is MP3, WAV, FLAC, M4A/AAC, OGG/Opus or AIFF. WMA is not supported."}},{"@type":"Question","name":"Does converting MP3 to WAV improve quality?","acceptedAnswer":{"@type":"Answer","text":"No. Decoding an MP3 to WAV preserves what is already there and adds no new detail. The lost frequencies cannot be reconstructed. WAV is useful for editing because it is uncompressed, not because it sounds better than the original MP3."}},{"@type":"Question","name":"Is it safe to convert audio online here?","acceptedAnswer":{"@type":"Answer","text":"The conversion runs locally, so your audio never leaves the device. The page loads its code and encoder libraries from the same site, does not use an upload endpoint and does not require an account."}},{"@type":"Question","name":"What bitrate should I use for MP3?","acceptedAnswer":{"@type":"Answer","text":"For speech and podcasts, 64 to 96 kbps mono is often enough. For music, 192 kbps is a good balance, and 256 to 320 kbps is appropriate for critical listening or archiving. Higher bitrates cannot restore detail that a lossy source already lost."}},{"@type":"Question","name":"Can I convert several files at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add up to 20 files, choose one output format, and convert them in a single batch. Each finished file gets its own download link, and the whole batch can be downloaded as one ZIP archive."}},{"@type":"Question","name":"Why is M4A or OGG disabled?","acceptedAnswer":{"@type":"Answer","text":"M4A/AAC and OGG/Opus output use the browser WebCodecs audio encoder. When the browser does not expose a working encoder for the selected rate and channel count, the option is disabled instead of producing a file with the wrong contents."}},{"@type":"Question","name":"Are the output files real conversions?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every output is decoded to samples, resampled and mixed when needed, and then encoded with the matching encoder. The tool never renames a file to pretend it is another format."}},{"@type":"Question","name":"How do I convert M4A to MP3?","acceptedAnswer":{"@type":"Answer","text":"Add the M4A file, leave the output format on MP3, pick a bitrate (192 kbps suits most music, 96 kbps is enough for speech) and press Convert files. The AAC audio inside the M4A is decoded by your browser and re-encoded as MP3 locally. Because both formats are lossy, this is a second lossy generation, so keep the original M4A if you might need it later."}},{"@type":"Question","name":"How do I convert a WhatsApp voice note (Opus) to MP3?","acceptedAnswer":{"@type":"Answer","text":"WhatsApp voice notes are commonly Opus audio, often saved with an .opus or .ogg extension depending on the platform. Add that file here, choose MP3 output and convert; 64 to 96 kbps mono is usually plenty for a voice note. Decoding Opus depends on your browser — current Chrome and Edge usually handle it. If the file has no extension, adding .opus to its name helps the file picker recognise it, but renaming alone does not convert anything."}},{"@type":"Question","name":"Can I convert OGG, WAV or FLAC to MP3?","acceptedAnswer":{"@type":"Answer","text":"Yes, when this browser can decode the source. OGG/Opus, WAV and FLAC are all accepted inputs, and MP3 is the default output. WAV and FLAC are lossless, so the MP3 is made from the full-quality samples; OGG is already lossy, so converting it to MP3 adds a second lossy step. Choose 192 to 320 kbps for music you care about."}},{"@type":"Question","name":"How do I convert MP3 to WAV?","acceptedAnswer":{"@type":"Answer","text":"Add the MP3, set the output format to WAV and convert. You get uncompressed 16-bit PCM that editors and video tools accept everywhere. The WAV will be much larger than the MP3 and will not sound better, because the detail the MP3 discarded cannot be reconstructed."}},{"@type":"Question","name":"Why does an M4A or OGG file last a few milliseconds longer?","acceptedAnswer":{"@type":"Answer","text":"AAC and Opus encoders add a short priming or padding period at the start and end. The difference is normally around 10 to 25 milliseconds and is part of how those codecs work, not a sign that the audio was duplicated."}}]},{"@type":"HowTo","name":"How to convert an audio file in the browser","step":[{"@type":"HowToStep","name":"Add audio files","text":"Drag files onto the page or use Browse audio files. Up to 20 files can be queued."},{"@type":"HowToStep","name":"Choose the output format","text":"Select MP3, WAV, FLAC, M4A, OGG or AIFF and set the bitrate, sample rate and channels."},{"@type":"HowToStep","name":"Convert and download","text":"Press Convert and download. The page reports real progress and creates a local download when each file is complete."}]}]}
 </script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="acv-page saas-tool">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -302,15 +306,39 @@
             <tr><th scope="col">Format</th><th scope="col">Type</th><th scope="col">Best for</th><th scope="col">Settings</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">MP3</th><td>Lossy</td><td>Phones, car stereos, email, the widest compatibility</td><td>64â€“320 kbps, 22.05/44.1/48 kHz, mono or stereo</td></tr>
+            <tr><th scope="row">MP3</th><td>Lossy</td><td>Phones, car stereos, email, the widest compatibility</td><td>64–320 kbps, 22.05/44.1/48 kHz, mono or stereo</td></tr>
             <tr><th scope="row">WAV</th><td>Uncompressed PCM</td><td>Editing, video projects, maximum compatibility</td><td>16-bit PCM, sample rate and channels</td></tr>
             <tr><th scope="row">AIFF</th><td>Uncompressed PCM</td><td>Apple software, Pro Tools, CD-style workflows</td><td>16-bit PCM, sample rate and channels</td></tr>
             <tr><th scope="row">FLAC</th><td>Lossless</td><td>Archiving, home audio, smaller files than WAV</td><td>16-bit lossless, sample rate and channels</td></tr>
-            <tr><th scope="row">M4A (AAC)</th><td>Lossy</td><td>iPhones, iPads, Apple Music-style playback, small files</td><td>64â€“320 kbps, 22.05/44.1/48 kHz</td></tr>
-            <tr><th scope="row">OGG (Opus)</th><td>Lossy</td><td>Web audio, voice, efficient streaming</td><td>64â€“320 kbps, fixed 48 kHz</td></tr>
+            <tr><th scope="row">M4A (AAC)</th><td>Lossy</td><td>iPhones, iPads, Apple Music-style playback, small files</td><td>64–320 kbps, 22.05/44.1/48 kHz</td></tr>
+            <tr><th scope="row">OGG (Opus)</th><td>Lossy</td><td>Web audio, voice, efficient streaming</td><td>64–320 kbps, fixed 48 kHz</td></tr>
           </tbody>
         </table>
       </div>
+
+      <h2>Common conversions, format pair by format pair</h2>
+      <p>Every pair below uses the same workspace above: add the file, choose the output format, set bitrate and sample rate if they apply, and convert. There are no separate pages per pair, because the conversion is identical — only the source codec and the sensible settings change. Input decoding always depends on what this browser can decode; output MP3, WAV, FLAC and AIFF are encoded by this page, while M4A/AAC and OGG/Opus output need the browser's WebCodecs encoder and are disabled when it is missing.</p>
+
+      <h3>M4A to MP3</h3>
+      <p>M4A is usually AAC audio in an MP4 container, common from iPhones, voice-memo apps and Apple software. Converting M4A to MP3 makes the file play on older car stereos, TVs and software that never learned AAC. Add the M4A, keep MP3 as the output, and use 192 kbps for music or 96 kbps for speech. Both formats are lossy, so this is a second lossy generation: keep the original M4A as your master.</p>
+
+      <h3>Opus / WhatsApp voice note to MP3</h3>
+      <p>WhatsApp voice notes are commonly Opus audio, often saved with an <code>.opus</code> or <code>.ogg</code> extension depending on the platform, and many players and editors refuse them. Add the voice-note file here and convert to MP3 at 64–96 kbps, mono if you like — speech does not need more. Opus decoding depends on the browser; current Chrome and Edge usually handle it, and the page says so plainly if yours cannot. If an exported voice note has no file extension, adding <code>.opus</code> to its name helps the picker recognise it, but renaming alone converts nothing.</p>
+
+      <h3>OGG to MP3</h3>
+      <p>OGG files here are decoded as Opus or Vorbis audio, whichever the browser supports, and re-encoded as MP3 for maximum compatibility. Because OGG is already lossy, the MP3 cannot be better than the source; use 192 kbps or higher so the second encoding discards as little as possible.</p>
+
+      <h3>WAV to MP3</h3>
+      <p>WAV is uncompressed PCM, so WAV to MP3 is the cleanest lossy conversion this page offers: the encoder works from the full-quality samples. It is the right move for shrinking recordings for email, messaging or a phone. Pick 192 kbps for a good size/quality balance, 256–320 kbps for critical listening, and keep the WAV if you may edit later. The step-by-step guide linked under Related covers this pair in detail.</p>
+
+      <h3>FLAC to MP3</h3>
+      <p>FLAC stores the same samples as WAV in roughly half the space, losslessly. Converting FLAC to MP3 trades that perfection for a file that plays everywhere and takes far less room. As with WAV, convert from the FLAC master rather than from an existing MP3, and archive the FLAC.</p>
+
+      <h3>MP3 to WAV</h3>
+      <p>MP3 to WAV decodes the MP3 into uncompressed 16-bit PCM. Editors, video tools and older software that reject MP3 will accept the WAV, and further edits will not stack another lossy generation. The file becomes much larger and does not sound better — the frequencies the MP3 discarded are gone for good.</p>
+
+      <h3>Extracting audio from a video (MP4 to MP3)</h3>
+      <p>This converter works on audio files. If your sound is inside a video, use the dedicated <a href="/media-and-motion/mp4-to-mp3/">MP4 to MP3 converter</a> to extract the audio track from an MP4 or other video file, then bring the result back here if you need WAV, FLAC or another format.</p>
 
       <h2>Lossy and lossless: what you can and cannot get back</h2>
       <p>MP3, AAC and Opus are lossy. They discard information that is hard to hear in exchange for a much smaller file. Once that information is gone, no converter can put it back. Decoding an MP3 to WAV gives you an uncompressed file that contains exactly the audio the MP3 already had; it does not add detail, and the file becomes much larger. That is still useful when an editor or a video tool insists on WAV, but it is not an upgrade in quality.</p>
@@ -350,6 +378,10 @@
         <details class="faq-item"><summary>Can I convert several files at once?</summary><p>Yes. Add up to 20 files, choose one output format, and convert them in a single batch. Each finished file gets its own download link, and the whole batch can be downloaded as one ZIP archive.</p></details>
         <details class="faq-item"><summary>Why is M4A or OGG disabled?</summary><p>M4A/AAC and OGG/Opus output use the browser WebCodecs audio encoder. When the browser does not expose a working encoder for the selected rate and channel count, the option is disabled instead of producing a file with the wrong contents.</p></details>
         <details class="faq-item"><summary>Are the output files real conversions?</summary><p>Yes. Every output is decoded to samples, resampled and mixed when needed, and then encoded with the matching encoder. The tool never renames a file to pretend it is another format.</p></details>
+        <details class="faq-item"><summary>How do I convert M4A to MP3?</summary><p>Add the M4A file, leave the output format on MP3, pick a bitrate (192 kbps suits most music, 96 kbps is enough for speech) and press Convert files. The AAC audio inside the M4A is decoded by your browser and re-encoded as MP3 locally. Because both formats are lossy, this is a second lossy generation, so keep the original M4A if you might need it later.</p></details>
+        <details class="faq-item"><summary>How do I convert a WhatsApp voice note (Opus) to MP3?</summary><p>WhatsApp voice notes are commonly Opus audio, often saved with an .opus or .ogg extension depending on the platform. Add that file here, choose MP3 output and convert; 64 to 96 kbps mono is usually plenty for a voice note. Decoding Opus depends on your browser — current Chrome and Edge usually handle it. If the file has no extension, adding .opus to its name helps the file picker recognise it, but renaming alone does not convert anything.</p></details>
+        <details class="faq-item"><summary>Can I convert OGG, WAV or FLAC to MP3?</summary><p>Yes, when this browser can decode the source. OGG/Opus, WAV and FLAC are all accepted inputs, and MP3 is the default output. WAV and FLAC are lossless, so the MP3 is made from the full-quality samples; OGG is already lossy, so converting it to MP3 adds a second lossy step. Choose 192 to 320 kbps for music you care about.</p></details>
+        <details class="faq-item"><summary>How do I convert MP3 to WAV?</summary><p>Add the MP3, set the output format to WAV and convert. You get uncompressed 16-bit PCM that editors and video tools accept everywhere. The WAV will be much larger than the MP3 and will not sound better, because the detail the MP3 discarded cannot be reconstructed.</p></details>
         <details class="faq-item"><summary>Why does an M4A or OGG file last a few milliseconds longer?</summary><p>AAC and Opus encoders add a short priming or padding period at the start and end. The difference is normally around 10 to 25 milliseconds and is part of how those codecs work, not a sign that the audio was duplicated.</p></details>
       </div>
     </article>
@@ -361,7 +393,7 @@
           <li>Input <span>MP3, WAV, AIFF, FLAC, M4A, AAC, OGG, Opus, WebM*</span></li>
           <li>Output <span>MP3, WAV, FLAC, M4A, OGG, AIFF</span></li>
           <li>Batch <span>Up to 20 files</span></li>
-          <li>Bitrate <span>64â€“320 kbps for lossy formats</span></li>
+          <li>Bitrate <span>64–320 kbps for lossy formats</span></li>
           <li>Sample rates <span>22.05, 44.1 and 48 kHz</span></li>
           <li>Channels <span>Mono or stereo</span></li>
           <li>Processing <span>On your device</span></li>
@@ -373,13 +405,14 @@
         <h2>Related</h2>
         <ul class="related-list">
           <li><a href="/how-to/convert-wav-to-mp3/"><span class="related-icon" aria-hidden="true">🔄</span><span>How to: Convert WAV to MP3</span></a></li>
+          <li><a href="/media-and-motion/mp4-to-mp3/"><span class="related-icon" aria-hidden="true">&#127916;</span><span>MP4 to MP3 — extract audio from video</span></a></li>
           <li><a href="/categories/audio-music-editing/"><span class="related-icon" aria-hidden="true">&#9835;</span><span>Audio &amp; Music Editing category</span></a></li>
           <li><a href="/media-and-motion/audio-trimmer/"><span class="related-icon" aria-hidden="true">&#9986;</span><span>Audio Trimmer</span></a></li>
           <li><a href="/media-and-motion/audio-merger/"><span class="related-icon" aria-hidden="true">&#8801;</span><span>Audio Merger</span></a></li>
           <li><a href="/media-and-motion/video-converter/"><span class="related-icon" aria-hidden="true">&#9654;</span><span>Video Converter</span></a></li>
-          <li><a href="/categories/"><span class="related-icon" aria-hidden="true">&#9638;</span><span>All categories</span></a></li>
+          <li><a href="/categories/"><span class="related-icon" aria-hidden="true">&#9638;</span><span>Live categories</span></a></li>
         </ul>
-        <p><a class="text-link" href="/categories/">Browse all 28 categories &rarr;</a></p>
+        <p><a class="text-link" href="/categories/">Browse live categories &rarr;</a></p>
       </div>
       <div class="info-card">
         <h2>Privacy by design</h2>
@@ -426,42 +459,23 @@
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-categories">
-      <h3>All categories</h3>
+      <h3>Live categories</h3>
       <ul class="footer-category-list">
         <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
         <li><a href="/categories/video-editing/">Video Editing</a></li>
         <li><a href="/categories/audio-music-editing/">Audio &amp; Music Editing</a></li>
         <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
         <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
-        <li><a href="/categories/graphic-design-creative-editing/">Graphic Design &amp; Creative Editing</a></li>
-        <li><a href="/categories/web-code-editing/">Web &amp; Code Editing</a></li>
-        <li><a href="/categories/diagram-presentation-productivity-design/">Diagram, Presentation &amp; Productivity Design</a></li>
-        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
         <li><a href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></li>
-        <li><a href="/categories/ai-image-enhancement-restoration/">AI Image Enhancement &amp; Restoration</a></li>
-        <li><a href="/categories/3d-design-model-editing/">3D Design &amp; Model Editing</a></li>
         <li><a href="/categories/animation-motion-graphics/">Animation &amp; Motion Graphics</a></li>
-        <li><a href="/categories/font-typography-editing/">Font &amp; Typography Editing</a></li>
-        <li><a href="/categories/color-gradient-tools/">Color &amp; Gradient Tools</a></li>
-        <li><a href="/categories/logo-branding-tools/">Logo &amp; Branding Tools</a></li>
-        <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a></li>
-        <li><a href="/categories/screenshot-screen-image-editing/">Screenshot &amp; Screen Image Editing</a></li>
-        <li><a href="/categories/data-visualization-infographic-editing/">Data Visualization &amp; Infographic Editing</a></li>
-        <li><a href="/categories/ebook-publishing-tools/">eBook &amp; Publishing Tools</a></li>
-        <li><a href="/categories/email-newsletter-design/">Email &amp; Newsletter Design</a></li>
-        <li><a href="/categories/sound-effects-voice-design/">Sound Effects &amp; Voice Design</a></li>
-        <li><a href="/categories/cad-technical-drawing/">CAD &amp; Technical Drawing</a></li>
-        <li><a href="/categories/signature-document-annotation/">Signature &amp; Document Annotation</a></li>
-        <li><a href="/categories/ui-ux-website-design-tools/">UI/UX Website Design Tools</a></li>
-        <li><a href="/categories/print-marketing-material-design/">Print &amp; Marketing Material Design</a></li>
-        <li><a href="/categories/metadata-file-information-editing/">Metadata &amp; File Information Editing</a></li>
-        <li><a href="/categories/digital-drawing-illustration/">Digital Drawing &amp; Illustration</a></li>
+          <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
       </ul>
-      <a class="footer-all-categories" href="/categories/">Browse all 28 categories &rarr;</a>
+      <a class="footer-all-categories" href="/categories/">Browse live categories &rarr;</a>
     </div>
     <div class="footer-promise">
       <span aria-hidden="true">&#128274;</span>
@@ -474,8 +488,10 @@
   </div>
 </footer>
 
-<script src="../../js/site.js"></script>
+<script src="../../js/site.js" defer></script>
 <script type="module" src="../../js/audio-converter.js"></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>
 

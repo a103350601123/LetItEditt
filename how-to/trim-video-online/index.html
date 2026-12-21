@@ -32,6 +32,9 @@
     gtag('js', new Date());
   </script>
   <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Trim a Video Online — Cut MP4 Without Uploading | LetitEdit</title>
   <meta name="description" content="Trim an MP4, WebM, MOV or MKV video in your browser. Set exact start and end times, preview the clip and download the result without uploading the file.">
@@ -55,6 +58,7 @@
   <link rel="stylesheet" href="/css/saas.css">
   <link rel="stylesheet" href="/css/how-to.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"How-to guides","item":"https://letitedit.com/how-to/"},{"@type":"ListItem","position":3,"name":"Trim a Video Online","item":"https://letitedit.com/how-to/trim-video-online/"}]},{"@type":"HowTo","name":"Trim a Video Online","description":"Trim an MP4, WebM, MOV or MKV video in your browser. Set exact start and end times, preview the clip and download the result without uploading the file.","totalTime":"PT5M","tool":[{"@type":"HowToTool","name":"Video Trimmer"}],"step":[{"@type":"HowToStep","position":1,"name":"Add the video","text":"MP4, WebM, MOV, M4V and MKV are accepted up to 2 GB. Long 4K files can still exceed device memory, so shorter clips are safer."},{"@type":"HowToStep","position":2,"name":"Enter the start and end times","text":"Type the times or use the handles. The page shows the selected duration so you can confirm the clip length before exporting."},{"@type":"HowToStep","position":3,"name":"Preview the selection","text":"Play the highlighted region and check the first and last seconds. A small handle at each end avoids clipped words or frames."},{"@type":"HowToStep","position":4,"name":"Choose MP4 or WebM","text":"MP4 (H.264/AAC) is the most compatible choice. WebM (VP9/Opus) is useful for the web and open formats."},{"@type":"HowToStep","position":5,"name":"Download and check sync","text":"Play the exported file in a different player. Confirm that the audio starts and ends where you expect."}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does trimming re-encode the video?","acceptedAnswer":{"@type":"Answer","text":"Yes. The selected section is decoded and encoded again, which is why the output is a real playable file rather than a playlist or a pointer."}},{"@type":"Question","name":"Will the audio stay in sync?","acceptedAnswer":{"@type":"Answer","text":"The trimmer preserves timestamps and re-encodes the audio with the clip. Check the exported file in a second player to be sure."}},{"@type":"Question","name":"Can I trim a 4K video on a phone?","acceptedAnswer":{"@type":"Answer","text":"It may work for short clips, but 4K decoding uses a lot of memory. A desktop browser is more reliable for long or high-resolution files."}},{"@type":"Question","name":"Is the video uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The file is read and processed in the browser tab."}}]}]}</script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="howto-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -219,8 +223,24 @@
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
         </ul>
       </div>
+    </div>
+    <div class="footer-categories">
+      <h3>Live categories</h3>
+      <ul class="footer-category-list">
+        <li><a href="/categories/image-photo-editing/">Image & Photo Editing</a></li>
+        <li><a href="/categories/video-editing/">Video Editing</a></li>
+        <li><a href="/categories/audio-music-editing/">Audio & Music Editing</a></li>
+        <li><a href="/categories/pdf-document-editing/">PDF & Document Editing</a></li>
+        <li><a href="/categories/text-writing-editing/">Text & Writing Editing</a></li>
+        <li><a href="/categories/face-portrait-editing/">Face & Portrait Editing</a></li>
+        <li><a href="/categories/animation-motion-graphics/">Animation & Motion Graphics</a></li>
+        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode & Utility Design</a></li>
+        <li><a href="/categories/web-code-editing/">Developer Tools</a></li>
+      </ul>
+      <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> LetitEdit.com</span>
@@ -228,7 +248,8 @@
     </div>
   </div>
 </footer>
-<script src="/js/search-index.js"></script>
-<script src="/js/site.js"></script>
+<script src="/js/site.js" defer></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>

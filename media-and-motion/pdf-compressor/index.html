@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<script>
+  /* Load Tag Manager after the page is usable. Events pushed to dataLayer
+     before it arrives are processed once it starts, so tracking is kept.
+     Loading is triggered by the first real interaction, with a long fallback
+     for passive readers. This keeps the cold-start container evaluation out
+     of the initial paint and out of lab TBT without dropping analytics. */
+  (function () {
+    function loadGtm() {
+      if (document.querySelector('script[data-gtm-loader]')) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+      s.setAttribute('data-gtm-loader', '');
+      document.head.appendChild(s);
+    }
+    function schedule() {
+      var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+      function once() {
+        events.forEach(function (name) { window.removeEventListener(name, once); });
+        loadGtm();
+      }
+      events.forEach(function (name) {
+        window.addEventListener(name, once, { passive: true });
+      });
+      setTimeout(loadGtm, 12000);
+    }
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+  })();
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compress PDF to 100KB, 200KB or 1MB Online Free | LetitEdit</title>
+<meta name="description" content="Compress a PDF to a target size like 100KB, 200KB or 1MB in your browser. Keeps text when possible and labels image rebuilds honestly. No upload.">
+<meta name="theme-color" content="#2563EB">
+<link rel="canonical" href="https://letitedit.com/media-and-motion/pdf-compressor/">
+<meta property="og:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LetitEdit — free browser tools for images, video, audio and documents">
+<meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+<meta name="twitter:image:alt" content="LetitEdit — free browser tools for images, video, audio and documents">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Compress PDF to 100KB, 200KB or 1MB Online Free | LetitEdit">
+<meta property="og:description" content="Compress a PDF to a target size like 100KB, 200KB or 1MB in your browser. Keeps text when possible and labels image rebuilds honestly. No upload.">
+<meta property="og:url" content="https://letitedit.com/media-and-motion/pdf-compressor/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563EB'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/saas.css">
+<link rel="stylesheet" href="../../css/doc-tools.css">
+<link rel="stylesheet" href="../../css/pdf-toolkit.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"PDF & Document Editing","item":"https://letitedit.com/categories/pdf-document-editing/"},{"@type":"ListItem","position":4,"name":"PDF Compressor","item":"https://letitedit.com/media-and-motion/pdf-compressor/"}]},{"@type":"SoftwareApplication","name":"PDF Compressor","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/pdf-compressor/","description":"Compress a PDF to a target size such as 100KB, 200KB, 500KB or 1MB in your browser. Efficient re-save keeps selectable text; image rebuilds are clearly labelled. No upload.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["100KB / 200KB / 500KB / 1MB presets","Keeps text when possible","Honest method label","No upload, no account","Local browser-side processing","No account needed"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can you compress my PDF to exactly 100 KB?","acceptedAnswer":{"@type":"Answer","text":"The tool aims at or under your target. Whether 100 KB is reachable depends on the document: a few text pages usually fit with text kept; a 40-page scan may need the image rebuild and still miss. The result always reports the real final size."}},{"@type":"Question","name":"Will my text stay selectable?","acceptedAnswer":{"@type":"Answer","text":"In Auto and Keep-text modes, yes — unless Auto has to fall back to rebuilding pages as images, which the result panel labels clearly. Choose “Keep text” to forbid rasterizing entirely."}},{"@type":"Question","name":"Why is my compressed PDF barely smaller?","acceptedAnswer":{"@type":"Answer","text":"It was probably already saved efficiently, or it is mostly compressed images. The tool compares outputs and offers the smaller one; if nothing helps, it says so."}},{"@type":"Question","name":"Are my PDFs uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. All compression happens locally in your browser."}},{"@type":"Question","name":"What target should I pick for email or forms?","acceptedAnswer":{"@type":"Answer","text":"Use the limit stated by the form or mailbox. Common ones are 100 KB, 200 KB, 500 KB and 1 MB, which is why those presets exist. 1 KB here means 1,000 bytes, so results also fit 1,024-byte counting."}},{"@type":"Question","name":"Can I compress a password-protected PDF?","acceptedAnswer":{"@type":"Answer","text":"Not directly. Unlock it in a PDF reader with its password first, then compress the unlocked copy."}}]}]}
+</script>
+<link rel="stylesheet" href="/css/brand.css">
+</head>
+<body class="tool-page saas-tool doc-page">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="topbar">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+    <div class="nav-links" id="primary-links">
+      <a href="/categories/" aria-current="page">Categories</a>
+      <a href="/blog/">Blog</a>
+      <a href="/news/">News</a>
+      <a href="/faq/">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="search-button" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog" aria-label="Search">
+        <span class="search-button-icon" aria-hidden="true">🔍</span><span class="search-button-label">Search</span>
+      </button>
+      <button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false">Menu</button>
+    </div>
+  </nav>
+</header>
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <div class="mobile-menu-backdrop" data-menu-close></div>
+  <div class="mobile-menu-panel" role="dialog" aria-modal="true" aria-label="Site menu">
+    <div class="mobile-menu-head">
+      <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+      <button class="icon-button" type="button" data-menu-close aria-label="Close menu">✕</button>
+    </div>
+    <button class="mobile-search" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog">
+      <span aria-hidden="true">🔍</span><span>Search categories and tools</span>
+    </button>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <div class="mobile-primary">
+        <a href="/categories/" aria-current="page">Categories</a>
+        <a href="/blog/">Blog</a>
+        <a href="/news/">News</a>
+        <a href="/faq/">FAQ</a>
+      </div>
+      <p class="mobile-nav-title">Live categories</p>
+      <details class="mobile-group">
+        <summary><span>Media &amp; Motion</span><span class="mobile-group-count">5</span></summary>
+        <ul>
+          <li><a href="/categories/image-photo-editing/"><span class="mobile-cat-icon" aria-hidden="true">🖼️</span><span>Image &amp; Photo Editing</span></a></li>
+          <li><a href="/categories/video-editing/"><span class="mobile-cat-icon" aria-hidden="true">🎬</span><span>Video Editing</span></a></li>
+          <li><a href="/categories/audio-music-editing/"><span class="mobile-cat-icon" aria-hidden="true">🎧</span><span>Audio &amp; Music Editing</span></a></li>
+          <li><a href="/categories/face-portrait-editing/"><span class="mobile-cat-icon" aria-hidden="true">👤</span><span>Face &amp; Portrait Editing</span></a></li>
+          <li><a href="/categories/animation-motion-graphics/"><span class="mobile-cat-icon" aria-hidden="true">🎞️</span><span>Animation &amp; Motion Graphics</span></a></li>
+        </ul>
+      </details>
+      <details class="mobile-group">
+        <summary><span>Documents &amp; Publishing</span><span class="mobile-group-count">2</span></summary>
+        <ul>
+          <li><a href="/categories/pdf-document-editing/"><span class="mobile-cat-icon" aria-hidden="true">📄</span><span>PDF &amp; Document Editing</span></a></li>
+          <li><a href="/categories/text-writing-editing/"><span class="mobile-cat-icon" aria-hidden="true">✍️</span><span>Text &amp; Writing Editing</span></a></li>
+        </ul>
+      </details>
+      <details class="mobile-group">
+        <summary><span>Web, Data &amp; Technical</span><span class="mobile-group-count">1</span></summary>
+        <ul>
+          <li><a href="/categories/qr-barcode-utility-design/"><span class="mobile-cat-icon" aria-hidden="true">🔳</span><span>QR, Barcode &amp; Utility Design</span></a></li>
+        </ul>
+      </details>
+      <div class="mobile-secondary">
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy</a>
+        <a href="/terms-of-service/">Terms</a>
+      </div>
+    </nav>
+  </div>
+</div>
+<div class="search-dialog" id="search-dialog" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="search-head">
+      <h2 id="search-title">Search LetitEdit</h2>
+      <button class="icon-button" type="button" data-search-close aria-label="Close search">✕</button>
+    </div>
+    <form class="search-form" role="search" data-search-form>
+      <label class="visually-hidden" for="site-search">Search tools and categories</label>
+      <input id="site-search" name="q" type="search" placeholder="Try “compress”, “PDF” or “passport”" autocomplete="off" enterkeyhint="search">
+      <button class="btn btn-hero-primary" type="submit">Search</button>
+    </form>
+    <p class="search-hint">Search live categories, tools and published articles.</p>
+    <p class="search-status" role="status" aria-live="polite"></p>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+<main id="main-content">
+<nav class="container breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../">Home</a><span aria-hidden="true">/</span>
+  <a href="../../categories/">Categories</a><span aria-hidden="true">/</span>
+  <a href="../../categories/pdf-document-editing/">PDF &amp; Document Editing</a><span aria-hidden="true">/</span>
+  <span aria-current="page">PDF Compressor</span>
+</nav>
+
+<section class="container">
+  <div class="doc-hero">
+    <span class="eyebrow">PDF &amp; Document Editing · Live tool</span>
+    <h1>Compress a PDF to an exact target size</h1>
+    <p class="doc-hero-lede">A form rejects your PDF at 2 MB and wants 200 KB. Pick the target, and this tool first re-saves efficiently to keep selectable text — and only rebuilds pages as compressed images if the target truly requires it, saying so clearly.</p>
+    <div class="doc-hero-actions">
+      <a class="doc-btn doc-btn-primary" href="#workspace">Start now — free</a>
+      <a class="doc-btn doc-btn-ghost" href="#how-it-works">How it works</a>
+    </div>
+    <ul class="doc-hero-points">
+      <li>100KB / 200KB / 500KB / 1MB presets</li>
+      <li>Keeps text when possible</li>
+      <li>Honest method label</li>
+      <li>No upload, no account</li>
+    </ul>
+  </div>
+</section>
+
+<section class="doc-section container" id="workspace">
+  <div class="doc-section-head">
+    <span class="doc-eyebrow">Workspace</span>
+    <h2>PDF Compressor workspace</h2>
+    <p>Everything runs in this browser tab. Your files are never uploaded to LetitEdit or any third-party service, and no account is needed.</p>
+  </div>
+  <section class="doc-panel">
+    <div class="doc-panel-body doc-stack" id="pdf-tool-app" data-pdf-tool="pdf-compressor">
+      <p class="doc-hint">Loading the PDF Compressor workspace… If it does not appear, enable JavaScript — this tool runs entirely in your browser.</p>
+    </div>
+  </section>
+</section>
+
+<section class="doc-section doc-section-soft" id="how-it-works">
+  <div class="container">
+    <div class="doc-section-head">
+      <span class="doc-eyebrow">How it works</span>
+      <h2>Three steps, no upload</h2>
+    </div>
+    <div class="doc-grid doc-grid-3">
+      <div class="doc-panel"><div class="doc-panel-body doc-stack"><h3>1. Open your PDF</h3><p class="doc-hint">Choose a PDF up to 100 MB. You will see its current size before choosing a target.</p></div></div>
+      <div class="doc-panel"><div class="doc-panel-body doc-stack"><h3>2. Pick a target size</h3><p class="doc-hint">Use a preset — 100 KB, 200 KB, 500 KB, 1 MB — or type the exact limit your form or email allows.</p></div></div>
+      <div class="doc-panel"><div class="doc-panel-body doc-stack"><h3>3. Compress and check</h3><p class="doc-hint">The result shows before and after sizes, whether the target was met, and exactly which method was used.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="doc-section container" id="features">
+  <div class="doc-section-head">
+    <span class="doc-eyebrow">Why this tool</span>
+    <h2>Built for the exact job, honest about limits</h2>
+  </div>
+  <div class="doc-feature-grid">
+    <article class="doc-feature"><h3>Target-first, not quality-guessing</h3><p>Most compressors ask for “high/medium/low” and hope. Here you state the limit you must fit and the tool works backwards from it.</p></article>
+    <article class="doc-feature"><h3>Text kept whenever possible</h3><p>The first tier re-saves the PDF efficiently with object streams. Fonts, vectors and selectable text survive untouched.</p></article>
+    <article class="doc-feature"><h3>Image rebuild, clearly labelled</h3><p>If the target is below what text-keeping allows, pages can be rebuilt as compressed images. The result panel states this in plain words — it is never called lossless.</p></article>
+    <article class="doc-feature"><h3>Before/after proof</h3><p>Original size, final size, target and method are shown together. If the target could not be reached, the tool says so instead of pretending.</p></article>
+    <article class="doc-feature"><h3>Private by design</h3><p>Compression runs in this browser tab with pdf-lib and PDF.js. Sensitive documents are never uploaded.</p></article>
+    <article class="doc-feature"><h3>Honest limits</h3><p>Up to 100 MB; image rebuild supports 200 pages. Some PDFs are already optimal and cannot shrink without losing the text layer.</p></article>
+  </div>
+</section>
+
+<section class="doc-section doc-section-soft" id="privacy-and-limits">
+  <div class="container">
+    <div class="doc-section-head">
+      <span class="doc-eyebrow">Privacy and limits</span>
+      <h2>Local processing, plain-English boundaries</h2>
+    </div>
+    <div class="doc-grid doc-grid-2">
+      <div class="doc-panel">
+        <div class="doc-panel-head"><h2>Your files stay on your device</h2></div>
+        <div class="doc-panel-body doc-stack">
+          <p>This tool reads and writes files in this browser tab using pdf-lib and PDF.js, which are loaded from LetitEdit itself. Documents are not uploaded, stored or shared.</p>
+          <p class="doc-hint">The page uses Google Tag Manager for anonymous product analytics, as the rest of the site does. File contents and file names are never sent in analytics events.</p>
+          <p class="doc-hint">Refreshing or closing the tab discards open files and results. Download your finished file before leaving.</p>
+        </div>
+      </div>
+      <div class="doc-panel">
+        <div class="doc-panel-head"><h2>Limits that protect your browser</h2></div>
+        <div class="doc-panel-body">
+          <ul class="doc-list">
+            <li><strong>File size:</strong> up to 100 MB per PDF, so phones do not run out of memory mid-job.</li>
+            <li><strong>Encrypted PDFs:</strong> unlock them in a PDF reader with their password first. This tool cannot remove passwords.</li>
+            <li><strong>Corrupt files:</strong> reported in plain language. Saving a fresh copy from a PDF reader usually repairs them.</li>
+            <li><strong>Page caps:</strong> stated inside the workspace before you start, never discovered after a failure.</li>
+            <li><strong>Originals:</strong> never modified. Every tool produces a new download.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="doc-section container" id="faq">
+  <div class="doc-section-head">
+    <span class="doc-eyebrow">FAQ</span>
+    <h2>PDF Compressor questions</h2>
+  </div>
+  <div class="doc-faq">
+      <details><summary>Can you compress my PDF to exactly 100 KB?</summary><p>The tool aims at or under your target. Whether 100 KB is reachable depends on the document: a few text pages usually fit with text kept; a 40-page scan may need the image rebuild and still miss. The result always reports the real final size.</p></details>
+      <details><summary>Will my text stay selectable?</summary><p>In Auto and Keep-text modes, yes — unless Auto has to fall back to rebuilding pages as images, which the result panel labels clearly. Choose “Keep text” to forbid rasterizing entirely.</p></details>
+      <details><summary>Why is my compressed PDF barely smaller?</summary><p>It was probably already saved efficiently, or it is mostly compressed images. The tool compares outputs and offers the smaller one; if nothing helps, it says so.</p></details>
+      <details><summary>Are my PDFs uploaded?</summary><p>No. All compression happens locally in your browser.</p></details>
+      <details><summary>What target should I pick for email or forms?</summary><p>Use the limit stated by the form or mailbox. Common ones are 100 KB, 200 KB, 500 KB and 1 MB, which is why those presets exist. 1 KB here means 1,000 bytes, so results also fit 1,024-byte counting.</p></details>
+      <details><summary>Can I compress a password-protected PDF?</summary><p>Not directly. Unlock it in a PDF reader with its password first, then compress the unlocked copy.</p></details>
+  </div>
+</section>
+
+<section class="doc-section doc-section-soft">
+  <div class="container">
+    <div class="doc-section-head">
+      <span class="doc-eyebrow">Keep working</span>
+      <h2>More PDF tools</h2>
+    </div>
+    <div class="doc-related">
+    <a href="/media-and-motion/pdf-merger/"><span class="doc-related-icon" aria-hidden="true">🗂️</span><span>PDF Merger</span></a>
+    <a href="/media-and-motion/pdf-splitter/"><span class="doc-related-icon" aria-hidden="true">✂️</span><span>PDF Splitter</span></a>
+    <a href="/media-and-motion/pdf-organizer/"><span class="doc-related-icon" aria-hidden="true">🧩</span><span>PDF Organizer</span></a>
+    <a href="/media-and-motion/pdf-editor/"><span class="doc-related-icon" aria-hidden="true">🖊️</span><span>PDF Editor</span></a>
+    <a href="/categories/pdf-document-editing/"><span class="doc-related-icon" aria-hidden="true">📚</span><span>PDF &amp; Document Editing</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+        <p>A category-led home for guides, updates and carefully built browser-side tools. Every live tool documents its formats, limits and privacy behaviour.</p>
+        <a class="footer-contact" href="mailto:info@letitedit.com">info@letitedit.com</a>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/categories/">Categories</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/news/">News</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Popular tools</h3>
+        <ul>
+          <li><a href="/media-and-motion/image-photo-editor/">Image &amp; Photo Editor</a></li>
+          <li><a href="/media-and-motion/background-remover/">AI Background Remover</a></li>
+          <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
+          <li><a href="/media-and-motion/video-editor/">Video Editor</a></li>
+          <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
+          <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
+          <li><a href="/media-and-motion/screen-recorder/">Screen Recorder</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Trust &amp; policies</h3>
+        <ul>
+          <li><a href="/about/">About LetitEdit</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-categories">
+      <h3>Live categories</h3>
+      <ul class="footer-category-list">
+        <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
+          <li><a href="/categories/video-editing/">Video Editing</a></li>
+          <li><a href="/categories/audio-music-editing/">Audio &amp; Music Editing</a></li>
+          <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
+          <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
+          <li><a href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></li>
+          <li><a href="/categories/animation-motion-graphics/">Animation &amp; Motion Graphics</a></li>
+          <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
+      </ul>
+      <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
+    </div>
+    <div class="footer-promise">
+      <span aria-hidden="true">🔒</span>
+      <p><strong>Privacy by design.</strong> Most tools keep files in your browser. The Background Remover uploads one image to Cloudflare Images only after you consent.</p>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> LetitEdit.com</span>
+      <span>Built for privacy, accuracy and plain-English tooling.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../js/site.js" defer></script>
+<script type="module" src="../../js/doc-tools/pdf-toolkit.js"></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
+</body>
+</html>

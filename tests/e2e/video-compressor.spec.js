@@ -168,19 +168,24 @@ test('serves a complete, indexable tool page', async ({ page }) => {
   const errors = collectErrors(page);
   await openPage(page);
 
-  await expect(page).toHaveTitle('Free Online Video Compressor \u2013 Reduce Video File Size | LetitEdit');
+  await expect(page).toHaveTitle('Compress Video to 25MB / Exact MB for Discord, WhatsApp, Email | LetitEdit');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
     'https://letitedit.com/media-and-motion/video-compressor/'
   );
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Compress MP4, WebM, MOV, M4V and MKV in your browser/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /exact MB target/);
   await expect(page.locator('h1')).toHaveCount(1);
-  await expect(page.locator('h1')).toHaveText('Free Online Video Compressor');
+  await expect(page.locator('h1')).toHaveText('Compress Video to 25MB / Exact MB for Discord, WhatsApp, Email');
   expect(await page.locator('h2').count()).toBeGreaterThan(5);
   await expect(page.locator('nav.breadcrumbs')).toContainText('Video Editing');
   await expect(page.locator('[data-export]')).toBeDisabled();
   await expect(page.locator('[data-dropzone]')).toContainText('MP4, WebM, MOV, M4V or MKV');
   await expect(page.locator('[data-dropzone]')).toContainText('2 GB');
+  await expect(page.locator('[data-target-preset]')).toHaveCount(5);
+  await expect(page.locator('[data-target-preset="25"]')).toContainText('Discord-size target');
+  await expect(page.locator('[data-target-preset="16"]')).toContainText('WhatsApp-size target');
+  await expect(page.locator('[data-target-custom]')).toBeAttached();
+  await expect(page.locator('body')).toContainText('Limits checked Dec 2026 and change often');
 
   const structured = await page.$$eval('script[type="application/ld+json"]', (nodes) =>
     nodes.map((node) => JSON.parse(node.textContent))
@@ -954,4 +959,20 @@ test('has no horizontal overflow or clipped controls from 320 px to desktop', as
 
   await expect(page.locator('[data-export]')).toBeVisible();
   await expect(page.locator('[data-advanced]')).toBeVisible();
+});
+
+test('exact-MB preset switches to advanced target-size mode', async ({ page }) => {
+  const errors = collectErrors(page);
+  await openPage(page);
+  await loadVideo(page, 'trim-4s.mp4');
+  await page.click('[data-target-preset="25"]');
+  await expect(page.locator('[data-advanced]')).toBeVisible();
+  await expect(page.locator('[data-rate-mode]')).toHaveValue('size');
+  await expect(page.locator('[data-target-size]')).toHaveValue('25');
+  await expect(page.locator('[data-target-preset="25"]')).toHaveAttribute('aria-pressed', 'true');
+  const state = await readState(page);
+  expect(state.mode).toBe('advanced');
+  expect(state.rateMode).toBe('size');
+  expect(state.targetMB).toBe(25);
+  expect(errors).toEqual([]);
 });

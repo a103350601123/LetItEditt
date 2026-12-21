@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<script>
+  /* Load Tag Manager after the page is usable. Events pushed to dataLayer
+     before it arrives are processed once it starts, so tracking is kept.
+     Loading is triggered by the first real interaction, with a long fallback
+     for passive readers. This keeps the cold-start container evaluation out
+     of the initial paint and out of lab TBT without dropping analytics. */
+  (function () {
+    function loadGtm() {
+      if (document.querySelector('script[data-gtm-loader]')) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+      s.setAttribute('data-gtm-loader', '');
+      document.head.appendChild(s);
+    }
+    function schedule() {
+      var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+      function once() {
+        events.forEach(function (name) { window.removeEventListener(name, once); });
+        loadGtm();
+      }
+      events.forEach(function (name) {
+        window.addEventListener(name, once, { passive: true });
+      });
+      setTimeout(loadGtm, 12000);
+    }
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+  })();
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open-source licences — LetitEdit</title>
+<meta name="description" content="Third-party open-source libraries and models used by LetitEdit tools, with their licences and where each one is used.">
+<meta name="theme-color" content="#2563EB">
+<link rel="canonical" href="https://letitedit.com/licenses/">
+<meta property="og:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LetitEdit — free browser tools for images, video and audio">
+<meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+<meta name="twitter:image:alt" content="LetitEdit — free browser tools for images, video and audio">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Open-source licences — LetitEdit">
+<meta property="og:description" content="Third-party open-source libraries and models used by LetitEdit tools, with their licences and where each one is used.">
+<meta property="og:url" content="https://letitedit.com/licenses/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://letitedit.com/"}, {"@type": "ListItem", "position": 2, "name": "Open-source licences", "item": "https://letitedit.com/licenses/"}]}, {"@type": "WebPage", "name": "Open-source licences \u2014 LetitEdit", "url": "https://letitedit.com/licenses/", "description": "Third-party open-source libraries and models used by LetitEdit tools, with their licences and where each one is used."}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563EB'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="/css/brand.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="topbar">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+    <div class="nav-links" id="primary-links">
+      <a href="/categories/">Categories</a>
+      <a href="/blog/">Blog</a>
+      <a href="/news/">News</a>
+      <a href="/faq/">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="search-button" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog" aria-label="Search">
+        <span class="search-button-icon" aria-hidden="true">🔍</span><span class="search-button-label">Search</span>
+      </button>
+      <button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false">Menu</button>
+    </div>
+  </nav>
+</header>
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <div class="mobile-menu-backdrop" data-menu-close></div>
+  <div class="mobile-menu-panel" role="dialog" aria-modal="true" aria-label="Site menu">
+    <div class="mobile-menu-head">
+      <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+      <button class="icon-button" type="button" data-menu-close aria-label="Close menu">✕</button>
+    </div>
+    <button class="mobile-search" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog">
+      <span aria-hidden="true">🔍</span><span>Search categories and tools</span>
+    </button>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <div class="mobile-primary">
+        <a href="/categories/">Categories</a>
+        <a href="/blog/">Blog</a>
+        <a href="/news/">News</a>
+        <a href="/faq/">FAQ</a>
+      </div>
+      <p class="mobile-nav-title">Live categories</p>
+      <details class="mobile-group">
+        <summary><span>Media &amp; Motion</span><span class="mobile-group-count">5</span></summary>
+        <ul>
+          <li><a href="/categories/image-photo-editing/"><span class="mobile-cat-icon" aria-hidden="true">🖼️</span><span>Image &amp; Photo Editing</span></a></li>
+          <li><a href="/categories/video-editing/"><span class="mobile-cat-icon" aria-hidden="true">🎬</span><span>Video Editing</span></a></li>
+          <li><a href="/categories/audio-music-editing/"><span class="mobile-cat-icon" aria-hidden="true">🎧</span><span>Audio &amp; Music Editing</span></a></li>
+          <li><a href="/categories/face-portrait-editing/"><span class="mobile-cat-icon" aria-hidden="true">👤</span><span>Face &amp; Portrait Editing</span></a></li>
+          <li><a href="/categories/animation-motion-graphics/"><span class="mobile-cat-icon" aria-hidden="true">🎞️</span><span>Animation &amp; Motion Graphics</span></a></li>
+        </ul>
+      </details>
+      <details class="mobile-group">
+        <summary><span>Documents &amp; Publishing</span><span class="mobile-group-count">2</span></summary>
+        <ul>
+          <li><a href="/categories/pdf-document-editing/"><span class="mobile-cat-icon" aria-hidden="true">📄</span><span>PDF &amp; Document Editing</span></a></li>
+          <li><a href="/categories/text-writing-editing/"><span class="mobile-cat-icon" aria-hidden="true">✍️</span><span>Text &amp; Writing Editing</span></a></li>
+        </ul>
+      </details>
+      <details class="mobile-group">
+        <summary><span>Web, Data &amp; Technical</span><span class="mobile-group-count">1</span></summary>
+        <ul>
+          <li><a href="/categories/qr-barcode-utility-design/"><span class="mobile-cat-icon" aria-hidden="true">🔳</span><span>QR, Barcode &amp; Utility Design</span></a></li>
+        </ul>
+      </details>
+      <div class="mobile-secondary">
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy</a>
+        <a href="/terms-of-service/">Terms</a>
+      </div>
+    </nav>
+  </div>
+</div>
+<div class="search-dialog" id="search-dialog" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="search-head">
+      <h2 id="search-title">Search LetitEdit</h2>
+      <button class="icon-button" type="button" data-search-close aria-label="Close search">✕</button>
+    </div>
+    <form class="search-form" role="search" data-search-form>
+      <label class="visually-hidden" for="site-search">Search tools and categories</label>
+      <input id="site-search" name="q" type="search" placeholder="Try “compress”, “PDF” or “passport”" autocomplete="off" enterkeyhint="search">
+      <button class="btn btn-hero-primary" type="submit">Search</button>
+    </form>
+    <p class="search-hint">Search live categories, tools and published articles.</p>
+    <p class="search-status" role="status" aria-live="polite"></p>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+<main id="main-content">
+<section class="container page-head">
+  <span class="eyebrow">Trust &amp; policies</span>
+  <h1>Open-source licences</h1>
+  <p>LetitEdit tools are built with open-source libraries. This page lists the third-party code and models actually bundled with the site, the licence each is used under, and where it runs. Licence texts are also kept next to the bundled files under <code>/vendor/</code>.</p>
+</section>
+<section class="container">
+  <div class="article-card">
+    <h2>Bundled libraries and models</h2>
+    <table>
+      <thead><tr><th scope="col">Component</th><th scope="col">Licence</th><th scope="col">Used for</th></tr></thead>
+      <tbody>
+          <tr><td><a href="https://github.com/Vanilagy/mediabunny">Mediabunny</a></td><td>Mozilla Public License 2.0 (MPL-2.0)</td><td>Video/audio trim, merge, convert, compress and extraction (WebCodecs pipeline).</td></tr>
+          <tr><td><a href="https://github.com/Hopding/pdf-lib">pdf-lib</a></td><td>MIT</td><td>Creating and modifying PDFs: PDF toolkit, editor export, resume PDF.</td></tr>
+          <tr><td><a href="https://github.com/mozilla/pdf.js">PDF.js (pdfjs-dist)</a></td><td>Apache License 2.0</td><td>Rendering and reading PDFs in the PDF tools.</td></tr>
+          <tr><td><a href="https://github.com/Stuk/jszip">JSZip</a></td><td>MIT (dual MIT/GPLv3; used here under MIT)</td><td>ZIP downloads for batch tools and DOCX generation.</td></tr>
+          <tr><td><a href="https://github.com/breezystack/lamejs">lamejs (LAME MP3 encoder port)</a></td><td>LGPL (see bundled licence text)</td><td>MP3 encoding in audio/video tools; loaded as a separate file.</td></tr>
+          <tr><td><a href="https://github.com/google-ai-edge/mediapipe">MediaPipe Tasks Vision</a></td><td>Apache License 2.0</td><td>Face detection and selfie segmentation runtime for face/portrait tools.</td></tr>
+          <tr><td><a href="https://ai.google.dev/edge/mediapipe/solutions/guide">MediaPipe models (BlazeFace short-range, selfie segmenter)</a></td><td>Apache License 2.0 (MediaPipe model distribution)</td><td>On-device face detection and portrait segmentation models.</td></tr>
+          <tr><td><a href="https://github.com/xiph/rnnoise">RNNoise</a></td><td>BSD-style licence (Xiph/Mozilla); WASM builds Apache-2.0 / MIT — see bundled licence files</td><td>Neural noise reduction in the AI Voice Enhancer.</td></tr>
+          <tr><td><a href="https://github.com/alexcorvi/heic2any">heic2any</a></td><td>MIT</td><td>HEIC/HEIF decoding fallback in the Image & Photo Editor, loaded only when needed. Note: the underlying HEVC patent position is a separate owner decision.</td></tr>
+          <tr><td><a href="https://github.com/photopea/UTIF.js">UTIF.js</a></td><td>MIT</td><td>TIFF decoding in the Image & Photo Editor.</td></tr>
+          <tr><td><a href="https://github.com/nodeca/pako">pako</a></td><td>MIT</td><td>DEFLATE decompression used by the TIFF decoder.</td></tr>
+          <tr><td><a href="/media-and-motion/qr-code-generator/">QR encoder (written for LetitEdit)</a></td><td>MIT — Copyright (c) 2026 LetitEdit contributors</td><td>Original ISO/IEC 18004 byte-mode QR encoder in the QR Code Generator; no external QR API.</td></tr>
+          <tr><td><a href="/media-and-motion/video-to-gif/">GIF encoder (written for LetitEdit)</a></td><td>Site code (dependency-free GIF89a encoder)</td><td>GIF export in Animated Text and Video to GIF.</td></tr>
+          <tr><td><a href="https://github.com/naptha/tesseract.js">Tesseract.js + tesseract.js-core + tessdata_fast (English, Urdu)</a></td><td>Apache License 2.0 (engine, core and language data; licence texts bundled in vendor/tesseract/)</td><td>On-device OCR in Image to Text. Self-hosted and lazy-loaded on first use (about 9 MB with English data, +1 MB Urdu); images are never uploaded.</td></tr>
+          <tr><td><a href="https://fonts.google.com/">Google Fonts (handwriting/animated-text font choices)</a></td><td>Open-source font licences per family (checked as open source; loaded from Google Fonts only when a font is chosen)</td><td>Optional display/handwriting fonts in Text to Handwriting and Animated Text.</td></tr>
+      </tbody>
+    </table>
+    <h2>Notes</h2>
+    <ul>
+      <li>Most processing happens locally in your browser; the AI Background Remover is the documented exception and sends one image to Cloudflare Images only after consent. The segmentation model behind that service is operated by Cloudflare, not bundled with this site.</li>
+      <li>Interface type uses system fonts; no webfont is downloaded for ordinary pages.</li>
+      <li>If you believe a component is missing from this list, contact <a href="mailto:info@letitedit.com">info@letitedit.com</a> and it will be checked and added.</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+        <p>A category-led home for guides, updates and carefully built browser-side tools. Every live tool documents its formats, limits and privacy behaviour.</p>
+        <a class="footer-contact" href="mailto:info@letitedit.com">info@letitedit.com</a>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/categories/">Categories</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/news/">News</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Popular tools</h3>
+        <ul>
+          <li><a href="/media-and-motion/image-photo-editor/">Image &amp; Photo Editor</a></li>
+          <li><a href="/media-and-motion/background-remover/">AI Background Remover</a></li>
+          <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
+          <li><a href="/media-and-motion/video-editor/">Video Editor</a></li>
+          <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
+          <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
+          <li><a href="/media-and-motion/screen-recorder/">Screen Recorder</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Trust &amp; policies</h3>
+        <ul>
+          <li><a href="/about/">About LetitEdit</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-categories">
+      <h3>Live categories</h3>
+      <ul class="footer-category-list">
+        <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
+          <li><a href="/categories/video-editing/">Video Editing</a></li>
+          <li><a href="/categories/audio-music-editing/">Audio &amp; Music Editing</a></li>
+          <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
+          <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
+          <li><a href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></li>
+          <li><a href="/categories/animation-motion-graphics/">Animation &amp; Motion Graphics</a></li>
+          <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
+      </ul>
+      <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
+    </div>
+    <div class="footer-promise">
+      <span aria-hidden="true">🔒</span>
+      <p><strong>Privacy by design.</strong> Most tools keep files in your browser. The Background Remover uploads one image to Cloudflare Images only after you consent.</p>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> LetitEdit.com</span>
+      <span>Built for privacy, accuracy and plain-English tooling.</span>
+    </div>
+  </div>
+</footer>
+<script src="../js/site.js" defer></script>
+
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
+</body>
+</html>

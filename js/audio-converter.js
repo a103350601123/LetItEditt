@@ -595,14 +595,14 @@ function metaText(entry) {
   parts.push(formatBytes(entry.size));
   if (entry.sourceRate) parts.push(RATE_LABELS[entry.sourceRate] || `${entry.sourceRate} Hz`);
   if (entry.channels) parts.push(entry.channels === 1 ? 'mono' : `${entry.channels} ch`);
-  return parts.join(' Â· ');
+  return parts.join(' · ');
 }
 
 function statusText(entry) {
-  if (entry.status === 'decoding') return 'Decoding audioâ€¦';
-  if (entry.status === 'encoding') return entry.message || 'Encodingâ€¦';
+  if (entry.status === 'decoding') return 'Decoding audio…';
+  if (entry.status === 'encoding') return entry.message || 'Encoding…';
   if (entry.status === 'done' && entry.result) {
-    return `Done Â· ${formatBytes(entry.result.size)} Â· ${entry.result.formatLabel}`;
+    return `Done · ${formatBytes(entry.result.size)} · ${entry.result.formatLabel}`;
   }
   if (entry.status === 'error') return entry.error || 'This file could not be converted.';
   if (entry.status === 'cancelled') return 'Cancelled';
@@ -705,7 +705,7 @@ function renderAll() {
   els.editor.hidden = count === 0;
   els.summaryTitle.textContent = `${count} file${count === 1 ? '' : 's'} ready`;
   els.summaryMeta.textContent = count
-    ? `${formatBytes(totalInputBytes())} of input Â· output ${FORMATS[els.format.value].label}`
+    ? `${formatBytes(totalInputBytes())} of input · output ${FORMATS[els.format.value].label}`
     : '';
   renderList();
   updateFormatUi();
@@ -735,7 +735,7 @@ function updateResultsUi() {
   if (!finished.length) return;
   const total = finished.reduce((sum, entry) => sum + entry.result.size, 0);
   els.resultsTitle.textContent = `${finished.length} file${finished.length === 1 ? '' : 's'} converted`;
-  els.resultsSummary.textContent = `${formatBytes(total)} in total Â· ${finished[0].result.formatLabel} output. Download each file below or take the whole batch as a ZIP.`;
+  els.resultsSummary.textContent = `${formatBytes(total)} in total · ${finished[0].result.formatLabel} output. Download each file below or take the whole batch as a ZIP.`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -787,13 +787,13 @@ function updateSummary() {
   const channels = new Set(usable.map(resolveChannels));
   const rateLabel = rates.size === 1 ? RATE_LABELS[[...rates][0]] : 'mixed rates';
   const channelLabel = channels.size === 1 ? ([...channels][0] === 1 ? 'mono' : 'stereo') : 'mixed layouts';
-  const parts = [`${usable.length} file${usable.length === 1 ? '' : 's'} â†’ ${spec.label}`];
+  const parts = [`${usable.length} file${usable.length === 1 ? '' : 's'} → ${spec.label}`];
   if (spec.lossy) parts.push(`${els.bitrate.value} kbps`);
   parts.push(rateLabel, channelLabel);
   const known = usable.every((entry) => entry.duration > 0);
   const total = usable.reduce((sum, entry) => sum + estimateBytes(entry), 0);
   parts.push(known ? `about ${formatBytes(total)}` : 'size available after conversion');
-  els.exportSummary.textContent = parts.join(' Â· ');
+  els.exportSummary.textContent = parts.join(' · ');
 }
 
 function updateFormatUi() {
@@ -1002,7 +1002,7 @@ async function encodeWithWebCodecs(entry, audio, onProgress) {
     onEncodedPacket: (packet) => {
       if (typeof packet.duration === 'number') encodedSeconds += packet.duration;
       const ratio = buffer.duration ? Math.min(0.99, encodedSeconds / buffer.duration) : 0;
-      onProgress(ratio, `Encoding ${label} Â· ${Math.round(ratio * 100)}%`);
+      onProgress(ratio, `Encoding ${label} · ${Math.round(ratio * 100)}%`);
     }
   });
   output.addAudioTrack(source);
@@ -1024,7 +1024,7 @@ async function encodeWithWebCodecs(entry, audio, onProgress) {
     name: uniqueOutputName(entry, spec.extension),
     mime: spec.mime,
     extension: spec.extension,
-    formatLabel: `${spec.label} Â· ${Math.round(bitrate() / 1000)} kbps`,
+    formatLabel: `${spec.label} · ${Math.round(bitrate() / 1000)} kbps`,
     size: blob.size,
     duration: audio.duration,
     sampleRate: audio.sampleRate,
@@ -1137,7 +1137,7 @@ async function startConversion() {
   state.progress = 0;
   els.progress.hidden = false;
   els.results.hidden = true;
-  setProgress(0, 'Preparing the conversionâ€¦');
+  setProgress(0, 'Preparing the conversion…');
   updateConvertButton();
   updateFormatUi();
   renderList();
@@ -1161,8 +1161,8 @@ async function startConversion() {
 
     try {
       setEntryStatus(entry, 'decoding');
-      setEntryProgress(entry, 0.05, 'Decoding audioâ€¦');
-      setProgress(base, `Decoding ${truncate(entry.name, 40)} Â· file ${index + 1} of ${total}`);
+      setEntryProgress(entry, 0.05, 'Decoding audio…');
+      setProgress(base, `Decoding ${truncate(entry.name, 40)} · file ${index + 1} of ${total}`);
       const decoded = await decodeEntry(entry);
       if (state.cancelled) {
         cancelled = true;
@@ -1179,7 +1179,7 @@ async function startConversion() {
 
       const rate = resolveRate(entry);
       const channelCount = resolveChannels(entry);
-      setEntryProgress(entry, 0.15, 'Preparing audioâ€¦');
+      setEntryProgress(entry, 0.15, 'Preparing audio…');
       setProgress(base + 0.05 / total, `Resampling ${truncate(entry.name, 40)}`);
       const audio = await prepareAudio(decoded, rate, channelCount);
       if (state.cancelled) {
@@ -1188,10 +1188,10 @@ async function startConversion() {
       }
 
       setEntryStatus(entry, 'encoding');
-      setEntryProgress(entry, 0.2, 'Encodingâ€¦');
+      setEntryProgress(entry, 0.2, 'Encoding…');
       const onProgress = (value, label) => {
         setEntryProgress(entry, 0.2 + Math.max(0, Math.min(1, value)) * 0.8, label);
-        setProgress((index + 0.2 + Math.max(0, Math.min(1, value)) * 0.8) / total, `${label} Â· ${truncate(entry.name, 32)}`);
+        setProgress((index + 0.2 + Math.max(0, Math.min(1, value)) * 0.8) / total, `${label} · ${truncate(entry.name, 32)}`);
       };
 
       const format = els.format.value;
@@ -1206,7 +1206,7 @@ async function startConversion() {
       }
       entry.result = result;
       entry.progress = 1;
-      setEntryStatus(entry, 'done', `Done Â· ${formatBytes(result.size)} Â· ${result.formatLabel}`);
+      setEntryStatus(entry, 'done', `Done · ${formatBytes(result.size)} · ${result.formatLabel}`);
       completed += 1;
       setProgress((index + 1) / total, `${completed} of ${total} finished`);
       await yieldToLoop();
@@ -1268,7 +1268,7 @@ async function startConversion() {
 function cancelConversion() {
   if (!state.converting) return;
   state.cancelled = true;
-  setStatus('Cancelling the conversionâ€¦');
+  setStatus('Cancelling the conversion…');
   if (state.workerJob) {
     const job = state.workerJob;
     state.workerJob = null;
@@ -1295,7 +1295,7 @@ async function downloadZip() {
   const finished = state.files.filter((entry) => entry.result);
   if (!finished.length) return;
   els.downloadZip.disabled = true;
-  setStatus('Building the ZIP archive locallyâ€¦');
+  setStatus('Building the ZIP archive locally…');
   try {
     const entries = [];
     for (const entry of finished) {
@@ -1305,12 +1305,12 @@ async function downloadZip() {
     const response = await runWorker(
       { type: 'zip', entries },
       entries.map((entry) => entry.buffer),
-      (value, label) => setStatus(label || 'Building the ZIP archiveâ€¦')
+      (value, label) => setStatus(label || 'Building the ZIP archive…')
     );
     const blob = new Blob([response.buffer], { type: 'application/zip' });
     const url = URL.createObjectURL(blob);
     triggerDownload({ url, name: 'audio-converted.zip' });
-    setStatus(`ZIP archive ready Â· ${formatBytes(blob.size)}. The download is local and was not uploaded.`);
+    setStatus(`ZIP archive ready · ${formatBytes(blob.size)}. The download is local and was not uploaded.`);
     setTimeout(() => URL.revokeObjectURL(url), 60000);
   } catch (error) {
     showError(error && error.message ? error.message : 'The ZIP archive could not be built.');
@@ -1380,7 +1380,7 @@ async function togglePlayback(entry) {
 }
 
 async function playAiffPreview(entry) {
-  setStatus('Decoding the AIFF file for previewâ€¦');
+  setStatus('Decoding the AIFF file for preview…');
   state.playing = entry;
   entry.playing = true;
   syncRow(entry);
