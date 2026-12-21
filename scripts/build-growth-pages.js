@@ -30,7 +30,8 @@ const CORE_PAGES = [
   '/about/',
   '/contact/',
   '/privacy-policy/',
-  '/terms-of-service/'
+  '/terms-of-service/',
+  '/licenses/'
 ];
 
 const CATEGORY_NAV = [
@@ -155,11 +156,7 @@ function footer() {
         <h3>Popular tools</h3>
         <ul>
           <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
-          <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
-          <li><a href="/media-and-motion/audio-merger/">Audio Merger</a></li>
-          <li><a href="/media-and-motion/voice-enhancer/">AI Voice Enhancer</a></li>
           <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
-          <li><a href="/media-and-motion/video-compressor/">Video Compressor</a></li>
         </ul>
       </div>
       <div class="footer-column">
@@ -169,8 +166,21 @@ function footer() {
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
         </ul>
       </div>
+    </div>
+    <div class="footer-categories">
+      <h3>Live categories</h3>
+      <ul class="footer-category-list">
+        <li><a href="/categories/image-photo-editing/">Image & Photo Editing</a></li>
+        <li><a href="/categories/video-editing/">Video Editing</a></li>
+        <li><a href="/categories/pdf-document-editing/">PDF & Document Editing</a></li>
+        <li><a href="/categories/text-writing-editing/">Text & Writing Editing</a></li>
+        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode & Utility Design</a></li>
+        <li><a href="/categories/web-code-editing/">Developer Tools</a></li>
+      </ul>
+      <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> LetitEdit.com</span>
@@ -387,8 +397,7 @@ ${header()}
   </section>
 </main>
 ${footer()}
-<script src="/js/search-index.js"></script>
-<script src="/js/site.js"></script>
+<script src="/js/site.js" defer></script>
 </body>
 </html>
 `;
@@ -497,8 +506,7 @@ ${header()}
   </section>
 </main>
 ${footer()}
-<script src="/js/search-index.js"></script>
-<script src="/js/site.js"></script>
+<script src="/js/site.js" defer></script>
 </body>
 </html>
 `;
@@ -624,7 +632,7 @@ function writeLlms(index) {
 
   const content = `# LetitEdit
 
-> LetitEdit is a free, browser-based tool site for editing images, video, audio, documents, animated text and screen recordings. The ${index.tools.length} published tools need no account. Most process files entirely in the browser; the AI Background Remover sends one image to Cloudflare Images only after explicit consent. The site also publishes ${live.length} live category hubs and ${blogPosts.length} original guides. Roadmap categories are noindexed until a tool ships.
+> LetitEdit is a free, browser-based tool site for editing images, video and documents, text and developer tools, generators, games and screen recordings. The ${index.tools.length} published tools need no account. Most process files entirely in the browser. The site also publishes ${live.length} live category hubs and ${blogPosts.length} original guides. Roadmap categories are noindexed until a tool ships.
 
 Canonical site: ${SITE}/
 
@@ -646,7 +654,7 @@ ${articles}
 
 ## Site pages
 
-- [All categories](${SITE}/categories/): Directory of the category pages.
+- [Live categories](${SITE}/categories/): Directory of categories with live tools.
 - [How-to guides](${SITE}/how-to/): Practical task guides for images, audio and video.
 - [About LetitEdit](${SITE}/about/): How the site is organised and how the tools are built.
 - [FAQ](${SITE}/faq/): Answers about accounts, file handling and tool availability.
@@ -656,11 +664,12 @@ ${articles}
 - [Contact](${SITE}/contact/): Contact information.
 - [Privacy Policy](${SITE}/privacy-policy/): How data is handled.
 - [Terms of Service](${SITE}/terms-of-service/): Terms for using the site.
+- [Open-source licences](${SITE}/licenses/): Third-party libraries and models used by the tools, with licences.
 
 ## Notes
 
 - Tool pages document their own formats, limits and processing behaviour.
-- ${index.tools.length} tools are live across ${live.length} categories. Roadmap categories remain public for navigation but are not indexed until they contain a live tool.
+- ${index.tools.length} tools are live across ${live.length} categories. Roadmap categories are not promoted in navigation and are not indexed until they contain a live tool.
 - XML sitemap: ${SITE}/sitemap.xml
 - Robots policy: ${SITE}/robots.txt
 `;

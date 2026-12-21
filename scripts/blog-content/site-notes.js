@@ -38,7 +38,7 @@ const posts = [
       { p: `A smaller set of tools has since returned. Each live tool has a working workspace, documented formats and limits, and a privacy note that says what happens to the file. The current library includes image compression and editing, background removal, passport photos, face blur, video trimming and compression, audio trimming and merging, PDF editing, word counting and text-to-handwriting.` },
       { ul: [
         `The <a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a> reduces JPG, PNG and WebP files without uploading them.`,
-        `The <a href="/media-and-motion/video-trimmer/">Video Trimmer</a> and <a href="/media-and-motion/video-compressor/">Video Compressor</a> process video in the browser.`,
+        `The <a href="/media-and-motion/video-trimmer/">Video Trimmer</a> and <a href="/media-and-motion/video-editor/">Video Compressor</a> process video in the browser.`,
         `The <a href="/media-and-motion/pdf-editor/">PDF Editor</a> covers and replaces text and exports a flattened, reopen-verified PDF.`,
         `The <a href="/media-and-motion/text-to-handwriting/">Text to Handwriting Converter</a> renders multi-script handwriting pages and exports a PDF.`
       ] },

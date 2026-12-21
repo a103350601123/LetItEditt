@@ -21,7 +21,7 @@ const posts = [
     related: [
       { label: 'Compress a video for WhatsApp', path: '/blog/compress-video-for-whatsapp/' },
       { label: 'Crop a video for TikTok, Reels and Shorts', path: '/blog/crop-video-for-tiktok/' },
-      { label: 'Trim an MP3 online', path: '/how-to/trim-mp3-online/' }
+      { label: 'Trim an MP3 online', path: '/media-and-motion/audio-video-transcription/' }
     ],
     blocks: [
       { p: `Trimming is the most common video edit and the one most likely to be done badly. A clip that starts half a second late loses the first word. A clip that ends too early cuts off the reaction. The fix is not a complicated editor; it is a trimmer that lets you see the frames and set the exact boundaries.` },
@@ -59,7 +59,7 @@ const posts = [
         `Confirm the duration in your player matches the duration shown by the trimmer.`,
         `Keep the original file until the trimmed clip has been accepted by its destination.`
       ] },
-      { p: `If the clip is going into a chat app, a learning platform or an email, the next problem is often size rather than length. The <a href="/media-and-motion/video-compressor/">Video Compressor</a> can make a smaller copy after you trim, and the <a href="/how-to/trim-video-online/">step-by-step how-to</a> covers the same workflow in a shorter format.` }
+      { p: `If the clip is going into a chat app, a learning platform or an email, the next problem is often size rather than length. The <a href="/media-and-motion/video-editor/">Video Compressor</a> can make a smaller copy after you trim, and the <a href="/how-to/trim-video-online/">step-by-step how-to</a> covers the same workflow in a shorter format.` }
     ],
     faq: [
       { q: 'Does the trimmer upload my video?', a: 'No. The file is decoded, trimmed and re-encoded inside your browser tab. It is not sent to LetitEdit or to a third-party service.' },
@@ -82,7 +82,7 @@ const posts = [
       'WhatsApp re-compresses what you send. A little preparation before the upload keeps faces, text and motion readable on the other side.',
     tool: {
       name: 'Video Compressor',
-      path: '/media-and-motion/video-compressor/'
+      path: '/media-and-motion/video-editor/'
     },
     related: [
       { label: 'Trim a video online without uploading it', path: '/blog/trim-video-online/' },
@@ -101,7 +101,7 @@ const posts = [
       { h: `A repeatable WhatsApp workflow` },
       { ol: [
         `Trim the clip to the part that matters. Use the <a href="/media-and-motion/video-trimmer/">Video Trimmer</a> if the original is much longer than the message.`,
-        `Open the <a href="/media-and-motion/video-compressor/">Video Compressor</a> and add the trimmed file. The video stays in your browser.`,
+        `Open the <a href="/media-and-motion/video-editor/">Video Compressor</a> and add the trimmed file. The video stays in your browser.`,
         `Choose a preset. “Balanced” is a sensible first attempt; “Smallest file” is for a clip where size matters more than detail.`,
         `If the result is still too large, lower the resolution before dropping the bitrate to an extreme value. A clean 720p clip usually looks better than a 1080p clip at a very low bitrate.`,
         `Export and check the result on a phone, not only on a desktop monitor. Small screens hide artifacts, but they also make text harder to read.`,
@@ -146,12 +146,12 @@ const posts = [
       'A 16:9 video does not become a good vertical clip by squeezing it. Here is how to choose the crop, protect the subject and export a clean 1080×1920 file.',
     tool: {
       name: 'Video Cropper',
-      path: '/media-and-motion/video-cropper/'
+      path: '/media-and-motion/video-editor/'
     },
     related: [
       { label: 'Trim a video online without uploading it', path: '/blog/trim-video-online/' },
       { label: 'Compress a video for WhatsApp', path: '/blog/compress-video-for-whatsapp/' },
-      { label: 'Resize a video for TikTok', path: '/how-to/resize-video-for-tiktok/' }
+      { label: 'Resize a video for TikTok', path: '/media-and-motion/video-editor/' }
     ],
     blocks: [
       { p: `Vertical video is not just horizontal video rotated. The frame is tall, the safe area is different, and the viewer is usually holding a phone a few centimetres from their face. A crop that ignores those facts produces a clip with a tiny subject, a cut-off head or a caption hidden under the interface.` },
@@ -169,7 +169,7 @@ const posts = [
       { p: `If the source is 16:9 and the destination is 9:16, you must either crop the sides, add bars, or reframe the shot. Cropping keeps the subject large but removes context. Bars preserve the whole frame but waste most of a phone screen. For a talking-head clip, a crop is usually the right choice. For a wide landscape or a screen recording, a deliberate letterbox or a different edit may be better.` },
       { h: `Crop without stretching` },
       { ol: [
-        `Open the <a href="/media-and-motion/video-cropper/">Video Cropper</a> and add the source video.`,
+        `Open the <a href="/media-and-motion/video-editor/">Video Cropper</a> and add the source video.`,
         `Choose the 9:16 preset for TikTok, Reels or Shorts. The crop frame appears over the preview.`,
         `Move and resize the frame around the subject. Keep the eyes in the upper third and leave space below for captions and interface controls.`,
         `Check the exact pixel values. For a 1080 × 1920 export, the crop should be tall enough to fill the frame without upscaling a tiny region.`,
@@ -212,16 +212,16 @@ const posts = [
       'A merged episode should sound like one recording, not a pile of files. Here is how to order tracks, set transitions and keep levels consistent.',
     tool: {
       name: 'Audio Merger',
-      path: '/media-and-motion/audio-merger/'
+      path: '/media-and-motion/audio-video-transcription/'
     },
     related: [
       { label: 'Improve a noisy voice recording', path: '/blog/improve-noisy-voice-recording/' },
-      { label: 'Trim an MP3 online', path: '/how-to/trim-mp3-online/' },
-      { label: 'Merge audio files online', path: '/how-to/merge-audio-files-online/' }
+      { label: 'Trim an MP3 online', path: '/media-and-motion/audio-video-transcription/' },
+      { label: 'Merge audio files online', path: '/media-and-motion/audio-video-transcription/' }
     ],
     blocks: [
       { p: `A podcast episode is usually assembled from pieces: an intro, a conversation, a sponsor read and an outro. Merging them sounds simple until the first listen. The intro is twice as loud as the interview, the gap before the outro is too long, and the music cuts off mid-note.` },
-      { p: `The <a href="/media-and-motion/audio-merger/">Audio Merger</a> combines MP3, WAV, M4A, AAC, OGG, FLAC and WebM tracks in your browser. It does not upload the files. The useful part is not the joining itself; it is the control over order, gaps, crossfades and levels.` },
+      { p: `The <a href="/media-and-motion/audio-video-transcription/">Audio Merger</a> combines MP3, WAV, M4A, AAC, OGG, FLAC and WebM tracks in your browser. It does not upload the files. The useful part is not the joining itself; it is the control over order, gaps, crossfades and levels.` },
       { h: `Prepare the pieces first` },
       { ol: [
         `Trim each segment so it starts and ends on a clean word or beat. Remove false starts and long silences before merging.`,
@@ -253,7 +253,7 @@ const posts = [
         `Confirm the final duration and that the last word is not cut off.`,
         `Open the exported file in a different player before uploading it to a host.`
       ] },
-      { p: `For a simple two-track join, the <a href="/how-to/merge-audio-files-online/">merge how-to</a> is quicker. For a full episode with music and several speakers, prepare each segment in an audio editor first, then use the merger for the final assembly.` }
+      { p: `For a simple two-track join, the <a href="/media-and-motion/audio-video-transcription/">merge how-to</a> is quicker. For a full episode with music and several speakers, prepare each segment in an audio editor first, then use the merger for the final assembly.` }
     ],
     faq: [
       { q: 'Can I merge MP3 and WAV files together?', a: 'Yes. Each file is decoded first, so mixed formats can be combined when the browser supports them.' },
@@ -276,17 +276,17 @@ const posts = [
       'Noise reduction is not a magic cleanup button. Here is a realistic workflow for fans, traffic, room echo and the hiss behind a phone recording.',
     tool: {
       name: 'AI Voice Enhancer',
-      path: '/media-and-motion/voice-enhancer/'
+      path: '/media-and-motion/audio-video-transcription/'
     },
     related: [
       { label: 'Merge audio for a podcast', path: '/blog/merge-audio-for-podcast/' },
-      { label: 'Trim an MP3 online', path: '/how-to/trim-mp3-online/' },
-      { label: 'Enhance a voice recording', path: '/how-to/enhance-voice-recording/' }
+      { label: 'Trim an MP3 online', path: '/media-and-motion/audio-video-transcription/' },
+      { label: 'Enhance a voice recording', path: '/media-and-motion/audio-video-transcription/' }
     ],
     blocks: [
       { p: `Almost every voice recording has some noise: a fan, a fridge, traffic, a keyboard, or the low hiss of a phone microphone. Noise reduction can make a recording easier to listen to, but it cannot recover speech that was never captured. The best results come from fixing the source first and using the enhancer as a light final pass.` },
       { h: `What the enhancer actually does` },
-      { p: `The <a href="/media-and-motion/voice-enhancer/">AI Voice Enhancer</a> uses the RNNoise neural network locally in the browser to reduce background noise and clarify spoken audio. It exports a 48 kHz WAV and does not upload the recording. It is designed for voice, not for music, and it works best when the speech is already audible.` },
+      { p: `The <a href="/media-and-motion/audio-video-transcription/">AI Voice Enhancer</a> uses the RNNoise neural network locally in the browser to reduce background noise and clarify spoken audio. It exports a 48 kHz WAV and does not upload the recording. It is designed for voice, not for music, and it works best when the speech is already audible.` },
       { h: `Fix the recording before you process it` },
       { ul: [
         `Record in a smaller room with soft furnishings. A closet or a carpeted room usually sounds better than a kitchen or a stairwell.`,

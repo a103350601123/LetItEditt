@@ -16,7 +16,7 @@ const posts = [
       'A container is not a codec, and converting is not free. Here is how to pick an output that the destination will actually accept.',
     tool: {
       name: 'Video Converter',
-      path: '/media-and-motion/video-converter/'
+      path: '/media-and-motion/video-editor/'
     },
     related: [
       { label: 'Trim a video without uploading it', path: '/blog/trim-video-online/' },
@@ -25,7 +25,7 @@ const posts = [
     ],
     blocks: [
       { p: `Most “convert video” problems are really compatibility problems. A file plays on the laptop it was recorded on, then fails in an editor, a phone, a learning platform or an upload form. Converting to MP4 often fixes it, but only if the codecs inside the MP4 are ones the destination can decode.` },
-      { p: `The <a href="/media-and-motion/video-converter/">Video Converter</a> decodes a video in your browser, lets you choose a container, codec, resolution, quality and frame rate, and encodes a new file locally. It can also extract the audio track. Nothing is uploaded and no account is needed.` },
+      { p: `The <a href="/media-and-motion/video-editor/">Video Converter</a> decodes a video in your browser, lets you choose a container, codec, resolution, quality and frame rate, and encodes a new file locally. It can also extract the audio track. Nothing is uploaded and no account is needed.` },
       { h: `What “convert” actually changes` },
       { p: `An MP4 file is a box. Inside it are a video stream and usually an audio stream, each compressed with a codec such as H.264, H.265, VP9 or AAC. Changing the extension does not change the codecs. A real conversion decodes the old streams to frames and samples, then encodes new streams in the format you chose.` },
       { p: `That second encode is not free. A lossy source encoded again at a low bitrate loses more detail. Converting an already-compressed file cannot restore what the first encode removed. If the goal is only to fix a wrong extension, a remux (rewrapping without re-encoding) would be better, but a browser tool cannot always remux every combination. Convert deliberately, not repeatedly.` },
@@ -62,7 +62,7 @@ const posts = [
       { h: `When not to convert` },
       { ul: [
         `The file already works everywhere you need it. Extra encodes only remove quality.`,
-        `You only need a smaller file. Use the <a href="/media-and-motion/video-compressor/">Video Compressor</a>, which targets size directly.`,
+        `You only need a smaller file. Use the <a href="/media-and-motion/video-editor/">Video Compressor</a>, which targets size directly.`,
         `You only need a shorter section. Use the <a href="/media-and-motion/video-trimmer/">Video Trimmer</a>; trimming first means less video to encode.`,
         `The source is corrupt or unsupported. A converter is not a repair tool; re-export from the original app instead.`,
         `The destination asks for a specific codec, not just MP4. Check the requirement before choosing a preset.`
@@ -90,7 +90,7 @@ const posts = [
       'Joining clips sounds trivial until the sources differ in size, rotation or audio rate. Here is what a browser merger can normalise, and what it cannot.',
     tool: {
       name: 'Video Merger',
-      path: '/media-and-motion/video-merger/'
+      path: '/media-and-motion/video-editor/'
     },
     related: [
       { label: 'Trim a video without uploading it', path: '/blog/trim-video-online/' },
@@ -99,7 +99,7 @@ const posts = [
     ],
     blocks: [
       { p: `Merging is the simplest edit in theory: put clip A before clip B and export one file. In practice the clips rarely match. One was shot in portrait, another in landscape; one has a rotation flag; the audio is 44.1 kHz on one file and 48 kHz on another. The merger has to decide what the output frame and audio bed look like.` },
-      { p: `The <a href="/media-and-motion/video-merger/">Video Merger</a> accepts several clips, lets you reorder or remove them, and exports one MP4 or WebM file. You choose the aspect ratio, resolution, fit mode and quality. Rotation is applied, audio is resampled when needed, and the work happens in the browser without an upload.` },
+      { p: `The <a href="/media-and-motion/video-editor/">Video Merger</a> accepts several clips, lets you reorder or remove them, and exports one MP4 or WebM file. You choose the aspect ratio, resolution, fit mode and quality. Rotation is applied, audio is resampled when needed, and the work happens in the browser without an upload.` },
       { h: `Order is the edit` },
       { p: `Use the move buttons or drag a clip to change its position. The preview plays the sequence in the order shown, so watch the join points rather than only the first clip. Remove a clip with its own control; removing one should not reorder the rest. If you are building a short social video, keep the strongest clip first. Viewers decide in the first two seconds.` },
       { h: `Mixed sources are normalised, not magically matched` },
@@ -136,7 +136,7 @@ const posts = [
         `Match the export resolution to the destination. A 4K merge of 720p sources does not add detail and takes much longer.`,
         `Keep the source frame rate unless the platform demands a cap; changing it can alter motion and file size.`,
         `For a vertical video, set 1080 × 1920 rather than rotating a landscape file at the end.`,
-        `If the result is too large to send, compress it afterwards with the <a href="/media-and-motion/video-compressor/">Video Compressor</a>.`
+        `If the result is too large to send, compress it afterwards with the <a href="/media-and-motion/video-editor/">Video Compressor</a>.`
       ] },
       { callout: `Check every join in the exported file, not just in the preview. Audio sync and the exact cut point are easiest to miss at the boundaries.` }
     ],
@@ -184,7 +184,7 @@ const posts = [
       { p: `If the recording will contain a voice-over, test the microphone level first. Record ten seconds, play it back, and listen for clipping, fan noise or an input that is far too quiet. Fixing a level after an hour-long recording is not possible.` },
       { h: `Format and memory` },
       { p: `The recorder detects the formats MediaRecorder genuinely supports. Chromium-based browsers and Firefox usually produce WebM with VP9 or VP8 video and Opus audio. Some Safari versions can produce MP4 with H.264 and AAC. The download extension always matches the real bytes; WebM is never renamed to MP4.` },
-      { p: `There is no fixed time limit, but the recording is held in memory until you stop. A long 4K capture can exhaust a device with limited RAM. For a long tutorial, record in sections and join them afterwards with the <a href="/media-and-motion/video-merger/">Video Merger</a>.` },
+      { p: `There is no fixed time limit, but the recording is held in memory until you stop. A long 4K capture can exhaust a device with limited RAM. For a long tutorial, record in sections and join them afterwards with the <a href="/media-and-motion/video-editor/">Video Merger</a>.` },
       { h: `A clean recording checklist` },
       { ol: [
         `Close messaging apps and turn on a do-not-disturb mode so notifications do not appear in the video.`,
@@ -220,7 +220,7 @@ const posts = [
       'MP3 is still the format every device accepts. The useful question is which bitrate, sample rate and channel layout the destination actually needs.',
     tool: {
       name: 'Audio Converter',
-      path: '/media-and-motion/audio-converter/'
+      path: '/media-and-motion/audio-video-transcription/'
     },
     related: [
       { label: 'Merge audio tracks for a podcast', path: '/blog/merge-audio-for-podcast/' },
@@ -229,7 +229,7 @@ const posts = [
     ],
     blocks: [
       { p: `Audio formats are a compatibility layer, not a quality setting. A WAV from a recorder may be enormous and refused by an upload form; an M4A from a phone may not open in an older player; a FLAC archive may be perfect and still unusable in a car stereo. Converting to MP3 solves the compatibility problem, provided you choose sensible settings.` },
-      { p: `The <a href="/media-and-motion/audio-converter/">Audio Converter</a> reads common formats the browser can decode, converts up to 20 files in one batch, and writes MP3, WAV, FLAC, M4A/AAC, OGG/Opus or AIFF. MP3 uses a real LAME encoder; the page reports the actual output format rather than renaming a file. Everything runs locally.` },
+      { p: `The <a href="/media-and-motion/audio-video-transcription/">Audio Converter</a> reads common formats the browser can decode, converts up to 20 files in one batch, and writes MP3, WAV, FLAC, M4A/AAC, OGG/Opus or AIFF. MP3 uses a real LAME encoder; the page reports the actual output format rather than renaming a file. Everything runs locally.` },
       { h: `Lossy and lossless, plainly` },
       { p: `MP3, AAC and Opus are lossy: they discard information to make a smaller file. WAV, AIFF and FLAC are lossless: they preserve the decoded samples. Turning a lossy file into a lossless one does not recover the discarded detail. It only stops the next encode from losing more.` },
       { table: {
@@ -266,8 +266,8 @@ const posts = [
       { ul: [
         `The file is already an MP3 that plays everywhere. Re-encoding it loses quality for no benefit.`,
         `The destination accepts WAV or FLAC and quality matters. Keep the lossless file.`,
-        `You only need a shorter clip. Trim it first with the <a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a>.`,
-        `You need to join tracks. Use the <a href="/media-and-motion/audio-merger/">Audio Merger</a> so the levels and transitions are handled in one pass.`,
+        `You only need a shorter clip. Trim it first with the <a href="/media-and-motion/audio-video-transcription/">Audio Trimmer</a>.`,
+        `You need to join tracks. Use the <a href="/media-and-motion/audio-video-transcription/">Audio Merger</a> so the levels and transitions are handled in one pass.`,
         `The source is WMA. That format is not supported; convert it with a desktop tool first.`
       ] },
       { callout: `Keep the original recording. Once a file has been encoded to a low-bitrate MP3, the discarded detail is gone for good.` }
@@ -293,7 +293,7 @@ const posts = [
       'A clean cutout is mostly a lighting problem. Here is how to shoot for segmentation, refine the edges and export the file a marketplace expects.',
     tool: {
       name: 'AI Background Remover',
-      path: '/media-and-motion/background-remover/'
+      path: '/media-and-motion/image-photo-editor/'
     },
     related: [
       { label: 'Make a transparent PNG', path: '/blog/make-transparent-png/' },
@@ -302,7 +302,7 @@ const posts = [
     ],
     blocks: [
       { p: `Marketplace listings look more consistent when the product sits on a clean white or transparent background. The usual advice is “just remove the background”, but the result depends heavily on the source photo: a hard shadow, a cluttered desk or a product the same colour as the wall will defeat any automatic cutout.` },
-      { p: `The <a href="/media-and-motion/background-remover/">AI Background Remover</a> sends one image to Cloudflare Images for foreground segmentation only after you confirm a consent dialog. Cloudflare returns a transparent PNG, and the editor then lets you refine edges, erase or restore areas, and place the product on white, a colour, a gradient, an image or a studio backdrop. The export can be PNG, JPG or WebP.` },
+      { p: `The <a href="/media-and-motion/image-photo-editor/">AI Background Remover</a> sends one image to Cloudflare Images for foreground segmentation only after you confirm a consent dialog. Cloudflare returns a transparent PNG, and the editor then lets you refine edges, erase or restore areas, and place the product on white, a colour, a gradient, an image or a studio backdrop. The export can be PNG, JPG or WebP.` },
       { h: `Shoot for the cutout, not just for the product` },
       { ul: [
         `Use even, diffuse light. A window with a white sheet or a softbox is better than direct sun.`,
@@ -362,7 +362,7 @@ const posts = [
       'Changing the resolution is not the same as changing the shape. Pick the frame first, then decide whether to pad or crop.',
     tool: {
       name: 'Video Resizer',
-      path: '/media-and-motion/video-resizer/'
+      path: '/media-and-motion/video-editor/'
     },
     related: [
       { label: 'Crop a video for TikTok', path: '/blog/crop-video-for-tiktok/' },
@@ -371,7 +371,7 @@ const posts = [
     ],
     blocks: [
       { p: `A video can be the right resolution and still be the wrong shape. 1920 × 1080 is 16:9; a phone screen held upright is closer to 9:16. Uploading a landscape clip to a vertical feed usually means the platform letterboxes it, crops it or shows it smaller than intended. Resizing is how you take control of that frame.` },
-      { p: `The <a href="/media-and-motion/video-resizer/">Video Resizer</a> offers 4K, 1440p, 1080p, 720p, 480p, 360p, 240p, the original size and a custom resolution. Fit mode pads the frame with a chosen colour; fill mode crops the edges to cover it. Audio is kept, rotation is applied, and the export is MP4 or WebM with no upload.` },
+      { p: `The <a href="/media-and-motion/video-editor/">Video Resizer</a> offers 4K, 1440p, 1080p, 720p, 480p, 360p, 240p, the original size and a custom resolution. Fit mode pads the frame with a chosen colour; fill mode crops the edges to cover it. Audio is kept, rotation is applied, and the export is MP4 or WebM with no upload.` },
       { h: `Resolution is not aspect ratio` },
       { p: `Resolution is the pixel count; aspect ratio is the shape. 1080 × 1920 and 1920 × 1080 both contain about two million pixels, but one is vertical and one is horizontal. Choose the shape first, then a resolution that fits it. A vertical 1080 × 1920 export is the usual target for TikTok, Reels and Shorts; 1920 × 1080 suits standard YouTube; 1080 × 1080 suits a square feed post.` },
       { table: {
@@ -400,7 +400,7 @@ const posts = [
       ] },
       { h: `Bitrate, size and platform re-encoding` },
       { p: `Social platforms re-encode everything you upload. A very high bitrate wastes time and bandwidth; a very low one gives the platform poor material to work with. A moderate quality setting is usually the best trade-off. A 4K export from a 1080p source is especially wasteful: it is slower, larger and no sharper.` },
-      { p: `The resizer preserves variable frame timing rather than forcing every frame to a fixed interval. That matters for screen recordings and phone footage, where frame intervals are not perfectly regular. If the file is still too large for a chat app, run it through the <a href="/media-and-motion/video-compressor/">Video Compressor</a> afterwards.` },
+      { p: `The resizer preserves variable frame timing rather than forcing every frame to a fixed interval. That matters for screen recordings and phone footage, where frame intervals are not perfectly regular. If the file is still too large for a chat app, run it through the <a href="/media-and-motion/video-editor/">Video Compressor</a> afterwards.` },
       { callout: `Changing the shape does not fix the edit. If the subject is off-centre or the text sits at the edge, crop or reframe the source before resizing.` }
     ],
     faq: [

@@ -155,31 +155,11 @@ const CATEGORY_LINKS = [
   ['Image & Photo Editing', 'image-photo-editing'],
   ['Video Editing', 'video-editing'],
   ['Audio & Music Editing', 'audio-music-editing'],
+  ['Face & Portrait Editing', 'face-portrait-editing'],
+  ['Animation & Motion Graphics', 'animation-motion-graphics'],
   ['PDF & Document Editing', 'pdf-document-editing'],
   ['Text & Writing Editing', 'text-writing-editing'],
-  ['Graphic Design & Creative Editing', 'graphic-design-creative-editing'],
-  ['Web & Code Editing', 'web-code-editing'],
-  ['Diagram, Presentation & Productivity Design', 'diagram-presentation-productivity-design'],
-  ['QR, Barcode & Utility Design', 'qr-barcode-utility-design'],
-  ['Face & Portrait Editing', 'face-portrait-editing'],
-  ['AI Image Enhancement & Restoration', 'ai-image-enhancement-restoration'],
-  ['3D Design & Model Editing', '3d-design-model-editing'],
-  ['Animation & Motion Graphics', 'animation-motion-graphics'],
-  ['Font & Typography Editing', 'font-typography-editing'],
-  ['Color & Gradient Tools', 'color-gradient-tools'],
-  ['Logo & Branding Tools', 'logo-branding-tools'],
-  ['Social Media Design Tools', 'social-media-design-tools'],
-  ['Screenshot & Screen Image Editing', 'screenshot-screen-image-editing'],
-  ['Data Visualization & Infographic Editing', 'data-visualization-infographic-editing'],
-  ['eBook & Publishing Tools', 'ebook-publishing-tools'],
-  ['Email & Newsletter Design', 'email-newsletter-design'],
-  ['Sound Effects & Voice Design', 'sound-effects-voice-design'],
-  ['CAD & Technical Drawing', 'cad-technical-drawing'],
-  ['Signature & Document Annotation', 'signature-document-annotation'],
-  ['UI/UX & Website Design Tools', 'ui-ux-website-design-tools'],
-  ['Print & Marketing Material Design', 'print-marketing-material-design'],
-  ['Metadata & File Information Editing', 'metadata-file-information-editing'],
-  ['Digital Drawing & Illustration', 'digital-drawing-illustration']
+  ['QR, Barcode & Utility Design', 'qr-barcode-utility-design']
 ];
 
 function footer() {
@@ -206,15 +186,11 @@ function footer() {
       <div class="footer-column">
         <h3>Popular tools</h3>
         <ul>
-          <li><a href="/media-and-motion/passport-photo-maker/">Passport Photo Maker</a></li>
-          <li><a href="/media-and-motion/background-replacer/">Background Replacer</a></li>
-          <li><a href="/media-and-motion/portrait-background-blur/">Portrait Background Blur</a></li>
-          <li><a href="/media-and-motion/face-blur/">Face Blur</a></li>
-          <li><a href="/media-and-motion/profile-picture-auto-crop/">Profile Picture Auto-Crop</a></li>
-          <li><a href="/media-and-motion/photo-to-avatar/">Photo to Avatar</a></li>
-          <li><a href="/media-and-motion/photo-to-profile-picture/">Photo to Profile Picture</a></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
           <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
-          <li><a href="/media-and-motion/background-remover/">AI Background Remover</a></li>
         </ul>
       </div>
       <div class="footer-column">
@@ -224,15 +200,16 @@ function footer() {
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-categories">
-      <h3>All categories</h3>
+      <h3>Live categories</h3>
       <ul class="footer-category-list">
 ${categories}
       </ul>
-      <a class="footer-all-categories" href="/categories/">Browse all 28 categories →</a>
+      <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
     </div>
     <div class="footer-promise">
       <span aria-hidden="true">🔒</span>
@@ -386,9 +363,7 @@ ${cta(tool)}
 </main>
 
 ${footer()}
-
-<script src="../../js/search-index.js"></script>
-<script src="../../js/site.js"></script>
+<script src="../../js/site.js" defer></script>
 <script type="module" src="../../js/face/${tool.script}"></script>
 </body>
 </html>
