@@ -37,9 +37,12 @@
   gtag('js', new Date());
 </script>
 <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Online Screen Recorder – Record Screen or Tab | LetitEdit</title>
-<meta name="description" content="Record your screen, tab or window in your browser. Add microphone or system audio, pause and resume, then preview and download. No upload.">
+<meta name="description" content="Record your screen, tab or window in your browser — or switch to webcam-only or voice-only recording, which also work on phones without screen capture. Pause, preview and download. No upload.">
 <meta name="theme-color" content="#2563EB">
 <link rel="canonical" href="https://letitedit.com/media-and-motion/screen-recorder/">
 <meta property="og:image" content="https://letitedit.com/assets/og-letitedit.jpg">
@@ -51,7 +54,7 @@
 <meta name="twitter:image:alt" content="LetitEdit — free browser tools for images, video and audio">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Free Online Screen Recorder – Record Screen or Tab | LetitEdit">
-<meta property="og:description" content="Record your screen, a browser tab or an application window with optional microphone audio and webcam. Everything is captured locally in your browser.">
+<meta property="og:description" content="Record a screen, tab or window with microphone and webcam overlay, or record webcam-only video or voice-only audio with getUserMedia. Everything is captured locally in your browser.">
 <meta property="og:url" content="https://letitedit.com/media-and-motion/screen-recorder/">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
@@ -62,8 +65,9 @@
 <link rel="stylesheet" href="../../css/saas.css">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Video Editing","item":"https://letitedit.com/categories/video-editing/"},{"@type":"ListItem","position":4,"name":"Screen Recorder","item":"https://letitedit.com/media-and-motion/screen-recorder/"}]},{"@type":"SoftwareApplication","name":"Free Online Screen Recorder","applicationCategory":"MultimediaApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/screen-recorder/","description":"Record a screen, browser tab or application window in the browser with optional microphone and system audio plus a webcam overlay. Preview and download the recording locally without uploading it.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Entire screen, window or browser tab capture","Optional microphone and system or tab audio","Webcam overlay with corner position, size and shape","Pause, resume, stop and discard","Live timer and recording indicator","Local preview and download","WebM or MP4 only when the browser genuinely supports it","No upload and no account"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the screen recording uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The screen, microphone and webcam streams stay in your browser tab. The recording is written by MediaRecorder on your device and downloaded directly from a local blob. There is no upload, no account and no server-side copy."}},{"@type":"Question","name":"Can I record system audio or browser-tab audio?","acceptedAnswer":{"@type":"Answer","text":"It depends on the browser and operating system. Chrome and Edge on Windows can offer system audio when you share a screen, and Chrome can offer tab audio when you share a tab. The browser decides which audio options appear in its sharing dialog, and this page cannot force an option the browser does not provide."}},{"@type":"Question","name":"Which file format will I get?","acceptedAnswer":{"@type":"Answer","text":"The page detects the formats MediaRecorder genuinely supports. Chromium-based browsers and Firefox usually produce WebM with VP9 or VP8 video and Opus audio. Some Safari versions can produce MP4 with H.264 and AAC. The download extension always matches the real bytes, and WebM is never renamed to MP4."}},{"@type":"Question","name":"Does the webcam appear in the final recording?","acceptedAnswer":{"@type":"Answer","text":"Yes. When the webcam is enabled, the screen and camera are drawn into a composition canvas and the canvas stream is recorded, so the webcam overlay is part of the downloaded file, not just a preview."}},{"@type":"Question","name":"Can I use the screen recorder on a phone?","acceptedAnswer":{"@type":"Answer","text":"Most mobile browsers do not implement screen capture with getDisplayMedia. If the API is missing the page explains that and recommends a supported desktop browser. Some Android and iOS versions may not offer any screen-capture choice at all."}},{"@type":"Question","name":"What happens if I click Stop sharing in the browser?","acceptedAnswer":{"@type":"Answer","text":"The tool detects the ended capture track, stops the recorder and keeps everything captured so far. It then shows the normal preview and download controls."}},{"@type":"Question","name":"Is there a time limit or a risk with long recordings?","acceptedAnswer":{"@type":"Answer","text":"There is no fixed time limit, but MediaRecorder keeps the recording in memory until you stop. Very long or high-resolution recordings can use a lot of memory and may fail on devices with limited RAM. Shorter takes and a lower resolution are safer."}},{"@type":"Question","name":"Why is my microphone or webcam not working?","acceptedAnswer":{"@type":"Answer","text":"Check the site permissions in your browser, make sure another application is not using the device, and choose the right microphone. If you deny the microphone, the screen recording continues without it; if you deny the camera, the recording continues with the screen only."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Video Editing","item":"https://letitedit.com/categories/video-editing/"},{"@type":"ListItem","position":4,"name":"Screen Recorder","item":"https://letitedit.com/media-and-motion/screen-recorder/"}]},{"@type":"SoftwareApplication","name":"Free Online Screen Recorder","applicationCategory":"MultimediaApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/screen-recorder/","description":"Record a screen, browser tab or application window with optional microphone and system audio plus a webcam overlay, or switch to webcam-only or voice-only recording that uses getUserMedia and works on phones without screen capture. Preview and download locally without uploading.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Screen, webcam-only and voice-only recording modes","Entire screen, window or browser tab capture","Optional microphone and system or tab audio","Webcam overlay with corner position, size and shape","Pause, resume, stop and discard","Live timer and recording indicator","Local preview and download","WebM or MP4 only when the browser genuinely supports it","No upload and no account"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the screen recording uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The screen, microphone and webcam streams stay in your browser tab. The recording is written by MediaRecorder on your device and downloaded directly from a local blob. There is no upload, no account and no server-side copy."}},{"@type":"Question","name":"Can I record system audio or browser-tab audio?","acceptedAnswer":{"@type":"Answer","text":"It depends on the browser and operating system. Chrome and Edge on Windows can offer system audio when you share a screen, and Chrome can offer tab audio when you share a tab. The browser decides which audio options appear in its sharing dialog, and this page cannot force an option the browser does not provide."}},{"@type":"Question","name":"Which file format will I get?","acceptedAnswer":{"@type":"Answer","text":"The page detects the formats MediaRecorder genuinely supports. Chromium-based browsers and Firefox usually produce WebM with VP9 or VP8 video and Opus audio. Some Safari versions can produce MP4 with H.264 and AAC. The download extension always matches the real bytes, and WebM is never renamed to MP4."}},{"@type":"Question","name":"Does the webcam appear in the final recording?","acceptedAnswer":{"@type":"Answer","text":"Yes. When the webcam is enabled, the screen and camera are drawn into a composition canvas and the canvas stream is recorded, so the webcam overlay is part of the downloaded file, not just a preview."}},{"@type":"Question","name":"Can I use the screen recorder on a phone?","acceptedAnswer":{"@type":"Answer","text":"Most mobile browsers do not implement screen capture with getDisplayMedia, so Screen mode is disabled there with an explanation. Webcam-only and Voice-only modes use getUserMedia instead and can work on phones that support camera/microphone access and MediaRecorder. Screen capture itself still needs a browser that provides getDisplayMedia, usually a desktop browser."}},{"@type":"Question","name":"What happens if I click Stop sharing in the browser?","acceptedAnswer":{"@type":"Answer","text":"The tool detects the ended capture track, stops the recorder and keeps everything captured so far. It then shows the normal preview and download controls."}},{"@type":"Question","name":"Is there a time limit or a risk with long recordings?","acceptedAnswer":{"@type":"Answer","text":"There is no fixed time limit, but MediaRecorder keeps the recording in memory until you stop. Very long or high-resolution recordings can use a lot of memory and may fail on devices with limited RAM. Shorter takes and a lower resolution are safer."}},{"@type":"Question","name":"Why is my microphone or webcam not working?","acceptedAnswer":{"@type":"Answer","text":"Check the site permissions in your browser, make sure another application is not using the device, and choose the right microphone. If you deny the microphone, the screen recording continues without it; if you deny the camera, the recording continues with the screen only."}},{"@type":"Question","name":"Can I record just my webcam or just my voice?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose Webcam only to record camera video with optional microphone audio, or Voice only to record microphone audio with no picture. Both use getUserMedia and never call getDisplayMedia, so they can work on phones and other devices where screen capture is unavailable. The browser still asks for camera or microphone permission, and MediaRecorder support is still required."}},{"@type":"Question","name":"What file does a voice-only recording produce?","acceptedAnswer":{"@type":"Answer","text":"An audio-only file in a format this browser's MediaRecorder genuinely supports, such as WebM/Opus, MP4/AAC or OGG/Opus. The download extension matches the real bytes; an audio recording is never dressed up as a video file. The result panel previews it with an audio player."}}]}]}
 </script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="sr-page saas-tool">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -95,9 +99,10 @@
     <div class="tool-hero-copy">
       <span class="eyebrow">Media &amp; Motion · Video Editing · Live tool</span>
     <h1>Free Online Screen Recorder</h1>
-    <p>Record your screen, a browser tab or an application window, add a microphone and a webcam overlay, then preview and download the real recording. The capture runs in this browser tab and the file never leaves your device.</p>
+    <p>Record your screen, a browser tab or an application window, add a microphone and a webcam overlay, then preview and download the real recording. No screen capture on your device? Switch to <strong>Webcam only</strong> or <strong>Voice only</strong> — those modes use your camera/microphone directly and can work on phones. The capture runs in this browser tab and the file never leaves your device.</p>
     <ul class="sr-hero-points saas-hero-points">
       <li>Screen, window or tab</li>
+      <li>Webcam-only &amp; voice-only modes</li>
       <li>Microphone and system audio</li>
       <li>Webcam overlay</li>
       <li>Pause and resume</li>
@@ -136,11 +141,11 @@
         <div class="ws-chrome" aria-hidden="true"><span class="ws-chrome-dots"><i></i><i></i><i></i></span><span class="ws-chrome-title">Screen recorder workspace</span><span class="ws-chrome-badge">Ready</span></div>
       <div class="sr-panel-head">
         <h2 id="recorder-title">Record your screen</h2>
-        <p>Choose your settings, click Start recording, then pick a screen, window or tab in the browser dialog. Nothing is captured until you allow it.</p>
+        <p data-panel-intro>Choose a mode and your settings, click Start recording, then allow the browser prompt. Nothing is captured until you allow it.</p>
       </div>
 
       <div class="sr-support" data-support id="sr-support-note" hidden>
-        <strong>Screen recording is not available in this browser</strong>
+        <strong>Some recording modes are not available in this browser</strong>
         <ul data-support-list></ul>
       </div>
 
@@ -155,8 +160,8 @@
                   <path d="M8 21h8M12 17v4"/>
                   <circle cx="12" cy="10.5" r="2.6"/>
                 </svg>
-                <strong>Your screen preview appears here</strong>
-                <span>Click Start recording to choose a screen, window or browser tab. The browser asks for your permission first.</span>
+                <strong data-placeholder-title>Your screen preview appears here</strong>
+                <span data-placeholder-sub>Click Start recording to choose a screen, window or browser tab. The browser asks for your permission first.</span>
               </div>
               <div class="sr-webcam-preview" data-webcam-preview hidden aria-hidden="true">
                 <video muted playsinline autoplay></video>
@@ -196,6 +201,7 @@
               </div>
             </div>
             <video class="sr-result-video" data-result-video controls playsinline aria-label="Recording preview"></video>
+            <audio class="sr-result-audio" data-result-audio-player controls preload="metadata" aria-label="Voice recording preview" hidden></audio>
             <dl class="sr-result-meta">
               <div><dt>File</dt><dd data-result-name>—</dd></div>
               <div><dt>Format</dt><dd data-result-format>—</dd></div>
@@ -213,7 +219,18 @@
         </div>
 
         <aside class="sr-settings" data-settings aria-label="Recording settings">
-          <fieldset class="sr-fieldset">
+          <fieldset class="sr-fieldset sr-mode-fieldset">
+            <legend>Recording mode</legend>
+            <div class="sr-modes" role="radiogroup" aria-label="Recording mode">
+              <label class="sr-mode"><input type="radio" name="sr-mode" value="screen" checked><span><strong>Screen</strong><small>Screen, window or tab, with optional mic and webcam overlay.</small></span></label>
+              <label class="sr-mode"><input type="radio" name="sr-mode" value="webcam"><span><strong>Webcam only</strong><small>Camera video with optional microphone. No screen capture needed.</small></span></label>
+              <label class="sr-mode"><input type="radio" name="sr-mode" value="voice"><span><strong>Voice only</strong><small>Microphone audio only, no picture. No screen capture needed.</small></span></label>
+            </div>
+            <p class="sr-hint" data-mode-note>Screen mode asks the browser which screen, window or tab to share.</p>
+            <p class="sr-hint sr-mode-unavailable" data-screen-unavailable hidden>Screen mode is unavailable here because this browser does not provide screen capture (getDisplayMedia) — that is common on phones. Webcam-only and Voice-only modes do not need it.</p>
+          </fieldset>
+
+          <fieldset class="sr-fieldset" data-video-settings>
             <legend>Recording settings</legend>
             <div class="sr-field-grid">
               <div class="sr-field">
@@ -246,7 +263,7 @@
             <p class="sr-hint" data-format-note>Checking which recording format this browser supports…</p>
           </fieldset>
 
-          <fieldset class="sr-fieldset">
+          <fieldset class="sr-fieldset" data-audio-settings>
             <legend>Audio</legend>
             <div class="sr-checks">
               <label class="sr-check">
@@ -279,7 +296,7 @@
             <p class="sr-hint" data-audio-support>Microphone capture is supported here. System or tab audio can only be offered by the browser's own sharing dialog and varies by browser and operating system. If no audio track is provided, the page says so instead of claiming sound was recorded.</p>
           </fieldset>
 
-          <fieldset class="sr-fieldset">
+          <fieldset class="sr-fieldset" data-webcam-settings>
             <legend>Webcam overlay</legend>
             <label class="sr-check">
               <input type="checkbox" data-webcam>
@@ -341,6 +358,15 @@
         <li><strong>Preview and download.</strong> Check the preview, the measured duration, size and resolution, then download the real file. Record again discards the current take and starts clean.</li>
       </ol>
 
+      <h2>Webcam-only and voice-only modes (including on phones)</h2>
+      <p>Screen capture depends on <code>getDisplayMedia</code>, which most mobile browsers do not implement. The other two modes avoid it entirely and use <code>getUserMedia</code> — the same camera/microphone API as a video call — so they can work on a phone that supports camera/microphone access and <code>MediaRecorder</code>.</p>
+      <ul>
+        <li><strong>Webcam only</strong> records your camera as the picture, with microphone audio if you enable it (or leave Microphone off for a silent video). Resolution, frame-rate and quality settings still apply as requests; the camera decides what it actually delivers, and the captured size is reported.</li>
+        <li><strong>Voice only</strong> records microphone audio with no picture at all. The microphone is required in this mode — if permission is denied, recording does not start and the page explains why. The result is an audio-only file (for example WebM/Opus, MP4/AAC or OGG/Opus, whichever this browser genuinely records) with an audio player preview, never a video file with a fake picture.</li>
+        <li><strong>Screen</strong> is disabled, with an explanation, when <code>getDisplayMedia</code> is missing, instead of offering a button that cannot work.</li>
+      </ul>
+      <p>All three modes share the same pause/resume/stop controls, timer, local preview and download. Nothing is uploaded in any mode, and camera/microphone tracks are stopped when the recording ends.</p>
+
       <h2>How to record a browser tab</h2>
       <p>In Chrome and Edge, choose <strong>Chrome Tab</strong> (or the equivalent tab option) in the browser dialog, then pick the tab. When the system audio option is available, enable <em>Share tab audio</em> in the same dialog. Tab audio is the most reliable way to capture sound from a browser page because it does not depend on the operating system's loopback device.</p>
       <p>If you record a tab that is playing video, keep that tab open and audible for the whole take. Switching the tab to mute, pausing the media or closing it ends the sound but not the screen capture. Some browsers stop the whole capture when the shared tab is closed; in that case the tool keeps everything recorded up to that point.</p>
@@ -359,7 +385,7 @@
         <li><strong>No upscaling.</strong> A 720p source is not enlarged to 1080p. Live screen tracks also cannot always be resized by the browser; the actual captured size is displayed.</li>
         <li><strong>System audio is conditional.</strong> It depends on the browser, operating system and the source you share. The page cannot add an option that the browser does not offer.</li>
         <li><strong>Frame rate is a request.</strong> The browser and the shared application decide what is actually delivered. The recorder reports the measured composition rate when it can.</li>
-        <li><strong>Mobile support is limited.</strong> Most mobile browsers do not expose screen capture at all. The page detects a missing API and explains that a desktop browser is required.</li>
+        <li><strong>Mobile screen capture is limited.</strong> Most mobile browsers do not expose screen capture at all, so Screen mode is disabled there with an explanation. Webcam-only and Voice-only modes use getUserMedia and can work on phones with MediaRecorder support.</li>
         <li><strong>Long takes use memory.</strong> MediaRecorder holds the recording until you stop. Very long or high-resolution takes can exhaust memory on small devices.</li>
       </ul>
 
@@ -384,10 +410,12 @@
         <details class="faq-item"><summary>Can I record system audio or browser-tab audio?</summary><p>It depends on the browser and operating system. Chrome and Edge on Windows can offer system audio when you share a screen, and Chrome can offer tab audio when you share a tab. The browser decides which audio options appear in its sharing dialog, and this page cannot force an option the browser does not provide.</p></details>
         <details class="faq-item"><summary>Which file format will I get?</summary><p>The page detects the formats MediaRecorder genuinely supports. Chromium-based browsers and Firefox usually produce WebM with VP9 or VP8 video and Opus audio. Some Safari versions can produce MP4 with H.264 and AAC. The download extension always matches the real bytes, and WebM is never renamed to MP4.</p></details>
         <details class="faq-item"><summary>Does the webcam appear in the final recording?</summary><p>Yes. When the webcam is enabled, the screen and camera are drawn into a composition canvas and the canvas stream is recorded, so the webcam overlay is part of the downloaded file, not just a preview.</p></details>
-        <details class="faq-item"><summary>Can I use the screen recorder on a phone?</summary><p>Most mobile browsers do not implement screen capture with getDisplayMedia. If the API is missing the page explains that and recommends a supported desktop browser. Some Android and iOS versions may not offer any screen-capture choice at all.</p></details>
+        <details class="faq-item"><summary>Can I use the screen recorder on a phone?</summary><p>Most mobile browsers do not implement screen capture with getDisplayMedia, so Screen mode is disabled there with an explanation. Webcam-only and Voice-only modes use getUserMedia instead and can work on phones that support camera/microphone access and MediaRecorder. Screen capture itself still needs a browser that provides getDisplayMedia, usually a desktop browser.</p></details>
         <details class="faq-item"><summary>What happens if I click Stop sharing in the browser?</summary><p>The tool detects the ended capture track, stops the recorder and keeps everything captured so far. It then shows the normal preview and download controls.</p></details>
         <details class="faq-item"><summary>Is there a time limit or a risk with long recordings?</summary><p>There is no fixed time limit, but MediaRecorder keeps the recording in memory until you stop. Very long or high-resolution recordings can use a lot of memory and may fail on devices with limited RAM. Shorter takes and a lower resolution are safer.</p></details>
         <details class="faq-item"><summary>Why is my microphone or webcam not working?</summary><p>Check the site permissions in your browser, make sure another application is not using the device, and choose the right microphone. If you deny the microphone, the screen recording continues without it; if you deny the camera, the recording continues with the screen only.</p></details>
+        <details class="faq-item"><summary>Can I record just my webcam or just my voice?</summary><p>Yes. Choose Webcam only to record camera video with optional microphone audio, or Voice only to record microphone audio with no picture. Both use getUserMedia and never call getDisplayMedia, so they can work on phones and other devices where screen capture is unavailable. The browser still asks for camera or microphone permission, and MediaRecorder support is still required.</p></details>
+        <details class="faq-item"><summary>What file does a voice-only recording produce?</summary><p>An audio-only file in a format this browser's MediaRecorder genuinely supports, such as WebM/Opus, MP4/AAC or OGG/Opus. The download extension matches the real bytes; an audio recording is never dressed up as a video file. The result panel previews it with an audio player.</p></details>
       </div>
     </article>
 
@@ -395,6 +423,7 @@
       <div class="info-card">
         <h2>At a glance</h2>
         <ul class="sr-facts">
+          <li><span>Modes</span><span>Screen · Webcam only · Voice only</span></li>
           <li><span>Capture</span><span>Screen, window or tab</span></li>
           <li><span>Audio</span><span>Microphone, system or tab</span></li>
           <li><span>Webcam</span><span>Optional overlay</span></li>
@@ -417,7 +446,7 @@
           <li><a href="/media-and-motion/video-merger/"><span class="related-icon" aria-hidden="true">🔗</span><span>Video Merger</span></a></li>
           <li><a href="/media-and-motion/video-editor/"><span class="related-icon" aria-hidden="true">🎞️</span><span>Professional Video Editor</span></a></li>
         </ul>
-        <p><a class="text-link" href="/categories/">Browse all 28 categories →</a></p>
+        <p><a class="text-link" href="/categories/">Browse live categories →</a></p>
       </div>
     </aside>
   </div>
@@ -460,42 +489,23 @@
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-categories">
-      <h3>All categories</h3>
+      <h3>Live categories</h3>
       <ul class="footer-category-list">
         <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
         <li><a href="/categories/video-editing/">Video Editing</a></li>
         <li><a href="/categories/audio-music-editing/">Audio &amp; Music Editing</a></li>
         <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
         <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
-        <li><a href="/categories/graphic-design-creative-editing/">Graphic Design &amp; Creative Editing</a></li>
-        <li><a href="/categories/web-code-editing/">Web &amp; Code Editing</a></li>
-        <li><a href="/categories/diagram-presentation-productivity-design/">Diagram, Presentation &amp; Productivity Design</a></li>
-        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
         <li><a href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></li>
-        <li><a href="/categories/ai-image-enhancement-restoration/">AI Image Enhancement &amp; Restoration</a></li>
-        <li><a href="/categories/3d-design-model-editing/">3D Design &amp; Model Editing</a></li>
         <li><a href="/categories/animation-motion-graphics/">Animation &amp; Motion Graphics</a></li>
-        <li><a href="/categories/font-typography-editing/">Font &amp; Typography Editing</a></li>
-        <li><a href="/categories/color-gradient-tools/">Color &amp; Gradient Tools</a></li>
-        <li><a href="/categories/logo-branding-tools/">Logo &amp; Branding Tools</a></li>
-        <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a></li>
-        <li><a href="/categories/screenshot-screen-image-editing/">Screenshot &amp; Screen Image Editing</a></li>
-        <li><a href="/categories/data-visualization-infographic-editing/">Data Visualization &amp; Infographic Editing</a></li>
-        <li><a href="/categories/ebook-publishing-tools/">eBook &amp; Publishing Tools</a></li>
-        <li><a href="/categories/email-newsletter-design/">Email &amp; Newsletter Design</a></li>
-        <li><a href="/categories/sound-effects-voice-design/">Sound Effects &amp; Voice Design</a></li>
-        <li><a href="/categories/cad-technical-drawing/">CAD &amp; Technical Drawing</a></li>
-        <li><a href="/categories/signature-document-annotation/">Signature &amp; Document Annotation</a></li>
-        <li><a href="/categories/ui-ux-website-design-tools/">UI/UX &amp; Website Design Tools</a></li>
-        <li><a href="/categories/print-marketing-material-design/">Print &amp; Marketing Material Design</a></li>
-        <li><a href="/categories/metadata-file-information-editing/">Metadata &amp; File Information Editing</a></li>
-        <li><a href="/categories/digital-drawing-illustration/">Digital Drawing &amp; Illustration</a></li>
+          <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
       </ul>
-      <a class="footer-all-categories" href="/categories/">Browse all 28 categories →</a>
+      <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
     </div>
     <div class="footer-promise">
       <span aria-hidden="true">🔒</span>
@@ -508,7 +518,9 @@
   </div>
 </footer>
 
-<script src="../../js/site.js"></script>
+<script src="../../js/site.js" defer></script>
 <script type="module" src="../../js/screen-recorder.js"></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>

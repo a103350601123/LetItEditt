@@ -37,6 +37,9 @@
   gtag('js', new Date());
 </script>
 <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Voice Enhancer Online – Clean Speech Free | LetitEdit</title>
 <meta name="description" content="Use a free AI voice enhancer online to reduce background noise and clarify speech. Compare before and after, then download a clean WAV. No upload, no login.">
@@ -62,8 +65,9 @@
 <link rel="stylesheet" href="../../css/saas.css">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Audio & Music Editing","item":"https://letitedit.com/categories/audio-music-editing/"},{"@type":"ListItem","position":4,"name":"AI Voice Enhancer","item":"https://letitedit.com/media-and-motion/voice-enhancer/"}]},{"@type":"SoftwareApplication","name":"AI Voice Enhancer","applicationCategory":"MultimediaApplication","operatingSystem":"Desktop browsers with offline AudioWorklet and WebAssembly","url":"https://letitedit.com/media-and-motion/voice-enhancer/","description":"Reduce background noise and clarify spoken audio with the RNNoise neural network running locally in the browser. Compare the original and enhanced recording, then download a 48 kHz WAV. No upload and no account.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Local neural speech enhancement with RNNoise","Browser-side processing with AudioWorklet and WebAssembly","Original and enhanced A/B comparison","48 kHz 16-bit PCM WAV output","Mono and stereo recordings","No upload, no account and no paid API"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this AI voice enhancer really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The speech model runs inside your browser, so there is no paid inference service, subscription or account. The page and the model download are free to use."}},{"@type":"Question","name":"Does the voice enhancer upload my recording?","acceptedAnswer":{"@type":"Answer","text":"No. The recording is decoded and processed in this browser tab. The model file is downloaded from LetitEdit, but your audio is not sent to LetitEdit or to a third party."}},{"@type":"Question","name":"What does the AI actually change?","acceptedAnswer":{"@type":"Answer","text":"RNNoise is a recurrent neural network trained to estimate and suppress background noise while keeping speech. It is not a voice changer, an equalizer or a simple noise gate. It can reduce steady noise, but it cannot repair clipped, distorted or heavily reverberant audio."}},{"@type":"Question","name":"Can it remove reverb or make me sound like a studio recording?","acceptedAnswer":{"@type":"Answer","text":"No. The model targets background noise, not room reverb or a studio-style voice transformation. Heavy echo, clipping and distortion remain, and aggressive processing can leave artefacts. Use a quieter recording and a closer microphone for the best result."}},{"@type":"Question","name":"Does it work on music or singing?","acceptedAnswer":{"@type":"Answer","text":"It is designed for spoken voice. Music, singing and strongly pitched material may be altered or dulled because the model expects speech. Use it for interviews, voice notes, meetings, narration and podcasts rather than music tracks."}},{"@type":"Question","name":"Which formats and browsers are supported?","acceptedAnswer":{"@type":"Answer","text":"MP3, WAV, M4A/AAC, OGG/Opus, FLAC and WebM are accepted when the browser can decode them. The tool needs offline AudioWorklet, WebAssembly, Blob URLs and decodeAudioData. This release has been verified in current desktop Chrome; other browsers may work but have not been verified. If a required feature is missing, the page says which one and disables upload instead of producing a broken result."}},{"@type":"Question","name":"Why is the output a WAV file?","acceptedAnswer":{"@type":"Answer","text":"WAV stores the enhanced samples as uncompressed 16-bit PCM at 48 kHz, so no second lossy encoder is involved and the result is predictable. The file is larger than an MP3, but it is ready for a video editor or another audio tool."}},{"@type":"Question","name":"Is there a file size or length limit?","acceptedAnswer":{"@type":"Answer","text":"The input limit is 200 MB and the decoded recording must be 10 minutes or shorter. Long recordings use more memory and can fail on a phone, so a shorter clip is the most reliable choice."}},{"@type":"Question","name":"Does the voice enhancer work on phones?","acceptedAnswer":{"@type":"Answer","text":"Mobile browsers that support offline AudioWorklet and WebAssembly may run the model, but mobile has not been verified in this release. Processing is slower than on a desktop and long files can exhaust memory. A clip of a few minutes is the safer choice. If the browser runs out of memory, the tab may close; keep the original file and try a shorter clip."}},{"@type":"Question","name":"Can I use the enhanced audio in a video?","acceptedAnswer":{"@type":"Answer","text":"Yes. Download the enhanced WAV and import it into the LetitEdit Video Editor or another editor. The 48 kHz WAV keeps the speech at full quality until the video is exported."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Audio & Music Editing","item":"https://letitedit.com/categories/audio-music-editing/"},{"@type":"ListItem","position":4,"name":"AI Voice Enhancer","item":"https://letitedit.com/media-and-motion/voice-enhancer/"}]},{"@type":"SoftwareApplication","name":"AI Voice Enhancer","applicationCategory":"MultimediaApplication","operatingSystem":"Desktop browsers with offline AudioWorklet and WebAssembly","url":"https://letitedit.com/media-and-motion/voice-enhancer/","description":"Reduce background noise and clarify spoken audio with the RNNoise neural network running locally in the browser. Compare the original and enhanced recording, then download a 48 kHz WAV. No upload and no account.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Local neural speech enhancement with RNNoise","Adjustable noise-reduction strength (dry/wet blend)","Optional approximate RMS-based loudness normalize with a -1 dBFS peak ceiling (not broadcast LUFS)","Waveform preview and measured RMS/peak levels before and after","Browser-side processing with AudioWorklet and WebAssembly","Original and enhanced A/B comparison","48 kHz 16-bit PCM WAV output","Mono and stereo recordings","No upload, no account and no paid API"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this AI voice enhancer really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The speech model runs inside your browser, so there is no paid inference service, subscription or account. The page and the model download are free to use."}},{"@type":"Question","name":"Does the voice enhancer upload my recording?","acceptedAnswer":{"@type":"Answer","text":"No. The recording is decoded and processed in this browser tab. The model file is downloaded from LetitEdit, but your audio is not sent to LetitEdit or to a third party."}},{"@type":"Question","name":"What does the AI actually change?","acceptedAnswer":{"@type":"Answer","text":"RNNoise is a recurrent neural network trained to estimate and suppress background noise while keeping speech. It is not a voice changer, an equalizer or a simple noise gate. It can reduce steady noise, but it cannot repair clipped, distorted or heavily reverberant audio."}},{"@type":"Question","name":"Can it remove reverb or make me sound like a studio recording?","acceptedAnswer":{"@type":"Answer","text":"No. The model targets background noise, not room reverb or a studio-style voice transformation. Heavy echo, clipping and distortion remain, and aggressive processing can leave artefacts. Use a quieter recording and a closer microphone for the best result."}},{"@type":"Question","name":"Does it work on music or singing?","acceptedAnswer":{"@type":"Answer","text":"It is designed for spoken voice. Music, singing and strongly pitched material may be altered or dulled because the model expects speech. Use it for interviews, voice notes, meetings, narration and podcasts rather than music tracks."}},{"@type":"Question","name":"Which formats and browsers are supported?","acceptedAnswer":{"@type":"Answer","text":"MP3, WAV, M4A/AAC, OGG/Opus, FLAC and WebM are accepted when the browser can decode them. The tool needs offline AudioWorklet, WebAssembly, Blob URLs and decodeAudioData. This release has been verified in current desktop Chrome; other browsers may work but have not been verified. If a required feature is missing, the page says which one and disables upload instead of producing a broken result."}},{"@type":"Question","name":"Why is the output a WAV file?","acceptedAnswer":{"@type":"Answer","text":"WAV stores the enhanced samples as uncompressed 16-bit PCM at 48 kHz, so no second lossy encoder is involved and the result is predictable. The file is larger than an MP3, but it is ready for a video editor or another audio tool."}},{"@type":"Question","name":"Is there a file size or length limit?","acceptedAnswer":{"@type":"Answer","text":"The input limit is 200 MB and the decoded recording must be 10 minutes or shorter. Long recordings use more memory and can fail on a phone, so a shorter clip is the most reliable choice."}},{"@type":"Question","name":"Does the voice enhancer work on phones?","acceptedAnswer":{"@type":"Answer","text":"Mobile browsers that support offline AudioWorklet and WebAssembly may run the model, but mobile has not been verified in this release. Processing is slower than on a desktop and long files can exhaust memory. A clip of a few minutes is the safer choice. If the browser runs out of memory, the tab may close; keep the original file and try a shorter clip."}},{"@type":"Question","name":"Can I use the enhanced audio in a video?","acceptedAnswer":{"@type":"Answer","text":"Yes. Download the enhanced WAV and import it into the LetitEdit Video Editor or another editor. The 48 kHz WAV keeps the speech at full quality until the video is exported."}},{"@type":"Question","name":"What does the noise-reduction strength slider do?","acceptedAnswer":{"@type":"Answer","text":"It blends the original (dry) recording with the RNNoise-enhanced (wet) result before the WAV is written. 100% is the full model output; a lower value mixes some original back in, which can sound more natural when full denoising leaves artefacts. The blend happens on your device, sample by sample, after the model runs."}},{"@type":"Question","name":"Is the loudness normalize a broadcast LUFS measurement?","acceptedAnswer":{"@type":"Answer","text":"No. It is an approximate RMS-based normalize: the tool measures the RMS level of the enhanced audio, applies one overall gain toward the target you pick (about -16 dBFS RMS for a podcast-style level or -14 dBFS RMS for a streaming-style level) and never lets the peak exceed -1 dBFS. It does not measure integrated LUFS the way broadcast and streaming platforms do, so treat the result as a sensible starting level, not a compliance measurement."}}]}]}
 </script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="ave-page saas-tool">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -100,6 +104,7 @@
         <li>Runs on your device</li>
         <li>Neural speech model</li>
         <li>Before/after A/B</li>
+        <li>Strength + loudness controls</li>
         <li>48 kHz WAV download</li>
       </ul>
     </div>
@@ -185,6 +190,29 @@
           <audio class="ave-audio" data-audio controls preload="metadata" aria-label="Original or enhanced audio preview"></audio>
         </div>
 
+        <div class="ave-controls">
+          <div class="ave-control">
+            <label for="ave-strength">Noise-reduction strength <span data-strength-value>100%</span></label>
+            <input id="ave-strength" data-strength type="range" min="0" max="100" step="5" value="100">
+            <p class="ave-hint">100% is the full RNNoise result. Lower values blend the original recording back in, which can sound more natural if full denoising leaves artefacts.</p>
+          </div>
+          <div class="ave-control">
+            <label class="ave-check"><input type="checkbox" data-normalize> <span>Loudness normalize (approximate, RMS-based)</span></label>
+            <label for="ave-normalize-target">Target level</label>
+            <select id="ave-normalize-target" data-normalize-target disabled>
+              <option value="-16" selected>About -16 dBFS RMS · podcast-style target</option>
+              <option value="-14">About -14 dBFS RMS · streaming-style target</option>
+            </select>
+            <p class="ave-hint">One overall gain toward the target, with peaks capped at -1 dBFS. This is an RMS approximation, <strong>not</strong> a broadcast LUFS measurement.</p>
+          </div>
+          <div class="ave-control ave-waveform-wrap">
+            <span class="ave-control-label" id="ave-waveform-label">Waveform preview</span>
+            <canvas class="ave-waveform" data-waveform width="960" height="180" role="img" aria-labelledby="ave-waveform-label" aria-describedby="ave-levels"></canvas>
+            <p class="ave-hint">Grey: original peaks. Blue: enhanced peaks, shown after you run the model.</p>
+            <p class="ave-levels" id="ave-levels" data-levels role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
         <div class="ave-progress" data-progress hidden>
           <div class="ave-progress-track" data-progress-track role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Enhancement progress"><div class="ave-progress-bar" data-progress-bar></div></div>
           <p class="ave-progress-label" data-progress-label role="status" aria-live="polite">Preparing the model…</p>
@@ -206,6 +234,8 @@
             <div><dt>Sample rate</dt><dd data-result-rate>48,000 Hz</dd></div>
             <div><dt>Channels</dt><dd data-result-channels>—</dd></div>
             <div><dt>Size</dt><dd data-result-size>—</dd></div>
+            <div><dt>Processing</dt><dd data-result-processing>—</dd></div>
+            <div><dt>Levels (RMS / peak)</dt><dd data-result-levels>—</dd></div>
           </dl>
           <div class="ave-result-actions">
             <a class="ave-btn ave-btn-primary" data-download download aria-disabled="true">Download enhanced WAV</a>
@@ -243,6 +273,12 @@
         <li><strong>Compare before and after.</strong> Use the Original and Enhanced buttons to switch between the two versions at the same moment. The Enhanced button becomes available when the new file is ready.</li>
         <li><strong>Download.</strong> Press Download enhanced WAV. The file is created in the browser and is not sent to a server.</li>
       </ol>
+
+      <h2>Strength, loudness normalize, waveform and levels</h2>
+      <p><strong>Noise-reduction strength</strong> blends the original recording with the enhanced result before the WAV is written. At 100% you hear only the RNNoise output. Lower settings mix the original back in — useful when full denoising makes a voice thin or watery, because a little of the original room sound can mask the artefacts. The blend is a straight sample-by-sample dry/wet mix, aligned to the sample, and it happens on your device.</p>
+      <p><strong>Loudness normalize</strong> is optional and deliberately labelled approximate. The tool measures the RMS (average energy) level of the enhanced audio and applies a single overall gain toward the target you choose — about -16 dBFS RMS as a podcast-style starting level, or about -14 dBFS RMS as a streaming-style starting level — while capping the peak at -1 dBFS so the gain cannot push samples into clipping. It is <strong>not</strong> a broadcast LUFS measurement: it does not use K-weighting, gating or true-peak detection, so platforms that measure integrated LUFS may still read a different number. If the peak ceiling prevents reaching the target, the levels readout shows the level actually achieved.</p>
+      <p>The <strong>waveform preview</strong> draws the peak envelope of the original recording in grey and, after processing, the enhanced envelope in blue on the same scale, so you can see pauses, loud sections and how much the level changed. Under it, the tool reports the <strong>measured RMS and peak levels</strong> before and after, in dBFS. These are real measurements of your samples, not estimates — a quiet recording will show a low RMS, and normalize will show exactly how much gain was applied.</p>
+      <p>Changing strength or normalize settings after a run does not alter the file you already made; press Enhance speech again to apply the new settings. The original file is never modified either way.</p>
 
       <h2>Before and after: what changes</h2>
       <p>The model is most effective on steady or repetitive noise: fans, air conditioning, road hum, computer fans, light traffic, hiss and low-level room rumble. On a good recording the voice should sound clearer and the background should drop away. On a difficult recording the result can be thinner or slightly metallic, especially if the noise is as loud as the voice.</p>
@@ -294,6 +330,8 @@
         <details class="faq-item"><summary>Why is the output a WAV file?</summary><p>WAV stores the enhanced samples as uncompressed 16-bit PCM at 48 kHz, so no second lossy encoder is involved and the result is predictable. The file is larger than an MP3, but it is ready for a video editor or another audio tool.</p></details>
         <details class="faq-item"><summary>Is there a file size or length limit?</summary><p>The input limit is 200 MB and the decoded recording must be 10 minutes or shorter. Long recordings use more memory and can fail on a phone, so a shorter clip is the most reliable choice.</p></details>
         <details class="faq-item"><summary>Does the voice enhancer work on phones?</summary><p>Mobile browsers that support offline AudioWorklet and WebAssembly may run the model, but mobile has not been verified in this release. Processing is slower than on a desktop and long files can exhaust memory. A clip of a few minutes is the safer choice. If the browser runs out of memory, the tab may close; keep the original file and try a shorter clip.</p></details>
+        <details class="faq-item"><summary>What does the noise-reduction strength slider do?</summary><p>It blends the original (dry) recording with the RNNoise-enhanced (wet) result before the WAV is written. 100% is the full model output; a lower value mixes some original back in, which can sound more natural when full denoising leaves artefacts. The blend happens on your device, sample by sample, after the model runs.</p></details>
+        <details class="faq-item"><summary>Is the loudness normalize a broadcast LUFS measurement?</summary><p>No. It is an approximate RMS-based normalize: the tool measures the RMS level of the enhanced audio, applies one overall gain toward the target you pick (about -16 dBFS RMS for a podcast-style level or -14 dBFS RMS for a streaming-style level) and never lets the peak exceed -1 dBFS. It does not measure integrated LUFS the way broadcast and streaming platforms do, so treat the result as a sensible starting level, not a compliance measurement.</p></details>
         <details class="faq-item"><summary>Can I use the enhanced audio in a video?</summary><p>Yes. Download the enhanced WAV and import it into the LetitEdit Video Editor or another editor. The 48 kHz WAV keeps the speech at full quality until the video is exported.</p></details>
       </div>
     </article>
@@ -307,6 +345,7 @@
           <li>Sample rate <span>48,000 Hz</span></li>
           <li>Channels <span>Mono or stereo</span></li>
           <li>Model <span>RNNoise neural network</span></li>
+          <li>Controls <span>Strength blend, RMS normalize, waveform, levels</span></li>
           <li>Processing <span>On your device</span></li>
           <li>Limit <span>200 MB · 10 minutes</span></li>
           <li>Price <span>Free</span></li>
@@ -322,9 +361,8 @@
           <li><a href="/media-and-motion/audio-merger/"><span class="related-icon" aria-hidden="true">🔗</span><span>Audio Merger</span></a></li>
           <li><a href="/media-and-motion/audio-converter/"><span class="related-icon" aria-hidden="true">🔄</span><span>Audio Converter</span></a></li>
           <li><a href="/media-and-motion/video-editor/"><span class="related-icon" aria-hidden="true">🎬</span><span>Video Editor</span></a></li>
-          <li><a href="/categories/sound-effects-voice-design/"><span class="related-icon" aria-hidden="true">🔊</span><span>Sound Effects &amp; Voice Design</span></a></li>
         </ul>
-        <p><a class="text-link" href="/categories/">Browse all 28 categories →</a></p>
+        <p><a class="text-link" href="/categories/">Browse live categories →</a></p>
       </div>
     </aside>
   </div>
@@ -367,42 +405,23 @@
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-categories">
-      <h3>All categories</h3>
+      <h3>Live categories</h3>
       <ul class="footer-category-list">
         <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
         <li><a href="/categories/video-editing/">Video Editing</a></li>
         <li><a href="/categories/audio-music-editing/">Audio &amp; Music Editing</a></li>
         <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
         <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
-        <li><a href="/categories/graphic-design-creative-editing/">Graphic Design &amp; Creative Editing</a></li>
-        <li><a href="/categories/web-code-editing/">Web &amp; Code Editing</a></li>
-        <li><a href="/categories/diagram-presentation-productivity-design/">Diagram, Presentation &amp; Productivity Design</a></li>
-        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
         <li><a href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></li>
-        <li><a href="/categories/ai-image-enhancement-restoration/">AI Image Enhancement &amp; Restoration</a></li>
-        <li><a href="/categories/3d-design-model-editing/">3D Design &amp; Model Editing</a></li>
         <li><a href="/categories/animation-motion-graphics/">Animation &amp; Motion Graphics</a></li>
-        <li><a href="/categories/font-typography-editing/">Font &amp; Typography Editing</a></li>
-        <li><a href="/categories/color-gradient-tools/">Color &amp; Gradient Tools</a></li>
-        <li><a href="/categories/logo-branding-tools/">Logo &amp; Branding Tools</a></li>
-        <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a></li>
-        <li><a href="/categories/screenshot-screen-image-editing/">Screenshot &amp; Screen Image Editing</a></li>
-        <li><a href="/categories/data-visualization-infographic-editing/">Data Visualization &amp; Infographic Editing</a></li>
-        <li><a href="/categories/ebook-publishing-tools/">eBook &amp; Publishing Tools</a></li>
-        <li><a href="/categories/email-newsletter-design/">Email &amp; Newsletter Design</a></li>
-        <li><a href="/categories/sound-effects-voice-design/">Sound Effects &amp; Voice Design</a></li>
-        <li><a href="/categories/cad-technical-drawing/">CAD &amp; Technical Drawing</a></li>
-        <li><a href="/categories/signature-document-annotation/">Signature &amp; Document Annotation</a></li>
-        <li><a href="/categories/ui-ux-website-design-tools/">UI/UX &amp; Website Design Tools</a></li>
-        <li><a href="/categories/print-marketing-material-design/">Print &amp; Marketing Material Design</a></li>
-        <li><a href="/categories/metadata-file-information-editing/">Metadata &amp; File Information Editing</a></li>
-        <li><a href="/categories/digital-drawing-illustration/">Digital Drawing &amp; Illustration</a></li>
+          <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
       </ul>
-      <a class="footer-all-categories" href="/categories/">Browse all 28 categories →</a>
+      <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
     </div>
     <div class="footer-promise">
       <span aria-hidden="true">🔒</span>
@@ -415,7 +434,9 @@
   </div>
 </footer>
 
-<script src="../../js/site.js"></script>
+<script src="../../js/site.js" defer></script>
 <script type="module" src="../../js/voice-enhancer.js"></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>
