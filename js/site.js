@@ -175,7 +175,7 @@
       if (!searchIndexPromise) {
         searchIndexPromise = new Promise(function (resolve, reject) {
           var script = document.createElement('script');
-          script.src = '/js/search-index.js';
+          script.src = '/js/search-index.js?v=0f7e6397c9';
           script.onload = function () { applySearchIndex(); resolve(); };
           script.onerror = function () {
             searchIndexPromise = null;
