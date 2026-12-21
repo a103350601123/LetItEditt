@@ -1,6 +1,6 @@
 # LetitEdit
 
-> LetitEdit is a free, browser-based tool site for editing images, video, audio, documents, animated text and screen recordings. The 44 published tools need no account. Most process files entirely in the browser; the AI Background Remover sends one image to Cloudflare Images only after explicit consent. The site also publishes 8 live category hubs and 23 original guides. Roadmap categories are noindexed until a tool ships.
+> LetitEdit is a free, browser-based tool site for editing images, video, audio, documents, animated text and screen recordings. The 89 published tools need no account. Most process files entirely in the browser; the AI Background Remover sends one image to Cloudflare Images only after explicit consent. The site also publishes 9 live category hubs and 23 original guides. Roadmap categories are noindexed until a tool ships.
 
 Canonical site: https://letitedit.com/
 
@@ -50,6 +50,51 @@ Canonical site: https://letitedit.com/
 - [JSON Formatter & Validator](https://letitedit.com/media-and-motion/json-formatter/): Format, validate, minify and sort JSON locally with line and column error locations. No upload.
 - [Age Calculator](https://letitedit.com/media-and-motion/age-calculator/): Exact age in years, months and days from date of birth, with total days, weekday born, age on any date and next birthday countdown.
 - [CGPA Calculator](https://letitedit.com/media-and-motion/cgpa-calculator/): Credit-weighted CGPA calculator for 4.0 and 5.0 scales with letter grades, percentage approximation and marks percentage mode.
+- [Case Converter](https://letitedit.com/media-and-motion/case-converter/): Free Case Converter: convert text between UPPER, lower, Title, camelCase, snake_case and more. Local browser processing, no sign-up.
+- [Lorem Ipsum Generator](https://letitedit.com/media-and-motion/lorem-ipsum-generator/): Free Lorem Ipsum Generator: generate placeholder paragraphs, sentences, words or list items. Local browser processing, no sign-up.
+- [Text Cleaner & Formatter](https://letitedit.com/media-and-motion/text-cleaner/): Free Text Cleaner & Formatter: remove extra spaces, blank lines, emojis, punctuation and HTML tags. Local browser processing, no sign-up.
+- [Remove Duplicate Lines](https://letitedit.com/media-and-motion/remove-duplicate-lines/): Free Remove Duplicate Lines: delete repeated lines from lists while keeping first occurrences. Local browser processing, no sign-up.
+- [Sort Lines Alphabetically](https://letitedit.com/media-and-motion/sort-lines/): Free Sort Lines Alphabetically: sort lines A-Z, Z-A, by length, reversed or shuffled. Local browser processing, no sign-up.
+- [Find and Replace Text](https://letitedit.com/media-and-motion/find-and-replace/): Free Find and Replace Text: find and replace text with optional case-insensitivity and regex. Local browser processing, no sign-up.
+- [Text Diff Checker](https://letitedit.com/media-and-motion/text-diff-checker/): Free Text Diff Checker: compare two texts line by line with added and removed lines highlighted. Local browser processing, no sign-up.
+- [Morse Code Translator](https://letitedit.com/media-and-motion/morse-code-translator/): Free Morse Code Translator: translate text to Morse code and back, with audio playback. Local browser processing, no sign-up.
+- [Binary Translator](https://letitedit.com/media-and-motion/binary-translator/): Free Binary Translator: convert text to binary and binary back to text (UTF-8). Local browser processing, no sign-up.
+- [Slug Generator](https://letitedit.com/media-and-motion/slug-generator/): Free Slug Generator: turn titles into clean URL slugs with hyphens or underscores. Local browser processing, no sign-up.
+- [Text Reverser](https://letitedit.com/media-and-motion/text-reverser/): Free Text Reverser: reverse text by characters, words or lines. Local browser processing, no sign-up.
+- [Word Frequency Counter](https://letitedit.com/media-and-motion/word-frequency-counter/): Free Word Frequency Counter: count word frequency and keyword density with a ranked table. Local browser processing, no sign-up.
+- [Repeat Text Generator](https://letitedit.com/media-and-motion/repeat-text-generator/): Free Repeat Text Generator: repeat any text up to 10,000 times with your chosen separator. Local browser processing, no sign-up.
+- [Remove Line Breaks](https://letitedit.com/media-and-motion/remove-line-breaks/): Free Remove Line Breaks: join wrapped lines into flowing paragraphs or a single line. Local browser processing, no sign-up.
+- [Add Line Numbers](https://letitedit.com/media-and-motion/add-line-numbers/): Free Add Line Numbers: number every line with your choice of style and start number. Local browser processing, no sign-up.
+- [Strikethrough Text Generator](https://letitedit.com/media-and-motion/strikethrough-text-generator/): Free Strikethrough Text Generator: create strikethrough, underline and slash-through Unicode text. Local browser processing, no sign-up.
+- [Upside Down Text Generator](https://letitedit.com/media-and-motion/upside-down-text/): Free Upside Down Text Generator: flip text upside down with Unicode lookalike characters. Local browser processing, no sign-up.
+- [Zalgo Text Generator](https://letitedit.com/media-and-motion/zalgo-text-generator/): Free Zalgo Text Generator: add glitchy Zalgo combining marks with intensity control. Local browser processing, no sign-up.
+- [NATO Phonetic Alphabet Translator](https://letitedit.com/media-and-motion/nato-phonetic-alphabet/): Free NATO Phonetic Alphabet Translator: spell text in the NATO phonetic alphabet (Alfa, Bravo, Charlie). Local browser processing, no sign-up.
+- [Braille Translator](https://letitedit.com/media-and-motion/braille-translator/): Free Braille Translator: convert text to Grade-1 Braille Unicode and back. Local browser processing, no sign-up.
+- [Base64 Encoder & Decoder](https://letitedit.com/media-and-motion/base64-encoder-decoder/): Free Base64 Encoder & Decoder: encode text or files to Base64 and decode them back, URL-safe included. Local browser processing, no sign-up.
+- [URL Encoder & Decoder](https://letitedit.com/media-and-motion/url-encoder-decoder/): Free URL Encoder & Decoder: percent-encode and decode URLs and query strings safely. Local browser processing, no sign-up.
+- [HTML Entities Encoder & Decoder](https://letitedit.com/media-and-motion/html-entities-encoder-decoder/): Free HTML Entities Encoder & Decoder: escape and unescape HTML entities, named or numeric. Local browser processing, no sign-up.
+- [Hash Generator](https://letitedit.com/media-and-motion/hash-generator/): Free Hash Generator: generate SHA-1/256/384/512 and MD5 hashes, with optional HMAC. Local browser processing, no sign-up.
+- [UUID Generator](https://letitedit.com/media-and-motion/uuid-generator/): Free UUID Generator: generate random version-4 UUIDs in bulk. Local browser processing, no sign-up.
+- [Strong Password Generator](https://letitedit.com/media-and-motion/password-generator/): Free Strong Password Generator: generate strong random passwords with an entropy meter. Local browser processing, no sign-up.
+- [JWT Decoder & Verifier](https://letitedit.com/media-and-motion/jwt-decoder/): Free JWT Decoder & Verifier: decode JWT header and payload, check expiry, verify HS256 signatures. Local browser processing, no sign-up.
+- [Regex Tester](https://letitedit.com/media-and-motion/regex-tester/): Free Regex Tester: test regular expressions with live match highlighting and groups. Local browser processing, no sign-up.
+- [Cron Expression Generator](https://letitedit.com/media-and-motion/cron-expression-generator/): Free Cron Expression Generator: build cron schedules with presets and next-run previews. Local browser processing, no sign-up.
+- [Color Converter](https://letitedit.com/media-and-motion/color-converter/): Free Color Converter: convert colors between HEX, RGB, HSL, HSV and CMYK. Local browser processing, no sign-up.
+- [CSS Gradient Generator](https://letitedit.com/media-and-motion/gradient-generator/): Free CSS Gradient Generator: design linear and radial CSS gradients with live preview. Local browser processing, no sign-up.
+- [Box Shadow Generator](https://letitedit.com/media-and-motion/box-shadow-generator/): Free Box Shadow Generator: design CSS box shadows with offset, blur, spread and opacity. Local browser processing, no sign-up.
+- [Border Radius Generator](https://letitedit.com/media-and-motion/border-radius-generator/): Free Border Radius Generator: set each corner radius visually and copy the CSS. Local browser processing, no sign-up.
+- [CSS Grid Generator](https://letitedit.com/media-and-motion/css-grid-generator/): Free CSS Grid Generator: build CSS grid layouts visually with columns, rows and gap. Local browser processing, no sign-up.
+- [Flexbox Generator](https://letitedit.com/media-and-motion/flexbox-generator/): Free Flexbox Generator: design flexbox layouts with direction, justify, align and gap. Local browser processing, no sign-up.
+- [Dummy Data Generator](https://letitedit.com/media-and-motion/dummy-data-generator/): Free Dummy Data Generator: generate realistic fake users as JSON, CSV or SQL inserts. Local browser processing, no sign-up.
+- [JSON to CSV Converter](https://letitedit.com/media-and-motion/json-to-csv/): Free JSON to CSV Converter: convert JSON arrays of objects into spreadsheet-ready CSV. Local browser processing, no sign-up.
+- [CSV to JSON Converter](https://letitedit.com/media-and-motion/csv-to-json/): Free CSV to JSON Converter: convert CSV with headers into clean JSON. Local browser processing, no sign-up.
+- [JSON to XML Converter](https://letitedit.com/media-and-motion/json-to-xml/): Free JSON to XML Converter: convert JSON into well-formed, indented XML. Local browser processing, no sign-up.
+- [XML to JSON Converter](https://letitedit.com/media-and-motion/xml-to-json/): Free XML to JSON Converter: convert XML elements, attributes and text into JSON. Local browser processing, no sign-up.
+- [JSON to YAML Converter](https://letitedit.com/media-and-motion/json-to-yaml/): Free JSON to YAML Converter: convert JSON into readable YAML configuration. Local browser processing, no sign-up.
+- [YAML to JSON Converter](https://letitedit.com/media-and-motion/yaml-to-json/): Free YAML to JSON Converter: convert YAML maps and lists into JSON. Local browser processing, no sign-up.
+- [Markdown to HTML Converter](https://letitedit.com/media-and-motion/markdown-to-html/): Free Markdown to HTML Converter: convert Markdown headings, lists, links and code to HTML. Local browser processing, no sign-up.
+- [HTML to Markdown Converter](https://letitedit.com/media-and-motion/html-to-markdown/): Free HTML to Markdown Converter: convert HTML back into clean Markdown. Local browser processing, no sign-up.
+- [Code Formatter & Minifier](https://letitedit.com/media-and-motion/code-formatter/): Free Code Formatter & Minifier: beautify or minify JSON, HTML, CSS, JavaScript, XML and SQL. Local browser processing, no sign-up.
 
 ## Live categories
 
@@ -59,7 +104,8 @@ Canonical site: https://letitedit.com/
 - [Face & Portrait Editing](https://letitedit.com/categories/face-portrait-editing/): Seven free on-device tools for passport photos, face blur, portrait background blur and replacement, profile crops, illustrated avatars and profile pictures.
 - [Animation & Motion Graphics](https://letitedit.com/categories/animation-motion-graphics/): Create animated text and motion graphics in your browser. Explore live tools, honest export limits and practical guides for GIF, WebM and kinetic typography.
 - [PDF & Document Editing](https://letitedit.com/categories/pdf-document-editing/): Eight live PDF and document tools: editor, merger, splitter, compressor, organizer, JPG-to-PDF, PDF-to-JPG and an ATS-friendly resume builder with PDF and DOCX export. All in your browser.
-- [Text & Writing Editing](https://letitedit.com/categories/text-writing-editing/): Count and analyse words in TXT, DOCX and PDF files, and convert text into handwriting on 20 paper designs. All processing stays in the browser.
+- [Text & Writing Editing](https://letitedit.com/categories/text-writing-editing/): Twenty-two free text tools in your browser: word counter, case converter, text cleaner, diff checker, Morse and Braille translators, slug generator, handwriting converter and more.
+- [Developer Tools](https://letitedit.com/categories/web-code-editing/): Format, encode, hash, convert and debug code in your browser: Base64, JWT, regex, cron, color, CSS generators, JSON/CSV/XML/YAML converters and more. Local processing, no sign-up.
 - [QR, Barcode & Utility Design](https://letitedit.com/categories/qr-barcode-utility-design/): Four live browser utilities: a static QR code generator for Wi-Fi, vCard and WhatsApp, a JSON formatter and validator, an exact age calculator and a credit-weighted CGPA calculator. All local, no account.
 
 ## How-to guides
@@ -118,6 +164,6 @@ Canonical site: https://letitedit.com/
 ## Notes
 
 - Tool pages document their own formats, limits and processing behaviour.
-- 44 tools are live across 8 categories. Roadmap categories are not promoted in navigation and are not indexed until they contain a live tool.
+- 89 tools are live across 9 categories. Roadmap categories are not promoted in navigation and are not indexed until they contain a live tool.
 - XML sitemap: https://letitedit.com/sitemap.xml
 - Robots policy: https://letitedit.com/robots.txt
