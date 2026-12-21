@@ -2,9 +2,9 @@
   "name": "letitedit",
   "version": "1.0.0",
   "private": true,
-  "description": "LetitEdit — free browser tools for images, video and audio, with practical how-to guides.",
+  "description": "LetitEdit \u2014 free browser tools for images, video and audio, with practical how-to guides.",
   "scripts": {
-    "build": "npm run build:blog && npm run build:growth && npm run build:pages",
+    "build": "npm run build:blog && npm run build:face && npm run build:pdf && npm run build:image && npm run build:media && npm run build:utility && npm run build:devtext && npm run build:growth && npm run build:brand && npm run build:pages",
     "build:blog": "node scripts/build-blog.js",
     "build:growth": "node scripts/build-growth-pages.js",
     "build:pages": "node scripts/build-pages.js",
@@ -12,7 +12,14 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "test:all": "npm run build && npm test && npm run test:e2e"
+    "test:all": "npm run build && npm test && npm run test:e2e",
+    "build:face": "node scripts/build-face-tools.js",
+    "build:pdf": "node scripts/build-pdf-tools.js",
+    "build:image": "node scripts/build-image-tools.js",
+    "build:media": "node scripts/build-media-tools.js",
+    "build:utility": "node scripts/build-utility-tools.js",
+    "build:brand": "node scripts/apply-brand-shell.js",
+    "build:devtext": "node scripts/build-dev-text-tools.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.55.0",

@@ -8,3 +8,17 @@
 # Keep its old URL permanently redirected to the text category.
 /media-and-motion/cv-resume-builder/ /categories/text-writing-editing/ 301
 /media-and-motion/cv-resume-builder /categories/text-writing-editing/ 301
+
+# Former freelance-service URLs -> nearest live tool/category (Group 1).
+/pdf-editing-service /media-and-motion/pdf-editor/ 301
+/pdf-editing-service/ /media-and-motion/pdf-editor/ 301
+/screenshot-editing /media-and-motion/screen-recorder/ 301
+/screenshot-editing/ /media-and-motion/screen-recorder/ 301
+/screenshot-editing-annotation /media-and-motion/screen-recorder/ 301
+/screenshot-editing-annotation/ /media-and-motion/screen-recorder/ 301
+/excel-fixes /categories/pdf-document-editing/ 301
+/excel-fixes/ /categories/pdf-document-editing/ 301
+/excel-data-cleaning-formulas /categories/pdf-document-editing/ 301
+/excel-data-cleaning-formulas/ /categories/pdf-document-editing/ 301
+/terms /terms-of-service/ 301
+/terms/ /terms-of-service/ 301

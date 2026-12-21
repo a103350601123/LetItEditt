@@ -143,6 +143,23 @@ export function createDefaultProject() {
   };
 }
 
+/* Arabic/Hebrew-script text (Urdu, Arabic, Persian, Hebrew, ...) joins
+ * letters inside a word. Animating or drawing it character by character
+ * breaks those joins and reverses the reading order, so a layer that
+ * contains RTL script is laid out right-to-left and a 'char' animation
+ * unit is promoted to 'word'. Letter-spacing is ignored for such layers
+ * for the same joining reason. */
+const RTL_SCRIPT = /[\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
+
+export function containsRtlScript(text) {
+  return RTL_SCRIPT.test(String(text || ''));
+}
+
+export function effectiveUnit(text, unit) {
+  if (unit === 'char' && containsRtlScript(text)) return 'word';
+  return unit;
+}
+
 function transformText(layer) {
   const style = layer.style;
   return style.uppercase ? String(layer.text).toUpperCase() : String(layer.text);
@@ -171,6 +188,7 @@ function layoutKey(layer, width, height) {
     s.align,
     s.uppercase,
     s.italic,
+    layer.animation && layer.animation.unit,
     fontEpoch
   ]);
 }
@@ -182,11 +200,14 @@ export function layoutLayer(layer, project, ctx) {
 
   const style = layer.style;
   const text = transformText(layer);
+  const rtl = containsRtlScript(text);
+  const unit = effectiveUnit(text, layer.animation.unit);
   ctx.save();
   ctx.font = cssFont(layer);
+  if ('direction' in ctx) ctx.direction = rtl ? 'rtl' : 'ltr';
   const fontSize = Math.max(6, style.size);
   const lineHeight = fontSize * Math.max(0.7, style.lineHeight);
-  const spacing = Number(style.letterSpacing) || 0;
+  const spacing = rtl ? 0 : Number(style.letterSpacing) || 0;
   const boxWidth = Math.max(40, layer.width * project.width);
   const maxWidth = Math.max(20, boxWidth);
   const paragraphs = text.split('\n');
@@ -253,8 +274,46 @@ export function layoutLayer(layer, project, ctx) {
       x += width + spacing;
     }
 
+    if (rtl) {
+      /* Reposition glyphs right-to-left: words keep logical order for
+       * staggering, but each word's box sits where RTL reading puts it,
+       * sized by the joined word measurement rather than isolated
+       * letter widths. */
+      let cursorRight = startX + lineWidth;
+      const segments = lineText.match(/\s+|\S+/g) || [];
+      let glyphIndex = 0;
+      for (const segment of segments) {
+        const segmentGlyphs = glyphs.slice(glyphIndex, glyphIndex + segment.length);
+        glyphIndex += segment.length;
+        const segmentWidth = ctx.measureText(segment).width;
+        const segmentLeft = cursorRight - segmentWidth;
+        if (/^\s+$/.test(segment)) {
+          let spaceX = segmentLeft;
+          for (const glyph of segmentGlyphs) {
+            glyph.left = spaceX;
+            glyph.cx = spaceX + glyph.width / 2;
+            spaceX += glyph.width;
+          }
+        } else {
+          const isolatedTotal =
+            segmentGlyphs.reduce((sum, glyph) => sum + glyph.width, 0) || segmentWidth || 1;
+          let cumulative = 0;
+          for (const glyph of segmentGlyphs) {
+            const isolatedWidth = glyph.width;
+            const scaledWidth = (isolatedWidth / isolatedTotal) * segmentWidth;
+            glyph.left =
+              segmentLeft + segmentWidth - ((cumulative + isolatedWidth) / isolatedTotal) * segmentWidth;
+            glyph.width = scaledWidth;
+            glyph.cx = glyph.left + scaledWidth / 2;
+            cumulative += isolatedWidth;
+          }
+        }
+        cursorRight = segmentLeft;
+      }
+    }
+
     const lineUnits = [];
-    if (layer.animation.unit === 'char') {
+    if (unit === 'char') {
       for (const glyph of glyphs) {
         if (glyph.char.trim() === '') continue;
         const unit = {
@@ -266,15 +325,15 @@ export function layoutLayer(layer, project, ctx) {
         };
         lineUnits.push(unit);
       }
-    } else if (layer.animation.unit === 'word') {
+    } else if (unit === 'word') {
       let group = [];
       const pushGroup = () => {
         if (!group.length) return;
-        const first = group[0];
-        const last = group[group.length - 1];
+        const left = Math.min(...group.map((g) => g.left));
+        const right = Math.max(...group.map((g) => g.left + g.width));
         const unit = {
           text: group.map((g) => g.char).join(''),
-          cx: (first.left + last.left + last.width) / 2,
+          cx: (left + right) / 2,
           cy: baseline - fontSize * 0.34,
           glyphs: group,
           index: globalIndex++
@@ -290,7 +349,7 @@ export function layoutLayer(layer, project, ctx) {
         }
       }
       pushGroup();
-    } else if (layer.animation.unit === 'line') {
+    } else if (unit === 'line') {
       const unit = {
         text: lineText,
         cx: startX + lineWidth / 2,
@@ -314,7 +373,7 @@ export function layoutLayer(layer, project, ctx) {
     units.push(...lineUnits);
   });
 
-  if (layer.animation.unit === 'all') {
+  if (unit === 'all') {
     units.length = 0;
     const glyphs = laidOut.flatMap((line) => line.glyphs);
     units.push({
@@ -333,6 +392,8 @@ export function layoutLayer(layer, project, ctx) {
     lines: laidOut,
     units,
     unitCount: units.length,
+    rtl,
+    effectiveUnit: unit,
     centerX,
     centerY,
     fontSize,
@@ -422,10 +483,45 @@ function drawGlyphs(ctx, layer, layout, unit, state, time, colorMode) {
   const glow = Math.max(state.glow || 0, style.glow.blur || 0);
   const shadow = style.shadow;
 
-  for (const glyph of unit.glyphs) {
+  /* RTL words/lines are drawn as one joined string, never letter by
+   * letter, so Arabic-script joins survive. The string is centred in
+   * the unit's laid-out span. */
+  let drawList = unit.glyphs;
+  if (layout.rtl && unit.glyphs.length > 1 && unit.text && unit.text.trim() !== '') {
+    ctx.font = cssFont(layer);
+    if ('direction' in ctx) ctx.direction = 'rtl';
+    /* One joined string per line, so multi-line 'all' units keep both
+     * their line breaks and their letter joins. Glyphs are stored in
+     * logical order, so joining a line's glyphs rebuilds its text. */
+    const byLine = new Map();
+    for (const glyph of unit.glyphs) {
+      if (!byLine.has(glyph.lineIndex)) byLine.set(glyph.lineIndex, []);
+      byLine.get(glyph.lineIndex).push(glyph);
+    }
+    drawList = [...byLine.values()]
+      .filter((group) => group.some((g) => g.char.trim() !== ''))
+      .map((group) => {
+        const text = group.map((g) => g.char).join('');
+        const measured = ctx.measureText(text).width;
+        const left = Math.min(...group.map((g) => g.left));
+        const right = Math.max(...group.map((g) => g.left + g.width));
+        const first = group[0];
+        return {
+          char: text,
+          left: left + Math.max(0, (right - left - measured) / 2),
+          cx: unit.cx,
+          width: measured,
+          baseline: first.baseline,
+          lineIndex: first.lineIndex,
+          index: first.index
+        };
+      });
+  }
+
+  for (const glyph of drawList) {
     if (glyph.char === ' ' || glyph.char === '\t') continue;
     let char = glyph.char;
-    if (state.decode > 0.02) {
+    if (state.decode > 0.02 && !(layout.rtl && char.length > 1)) {
       const seed = glyph.index * 5.13 + glyph.lineIndex * 11.7 + Math.floor(time * 24) * 0.73;
       const rnd = Math.abs(Math.sin(seed) * 43758.5453) % 1;
       if (rnd < state.decode) {
@@ -438,6 +534,7 @@ function drawGlyphs(ctx, layer, layout, unit, state, time, colorMode) {
     const color = colorForGlyph(layer, glyph, layout, state);
 
     ctx.textAlign = 'left';
+    if ('direction' in ctx) ctx.direction = layout.rtl ? 'rtl' : 'ltr';
     ctx.textBaseline = 'alphabetic';
     ctx.font = cssFont(layer);
 
@@ -695,7 +792,11 @@ export function renderProject(ctx, project, time, options = {}) {
           );
           const lastUnit = visible[visible.length - 1];
           const lastGlyph = lastUnit ? lastUnit.glyphs[lastUnit.glyphs.length - 1] : null;
-          const x = lastGlyph ? lastGlyph.left + lastGlyph.width + 4 : lastLine.startX;
+          const x = lastGlyph
+            ? layout.rtl
+              ? Math.min(...lastUnit.glyphs.map((g) => g.left)) - 8
+              : lastGlyph.left + lastGlyph.width + 4
+            : lastLine.startX;
           const blink = Math.floor(time * 2.2) % 2 === 0;
           if (blink) {
             ctx.fillStyle = layer.style.color || '#ffffff';

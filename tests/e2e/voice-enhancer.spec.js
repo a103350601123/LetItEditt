@@ -90,8 +90,12 @@ test.describe('AI voice enhancer', () => {
     expect(app.offers.price).toBe('0');
 
     const faq = graph.find((item) => item['@type'] === 'FAQPage');
-    expect(faq.mainEntity).toHaveLength(10);
-    await expect(page.locator('.ave-faq details')).toHaveCount(10);
+    expect(faq.mainEntity).toHaveLength(12);
+    await expect(page.locator('.ave-faq details')).toHaveCount(12);
+    await expect(page.locator('[data-strength]')).toHaveValue('100');
+    await expect(page.locator('[data-normalize]')).not.toBeChecked();
+    await expect(page.locator('[data-normalize-target]')).toBeDisabled();
+    await expect(page.locator('[data-waveform]')).toBeAttached();
   });
 
   test('is listed once in the category, homepage, search index, sitemap and search dialog', async ({

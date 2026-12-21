@@ -32,6 +32,9 @@
     gtag('js', new Date());
   </script>
   <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How to Convert Audio to MP3 Without Uploading It | LetitEdit</title>
   <meta name="description" content="Convert WAV, FLAC, M4A or OGG to MP3 in your browser. Choose a bitrate that fits, batch up to 20 files and avoid losing quality twice.">
@@ -55,6 +58,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/css/site.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://letitedit.com/blog/"},{"@type":"ListItem","position":3,"name":"How to Convert Audio to MP3 Without Uploading It","item":"https://letitedit.com/blog/convert-audio-to-mp3/"}]},{"@type":"BlogPosting","headline":"How to Convert Audio to MP3 Without Uploading It","description":"Convert WAV, FLAC, M4A or OGG to MP3 in your browser. Choose a bitrate that fits, batch up to 20 files and avoid losing quality twice.","datePublished":"2026-12-04","dateModified":"2026-12-04","mainEntityOfPage":"https://letitedit.com/blog/convert-audio-to-mp3/","url":"https://letitedit.com/blog/convert-audio-to-mp3/","image":"https://letitedit.com/assets/og-letitedit.jpg","articleSection":"Audio & Music Editing","keywords":"Audio conversion, MP3, Podcasts","wordCount":585,"timeRequired":"PT3M","author":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/about/"},"publisher":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/","logo":{"@type":"ImageObject","url":"https://letitedit.com/assets/og-letitedit.jpg"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does converting MP3 to WAV improve quality?","acceptedAnswer":{"@type":"Answer","text":"No. The decoded samples are preserved, but the detail lost in the original MP3 encode cannot be reconstructed. WAV is useful for editing, not for restoring quality."}},{"@type":"Question","name":"Which bitrate should I use?","acceptedAnswer":{"@type":"Answer","text":"64–96 kbps mono for speech, around 192 kbps for music, and 256–320 kbps for critical listening. Higher settings cannot recover detail from a lossy source."}},{"@type":"Question","name":"Can I convert several files at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add up to 20 files, choose one output format and convert the batch. You can download each file or the whole set as a ZIP."}},{"@type":"Question","name":"Are my audio files uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. They are decoded, resampled and encoded in your browser tab. Nothing is sent to LetitEdit or a third-party service."}}]}]}</script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="blog-article-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -261,8 +265,23 @@
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
         </ul>
       </div>
+    </div>
+    <div class="footer-categories">
+      <h3>Live categories</h3>
+      <ul class="footer-category-list">
+        <li><a href="/categories/image-photo-editing/">Image & Photo Editing</a></li>
+        <li><a href="/categories/video-editing/">Video Editing</a></li>
+        <li><a href="/categories/audio-music-editing/">Audio & Music Editing</a></li>
+        <li><a href="/categories/pdf-document-editing/">PDF & Document Editing</a></li>
+        <li><a href="/categories/text-writing-editing/">Text & Writing Editing</a></li>
+        <li><a href="/categories/face-portrait-editing/">Face & Portrait Editing</a></li>
+        <li><a href="/categories/animation-motion-graphics/">Animation & Motion Graphics</a></li>
+        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode & Utility Design</a></li>
+      </ul>
+      <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> LetitEdit.com</span>
@@ -270,7 +289,8 @@
     </div>
   </div>
 </footer>
-<script src="/js/search-index.js"></script>
-<script src="/js/site.js"></script>
+<script src="/js/site.js" defer></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>

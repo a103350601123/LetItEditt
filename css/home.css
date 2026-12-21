@@ -2433,3 +2433,10 @@
     transform: none;
   }
 }
+
+/* Group 6 polish: footer live categories + touch targets */
+.hp-footer-categories { margin-top: 28px; }
+.hp-footer-categories h3 { margin: 0 0 10px; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+.hp-footer-categories ul { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; }
+.hp-footer-categories a { display: inline-flex; align-items: center; min-height: 36px; }
+.hp-footer-col a, .hp-footer-bottom-links a { display: inline-flex; align-items: center; min-height: 32px; }

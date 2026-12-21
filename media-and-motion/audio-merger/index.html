@@ -37,6 +37,9 @@
   gtag('js', new Date());
 </script>
 <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Merge Audio Online Free - Combine MP3, WAV &amp; More | LetitEdit</title>
 <meta name="description" content="Merge audio files free. Combine MP3, WAV, M4A, AAC, OGG or FLAC tracks, reorder them, add gaps or crossfades, and download WAV or MP3. No upload.">
@@ -64,6 +67,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Audio & Music Editing","item":"https://letitedit.com/categories/audio-music-editing/"},{"@type":"ListItem","position":4,"name":"Audio Merger","item":"https://letitedit.com/media-and-motion/audio-merger/"}]},{"@type":"SoftwareApplication","name":"Free Online Audio Merger","applicationCategory":"MultimediaApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/audio-merger/","description":"Combine several audio files in the browser, arrange their order, add silence gaps or equal-power crossfades, adjust track volume, preview the full mix and download a real WAV or MP3 file. Files are processed locally and are not uploaded.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Browser-side audio merging","Multi-file picker and drag-and-drop","Drag-and-drop and keyboard track reordering","Real decoded waveforms for every track","Full-sequence timeline with gap and crossfade regions","Per-pair silence gaps from zero seconds upward","Per-pair equal-power crossfades with custom duration","Per-track volume, mute and reset","Optional RMS level matching","Full-sequence preview and individual track preview","WAV 16-bit PCM output","MP3 output when the local encoder supports the rate and channels","Local processing with no upload"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the audio merger upload my files?","acceptedAnswer":{"@type":"Answer","text":"No. Every file is decoded, arranged, mixed and encoded inside your browser tab. The audio is not sent to LetitEdit or to a third-party service, and no account is required."}},{"@type":"Question","name":"Which audio formats can I merge?","acceptedAnswer":{"@type":"Answer","text":"MP3, WAV, M4A, AAC, OGG, Opus, FLAC and WebM are accepted when this browser can decode them. AIFF may also work. Support depends on the browser and its codecs, so a format that works in one browser may be rejected in another. A file that cannot be decoded is reported clearly."}},{"@type":"Question","name":"Is the merged file lossless?","acceptedAnswer":{"@type":"Answer","text":"WAV output is uncompressed 16-bit PCM, so no additional lossy encoding is applied. The sources are decoded first, mixed at the chosen sample rate and written as new PCM samples. That is not a bit-for-bit container copy, and a source that was already lossy stays lossy in quality. MP3 output is lossy."}},{"@type":"Question","name":"Can I add a gap or a crossfade between tracks?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each boundary between two adjacent tracks has its own transition. A gap inserts silence from zero seconds upward. A crossfade overlaps the end of one track with the start of the next using equal-power sine and cosine fades. The crossfade is capped at half of the shorter track so it cannot run past the audio."}},{"@type":"Question","name":"What does loudness balancing do?","acceptedAnswer":{"@type":"Answer","text":"When enabled, the tool measures the RMS level of each track, uses the median level as a target and applies a gain of no more than 12 dB up or down. It then measures the peak of the finished mix and scales the whole result down only if needed to prevent clipping. This is RMS matching, not LUFS loudness normalization."}},{"@type":"Question","name":"Can I choose the output sample rate and channels?","acceptedAnswer":{"@type":"Answer","text":"Yes. Auto uses the highest source sample rate and keeps mono only when every track is mono; otherwise it outputs stereo. You can also choose a specific rate and mono or stereo output. MP3 is offered only for mono or stereo at 32 kHz, 44.1 kHz or 48 kHz."}},{"@type":"Question","name":"How many files can I merge at once?","acceptedAnswer":{"@type":"Answer","text":"The page accepts up to 20 files, 500 MB per file, 1 GB of input in total and 30 minutes of combined decoded audio. Device memory is the practical limit, especially on phones, so shorter tracks are more reliable."}},{"@type":"Question","name":"Can I reorder tracks without a mouse?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every track has Move up and Move down buttons that work with a keyboard and a screen reader. A drag handle also supports mouse, pen and touch reordering."}},{"@type":"Question","name":"Does the tool work on phones and tablets?","acceptedAnswer":{"@type":"Answer","text":"Yes. The workspace, track list, controls and timeline are responsive, the controls are touch-sized, and the timeline scrolls horizontally when it is wider than the screen. Long files can still exhaust the memory of a phone."}}]}]}
 </script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="amg-page saas-tool">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -417,9 +421,9 @@
           <li><a href="/categories/audio-music-editing/"><span class="related-icon" aria-hidden="true">&#9835;</span><span>Audio &amp; Music Editing category</span></a></li>
           <li><a href="/media-and-motion/audio-trimmer/"><span class="related-icon" aria-hidden="true">&#9986;</span><span>Audio Trimmer</span></a></li>
           <li><a href="/media-and-motion/video-merger/"><span class="related-icon" aria-hidden="true">&#9654;</span><span>Video Merger</span></a></li>
-          <li><a href="/categories/"><span class="related-icon" aria-hidden="true">&#9638;</span><span>All categories</span></a></li>
+          <li><a href="/categories/"><span class="related-icon" aria-hidden="true">&#9638;</span><span>Live categories</span></a></li>
         </ul>
-        <p><a class="text-link" href="/categories/">Browse all 28 categories &rarr;</a></p>
+        <p><a class="text-link" href="/categories/">Browse live categories &rarr;</a></p>
       </div>
       <div class="info-card">
         <h2>Privacy by design</h2>
@@ -466,42 +470,23 @@
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-categories">
-      <h3>All categories</h3>
+      <h3>Live categories</h3>
       <ul class="footer-category-list">
         <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
         <li><a href="/categories/video-editing/">Video Editing</a></li>
         <li><a href="/categories/audio-music-editing/">Audio &amp; Music Editing</a></li>
         <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
         <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
-        <li><a href="/categories/graphic-design-creative-editing/">Graphic Design &amp; Creative Editing</a></li>
-        <li><a href="/categories/web-code-editing/">Web &amp; Code Editing</a></li>
-        <li><a href="/categories/diagram-presentation-productivity-design/">Diagram, Presentation &amp; Productivity Design</a></li>
-        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
         <li><a href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></li>
-        <li><a href="/categories/ai-image-enhancement-restoration/">AI Image Enhancement &amp; Restoration</a></li>
-        <li><a href="/categories/3d-design-model-editing/">3D Design &amp; Model Editing</a></li>
         <li><a href="/categories/animation-motion-graphics/">Animation &amp; Motion Graphics</a></li>
-        <li><a href="/categories/font-typography-editing/">Font &amp; Typography Editing</a></li>
-        <li><a href="/categories/color-gradient-tools/">Color &amp; Gradient Tools</a></li>
-        <li><a href="/categories/logo-branding-tools/">Logo &amp; Branding Tools</a></li>
-        <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a></li>
-        <li><a href="/categories/screenshot-screen-image-editing/">Screenshot &amp; Image Editing</a></li>
-        <li><a href="/categories/data-visualization-infographic-editing/">Data Visualization &amp; Infographic Editing</a></li>
-        <li><a href="/categories/ebook-publishing-tools/">eBook &amp; Publishing Tools</a></li>
-        <li><a href="/categories/email-newsletter-design/">Email &amp; Newsletter Design</a></li>
-        <li><a href="/categories/sound-effects-voice-design/">Sound Effects &amp; Voice Design</a></li>
-        <li><a href="/categories/cad-technical-drawing/">CAD &amp; Technical Drawing</a></li>
-        <li><a href="/categories/signature-document-annotation/">Signature &amp; Document Annotation</a></li>
-        <li><a href="/categories/ui-ux-website-design-tools/">UI/UX &amp; Website Design Tools</a></li>
-        <li><a href="/categories/print-marketing-material-design/">Print &amp; Marketing Material Design</a></li>
-        <li><a href="/categories/metadata-file-information-editing/">Metadata &amp; File Information Editing</a></li>
-        <li><a href="/categories/digital-drawing-illustration/">Digital Drawing &amp; Illustration</a></li>
+          <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
       </ul>
-      <a class="footer-all-categories" href="/categories/">Browse all 28 categories &rarr;</a>
+      <a class="footer-all-categories" href="/categories/">Browse live categories &rarr;</a>
     </div>
     <div class="footer-promise">
       <span aria-hidden="true">&#128274;</span>
@@ -514,7 +499,9 @@
   </div>
 </footer>
 
-<script src="../../js/site.js"></script>
+<script src="../../js/site.js" defer></script>
 <script type="module" src="../../js/audio-merger.js"></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>

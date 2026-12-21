@@ -19,7 +19,7 @@ const tools = [
     themeColor: '#2563EB',
     title: 'Passport Photo Maker Online – Auto Crop & Size | LetitEdit',
     description:
-      'Make a passport photo in your browser. Auto-crop to US, UK, Canada, Australia, ICAO or India sizes, check head height and download a 300 DPI JPEG. No upload.',
+      'Make a passport photo in your browser. Auto-crop to US, UK, Canada, Australia, ICAO, Pakistan or India sizes and download a 300 DPI JPEG. No upload.',
     h1: 'Passport Photo Maker Online',
     eyebrow: 'Media & Motion · Face & Portrait · Live tool',
     lede:
@@ -27,7 +27,7 @@ const tools = [
     heroNote: 'Face detection and background separation run locally in this tab.',
     points: [
       'Face detection on your device',
-      'US, UK, Canada, Australia, ICAO and India presets',
+      'US, UK, Canada, Australia, ICAO, Pakistan and India presets',
       'Head-height and eye-line checks',
       '300 DPI JPEG download'
     ],
@@ -50,7 +50,7 @@ const tools = [
       ['Input', 'JPG, PNG, WebP, GIF'],
       ['Output', 'JPEG · 300 DPI'],
       ['US size', '600 × 600 px'],
-      ['UK / ICAO', '413 × 531 px'],
+      ['UK / ICAO / Pakistan', '413 × 531 px'],
       ['Face model', 'BlazeFace short-range'],
       ['Background', 'Selfie Segmenter'],
       ['Processing', 'On your device'],
@@ -112,6 +112,7 @@ const tools = [
               <option value="ca">Canada — passport (50 × 70 mm)</option>
               <option value="au">Australia — passport (35 × 45 mm)</option>
               <option value="icao">ICAO / Schengen — 35 × 45 mm</option>
+              <option value="pk">Pakistan — passport / CNIC (35 × 45 mm)</option>
               <option value="in">India — passport / visa (2 × 2 in)</option>
             </select>
             <p class="fx-help" data-preset-note></p>
@@ -120,7 +121,7 @@ const tools = [
           <div class="fx-control-group">
             <label class="fx-label" for="fx-zoom">Zoom <span data-zoom-value>100%</span></label>
             <input class="fx-range" id="fx-zoom" data-zoom type="range" min="0.7" max="1.6" step="0.01" value="1">
-            <p class="fx-help">A small zoom-out adds headroom; zooming in fills more of the frame.</p>
+            <p class="fx-help">Drag the photo to reposition it, pinch to zoom on touch screens, or use this slider. A small zoom-out adds headroom; zooming in fills more of the frame.</p>
           </div>
 
           <details class="fx-details">
@@ -151,6 +152,17 @@ const tools = [
           </div>
 
           <label class="fx-check"><input type="checkbox" data-guides checked> Show head and eye guides</label>
+
+          <div class="fx-control-group">
+            <label class="fx-label" for="fx-max-kb">Maximum file size</label>
+            <select class="fx-select" id="fx-max-kb" data-max-kb>
+              <option value="0">No limit (best quality)</option>
+              <option value="20">Under 20 KB</option>
+              <option value="50">Under 50 KB</option>
+              <option value="100">Under 100 KB</option>
+            </select>
+            <p class="fx-help">For portals with an upload limit (for example under 20 KB or 50 KB). Quality is lowered to fit; dimensions stay at the preset size. Need printed copies? Use <strong>Download 4×6 print sheet</strong> below.</p>
+          </div>
         </aside>
       </div>
 
@@ -162,6 +174,7 @@ const tools = [
         </div>
         <div class="fx-bottom-actions">
           <button class="fx-btn fx-btn-ghost" type="button" data-reset>Start over</button>
+          <button class="fx-btn fx-btn-secondary" type="button" data-download-sheet>Download 4×6 print sheet</button>
           <button class="fx-btn fx-btn-primary" type="button" data-download>Download passport photo</button>
         </div>
       </div>
@@ -196,6 +209,7 @@ const tools = [
 <tr><td>United Kingdom passport</td><td>35 × 45 mm · 413 × 531 px</td><td>29–34 mm</td><td>Plain cream or light grey</td></tr>
 <tr><td>Canada passport</td><td>50 × 70 mm · 591 × 827 px</td><td>31–36 mm</td><td>Plain white or light</td></tr>
 <tr><td>Australia passport</td><td>35 × 45 mm · 413 × 531 px</td><td>32–36 mm</td><td>Plain white or light grey</td></tr>
+<tr><td>Pakistan passport / CNIC style</td><td>35 × 45 mm · 413 × 531 px</td><td>About 32–36 mm (guide)</td><td>Plain white</td></tr>
 <tr><td>ICAO / Schengen baseline</td><td>35 × 45 mm · 413 × 531 px</td><td>About 70–80% of the frame</td><td>Plain light background</td></tr>
 <tr><td>India passport / visa</td><td>2 × 2 in · 600 × 600 px</td><td>25–35 mm · eye line 28–35 mm</td><td>Plain light background</td></tr>
 </tbody>
@@ -203,6 +217,11 @@ const tools = [
 </div>
 <p>The US digital visa photo is a special case: it is square, but the head is measured as a percentage of the image height rather than in millimetres. The 600 × 600 px preset is sized for that digital route; a printed 2 × 2 inch photo uses the same proportions.</p>
 <p><strong>Sources checked for these presets:</strong> <a href="https://travel.state.gov/content/travel/en/passports/how-apply/photos.html" target="_blank" rel="noopener noreferrer">US Department of State — passport photos</a>, <a href="https://www.gov.uk/photos-for-passports" target="_blank" rel="noopener noreferrer">GOV.UK — photos for passports</a>, <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html" target="_blank" rel="noopener noreferrer">Government of Canada — passport photos</a>, <a href="https://www.passports.gov.au/photos" target="_blank" rel="noopener noreferrer">Australian Passport Office — photos</a>, <a href="https://www.icao.int/publications/pages/publication.aspx?docnum=9303" target="_blank" rel="noopener noreferrer">ICAO Doc 9303</a> and <a href="https://www.passportindia.gov.in/" target="_blank" rel="noopener noreferrer">Passport Seva (India)</a>. The pages were checked on 4 December 2026. Rules can change, and a visa portal may add its own file-size or recency conditions.</p>`,
+      },
+      {
+        h2: 'Pakistan passport & CNIC photo (35×45 mm)',
+        html: `<p>Choose the <strong>Pakistan — passport / CNIC (35 × 45 mm)</strong> preset to frame a 35 × 45 mm photo at 413 × 531 pixels (300 DPI) on a plain white background, with the same head-height guide as the other 35 × 45 mm presets. If your portal also limits the upload size, set <strong>Maximum file size</strong> to under 20 KB or 50 KB before downloading; the JPEG quality is lowered to fit while the pixel dimensions stay exact. You can also download a 4 × 6 inch print sheet with multiple copies to cut out.</p>
+<p>Rules differ by portal and change over time: background colour, head size, recency, glasses and file-size limits are set by the office or website receiving your application. Check the official form's current instructions before you submit. This tool helps with size and framing only — acceptance is not guaranteed.</p>`,
       },
       {
         h2: 'Head size, eye line and margins explained',
@@ -251,7 +270,7 @@ const tools = [
       },
       {
         q: 'Which countries are supported?',
-        a: 'The presets cover the United States, United Kingdom, Canada, Australia, an ICAO/Schengen 35 × 45 mm baseline and India. Other countries often use the ICAO baseline, but confirm their national rules before submitting.'
+        a: 'The presets cover the United States, United Kingdom, Canada, Australia, an ICAO/Schengen 35 × 45 mm baseline, Pakistan (35 × 45 mm passport/CNIC style) and India. Other countries often use the ICAO baseline, but confirm their national rules before submitting.'
       },
       {
         q: 'Can I use it for a US visa photo?',

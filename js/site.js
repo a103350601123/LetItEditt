@@ -141,17 +141,54 @@
     var resultsList = document.getElementById('search-results');
     var statusEl = search ? search.querySelector('.search-status') : null;
     var searchReturnFocus = null;
-    var index = (window.LETITEDIT_SEARCH && window.LETITEDIT_SEARCH.categories) || [];
-    var publishedTools = (window.LETITEDIT_SEARCH && window.LETITEDIT_SEARCH.tools) || [];
-    var articles = (window.LETITEDIT_SEARCH && window.LETITEDIT_SEARCH.posts) || [];
-    var categoryTerms = index.map(function (item) {
-      return normalize([item.name, item.short, item.group, item.description, [].concat(item.keywords || []).join(' ')].join(' '));
-    });
+    /* The search index (~40 KB) is lazy-loaded on first search open so it
+       does not weigh down every page view. */
+    var publishedTools = [];
+    var index = [];
+    var articles = [];
+    var categoryTerms = [];
+    var searchIndexPromise = null;
+
+    function applySearchIndex() {
+      publishedTools = (window.LETITEDIT_SEARCH && window.LETITEDIT_SEARCH.tools) || [];
+      /* Only promote categories that contain a live tool. Roadmap categories
+         stay in the index data for the build, but are not search results. */
+      var liveCategoryNames = {};
+      publishedTools.forEach(function (tool) { liveCategoryNames[tool.category] = true; });
+      index = ((window.LETITEDIT_SEARCH && window.LETITEDIT_SEARCH.categories) || []).filter(function (item) {
+        return liveCategoryNames[item.name];
+      });
+      articles = (window.LETITEDIT_SEARCH && window.LETITEDIT_SEARCH.posts) || [];
+      categoryTerms = index.map(function (item) {
+        return normalize([item.name, item.short, item.group, item.description, [].concat(item.keywords || []).join(' ')].join(' '));
+      });
+      if (searchHint) {
+        searchHint.textContent = 'Search ' + index.length + ' live categories, ' + publishedTools.length + ' live tools and ' + articles.length + ' articles.';
+      }
+    }
+
+    function loadSearchIndex() {
+      if (window.LETITEDIT_SEARCH) {
+        if (!publishedTools.length) applySearchIndex();
+        return Promise.resolve();
+      }
+      if (!searchIndexPromise) {
+        searchIndexPromise = new Promise(function (resolve, reject) {
+          var script = document.createElement('script');
+          script.src = '/js/search-index.js';
+          script.onload = function () { applySearchIndex(); resolve(); };
+          script.onerror = function () {
+            searchIndexPromise = null;
+            reject(new Error('Search index failed to load'));
+          };
+          document.head.appendChild(script);
+        });
+      }
+      return searchIndexPromise;
+    }
 
     var searchHint = search ? search.querySelector('.search-hint') : null;
-    if (searchHint) {
-      searchHint.textContent = 'Search all ' + index.length + ' categories, ' + publishedTools.length + ' live tools and ' + articles.length + ' articles.';
-    }
+    if (window.LETITEDIT_SEARCH) applySearchIndex();
     if (searchInput && searchInput.placeholder.indexOf('upscale') !== -1) {
       searchInput.placeholder = 'Try “compress”, “PDF” or “handwriting”';
     }
@@ -239,7 +276,7 @@
       var link = document.createElement('a');
       link.className = 'btn btn-secondary btn-small';
       link.href = '/categories/';
-      link.textContent = 'Browse all categories';
+      link.textContent = 'Browse live categories';
       empty.appendChild(title);
       empty.appendChild(copy);
       empty.appendChild(link);
@@ -309,7 +346,13 @@
       document.body.classList.add('overlay-open');
       if (searchInput) {
         searchInput.value = query || '';
-        runSearch(searchInput.value);
+        if (statusEl && !window.LETITEDIT_SEARCH) statusEl.textContent = 'Loading search…';
+        loadSearchIndex().then(function () {
+          if (!search.hidden) runSearch(searchInput.value);
+        }).catch(function () {
+          if (statusEl) statusEl.textContent = 'Search could not load. Browse the live categories instead.';
+        });
+        if (window.LETITEDIT_SEARCH) runSearch(searchInput.value);
         searchInput.focus();
         if (searchInput.value) searchInput.select();
       }
@@ -410,8 +453,8 @@
         });
         if (directoryStatus) {
           directoryStatus.textContent = query
-            ? 'Showing ' + shown + ' of ' + totalCategories + ' categories'
-            : 'Showing all ' + totalCategories + ' categories';
+            ? 'Showing ' + shown + ' of ' + totalCategories + ' live categories'
+            : 'Showing all ' + totalCategories + ' live categories';
         }
         if (directoryEmpty) directoryEmpty.hidden = shown !== 0;
       };

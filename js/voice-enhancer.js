@@ -41,6 +41,13 @@ const state = {
   enhancedUrl: '',
   enhancedMeta: null,
   mode: 'original',
+  strength: 1,
+  normalize: false,
+  normalizeTarget: -16,
+  originalPeaks: null,
+  enhancedPeaks: null,
+  originalLevels: null,
+  enhancedLevels: null,
   processing: false,
   wasmPromise: null,
   supported: false
@@ -79,6 +86,14 @@ function cacheDom() {
   dom.resultRate = document.querySelector('[data-result-rate]');
   dom.resultChannels = document.querySelector('[data-result-channels]');
   dom.resultSize = document.querySelector('[data-result-size]');
+  dom.strength = document.querySelector('[data-strength]');
+  dom.strengthValue = document.querySelector('[data-strength-value]');
+  dom.normalize = document.querySelector('[data-normalize]');
+  dom.normalizeTarget = document.querySelector('[data-normalize-target]');
+  dom.waveform = document.querySelector('[data-waveform]');
+  dom.levels = document.querySelector('[data-levels]');
+  dom.resultProcessing = document.querySelector('[data-result-processing]');
+  dom.resultLevels = document.querySelector('[data-result-levels]');
   dom.download = document.querySelector('[data-download]');
   dom.another = document.querySelector('[data-another]');
   dom.uploadAnother = document.querySelector('[data-upload-another]');
@@ -106,6 +121,99 @@ function channelLabel(count) {
   if (count === 1) return 'Mono';
   if (count === 2) return 'Stereo';
   return count + ' channels';
+}
+
+/* Measured levels: RMS and peak in dBFS over every channel. The normalize
+ * below is an approximate RMS-based gain with a -1 dBFS peak ceiling; it
+ * is deliberately not presented as a broadcast LUFS measurement. */
+const PEAK_CEILING = Math.pow(10, -1 / 20);
+
+function measureChannels(channels) {
+  let sum = 0;
+  let count = 0;
+  let peak = 0;
+  for (const data of channels) {
+    for (let index = 0; index < data.length; index += 1) {
+      const value = data[index];
+      sum += value * value;
+      const abs = Math.abs(value);
+      if (abs > peak) peak = abs;
+    }
+    count += data.length;
+  }
+  const rms = count ? Math.sqrt(sum / count) : 0;
+  return {
+    rms,
+    peak,
+    rmsDb: rms > 0 ? 20 * Math.log10(rms) : -Infinity,
+    peakDb: peak > 0 ? 20 * Math.log10(peak) : -Infinity
+  };
+}
+
+function formatDb(db) {
+  return Number.isFinite(db) ? db.toFixed(1) + ' dBFS' : '-inf dBFS';
+}
+
+function levelsText(label, levels) {
+  if (!levels) return '';
+  return label + ': RMS ' + formatDb(levels.rmsDb) + ' \u00b7 peak ' + formatDb(levels.peakDb);
+}
+
+function computePeaks(channels, columns) {
+  const frames = channels.length ? channels[0].length : 0;
+  const peaks = new Float32Array(columns);
+  if (!frames) return peaks;
+  const perColumn = frames / columns;
+  for (const data of channels) {
+    for (let column = 0; column < columns; column += 1) {
+      const start = Math.floor(column * perColumn);
+      const end = Math.min(frames, Math.max(start + 1, Math.floor((column + 1) * perColumn)));
+      let peak = peaks[column];
+      for (let index = start; index < end; index += 1) {
+        const abs = Math.abs(data[index]);
+        if (abs > peak) peak = abs;
+      }
+      peaks[column] = peak;
+    }
+  }
+  return peaks;
+}
+
+function drawWaveform() {
+  const canvas = dom.waveform;
+  if (!canvas || typeof canvas.getContext !== 'function') return;
+  const context = canvas.getContext('2d');
+  if (!context) return;
+  const width = canvas.width;
+  const height = canvas.height;
+  const middle = height / 2;
+  context.clearRect(0, 0, width, height);
+  context.fillStyle = '#f8fafc';
+  context.fillRect(0, 0, width, height);
+  context.strokeStyle = '#cbd5e1';
+  context.beginPath();
+  context.moveTo(0, middle);
+  context.lineTo(width, middle);
+  context.stroke();
+  const drawPeaks = (peaks, color, barWidth) => {
+    if (!peaks) return;
+    context.fillStyle = color;
+    const step = width / peaks.length;
+    for (let column = 0; column < peaks.length; column += 1) {
+      const amplitude = Math.max(1, Math.min(1, peaks[column]) * (middle - 4));
+      context.fillRect(column * step, middle - amplitude, Math.max(1, barWidth), amplitude * 2);
+    }
+  };
+  drawPeaks(state.originalPeaks, '#94a3b8', Math.max(1, width / 480));
+  drawPeaks(state.enhancedPeaks, 'rgba(37,99,235,.85)', Math.max(1, width / 720));
+}
+
+function updateLevels() {
+  if (!dom.levels) return;
+  const parts = [];
+  if (state.originalLevels) parts.push(levelsText('Original', state.originalLevels));
+  if (state.enhancedLevels) parts.push(levelsText('Enhanced', state.enhancedLevels));
+  dom.levels.textContent = parts.join('  |  ');
 }
 
 function userError(message) {
@@ -569,6 +677,17 @@ async function loadFile(file) {
       formatDuration(buffer.duration) + ' · ' + buffer.sampleRate.toLocaleString('en-US') +
       ' Hz · ' + channelLabel(buffer.numberOfChannels) + ' · ' + formatBytes(file.size);
 
+    state.enhancedPeaks = null;
+    state.enhancedLevels = null;
+    const originalChannels = [];
+    for (let index = 0; index < buffer.numberOfChannels; index += 1) {
+      originalChannels.push(buffer.getChannelData(index));
+    }
+    state.originalLevels = measureChannels(originalChannels);
+    state.originalPeaks = computePeaks(originalChannels, 480);
+    drawWaveform();
+    updateLevels();
+
     dom.audio.src = state.originalUrl;
     dom.audio.load();
     dom.abOriginal.setAttribute('aria-pressed', 'true');
@@ -657,6 +776,9 @@ async function enhance() {
   dom.remove.disabled = true;
   dom.abOriginal.disabled = true;
   dom.abEnhanced.disabled = true;
+  if (dom.strength) dom.strength.disabled = true;
+  if (dom.normalize) dom.normalize.disabled = true;
+  if (dom.normalizeTarget) dom.normalizeTarget.disabled = true;
   clearError();
 
   let context = null;
@@ -701,11 +823,54 @@ async function enhance() {
       );
     }
 
-    setStage('Writing the enhanced WAV…', 0.82, true);
+    setStage('Blending and measuring levels…', 0.8, true);
     const outputChannels = [];
     for (let index = 0; index < channels; index += 1) {
       outputChannels.push(rendered.getChannelData(index).subarray(MODEL_DELAY, MODEL_DELAY + frames));
     }
+
+    /* Dry/wet strength blend, in place on the rendered buffer so no extra
+     * full-length copy is allocated. The original buffer is only read. */
+    const strength = Math.max(0, Math.min(1, state.strength));
+    if (strength < 1) {
+      for (let index = 0; index < channels; index += 1) {
+        const dry = state.originalBuffer.getChannelData(index);
+        const wet = outputChannels[index];
+        const dryGain = 1 - strength;
+        for (let frame = 0; frame < frames; frame += 1) {
+          wet[frame] = dry[frame] * dryGain + wet[frame] * strength;
+        }
+      }
+    }
+
+    const beforeLevels = state.originalLevels || measureChannels(
+      Array.from({ length: channels }, (_, index) => state.originalBuffer.getChannelData(index))
+    );
+    let afterLevels = measureChannels(outputChannels);
+    let normalizeGainDb = 0;
+    if (state.normalize && afterLevels.rms > 0) {
+      const wanted = Math.pow(10, (state.normalizeTarget - afterLevels.rmsDb) / 20);
+      const ceilingGain = afterLevels.peak > 0 ? PEAK_CEILING / afterLevels.peak : wanted;
+      const gain = Math.min(wanted, ceilingGain);
+      if (Number.isFinite(gain) && gain > 0 && Math.abs(gain - 1) > 1e-6) {
+        for (const data of outputChannels) {
+          for (let frame = 0; frame < data.length; frame += 1) data[frame] *= gain;
+        }
+        normalizeGainDb = 20 * Math.log10(gain);
+        afterLevels = {
+          rms: afterLevels.rms * gain,
+          peak: afterLevels.peak * gain,
+          rmsDb: afterLevels.rmsDb + normalizeGainDb,
+          peakDb: afterLevels.peakDb + normalizeGainDb
+        };
+      }
+    }
+    state.enhancedLevels = afterLevels;
+    state.enhancedPeaks = computePeaks(outputChannels, 480);
+    drawWaveform();
+    updateLevels();
+
+    setStage('Writing the enhanced WAV…', 0.82, true);
     const wav = await encodeWav(outputChannels, SAMPLE_RATE, (progress, label) => {
       setStage(label || 'Writing the enhanced WAV…', 0.82 + progress * 0.16, true);
     });
@@ -716,7 +881,13 @@ async function enhance() {
       duration: frames / SAMPLE_RATE,
       sampleRate: SAMPLE_RATE,
       channels,
-      size: wav.byteLength
+      size: wav.byteLength,
+      strength,
+      normalize: state.normalize,
+      normalizeTarget: state.normalizeTarget,
+      normalizeGainDb,
+      beforeLevels,
+      afterLevels
     };
 
     showResult();
@@ -758,6 +929,9 @@ async function enhance() {
     }
 
     state.processing = false;
+    if (dom.strength) dom.strength.disabled = false;
+    if (dom.normalize) dom.normalize.disabled = false;
+    if (dom.normalizeTarget) dom.normalizeTarget.disabled = !state.normalize;
     dom.enhance.disabled = !state.originalBuffer;
     dom.change.disabled = false;
     dom.remove.disabled = false;
@@ -777,6 +951,19 @@ function showResult() {
   dom.resultRate.textContent = meta.sampleRate.toLocaleString('en-US') + ' Hz';
   dom.resultChannels.textContent = channelLabel(meta.channels);
   dom.resultSize.textContent = formatBytes(meta.size);
+  if (dom.resultProcessing) {
+    dom.resultProcessing.textContent =
+      'Strength ' + Math.round((meta.strength ?? 1) * 100) + '%' +
+      (meta.normalize
+        ? ' \u00b7 RMS normalize to about ' + meta.normalizeTarget + ' dBFS (' +
+          (meta.normalizeGainDb >= 0 ? '+' : '') + meta.normalizeGainDb.toFixed(1) +
+          ' dB, peak ceiling -1 dBFS; not LUFS)'
+        : ' \u00b7 no loudness normalize');
+  }
+  if (dom.resultLevels) {
+    dom.resultLevels.textContent =
+      levelsText('Before', meta.beforeLevels) + '  |  ' + levelsText('After', meta.afterLevels);
+  }
   dom.download.href = state.enhancedUrl;
   dom.download.download = name;
   dom.download.setAttribute('aria-disabled', 'false');
@@ -830,6 +1017,12 @@ function reset() {
   state.file = null;
   state.originalBuffer = null;
   state.enhancedMeta = null;
+  state.originalPeaks = null;
+  state.enhancedPeaks = null;
+  state.originalLevels = null;
+  state.enhancedLevels = null;
+  drawWaveform();
+  updateLevels();
   state.mode = 'original';
   resetPlayback();
 
@@ -888,6 +1081,33 @@ function bindEvents() {
     loadFile(file);
   });
 
+  const settingsChanged = () => {
+    if (state.enhancedUrl) {
+      dom.abStatus.textContent =
+        'Settings changed. Press Enhance speech again to apply them; the current download is unchanged.';
+    }
+  };
+  if (dom.strength) {
+    dom.strength.addEventListener('input', () => {
+      state.strength = Math.max(0, Math.min(100, Number(dom.strength.value) || 0)) / 100;
+      if (dom.strengthValue) dom.strengthValue.textContent = Math.round(state.strength * 100) + '%';
+      settingsChanged();
+    });
+  }
+  if (dom.normalize) {
+    dom.normalize.addEventListener('change', () => {
+      state.normalize = dom.normalize.checked;
+      if (dom.normalizeTarget) dom.normalizeTarget.disabled = !state.normalize;
+      settingsChanged();
+    });
+  }
+  if (dom.normalizeTarget) {
+    dom.normalizeTarget.addEventListener('change', () => {
+      const value = Number(dom.normalizeTarget.value);
+      state.normalizeTarget = value === -14 ? -14 : -16;
+      settingsChanged();
+    });
+  }
   dom.change.addEventListener('click', () => dom.fileInput.click());
   dom.remove.addEventListener('click', reset);
   dom.enhance.addEventListener('click', enhance);

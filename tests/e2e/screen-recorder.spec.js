@@ -267,7 +267,9 @@ test('the card opens a complete, SEO-friendly dedicated page', async ({ page }) 
   expect(types).toContain('FAQPage');
 
   const faq = page.locator('details.faq-item');
-  await expect(faq).toHaveCount(8);
+  await expect(faq).toHaveCount(10);
+  await expect(page.locator('input[name="sr-mode"]')).toHaveCount(3);
+  await expect(page.locator('input[name="sr-mode"][value="screen"]')).toBeChecked();
   await faq.first().locator('summary').click();
   await expect(faq.first()).toHaveAttribute('open', '');
 
@@ -632,4 +634,57 @@ test('tablet and desktop keep the preview and settings side by side', async ({ p
     }
     expect(errors).toEqual([]);
   }
+});
+
+test('voice-only mode records without getDisplayMedia', async ({ page }) => {
+  await installFakes(page);
+  await page.addInitScript(() => {
+    window.__DISPLAY_CALLS__ = 0;
+    const original = navigator.mediaDevices.getDisplayMedia;
+    navigator.mediaDevices.getDisplayMedia = async (...args) => {
+      window.__DISPLAY_CALLS__ += 1;
+      return original(...args);
+    };
+  });
+  const errors = await open(page);
+  await page.check('input[name="sr-mode"][value="voice"]');
+  await expect(page.locator('[data-webcam-settings]')).toBeHidden();
+  await startRecording(page);
+  await page.waitForTimeout(1200);
+  await stopAndWaitForResult(page);
+  const debug = await page.evaluate(() => window.__SR__.debug());
+  expect(debug.mode).toBe('voice');
+  expect(debug.result.kind).toBe('audio');
+  expect(debug.result.size).toBeGreaterThan(0);
+  expect(await page.evaluate(() => window.__DISPLAY_CALLS__)).toBe(0);
+  await expect(page.locator('[data-result-audio-player]')).toBeVisible();
+  await expect(page.locator('[data-result-video]')).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
+test('webcam-only mode records camera without getDisplayMedia', async ({ page }) => {
+  await installFakes(page);
+  const errors = await open(page);
+  await page.check('input[name="sr-mode"][value="webcam"]');
+  await startRecording(page);
+  await page.waitForTimeout(1200);
+  await stopAndWaitForResult(page);
+  const debug = await page.evaluate(() => window.__SR__.debug());
+  expect(debug.mode).toBe('webcam');
+  expect(debug.result.kind).toBe('video');
+  expect(debug.result.width).toBeGreaterThan(0);
+  expect(errors).toEqual([]);
+});
+
+test('screen mode is disabled with an explanation when getDisplayMedia is missing', async ({ page }) => {
+  await installFakes(page);
+  await page.addInitScript(() => {
+    navigator.mediaDevices.getDisplayMedia = undefined;
+  });
+  const errors = await open(page);
+  await expect(page.locator('input[name="sr-mode"][value="screen"]')).toBeDisabled();
+  await expect(page.locator('[data-screen-unavailable]')).toBeVisible();
+  await expect(page.locator('input[name="sr-mode"][value="webcam"]')).toBeChecked();
+  await expect(page.locator('[data-start]')).toBeEnabled();
+  expect(errors).toEqual([]);
 });

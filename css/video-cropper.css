@@ -972,3 +972,11 @@
   .vc-progress-bar,
   .vc-spinner { transition: none; animation: none; }
 }
+
+/* Mobile touch targets / overflow (Group 4 pass) */
+video, canvas, img, audio { max-width: 100%; }
+video { height: auto; }
+@media (max-width: 640px) {
+  button, input, select, textarea, summary { min-height: 44px; }
+  input[type="checkbox"], input[type="radio"] { min-width: 20px; min-height: 20px; }
+}

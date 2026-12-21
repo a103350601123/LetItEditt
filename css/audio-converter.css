@@ -1170,3 +1170,13 @@
 @media (max-width: 980px) {
   .acv-content-layout { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---------- Format-pair guide + mobile pass (Group 4) ---------- */
+.acv-article h3 { margin: 20px 0 8px; font-size: 1.02rem; }
+.acv-page video, .acv-page canvas, .acv-page img, .acv-page audio { max-width: 100%; }
+@media (max-width: 640px) {
+  .acv-page button, .acv-page input, .acv-page select, .acv-page textarea,
+  .acv-page summary, .acv-btn, .acv-btn-small { min-height: 44px; }
+  .acv-panel, .acv-article, .acv-side { min-width: 0; max-width: 100%; }
+  .acv-table th, .acv-table td { overflow-wrap: anywhere; }
+}

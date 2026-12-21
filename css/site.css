@@ -857,3 +857,21 @@ button { cursor: pointer; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Group 6 polish: touch targets, CLS guards, motion */
+.icon-button { width: 44px; height: 44px; }
+.menu-button, .search-button { min-height: 44px; }
+@media (max-width: 640px) {
+  .search-button { width: 44px; height: 44px; }
+}
+.footer-column a, .footer-category-list a, .footer-all-categories {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding-block: 4px;
+}
+.mobile-primary a, .mobile-secondary a, .mobile-group summary { min-height: 44px; }
+img { height: auto; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+}

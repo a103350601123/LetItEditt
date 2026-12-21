@@ -30,7 +30,8 @@ const CORE_PAGES = [
   '/about/',
   '/contact/',
   '/privacy-policy/',
-  '/terms-of-service/'
+  '/terms-of-service/',
+  '/licenses/'
 ];
 
 const CATEGORY_NAV = [
@@ -169,8 +170,24 @@ function footer() {
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
         </ul>
       </div>
+    </div>
+    <div class="footer-categories">
+      <h3>Live categories</h3>
+      <ul class="footer-category-list">
+        <li><a href="/categories/image-photo-editing/">Image & Photo Editing</a></li>
+        <li><a href="/categories/video-editing/">Video Editing</a></li>
+        <li><a href="/categories/audio-music-editing/">Audio & Music Editing</a></li>
+        <li><a href="/categories/pdf-document-editing/">PDF & Document Editing</a></li>
+        <li><a href="/categories/text-writing-editing/">Text & Writing Editing</a></li>
+        <li><a href="/categories/face-portrait-editing/">Face & Portrait Editing</a></li>
+        <li><a href="/categories/animation-motion-graphics/">Animation & Motion Graphics</a></li>
+        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode & Utility Design</a></li>
+        <li><a href="/categories/web-code-editing/">Developer Tools</a></li>
+      </ul>
+      <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> LetitEdit.com</span>
@@ -387,8 +404,7 @@ ${header()}
   </section>
 </main>
 ${footer()}
-<script src="/js/search-index.js"></script>
-<script src="/js/site.js"></script>
+<script src="/js/site.js" defer></script>
 </body>
 </html>
 `;
@@ -497,8 +513,7 @@ ${header()}
   </section>
 </main>
 ${footer()}
-<script src="/js/search-index.js"></script>
-<script src="/js/site.js"></script>
+<script src="/js/site.js" defer></script>
 </body>
 </html>
 `;
@@ -646,7 +661,7 @@ ${articles}
 
 ## Site pages
 
-- [All categories](${SITE}/categories/): Directory of the category pages.
+- [Live categories](${SITE}/categories/): Directory of categories with live tools.
 - [How-to guides](${SITE}/how-to/): Practical task guides for images, audio and video.
 - [About LetitEdit](${SITE}/about/): How the site is organised and how the tools are built.
 - [FAQ](${SITE}/faq/): Answers about accounts, file handling and tool availability.
@@ -656,11 +671,12 @@ ${articles}
 - [Contact](${SITE}/contact/): Contact information.
 - [Privacy Policy](${SITE}/privacy-policy/): How data is handled.
 - [Terms of Service](${SITE}/terms-of-service/): Terms for using the site.
+- [Open-source licences](${SITE}/licenses/): Third-party libraries and models used by the tools, with licences.
 
 ## Notes
 
 - Tool pages document their own formats, limits and processing behaviour.
-- ${index.tools.length} tools are live across ${live.length} categories. Roadmap categories remain public for navigation but are not indexed until they contain a live tool.
+- ${index.tools.length} tools are live across ${live.length} categories. Roadmap categories are not promoted in navigation and are not indexed until they contain a live tool.
 - XML sitemap: ${SITE}/sitemap.xml
 - Robots policy: ${SITE}/robots.txt
 `;
