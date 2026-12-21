@@ -1,6 +1,6 @@
 # LetitEdit
 
-> LetitEdit is a free, browser-based tool site for editing images, video, audio, documents, animated text and screen recordings. The 127 published tools need no account. Most process files entirely in the browser; the AI Background Remover sends one image to Cloudflare Images only after explicit consent. The site also publishes 15 live category hubs and 23 original guides. Roadmap categories are noindexed until a tool ships.
+> LetitEdit is a free, browser-based tool site for editing images, video, audio, documents, animated text and screen recordings. The 198 published tools need no account. Most process files entirely in the browser; the AI Background Remover sends one image to Cloudflare Images only after explicit consent. The site also publishes 15 live category hubs and 23 original guides. Roadmap categories are noindexed until a tool ships.
 
 Canonical site: https://letitedit.com/
 
@@ -133,6 +133,77 @@ Canonical site: https://letitedit.com/
 - [Favicon Extractor](https://letitedit.com/media-and-motion/favicon-extractor/): Free Favicon Extractor: find and preview the favicon of any website. Local browser processing, no sign-up.
 - [QR Code Scanner Online](https://letitedit.com/media-and-motion/qr-code-scanner/): Free QR Code Scanner Online: scan a QR code with your camera or from an image. Local browser processing, no sign-up.
 - [URL to QR Code](https://letitedit.com/media-and-motion/url-to-qr-code/): Free URL to QR Code: turn any URL into a downloadable QR code. Local browser processing, no sign-up.
+- [Bank Statement Converter](https://letitedit.com/media-and-motion/bank-statement-converter/): Convert a bank statement CSV or pasted transactions into a clean table with totals and a downloadable CSV.
+- [Redact Text Online](https://letitedit.com/media-and-motion/redact-text-online/): Black out emails, phone numbers and chosen words before sharing text.
+- [Bionic Reading Converter](https://letitedit.com/media-and-motion/bionic-reading-converter/): Bold the first half of every word to guide your eyes while reading.
+- [Find the Adjectives in the Sentence](https://letitedit.com/media-and-motion/find-adjectives/): Highlight and list the adjectives in any sentence or paragraph.
+- [Rich Text to Markdown Converter](https://letitedit.com/media-and-motion/rich-text-to-markdown/): Paste rich text or HTML and convert it to clean Markdown.
+- [Dictation Online](https://letitedit.com/media-and-motion/dictation-online/): Speak and watch your words become text you can copy or download.
+- [Spanish Dictation Online](https://letitedit.com/media-and-motion/spanish-dictation-online/): Dictate in Spanish and get clean Spanish text.
+- [Split Text Online](https://letitedit.com/media-and-motion/split-text-online/): Split long text into parts by characters, words or lines.
+- [Word Wrap Online](https://letitedit.com/media-and-motion/word-wrap-online/): Wrap text to a fixed line width for emails, code comments and plain-text files.
+- [Straight Quotes to Curly Quotes](https://letitedit.com/media-and-motion/straight-to-curly-quotes/): Convert straight quotes, dashes and ellipses into proper typographic characters.
+- [Text to List Converter](https://letitedit.com/media-and-motion/text-to-list-converter/): Turn lines into a bulleted, numbered, checklist or HTML list.
+- [Add Prefix or Suffix](https://letitedit.com/media-and-motion/add-prefix-or-suffix/): Add a prefix, suffix or both to every line of text.
+- [Prefix & Suffix Generator Online](https://letitedit.com/media-and-motion/prefix-suffix-generator/): Generate numbered or lettered prefixes and suffixes for every line.
+- [Text Filter Online](https://letitedit.com/media-and-motion/text-filter-online/): Keep only lines that contain, exclude or start with your keywords.
+- [HAR Viewer](https://letitedit.com/media-and-motion/har-viewer/): Open a HAR file and inspect every request with status, time and size.
+- [HAR Sanitizer](https://letitedit.com/media-and-motion/har-sanitizer/): Remove cookies, tokens and passwords from a HAR file before sharing it.
+- [Code to Image Converter](https://letitedit.com/media-and-motion/code-to-image-converter/): Turn code into a beautiful shareable image with syntax colors.
+- [Large CSV File Viewer and Editor](https://letitedit.com/media-and-motion/large-csv-viewer-editor/): View, search, edit and download large CSV files in the browser.
+- [CSS Specificity Calculator](https://letitedit.com/media-and-motion/css-specificity-calculator/): Calculate the specificity score of any CSS selector.
+- [Programming Bug Generator](https://letitedit.com/media-and-motion/programming-bug-generator/): Get a random classic programming bug with its symptom and fix.
+- [Git Simulator Online](https://letitedit.com/media-and-motion/git-simulator-online/): Practice common Git commands in a safe simulated terminal.
+- [Pixel Width Calculator for Text](https://letitedit.com/media-and-motion/pixel-width-calculator/): Estimate how wide text will render in pixels at any font size.
+- [Convert External CSS to Inline CSS](https://letitedit.com/media-and-motion/external-css-to-inline-css/): Inline your stylesheet rules into HTML style attributes for email.
+- [Aspect Ratio to Pixel Converter](https://letitedit.com/media-and-motion/aspect-ratio-to-pixel-converter/): Convert an aspect ratio and one side into exact pixel dimensions.
+- [Remove Duplicate CSS](https://letitedit.com/media-and-motion/remove-duplicate-css/): Remove duplicate CSS rules and repeated declarations.
+- [SVG Extractor](https://letitedit.com/media-and-motion/svg-extractor/): Extract every inline SVG from pasted HTML and download them.
+- [SVG To CSS Converter](https://letitedit.com/media-and-motion/svg-to-css-converter/): Convert SVG markup into a CSS background-image data URI.
+- [Image Placeholder Generator](https://letitedit.com/media-and-motion/image-placeholder-generator/): Generate placeholder images in any size and color for mockups.
+- [Image To Data URI Converter](https://letitedit.com/media-and-motion/image-to-data-uri-converter/): Convert an image into a Base64 data URI for HTML and CSS.
+- [Image To HTML Link Generator](https://letitedit.com/media-and-motion/image-to-html-link-generator/): Turn an image into a ready-to-paste HTML img tag with data URI.
+- [Image to Base64 Encoder](https://letitedit.com/media-and-motion/image-to-base64-encoder/): Encode any image file to a Base64 string.
+- [HTML Editor](https://letitedit.com/media-and-motion/html-editor/): Write HTML with a live preview and download the result.
+- [JSON to Table Converter](https://letitedit.com/media-and-motion/json-to-table-converter/): Convert a JSON array into a readable table and CSV.
+- [CSV to Chart](https://letitedit.com/media-and-motion/csv-to-chart/): Turn CSV data into a bar, line or pie chart image.
+- [XML to Chart](https://letitedit.com/media-and-motion/xml-to-chart/): Turn simple XML label/value pairs into a chart image.
+- [CSV to Insert SQL](https://letitedit.com/media-and-motion/csv-to-insert-sql/): Convert CSV rows into SQL INSERT statements.
+- [String Art Generator](https://letitedit.com/media-and-motion/string-art-generator/): Turn a photo into string-art lines between pins around a circle.
+- [Paint by Numbers Generator](https://letitedit.com/media-and-motion/paint-by-numbers-generator/): Convert a photo into a numbered paint-by-numbers template.
+- [Cross Stitch Pattern Maker](https://letitedit.com/media-and-motion/cross-stitch-pattern-maker/): Convert a photo into a cross-stitch grid with thread colors.
+- [Bead Pattern Maker](https://letitedit.com/media-and-motion/bead-pattern-maker/): Convert a photo into a bead pattern grid.
+- [Brick Mosaic Maker](https://letitedit.com/media-and-motion/brick-mosaic-maker/): Convert a photo into a brick mosaic made of colored studs.
+- [CRT Monitor Effect](https://letitedit.com/media-and-motion/crt-monitor-effect/): Give any photo a retro CRT monitor look with scanlines and glow.
+- [Image Dithering](https://letitedit.com/media-and-motion/image-dithering/): Apply classic ordered dithering to any image.
+- [Add Happy Birthday Text to Photo](https://letitedit.com/media-and-motion/add-happy-birthday-text-to-photo/): Add festive Happy Birthday text to a photo.
+- [Add Signature to Photo](https://letitedit.com/media-and-motion/add-signature-to-photo/): Draw or type a signature and place it on a photo.
+- [Add Sticker to Photo](https://letitedit.com/media-and-motion/add-sticker-to-photo/): Add fun emoji stickers to a photo and drag them into place.
+- [Add Christmas Hat to Photo](https://letitedit.com/media-and-motion/add-christmas-hat-to-photo/): Put a Santa hat on any photo and drag it into place.
+- [Add Emoji To Photo](https://letitedit.com/media-and-motion/add-emoji-to-photo/): Add big emoji overlays to a photo.
+- [Add Name and Date on Photo](https://letitedit.com/media-and-motion/add-name-and-date-on-photo/): Stamp a name and date onto a photo for documents and records.
+- [Image To SVG Code Converter](https://letitedit.com/media-and-motion/image-to-svg-converter/): Convert an image into SVG code made of colored shapes.
+- [Image To QR Code](https://letitedit.com/media-and-motion/image-to-qr-code/): Decode a QR code from an image and show its content.
+- [Audio & Video Transcription](https://letitedit.com/media-and-motion/audio-video-transcription/): Transcribe speech to text with timestamps you can copy or download.
+- [Video Background Remover](https://letitedit.com/media-and-motion/video-background-remover/): Remove or blur a video background using chroma key or blur.
+- [Remove Text from Video](https://letitedit.com/media-and-motion/remove-text-from-video/): Cover burned-in text or logos in a video with a blur region.
+- [Add Music to Photo](https://letitedit.com/media-and-motion/add-music-to-photo/): Combine a photo and an audio file into a shareable video.
+- [YouTube Playlist ID Extractor](https://letitedit.com/media-and-motion/youtube-playlist-id-extractor/): Extract the playlist ID from any YouTube playlist URL.
+- [Youtube Lookup](https://letitedit.com/media-and-motion/youtube-lookup/): Look up a YouTube video title, author and thumbnail from its URL.
+- [Bold Text Generator](https://letitedit.com/media-and-motion/bold-text-generator/): Generate bold, italic and fancy Unicode text for social posts.
+- [Facebook Bold Text](https://letitedit.com/media-and-motion/facebook-bold-text/): Make bold text that works in Facebook posts and comments.
+- [Twitter Font Generator](https://letitedit.com/media-and-motion/twitter-font-generator/): Generate stylish fonts for X (Twitter) posts and bios.
+- [Free Fire Bold Text Generator](https://letitedit.com/media-and-motion/free-fire-bold-text-generator/): Generate bold stylish names for Free Fire profiles.
+- [Reddit Text Formatter](https://letitedit.com/media-and-motion/reddit-text-formatter/): Format text with Reddit markdown: bold, italic, spoilers and quotes.
+- [WhatsApp Link Generator](https://letitedit.com/media-and-motion/whatsapp-link-generator/): Create a wa.me chat link with a pre-filled message.
+- [Instagram Post Editor](https://letitedit.com/media-and-motion/instagram-post-editor/): Write and preview an Instagram caption with line breaks and hashtags.
+- [LinkedIn Post Editor](https://letitedit.com/media-and-motion/linkedin-post-editor/): Write and preview a LinkedIn post with formatting.
+- [LinkedIn Text Formatter](https://letitedit.com/media-and-motion/linkedin-text-formatter/): Make bold and italic Unicode text for LinkedIn posts.
+- [ChatGPT Prompt Generator](https://letitedit.com/media-and-motion/chatgpt-prompt-generator/): Turn a topic into a strong ready-to-paste ChatGPT prompt.
+- [ChatGPT Prompt Generator for Coders](https://letitedit.com/media-and-motion/chatgpt-prompt-generator-for-coders/): Generate coding prompts with requirements and test steps.
+- [Poe Prompt Generator](https://letitedit.com/media-and-motion/poe-prompt-generator/): Generate clear prompts for Poe AI chat.
+- [Infinite Craft](https://letitedit.com/media-and-motion/infinite-craft/): Combine elements to discover new ones, starting from water, fire, earth and air.
+- [Internet Provider Detector](https://letitedit.com/media-and-motion/internet-provider-detector/): Detect your public IP address and internet provider.
 
 ## Live categories
 
@@ -208,6 +279,6 @@ Canonical site: https://letitedit.com/
 ## Notes
 
 - Tool pages document their own formats, limits and processing behaviour.
-- 127 tools are live across 15 categories. Roadmap categories are not promoted in navigation and are not indexed until they contain a live tool.
+- 198 tools are live across 15 categories. Roadmap categories are not promoted in navigation and are not indexed until they contain a live tool.
 - XML sitemap: https://letitedit.com/sitemap.xml
 - Robots policy: https://letitedit.com/robots.txt

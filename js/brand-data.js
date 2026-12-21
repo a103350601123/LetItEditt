@@ -13,7 +13,7 @@
    "tint": "#eff6ff",
    "icon": "image",
    "path": "/categories/image-photo-editing/",
-   "count": 19
+   "count": 34
   },
   {
    "id": "video",
@@ -23,7 +23,7 @@
    "tint": "#f5f3ff",
    "icon": "video",
    "path": "/categories/video-editing/",
-   "count": 11
+   "count": 17
   },
   {
    "id": "audio",
@@ -73,7 +73,7 @@
    "tint": "#ecfdf5",
    "icon": "text",
    "path": "/categories/text-writing-editing/",
-   "count": 12
+   "count": 26
   },
   {
    "id": "utility",
@@ -93,7 +93,7 @@
    "tint": "#f0fdfa",
    "icon": "code",
    "path": "/categories/web-code-editing/",
-   "count": 13
+   "count": 35
   },
   {
    "id": "social",
@@ -103,7 +103,7 @@
    "tint": "#fdf2f8",
    "icon": "share",
    "path": "/categories/social-media-design-tools/",
-   "count": 4
+   "count": 13
   },
   {
    "id": "generators",
@@ -113,7 +113,7 @@
    "tint": "#fffbeb",
    "icon": "spark",
    "path": "/categories/generators/",
-   "count": 17
+   "count": 20
   },
   {
    "id": "counters",
@@ -133,7 +133,7 @@
    "tint": "#fdf2f8",
    "icon": "game",
    "path": "/categories/games-fun/",
-   "count": 13
+   "count": 14
   },
   {
    "id": "device",
@@ -143,7 +143,7 @@
    "tint": "#f1f5f9",
    "icon": "device",
    "path": "/categories/device-testers/",
-   "count": 5
+   "count": 6
   },
   {
    "id": "seo",
@@ -1349,6 +1349,716 @@
    "icon": "qr",
    "desc": "Free URL to QR Code: turn any URL into a downloadable QR code. Local browser processing, no sign-up.",
    "isNew": true
+  },
+  {
+   "slug": "bank-statement-converter",
+   "name": "Bank Statement Converter",
+   "path": "/media-and-motion/bank-statement-converter/",
+   "cat": "text",
+   "catName": "Text & Writing",
+   "icon": "doc",
+   "desc": "Convert a bank statement CSV or pasted transactions into a clean table with totals and a downloadable CSV.",
+   "isNew": true
+  },
+  {
+   "slug": "redact-text-online",
+   "name": "Redact Text Online",
+   "path": "/media-and-motion/redact-text-online/",
+   "cat": "text",
+   "catName": "Text & Writing",
+   "icon": "shield",
+   "desc": "Black out emails, phone numbers and chosen words before sharing text.",
+   "isNew": true
+  },
+  {
+   "slug": "bionic-reading-converter",
+   "name": "Bionic Reading Converter",
+   "path": "/media-and-motion/bionic-reading-converter/",
+   "cat": "text",
+   "catName": "Text & Writing",
+   "icon": "text",
+   "desc": "Bold the first half of every word to guide your eyes while reading.",
+   "isNew": true
+  },
+  {
+   "slug": "find-adjectives",
+   "name": "Find the Adjectives in the Sentence",
+   "path": "/media-and-motion/find-adjectives/",
+   "cat": "text",
+   "catName": "Text & Writing",
+   "icon": "search",
+   "desc": "Highlight and list the adjectives in any sentence or paragraph.",
+   "isNew": true
+  },
+  {
+   "slug": "rich-text-to-markdown",
+   "name": "Rich Text to Markdown Converter",
+   "path": "/media-and-motion/rich-text-to-markdown/",
+   "cat": "text",
+   "catName": "Text & Writing",
+   "icon": "convert",
+   "desc": "Paste rich text or HTML and convert it to clean Markdown.",
+   "isNew": true
+  },
+  {
+   "slug": "dictation-online",
+   "name": "Dictation Online",
+   "path": "/media-and-motion/dictation-online/",
+   "cat": "text",
+   "catName": "Text & Writing",
+   "icon": "mic",
+   "desc": "Speak and watch your words become text you can copy or download.",
+   "isNew": true
+  },
+  {
+   "slug": "spanish-dictation-online",
+   "name": "Spanish Dictation Online",
+   "path": "/media-and-motion/spanish-dictation-online/",
+   "cat": "text",
+   "catName": "Text & Writing",
+   "icon": "mic",
+   "desc": "Dictate in Spanish and get clean Spanish text.",
+   "isNew": true
+  },
+  {
+   "slug": "split-text-online",
+   "name": "Split Text Online",
+   "path": "/media-and-motion/split-text-online/",
+   "cat": "text",
+   "catName": "Text & Writing",
+   "icon": "scissors",
+   "desc": "Split long text into parts by characters, words or lines.",
+   "isNew": true
+  },
+  {
+   "slug": "word-wrap-online",
+   "name": "Word Wrap Online",
+   "path": "/media-and-motion/word-wrap-online/",
+   "cat": "text",
+   "catName": "Text & Writing",
+   "icon": "text",
+   "desc": "Wrap text to a fixed line width for emails, code comments and plain-text files.",
+   "isNew": true
+  },
+  {
+   "slug": "straight-to-curly-quotes",
+   "name": "Straight Quotes to Curly Quotes",
+   "path": "/media-and-motion/straight-to-curly-quotes/",
+   "cat": "text",
+   "catName": "Text & Writing",
+   "icon": "type",
+   "desc": "Convert straight quotes, dashes and ellipses into proper typographic characters.",
+   "isNew": true
+  },
+  {
+   "slug": "text-to-list-converter",
+   "name": "Text to List Converter",
+   "path": "/media-and-motion/text-to-list-converter/",
+   "cat": "text",
+   "catName": "Text & Writing",
+   "icon": "layers",
+   "desc": "Turn lines into a bulleted, numbered, checklist or HTML list.",
+   "isNew": true
+  },
+  {
+   "slug": "add-prefix-or-suffix",
+   "name": "Add Prefix or Suffix",
+   "path": "/media-and-motion/add-prefix-or-suffix/",
+   "cat": "text",
+   "catName": "Text & Writing",
+   "icon": "type",
+   "desc": "Add a prefix, suffix or both to every line of text.",
+   "isNew": true
+  },
+  {
+   "slug": "prefix-suffix-generator",
+   "name": "Prefix & Suffix Generator Online",
+   "path": "/media-and-motion/prefix-suffix-generator/",
+   "cat": "text",
+   "catName": "Text & Writing",
+   "icon": "sparkle",
+   "desc": "Generate numbered or lettered prefixes and suffixes for every line.",
+   "isNew": true
+  },
+  {
+   "slug": "text-filter-online",
+   "name": "Text Filter Online",
+   "path": "/media-and-motion/text-filter-online/",
+   "cat": "text",
+   "catName": "Text & Writing",
+   "icon": "search",
+   "desc": "Keep only lines that contain, exclude or start with your keywords.",
+   "isNew": true
+  },
+  {
+   "slug": "har-viewer",
+   "name": "HAR Viewer",
+   "path": "/media-and-motion/har-viewer/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "chart",
+   "desc": "Open a HAR file and inspect every request with status, time and size.",
+   "isNew": true
+  },
+  {
+   "slug": "har-sanitizer",
+   "name": "HAR Sanitizer",
+   "path": "/media-and-motion/har-sanitizer/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "shield",
+   "desc": "Remove cookies, tokens and passwords from a HAR file before sharing it.",
+   "isNew": true
+  },
+  {
+   "slug": "code-to-image-converter",
+   "name": "Code to Image Converter",
+   "path": "/media-and-motion/code-to-image-converter/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "image",
+   "desc": "Turn code into a beautiful shareable image with syntax colors.",
+   "isNew": true
+  },
+  {
+   "slug": "large-csv-viewer-editor",
+   "name": "Large CSV File Viewer and Editor",
+   "path": "/media-and-motion/large-csv-viewer-editor/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "grid",
+   "desc": "View, search, edit and download large CSV files in the browser.",
+   "isNew": true
+  },
+  {
+   "slug": "css-specificity-calculator",
+   "name": "CSS Specificity Calculator",
+   "path": "/media-and-motion/css-specificity-calculator/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "code",
+   "desc": "Calculate the specificity score of any CSS selector.",
+   "isNew": true
+  },
+  {
+   "slug": "programming-bug-generator",
+   "name": "Programming Bug Generator",
+   "path": "/media-and-motion/programming-bug-generator/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "sparkle",
+   "desc": "Get a random classic programming bug with its symptom and fix.",
+   "isNew": true
+  },
+  {
+   "slug": "git-simulator-online",
+   "name": "Git Simulator Online",
+   "path": "/media-and-motion/git-simulator-online/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "code",
+   "desc": "Practice common Git commands in a safe simulated terminal.",
+   "isNew": true
+  },
+  {
+   "slug": "pixel-width-calculator",
+   "name": "Pixel Width Calculator for Text",
+   "path": "/media-and-motion/pixel-width-calculator/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "type",
+   "desc": "Estimate how wide text will render in pixels at any font size.",
+   "isNew": true
+  },
+  {
+   "slug": "external-css-to-inline-css",
+   "name": "Convert External CSS to Inline CSS",
+   "path": "/media-and-motion/external-css-to-inline-css/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "code",
+   "desc": "Inline your stylesheet rules into HTML style attributes for email.",
+   "isNew": true
+  },
+  {
+   "slug": "aspect-ratio-to-pixel-converter",
+   "name": "Aspect Ratio to Pixel Converter",
+   "path": "/media-and-motion/aspect-ratio-to-pixel-converter/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "resize",
+   "desc": "Convert an aspect ratio and one side into exact pixel dimensions.",
+   "isNew": true
+  },
+  {
+   "slug": "remove-duplicate-css",
+   "name": "Remove Duplicate CSS",
+   "path": "/media-and-motion/remove-duplicate-css/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "scissors",
+   "desc": "Remove duplicate CSS rules and repeated declarations.",
+   "isNew": true
+  },
+  {
+   "slug": "svg-extractor",
+   "name": "SVG Extractor",
+   "path": "/media-and-motion/svg-extractor/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "image",
+   "desc": "Extract every inline SVG from pasted HTML and download them.",
+   "isNew": true
+  },
+  {
+   "slug": "svg-to-css-converter",
+   "name": "SVG To CSS Converter",
+   "path": "/media-and-motion/svg-to-css-converter/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "code",
+   "desc": "Convert SVG markup into a CSS background-image data URI.",
+   "isNew": true
+  },
+  {
+   "slug": "image-placeholder-generator",
+   "name": "Image Placeholder Generator",
+   "path": "/media-and-motion/image-placeholder-generator/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "image",
+   "desc": "Generate placeholder images in any size and color for mockups.",
+   "isNew": true
+  },
+  {
+   "slug": "image-to-data-uri-converter",
+   "name": "Image To Data URI Converter",
+   "path": "/media-and-motion/image-to-data-uri-converter/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "convert",
+   "desc": "Convert an image into a Base64 data URI for HTML and CSS.",
+   "isNew": true
+  },
+  {
+   "slug": "image-to-html-link-generator",
+   "name": "Image To HTML Link Generator",
+   "path": "/media-and-motion/image-to-html-link-generator/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "link",
+   "desc": "Turn an image into a ready-to-paste HTML img tag with data URI.",
+   "isNew": true
+  },
+  {
+   "slug": "image-to-base64-encoder",
+   "name": "Image to Base64 Encoder",
+   "path": "/media-and-motion/image-to-base64-encoder/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "hash",
+   "desc": "Encode any image file to a Base64 string.",
+   "isNew": true
+  },
+  {
+   "slug": "html-editor",
+   "name": "HTML Editor",
+   "path": "/media-and-motion/html-editor/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "code",
+   "desc": "Write HTML with a live preview and download the result.",
+   "isNew": true
+  },
+  {
+   "slug": "json-to-table-converter",
+   "name": "JSON to Table Converter",
+   "path": "/media-and-motion/json-to-table-converter/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "grid",
+   "desc": "Convert a JSON array into a readable table and CSV.",
+   "isNew": true
+  },
+  {
+   "slug": "csv-to-chart",
+   "name": "CSV to Chart",
+   "path": "/media-and-motion/csv-to-chart/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "chart",
+   "desc": "Turn CSV data into a bar, line or pie chart image.",
+   "isNew": true
+  },
+  {
+   "slug": "xml-to-chart",
+   "name": "XML to Chart",
+   "path": "/media-and-motion/xml-to-chart/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "chart",
+   "desc": "Turn simple XML label/value pairs into a chart image.",
+   "isNew": true
+  },
+  {
+   "slug": "csv-to-insert-sql",
+   "name": "CSV to Insert SQL",
+   "path": "/media-and-motion/csv-to-insert-sql/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "code",
+   "desc": "Convert CSV rows into SQL INSERT statements.",
+   "isNew": true
+  },
+  {
+   "slug": "string-art-generator",
+   "name": "String Art Generator",
+   "path": "/media-and-motion/string-art-generator/",
+   "cat": "image",
+   "catName": "Image & Photo",
+   "icon": "draw",
+   "desc": "Turn a photo into string-art lines between pins around a circle.",
+   "isNew": true
+  },
+  {
+   "slug": "paint-by-numbers-generator",
+   "name": "Paint by Numbers Generator",
+   "path": "/media-and-motion/paint-by-numbers-generator/",
+   "cat": "image",
+   "catName": "Image & Photo",
+   "icon": "palette",
+   "desc": "Convert a photo into a numbered paint-by-numbers template.",
+   "isNew": true
+  },
+  {
+   "slug": "cross-stitch-pattern-maker",
+   "name": "Cross Stitch Pattern Maker",
+   "path": "/media-and-motion/cross-stitch-pattern-maker/",
+   "cat": "image",
+   "catName": "Image & Photo",
+   "icon": "grid",
+   "desc": "Convert a photo into a cross-stitch grid with thread colors.",
+   "isNew": true
+  },
+  {
+   "slug": "bead-pattern-maker",
+   "name": "Bead Pattern Maker",
+   "path": "/media-and-motion/bead-pattern-maker/",
+   "cat": "image",
+   "catName": "Image & Photo",
+   "icon": "grid",
+   "desc": "Convert a photo into a bead pattern grid.",
+   "isNew": true
+  },
+  {
+   "slug": "brick-mosaic-maker",
+   "name": "Brick Mosaic Maker",
+   "path": "/media-and-motion/brick-mosaic-maker/",
+   "cat": "image",
+   "catName": "Image & Photo",
+   "icon": "grid",
+   "desc": "Convert a photo into a brick mosaic made of colored studs.",
+   "isNew": true
+  },
+  {
+   "slug": "crt-monitor-effect",
+   "name": "CRT Monitor Effect",
+   "path": "/media-and-motion/crt-monitor-effect/",
+   "cat": "image",
+   "catName": "Image & Photo",
+   "icon": "image",
+   "desc": "Give any photo a retro CRT monitor look with scanlines and glow.",
+   "isNew": true
+  },
+  {
+   "slug": "image-dithering",
+   "name": "Image Dithering",
+   "path": "/media-and-motion/image-dithering/",
+   "cat": "image",
+   "catName": "Image & Photo",
+   "icon": "image",
+   "desc": "Apply classic ordered dithering to any image.",
+   "isNew": true
+  },
+  {
+   "slug": "add-happy-birthday-text-to-photo",
+   "name": "Add Happy Birthday Text to Photo",
+   "path": "/media-and-motion/add-happy-birthday-text-to-photo/",
+   "cat": "image",
+   "catName": "Image & Photo",
+   "icon": "badge",
+   "desc": "Add festive Happy Birthday text to a photo.",
+   "isNew": true
+  },
+  {
+   "slug": "add-signature-to-photo",
+   "name": "Add Signature to Photo",
+   "path": "/media-and-motion/add-signature-to-photo/",
+   "cat": "image",
+   "catName": "Image & Photo",
+   "icon": "signature",
+   "desc": "Draw or type a signature and place it on a photo.",
+   "isNew": true
+  },
+  {
+   "slug": "add-sticker-to-photo",
+   "name": "Add Sticker to Photo",
+   "path": "/media-and-motion/add-sticker-to-photo/",
+   "cat": "image",
+   "catName": "Image & Photo",
+   "icon": "smile",
+   "desc": "Add fun emoji stickers to a photo and drag them into place.",
+   "isNew": true
+  },
+  {
+   "slug": "add-christmas-hat-to-photo",
+   "name": "Add Christmas Hat to Photo",
+   "path": "/media-and-motion/add-christmas-hat-to-photo/",
+   "cat": "image",
+   "catName": "Image & Photo",
+   "icon": "badge",
+   "desc": "Put a Santa hat on any photo and drag it into place.",
+   "isNew": true
+  },
+  {
+   "slug": "add-emoji-to-photo",
+   "name": "Add Emoji To Photo",
+   "path": "/media-and-motion/add-emoji-to-photo/",
+   "cat": "image",
+   "catName": "Image & Photo",
+   "icon": "smile",
+   "desc": "Add big emoji overlays to a photo.",
+   "isNew": true
+  },
+  {
+   "slug": "add-name-and-date-on-photo",
+   "name": "Add Name and Date on Photo",
+   "path": "/media-and-motion/add-name-and-date-on-photo/",
+   "cat": "image",
+   "catName": "Image & Photo",
+   "icon": "type",
+   "desc": "Stamp a name and date onto a photo for documents and records.",
+   "isNew": true
+  },
+  {
+   "slug": "image-to-svg-converter",
+   "name": "Image To SVG Code Converter",
+   "path": "/media-and-motion/image-to-svg-converter/",
+   "cat": "image",
+   "catName": "Image & Photo",
+   "icon": "convert",
+   "desc": "Convert an image into SVG code made of colored shapes.",
+   "isNew": true
+  },
+  {
+   "slug": "image-to-qr-code",
+   "name": "Image To QR Code",
+   "path": "/media-and-motion/image-to-qr-code/",
+   "cat": "image",
+   "catName": "Image & Photo",
+   "icon": "qr",
+   "desc": "Decode a QR code from an image and show its content.",
+   "isNew": true
+  },
+  {
+   "slug": "audio-video-transcription",
+   "name": "Audio & Video Transcription",
+   "path": "/media-and-motion/audio-video-transcription/",
+   "cat": "video",
+   "catName": "Video",
+   "icon": "caption",
+   "desc": "Transcribe speech to text with timestamps you can copy or download.",
+   "isNew": true
+  },
+  {
+   "slug": "video-background-remover",
+   "name": "Video Background Remover",
+   "path": "/media-and-motion/video-background-remover/",
+   "cat": "video",
+   "catName": "Video",
+   "icon": "video",
+   "desc": "Remove or blur a video background using chroma key or blur.",
+   "isNew": true
+  },
+  {
+   "slug": "remove-text-from-video",
+   "name": "Remove Text from Video",
+   "path": "/media-and-motion/remove-text-from-video/",
+   "cat": "video",
+   "catName": "Video",
+   "icon": "scissors",
+   "desc": "Cover burned-in text or logos in a video with a blur region.",
+   "isNew": true
+  },
+  {
+   "slug": "add-music-to-photo",
+   "name": "Add Music to Photo",
+   "path": "/media-and-motion/add-music-to-photo/",
+   "cat": "video",
+   "catName": "Video",
+   "icon": "audio",
+   "desc": "Combine a photo and an audio file into a shareable video.",
+   "isNew": true
+  },
+  {
+   "slug": "youtube-playlist-id-extractor",
+   "name": "YouTube Playlist ID Extractor",
+   "path": "/media-and-motion/youtube-playlist-id-extractor/",
+   "cat": "video",
+   "catName": "Video",
+   "icon": "link",
+   "desc": "Extract the playlist ID from any YouTube playlist URL.",
+   "isNew": true
+  },
+  {
+   "slug": "youtube-lookup",
+   "name": "Youtube Lookup",
+   "path": "/media-and-motion/youtube-lookup/",
+   "cat": "video",
+   "catName": "Video",
+   "icon": "search",
+   "desc": "Look up a YouTube video title, author and thumbnail from its URL.",
+   "isNew": true
+  },
+  {
+   "slug": "bold-text-generator",
+   "name": "Bold Text Generator",
+   "path": "/media-and-motion/bold-text-generator/",
+   "cat": "social",
+   "catName": "Social Media",
+   "icon": "type",
+   "desc": "Generate bold, italic and fancy Unicode text for social posts.",
+   "isNew": true
+  },
+  {
+   "slug": "facebook-bold-text",
+   "name": "Facebook Bold Text",
+   "path": "/media-and-motion/facebook-bold-text/",
+   "cat": "social",
+   "catName": "Social Media",
+   "icon": "type",
+   "desc": "Make bold text that works in Facebook posts and comments.",
+   "isNew": true
+  },
+  {
+   "slug": "twitter-font-generator",
+   "name": "Twitter Font Generator",
+   "path": "/media-and-motion/twitter-font-generator/",
+   "cat": "social",
+   "catName": "Social Media",
+   "icon": "type",
+   "desc": "Generate stylish fonts for X (Twitter) posts and bios.",
+   "isNew": true
+  },
+  {
+   "slug": "free-fire-bold-text-generator",
+   "name": "Free Fire Bold Text Generator",
+   "path": "/media-and-motion/free-fire-bold-text-generator/",
+   "cat": "social",
+   "catName": "Social Media",
+   "icon": "game",
+   "desc": "Generate bold stylish names for Free Fire profiles.",
+   "isNew": true
+  },
+  {
+   "slug": "reddit-text-formatter",
+   "name": "Reddit Text Formatter",
+   "path": "/media-and-motion/reddit-text-formatter/",
+   "cat": "social",
+   "catName": "Social Media",
+   "icon": "text",
+   "desc": "Format text with Reddit markdown: bold, italic, spoilers and quotes.",
+   "isNew": true
+  },
+  {
+   "slug": "whatsapp-link-generator",
+   "name": "WhatsApp Link Generator",
+   "path": "/media-and-motion/whatsapp-link-generator/",
+   "cat": "social",
+   "catName": "Social Media",
+   "icon": "share",
+   "desc": "Create a wa.me chat link with a pre-filled message.",
+   "isNew": true
+  },
+  {
+   "slug": "instagram-post-editor",
+   "name": "Instagram Post Editor",
+   "path": "/media-and-motion/instagram-post-editor/",
+   "cat": "social",
+   "catName": "Social Media",
+   "icon": "image",
+   "desc": "Write and preview an Instagram caption with line breaks and hashtags.",
+   "isNew": true
+  },
+  {
+   "slug": "linkedin-post-editor",
+   "name": "LinkedIn Post Editor",
+   "path": "/media-and-motion/linkedin-post-editor/",
+   "cat": "social",
+   "catName": "Social Media",
+   "icon": "doc",
+   "desc": "Write and preview a LinkedIn post with formatting.",
+   "isNew": true
+  },
+  {
+   "slug": "linkedin-text-formatter",
+   "name": "LinkedIn Text Formatter",
+   "path": "/media-and-motion/linkedin-text-formatter/",
+   "cat": "social",
+   "catName": "Social Media",
+   "icon": "type",
+   "desc": "Make bold and italic Unicode text for LinkedIn posts.",
+   "isNew": true
+  },
+  {
+   "slug": "chatgpt-prompt-generator",
+   "name": "ChatGPT Prompt Generator",
+   "path": "/media-and-motion/chatgpt-prompt-generator/",
+   "cat": "generators",
+   "catName": "Generators",
+   "icon": "sparkle",
+   "desc": "Turn a topic into a strong ready-to-paste ChatGPT prompt.",
+   "isNew": true
+  },
+  {
+   "slug": "chatgpt-prompt-generator-for-coders",
+   "name": "ChatGPT Prompt Generator for Coders",
+   "path": "/media-and-motion/chatgpt-prompt-generator-for-coders/",
+   "cat": "generators",
+   "catName": "Generators",
+   "icon": "code",
+   "desc": "Generate coding prompts with requirements and test steps.",
+   "isNew": true
+  },
+  {
+   "slug": "poe-prompt-generator",
+   "name": "Poe Prompt Generator",
+   "path": "/media-and-motion/poe-prompt-generator/",
+   "cat": "generators",
+   "catName": "Generators",
+   "icon": "sparkle",
+   "desc": "Generate clear prompts for Poe AI chat.",
+   "isNew": true
+  },
+  {
+   "slug": "infinite-craft",
+   "name": "Infinite Craft",
+   "path": "/media-and-motion/infinite-craft/",
+   "cat": "games",
+   "catName": "Games & Fun",
+   "icon": "sparkle",
+   "desc": "Combine elements to discover new ones, starting from water, fire, earth and air.",
+   "isNew": true
+  },
+  {
+   "slug": "internet-provider-detector",
+   "name": "Internet Provider Detector",
+   "path": "/media-and-motion/internet-provider-detector/",
+   "cat": "device",
+   "catName": "Device Testers",
+   "icon": "globe",
+   "desc": "Detect your public IP address and internet provider.",
+   "isNew": true
   }
  ],
  "flagship": [
@@ -1378,6 +2088,8 @@
   "screenshot-beautifier"
  ]
 };
+
+
 
 
   global.LETITEDIT_BRAND = data;
