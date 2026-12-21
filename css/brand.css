@@ -254,7 +254,7 @@ html[data-theme="dark"] td{border-color:var(--border-soft)!important}
 /* Dummy-look fix: real workspace reachable immediately on mobile. */
 .tool-jump{margin:16px 0 0}
 .tool-jump a{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:700}
-#workspace{scroll-margin-top:84px}
+#workspace{scroll-margin-top:132px}
 html,body{overflow-x:clip}
 img,canvas,video,table{max-width:100%}
 @media(max-width:720px){
@@ -268,3 +268,20 @@ img,canvas,video,table{max-width:100%}
   button,.bd-btn,.doc-btn,input,select,textarea{min-height:44px}
   .hp-hero{padding-top:28px}
 }
+
+/* Round 2: pill labels never clip; hero shorter so workspace is near top */
+.brand-shell-bar .brand-fav{display:inline-flex;align-items:center;white-space:nowrap;flex:none;min-height:44px}
+.brand-privacy{white-space:normal}
+.tool-jump a{white-space:nowrap;max-width:100%;text-align:center;justify-content:center}
+.mobile-cat-list{list-style:none;margin:6px 0 14px;padding:0;display:grid;gap:2px}
+.mobile-cat-list a{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border-radius:12px;font-weight:650;min-height:44px}
+.mobile-cat-count{font-size:.78rem;font-weight:800;opacity:.75}
+@media(max-width:720px){
+  .doc-hero,.saas-hero{padding:14px 0 16px!important}
+  .doc-hero h1,.saas-hero h1{font-size:clamp(1.45rem,6.5vw,1.9rem)!important;line-height:1.15}
+  .doc-hero-lede,.saas-hero p{font-size:.92rem;line-height:1.5;margin:8px 0}
+  .brand-shell-bar{margin:10px auto 12px}
+  #workspace{scroll-margin-top:150px}
+}
+
+.mobile-cats{margin:10px auto}.mobile-cats summary{min-height:44px;display:flex;align-items:center;font-weight:750;cursor:pointer}
