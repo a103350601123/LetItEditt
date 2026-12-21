@@ -32,6 +32,9 @@
     gtag('js', new Date());
   </script>
   <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How to Compress Images Without Losing Quality | LetitEdit</title>
   <meta name="description" content="Learn why compression is a trade-off, which settings preserve the look of a photo, and a repeatable workflow for smaller files that still pass a visual check.">
@@ -55,6 +58,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/css/site.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://letitedit.com/blog/"},{"@type":"ListItem","position":3,"name":"How to Compress Images Without Losing Quality","item":"https://letitedit.com/blog/compress-images-without-losing-quality/"}]},{"@type":"BlogPosting","headline":"How to Compress Images Without Losing Quality","description":"Learn why compression is a trade-off, which settings preserve the look of a photo, and a repeatable workflow for smaller files that still pass a visual check.","datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":"https://letitedit.com/blog/compress-images-without-losing-quality/","url":"https://letitedit.com/blog/compress-images-without-losing-quality/","image":"https://letitedit.com/assets/og-letitedit.jpg","articleSection":"Image & Photo Editing","keywords":"Compression, Image quality, Workflow","wordCount":633,"timeRequired":"PT3M","author":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/about/"},"publisher":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/","logo":{"@type":"ImageObject","url":"https://letitedit.com/assets/og-letitedit.jpg"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I compress an image with zero quality loss?","acceptedAnswer":{"@type":"Answer","text":"Only with lossless compression, and only when the file has redundancy to remove. Photographs almost always need some lossy compression to become substantially smaller."}},{"@type":"Question","name":"Does resizing count as compression?","acceptedAnswer":{"@type":"Answer","text":"It reduces the number of pixels, which usually reduces file size more than a small quality change. Resize to the size the image will actually be displayed at."}},{"@type":"Question","name":"Why did my compressed file get bigger?","acceptedAnswer":{"@type":"Answer","text":"The original may already have been optimised, or the new format may be less efficient for that content. Try a different format or smaller dimensions."}},{"@type":"Question","name":"Should I compress before or after cropping?","acceptedAnswer":{"@type":"Answer","text":"Crop and resize first, then compress. Compressing a file you are about to crop throws away quality you may still need."}}]}]}</script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="blog-article-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -248,7 +252,6 @@
         <ul>
           <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
           <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
-          <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
           <li><a href="/media-and-motion/pdf-editor/">PDF Editor</a></li>
           <li><a href="/media-and-motion/word-counter/">Word Counter</a></li>
           <li><a href="/media-and-motion/text-to-handwriting/">Text to Handwriting</a></li>
@@ -261,8 +264,20 @@
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
         </ul>
       </div>
+    </div>
+    <div class="footer-categories">
+      <h3>Live categories</h3>
+      <ul class="footer-category-list">
+        <li><a href="/categories/image-photo-editing/">Image & Photo Editing</a></li>
+        <li><a href="/categories/video-editing/">Video Editing</a></li>
+        <li><a href="/categories/pdf-document-editing/">PDF & Document Editing</a></li>
+        <li><a href="/categories/text-writing-editing/">Text & Writing Editing</a></li>
+        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode & Utility Design</a></li>
+      </ul>
+      <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> LetitEdit.com</span>
@@ -270,7 +285,8 @@
     </div>
   </div>
 </footer>
-<script src="/js/search-index.js"></script>
-<script src="/js/site.js"></script>
+<script src="/js/site.js" defer></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>

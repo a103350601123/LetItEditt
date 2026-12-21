@@ -32,6 +32,9 @@
     gtag('js', new Date());
   </script>
   <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How to Merge Audio for a Podcast Intro or Episode | LetitEdit</title>
   <meta name="description" content="Join an intro, interview and outro into one audio file with clean gaps or crossfades. Learn level matching, export formats and the mistakes that sound bad.">
@@ -55,6 +58,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/css/site.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://letitedit.com/blog/"},{"@type":"ListItem","position":3,"name":"How to Merge Audio for a Podcast Intro or Episode","item":"https://letitedit.com/blog/merge-audio-for-podcast/"}]},{"@type":"BlogPosting","headline":"How to Merge Audio for a Podcast Intro or Episode","description":"Join an intro, interview and outro into one audio file with clean gaps or crossfades. Learn level matching, export formats and the mistakes that sound bad.","datePublished":"2026-12-01","dateModified":"2026-12-01","mainEntityOfPage":"https://letitedit.com/blog/merge-audio-for-podcast/","url":"https://letitedit.com/blog/merge-audio-for-podcast/","image":"https://letitedit.com/assets/og-letitedit.jpg","articleSection":"Audio & Music Editing","keywords":"Podcasting, Audio merging, Audio editing","wordCount":519,"timeRequired":"PT2M","author":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/about/"},"publisher":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/","logo":{"@type":"ImageObject","url":"https://letitedit.com/assets/og-letitedit.jpg"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I merge MP3 and WAV files together?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each file is decoded first, so mixed formats can be combined when the browser supports them."}},{"@type":"Question","name":"Does merging reduce audio quality?","acceptedAnswer":{"@type":"Answer","text":"A WAV export avoids an extra lossy encode. An MP3 export adds one. The source quality still sets the ceiling."}},{"@type":"Question","name":"How do I stop one track being louder?","acceptedAnswer":{"@type":"Answer","text":"Use RMS matching as a rough leveller, or adjust the track volume before export. For broadcast-style consistency, use a proper loudness normaliser."}},{"@type":"Question","name":"Are my audio files uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The merger decodes, mixes and encodes the audio inside your browser tab."}}]}]}</script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="blog-article-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -145,7 +149,7 @@
     <div class="container blog-layout">
       <article class="article-card blog-article">
         <p>A podcast episode is usually assembled from pieces: an intro, a conversation, a sponsor read and an outro. Merging them sounds simple until the first listen. The intro is twice as loud as the interview, the gap before the outro is too long, and the music cuts off mid-note.</p>
-<p>The <a href="/media-and-motion/audio-merger/">Audio Merger</a> combines MP3, WAV, M4A, AAC, OGG, FLAC and WebM tracks in your browser. It does not upload the files. The useful part is not the joining itself; it is the control over order, gaps, crossfades and levels.</p>
+<p>The <a href="/media-and-motion/audio-video-transcription/">Audio Merger</a> combines MP3, WAV, M4A, AAC, OGG, FLAC and WebM tracks in your browser. It does not upload the files. The useful part is not the joining itself; it is the control over order, gaps, crossfades and levels.</p>
 <h2 id="prepare-the-pieces-first">Prepare the pieces first</h2>
 <ol>
   <li>Trim each segment so it starts and ends on a clean word or beat. Remove false starts and long silences before merging.</li>
@@ -177,7 +181,7 @@
   <li>Confirm the final duration and that the last word is not cut off.</li>
   <li>Open the exported file in a different player before uploading it to a host.</li>
 </ul>
-<p>For a simple two-track join, the <a href="/how-to/merge-audio-files-online/">merge how-to</a> is quicker. For a full episode with music and several speakers, prepare each segment in an audio editor first, then use the merger for the final assembly.</p>
+<p>For a simple two-track join, the <a href="/media-and-motion/audio-video-transcription/">merge how-to</a> is quicker. For a full episode with music and several speakers, prepare each segment in an audio editor first, then use the merger for the final assembly.</p>
         <h2 id="frequently-asked-questions">Frequently asked questions</h2>
 <details class="faq-item"><summary>Can I merge MP3 and WAV files together?</summary><p>Yes. Each file is decoded first, so mixed formats can be combined when the browser supports them.</p></details>
 <details class="faq-item"><summary>Does merging reduce audio quality?</summary><p>A WAV export avoids an extra lossy encode. An MP3 export adds one. The source quality still sets the ceiling.</p></details>
@@ -195,7 +199,7 @@
         <span class="eyebrow">Try it</span>
         <h2>Audio Merger</h2>
         <p>Use the free browser tool for this job. No account and no installation.</p>
-        <a class="btn btn-primary btn-small" href="/media-and-motion/audio-merger/" data-track="blog_tool_click" data-track-post="merge-audio-for-podcast">Open the tool</a>
+        <a class="btn btn-primary btn-small" href="/media-and-motion/audio-video-transcription/" data-track="blog_tool_click" data-track-post="merge-audio-for-podcast">Open the tool</a>
       </div>
         <nav class="blog-side-card" aria-label="On this page">
           <h2>On this page</h2>
@@ -239,7 +243,6 @@
         <ul>
           <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
           <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
-          <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
           <li><a href="/media-and-motion/pdf-editor/">PDF Editor</a></li>
           <li><a href="/media-and-motion/word-counter/">Word Counter</a></li>
           <li><a href="/media-and-motion/text-to-handwriting/">Text to Handwriting</a></li>
@@ -252,8 +255,20 @@
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
         </ul>
       </div>
+    </div>
+    <div class="footer-categories">
+      <h3>Live categories</h3>
+      <ul class="footer-category-list">
+        <li><a href="/categories/image-photo-editing/">Image & Photo Editing</a></li>
+        <li><a href="/categories/video-editing/">Video Editing</a></li>
+        <li><a href="/categories/pdf-document-editing/">PDF & Document Editing</a></li>
+        <li><a href="/categories/text-writing-editing/">Text & Writing Editing</a></li>
+        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode & Utility Design</a></li>
+      </ul>
+      <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> LetitEdit.com</span>
@@ -261,7 +276,8 @@
     </div>
   </div>
 </footer>
-<script src="/js/search-index.js"></script>
-<script src="/js/site.js"></script>
+<script src="/js/site.js" defer></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>

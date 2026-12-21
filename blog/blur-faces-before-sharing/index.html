@@ -32,6 +32,9 @@
     gtag('js', new Date());
   </script>
   <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How to Blur Faces Before Sharing a Photo | LetitEdit</title>
   <meta name="description" content="Blur faces in a photo before posting it publicly. Learn the difference between blur, pixelation and a black box, and how to check the result for leaks.">
@@ -55,6 +58,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/css/site.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://letitedit.com/blog/"},{"@type":"ListItem","position":3,"name":"How to Blur Faces Before Sharing a Photo","item":"https://letitedit.com/blog/blur-faces-before-sharing/"}]},{"@type":"BlogPosting","headline":"How to Blur Faces Before Sharing a Photo","description":"Blur faces in a photo before posting it publicly. Learn the difference between blur, pixelation and a black box, and how to check the result for leaks.","datePublished":"2026-12-06","dateModified":"2026-12-06","mainEntityOfPage":"https://letitedit.com/blog/blur-faces-before-sharing/","url":"https://letitedit.com/blog/blur-faces-before-sharing/","image":"https://letitedit.com/assets/og-letitedit.jpg","articleSection":"Face & Portrait Editing","keywords":"Privacy, Face blur, Photo sharing","wordCount":685,"timeRequired":"PT3M","author":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/about/"},"publisher":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/","logo":{"@type":"ImageObject","url":"https://letitedit.com/assets/og-letitedit.jpg"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is blurring a face enough to make someone anonymous?","acceptedAnswer":{"@type":"Answer","text":"Not always. A strong blur removes facial detail, but clothing, location, tattoos and other context can still identify a person. Remove other identifying details as well."}},{"@type":"Question","name":"Can a blurred face be unblurred?","acceptedAnswer":{"@type":"Answer","text":"A strong blur applied to a flattened export destroys the original detail and cannot be perfectly reversed. A weak blur may be partially defeated by enhancement tools, so use a strong setting."}},{"@type":"Question","name":"Does the Face Blur tool upload my photo?","acceptedAnswer":{"@type":"Answer","text":"No. The Face Blur tool processes the image in your browser. The separate Background Remover uses a consented upload, but face blurring does not."}},{"@type":"Question","name":"Should I blur the background too?","acceptedAnswer":{"@type":"Answer","text":"If the background contains a house number, school name, workplace badge or other identifying detail, yes. Blur or crop those details before sharing."}}]}]}</script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="blog-article-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -166,7 +170,7 @@
 </table></div>
 <h2 id="blur-a-face-in-the-browser">Blur a face in the browser</h2>
 <ol>
-  <li>Open the <a href="/media-and-motion/face-blur/">Face Blur</a> tool and add the photo. The file is processed on your device; nothing is uploaded for this tool.</li>
+  <li>Open the <a href="/media-and-motion/image-photo-editor/">Face Blur</a> tool and add the photo. The file is processed on your device; nothing is uploaded for this tool.</li>
   <li>Wait for the face detection boxes to appear. Check that every face you intended to hide has a box, including small faces in the background.</li>
   <li>Choose a blur strength. Start strong enough that the eyes, nose and mouth are no longer distinguishable at normal viewing size.</li>
   <li>Add a manual blur or solid cover over any face the detector missed. Automatic detection is helpful, not perfect.</li>
@@ -198,7 +202,7 @@
         <span class="eyebrow">Try it</span>
         <h2>Face Blur</h2>
         <p>Use the free browser tool for this job. No account and no installation.</p>
-        <a class="btn btn-primary btn-small" href="/media-and-motion/face-blur/" data-track="blog_tool_click" data-track-post="blur-faces-before-sharing">Open the tool</a>
+        <a class="btn btn-primary btn-small" href="/media-and-motion/image-photo-editor/" data-track="blog_tool_click" data-track-post="blur-faces-before-sharing">Open the tool</a>
       </div>
         <nav class="blog-side-card" aria-label="On this page">
           <h2>On this page</h2>
@@ -243,7 +247,6 @@
         <ul>
           <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
           <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
-          <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
           <li><a href="/media-and-motion/pdf-editor/">PDF Editor</a></li>
           <li><a href="/media-and-motion/word-counter/">Word Counter</a></li>
           <li><a href="/media-and-motion/text-to-handwriting/">Text to Handwriting</a></li>
@@ -256,8 +259,20 @@
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
         </ul>
       </div>
+    </div>
+    <div class="footer-categories">
+      <h3>Live categories</h3>
+      <ul class="footer-category-list">
+        <li><a href="/categories/image-photo-editing/">Image & Photo Editing</a></li>
+        <li><a href="/categories/video-editing/">Video Editing</a></li>
+        <li><a href="/categories/pdf-document-editing/">PDF & Document Editing</a></li>
+        <li><a href="/categories/text-writing-editing/">Text & Writing Editing</a></li>
+        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode & Utility Design</a></li>
+      </ul>
+      <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> LetitEdit.com</span>
@@ -265,7 +280,8 @@
     </div>
   </div>
 </footer>
-<script src="/js/search-index.js"></script>
-<script src="/js/site.js"></script>
+<script src="/js/site.js" defer></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>

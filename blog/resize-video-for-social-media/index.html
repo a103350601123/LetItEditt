@@ -32,6 +32,9 @@
     gtag('js', new Date());
   </script>
   <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Resize a Video for TikTok, Reels and YouTube | LetitEdit</title>
   <meta name="description" content="Resize a video for TikTok, Reels, Shorts or YouTube with the right frame, fit mode and resolution. Learn when to crop instead of resize.">
@@ -55,6 +58,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/css/site.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://letitedit.com/blog/"},{"@type":"ListItem","position":3,"name":"Resize a Video for TikTok, Reels and YouTube","item":"https://letitedit.com/blog/resize-video-for-social-media/"}]},{"@type":"BlogPosting","headline":"Resize a Video for TikTok, Reels and YouTube","description":"Resize a video for TikTok, Reels, Shorts or YouTube with the right frame, fit mode and resolution. Learn when to crop instead of resize.","datePublished":"2026-11-30","dateModified":"2026-11-30","mainEntityOfPage":"https://letitedit.com/blog/resize-video-for-social-media/","url":"https://letitedit.com/blog/resize-video-for-social-media/","image":"https://letitedit.com/assets/og-letitedit.jpg","articleSection":"Video Editing","keywords":"Video resizing, TikTok, YouTube","wordCount":626,"timeRequired":"PT3M","author":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/about/"},"publisher":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/","logo":{"@type":"ImageObject","url":"https://letitedit.com/assets/og-letitedit.jpg"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What size should I use for TikTok, Reels and Shorts?","acceptedAnswer":{"@type":"Answer","text":"1080 × 1920 pixels (9:16) is the usual target. Keep titles and faces away from the top and bottom areas where the app draws its interface."}},{"@type":"Question","name":"Should I use fit or fill?","acceptedAnswer":{"@type":"Answer","text":"Fit preserves the whole frame and adds bars; fill crops the edges to cover the frame. Use fit when text or wide scenes must survive, and fill when the subject is centred and the edges are expendable."}},{"@type":"Question","name":"Does resizing improve quality?","acceptedAnswer":{"@type":"Answer","text":"No. A larger frame adds pixels, not detail. Downscaling can look cleaner, but upscaling a small source stays soft."}},{"@type":"Question","name":"Are my videos uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The clip is decoded, resized and encoded in your browser tab. Nothing is sent to a server."}}]}]}</script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="blog-article-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -145,7 +149,7 @@
     <div class="container blog-layout">
       <article class="article-card blog-article">
         <p>A video can be the right resolution and still be the wrong shape. 1920 × 1080 is 16:9; a phone screen held upright is closer to 9:16. Uploading a landscape clip to a vertical feed usually means the platform letterboxes it, crops it or shows it smaller than intended. Resizing is how you take control of that frame.</p>
-<p>The <a href="/media-and-motion/video-resizer/">Video Resizer</a> offers 4K, 1440p, 1080p, 720p, 480p, 360p, 240p, the original size and a custom resolution. Fit mode pads the frame with a chosen colour; fill mode crops the edges to cover it. Audio is kept, rotation is applied, and the export is MP4 or WebM with no upload.</p>
+<p>The <a href="/media-and-motion/video-editor/">Video Resizer</a> offers 4K, 1440p, 1080p, 720p, 480p, 360p, 240p, the original size and a custom resolution. Fit mode pads the frame with a chosen colour; fill mode crops the edges to cover it. Audio is kept, rotation is applied, and the export is MP4 or WebM with no upload.</p>
 <h2 id="resolution-is-not-aspect-ratio">Resolution is not aspect ratio</h2>
 <p>Resolution is the pixel count; aspect ratio is the shape. 1080 × 1920 and 1920 × 1080 both contain about two million pixels, but one is vertical and one is horizontal. Choose the shape first, then a resolution that fits it. A vertical 1080 × 1920 export is the usual target for TikTok, Reels and Shorts; 1920 × 1080 suits standard YouTube; 1080 × 1080 suits a square feed post.</p>
 <div class="table-wrap"><table>
@@ -174,7 +178,7 @@
 </ol>
 <h2 id="bitrate-size-and-platform-re-encoding">Bitrate, size and platform re-encoding</h2>
 <p>Social platforms re-encode everything you upload. A very high bitrate wastes time and bandwidth; a very low one gives the platform poor material to work with. A moderate quality setting is usually the best trade-off. A 4K export from a 1080p source is especially wasteful: it is slower, larger and no sharper.</p>
-<p>The resizer preserves variable frame timing rather than forcing every frame to a fixed interval. That matters for screen recordings and phone footage, where frame intervals are not perfectly regular. If the file is still too large for a chat app, run it through the <a href="/media-and-motion/video-compressor/">Video Compressor</a> afterwards.</p>
+<p>The resizer preserves variable frame timing rather than forcing every frame to a fixed interval. That matters for screen recordings and phone footage, where frame intervals are not perfectly regular. If the file is still too large for a chat app, run it through the <a href="/media-and-motion/video-editor/">Video Compressor</a> afterwards.</p>
 <aside class="callout"><strong>Keep in mind:</strong> Changing the shape does not fix the edit. If the subject is off-centre or the text sits at the edge, crop or reframe the source before resizing.</aside>
         <h2 id="frequently-asked-questions">Frequently asked questions</h2>
 <details class="faq-item"><summary>What size should I use for TikTok, Reels and Shorts?</summary><p>1080 × 1920 pixels (9:16) is the usual target. Keep titles and faces away from the top and bottom areas where the app draws its interface.</p></details>
@@ -193,7 +197,7 @@
         <span class="eyebrow">Try it</span>
         <h2>Video Resizer</h2>
         <p>Use the free browser tool for this job. No account and no installation.</p>
-        <a class="btn btn-primary btn-small" href="/media-and-motion/video-resizer/" data-track="blog_tool_click" data-track-post="resize-video-for-social-media">Open the tool</a>
+        <a class="btn btn-primary btn-small" href="/media-and-motion/video-editor/" data-track="blog_tool_click" data-track-post="resize-video-for-social-media">Open the tool</a>
       </div>
         <nav class="blog-side-card" aria-label="On this page">
           <h2>On this page</h2>
@@ -237,7 +241,6 @@
         <ul>
           <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
           <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
-          <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
           <li><a href="/media-and-motion/pdf-editor/">PDF Editor</a></li>
           <li><a href="/media-and-motion/word-counter/">Word Counter</a></li>
           <li><a href="/media-and-motion/text-to-handwriting/">Text to Handwriting</a></li>
@@ -250,8 +253,20 @@
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
         </ul>
       </div>
+    </div>
+    <div class="footer-categories">
+      <h3>Live categories</h3>
+      <ul class="footer-category-list">
+        <li><a href="/categories/image-photo-editing/">Image & Photo Editing</a></li>
+        <li><a href="/categories/video-editing/">Video Editing</a></li>
+        <li><a href="/categories/pdf-document-editing/">PDF & Document Editing</a></li>
+        <li><a href="/categories/text-writing-editing/">Text & Writing Editing</a></li>
+        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode & Utility Design</a></li>
+      </ul>
+      <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> LetitEdit.com</span>
@@ -259,7 +274,8 @@
     </div>
   </div>
 </footer>
-<script src="/js/search-index.js"></script>
-<script src="/js/site.js"></script>
+<script src="/js/site.js" defer></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>
