@@ -259,6 +259,9 @@
   else workspace.parentNode.appendChild(stats);
   var plays = 0;
   var lastWinner = '';
+  /* Capture phase: the wheel's own handler disables + relabels its
+     button ("Spinning…") before a bubbling listener would run, so a
+     bubble-phase count saw btn.disabled and never incremented. */
   workspace.addEventListener('click', function (event) {
     var btn = event.target.closest('button');
     if (!btn || btn.disabled) return;
@@ -266,7 +269,7 @@
       plays++;
       queueStats();
     }
-  });
+  }, true);
   function bigText() {
     var big = workspace.querySelector('.bd-big');
     return big ? big.textContent.trim() : '';
