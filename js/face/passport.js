@@ -4,7 +4,7 @@ import {
   clamp,
   createCanvas,
   detectFaces,
-  downloadCanvas,
+  canvasToBlob,
   drawCrop,
   loadImageFile,
   renderPortrait,
@@ -60,6 +60,15 @@ const PRESETS = {
     background: '#ffffff',
     note: 'ICAO Doc 9303 framing: 35 × 45 mm at 300 DPI, head about 70–80% of the frame. National rules can add their own background and recency conditions.'
   },
+  pk: {
+    label: 'Pakistan — passport / CNIC (35 × 45 mm)',
+    width: 413,
+    height: 531,
+    headMin: 32 / 45,
+    headMax: 36 / 45,
+    background: '#ffffff',
+    note: 'Pakistan passport / CNIC-style photo: 35 × 45 mm (413 × 531 px at 300 DPI), plain white background. Portal rules and file-size limits vary — check the official form before submitting; acceptance is not guaranteed.'
+  },
   in: {
     label: 'India — passport / visa (2 × 2 in)',
     width: 600,
@@ -110,6 +119,8 @@ const els = {
   guides: document.querySelector('[data-guides]'),
   background: document.querySelector('[data-background]'),
   download: document.querySelector('[data-download]'),
+  downloadSheet: document.querySelector('[data-download-sheet]'),
+  maxKb: document.querySelector('[data-max-kb]'),
   reset: document.querySelector('[data-reset]'),
   change: document.querySelector('[data-change]'),
   bottom: document.querySelector('[data-bottom]'),
@@ -177,37 +188,76 @@ els.background.addEventListener('click', (event) => {
 });
 
 els.download.addEventListener('click', download);
+if (els.downloadSheet) els.downloadSheet.addEventListener('click', downloadSheet);
 els.reset.addEventListener('click', reset);
 if (els.change) els.change.addEventListener('click', () => els.file.click());
 
+/* Touch/mouse positioning: one pointer drags, two pointers pinch to zoom.
+ * The zoom and offset sliders stay in sync so keyboard users keep full
+ * control. touch-action:none on the preview (face-tools.css) stops the
+ * page scrolling while framing. */
+const activePointers = new Map();
 let drag = null;
+let pinch = null;
+
+function syncPositionControls() {
+  els.offsetX.value = String(Math.round(state.offsetX * 100));
+  els.offsetY.value = String(Math.round(state.offsetY * 100));
+  els.offsetXValue.textContent = (state.offsetX > 0 ? '+' : '') + Math.round(state.offsetX * 100);
+  els.offsetYValue.textContent = (state.offsetY > 0 ? '+' : '') + Math.round(state.offsetY * 100);
+  els.zoom.value = String(state.zoom);
+  els.zoomValue.textContent = Math.round(state.zoom * 100) + '%';
+}
+
 els.preview.addEventListener('pointerdown', (event) => {
   if (!state.image) return;
-  drag = { x: event.clientX, y: event.clientY, offsetX: state.offsetX, offsetY: state.offsetY };
   els.preview.setPointerCapture(event.pointerId);
+  activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
   els.preview.classList.add('is-interactive');
+  if (activePointers.size === 1) {
+    drag = { x: event.clientX, y: event.clientY, offsetX: state.offsetX, offsetY: state.offsetY };
+    pinch = null;
+  } else if (activePointers.size === 2) {
+    const [a, b] = Array.from(activePointers.values());
+    pinch = { distance: Math.hypot(a.x - b.x, a.y - b.y), zoom: state.zoom };
+    drag = null;
+  }
 });
 els.preview.addEventListener('pointermove', (event) => {
+  if (!activePointers.has(event.pointerId)) return;
+  activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+  if (pinch && activePointers.size >= 2) {
+    const [a, b] = Array.from(activePointers.values());
+    const distance = Math.hypot(a.x - b.x, a.y - b.y);
+    if (pinch.distance > 0) {
+      state.zoom = clamp(pinch.zoom * distance / pinch.distance, 0.7, 1.6);
+      syncPositionControls();
+      render();
+    }
+    return;
+  }
   if (!drag) return;
   const rect = els.preview.getBoundingClientRect();
   const dx = (event.clientX - drag.x) / Math.max(1, rect.width);
   const dy = (event.clientY - drag.y) / Math.max(1, rect.height);
   state.offsetX = clamp(drag.offsetX + dx * 2, -1, 1);
   state.offsetY = clamp(drag.offsetY + dy * 2, -1, 1);
-  els.offsetX.value = String(Math.round(state.offsetX * 100));
-  els.offsetY.value = String(Math.round(state.offsetY * 100));
-  els.offsetXValue.textContent = (state.offsetX > 0 ? '+' : '') + Math.round(state.offsetX * 100);
-  els.offsetYValue.textContent = (state.offsetY > 0 ? '+' : '') + Math.round(state.offsetY * 100);
+  syncPositionControls();
   render();
 });
-els.preview.addEventListener('pointerup', () => {
-  drag = null;
-  els.preview.classList.remove('is-interactive');
-});
-els.preview.addEventListener('pointercancel', () => {
-  drag = null;
-  els.preview.classList.remove('is-interactive');
-});
+function endPointer(event) {
+  activePointers.delete(event.pointerId);
+  if (activePointers.size < 2) pinch = null;
+  if (activePointers.size === 0) {
+    drag = null;
+    els.preview.classList.remove('is-interactive');
+  } else if (activePointers.size === 1) {
+    const [point] = Array.from(activePointers.values());
+    drag = { x: point.x, y: point.y, offsetX: state.offsetX, offsetY: state.offsetY };
+  }
+}
+els.preview.addEventListener('pointerup', endPointer);
+els.preview.addEventListener('pointercancel', endPointer);
 
 function preset() {
   return PRESETS[state.preset] || PRESETS.us;
@@ -441,6 +491,50 @@ function updateChecks(crop, settings) {
   els.meta.textContent = settings.width + ' × ' + settings.height + ' px · print ' + dpi + ' DPI';
 }
 
+function setJpegDpi(blob, dpi) {
+  return blob.arrayBuffer().then((buffer) => {
+    const bytes = new Uint8Array(buffer);
+    // JFIF APP0: FF D8 FF E0 <len:2> 'JFIF\0' <ver:2> <units:1> <xdensity:2> <ydensity:2>
+    if (bytes.length > 18 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff && bytes[3] === 0xe0 &&
+        bytes[6] === 0x4a && bytes[7] === 0x46 && bytes[8] === 0x49 && bytes[9] === 0x46) {
+      bytes[13] = 1; // density units: dots per inch
+      bytes[14] = (dpi >> 8) & 0xff; bytes[15] = dpi & 0xff;
+      bytes[16] = (dpi >> 8) & 0xff; bytes[17] = dpi & 0xff;
+      return new Blob([bytes], { type: 'image/jpeg' });
+    }
+    return blob;
+  });
+}
+
+function saveBlob(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+async function encodeJpeg(canvas, maxKb) {
+  if (!maxKb) return setJpegDpi(await canvasToBlob(canvas, 'image/jpeg', 0.95), 300);
+  const target = maxKb * 1000;
+  let lo = 0.3;
+  let hi = 0.95;
+  let best = null;
+  let smallest = null;
+  for (let i = 0; i < 9; i += 1) {
+    const quality = i === 0 ? 0.9 : (lo + hi) / 2;
+    const blob = await canvasToBlob(canvas, 'image/jpeg', quality);
+    if (!smallest || blob.size < smallest.size) smallest = blob;
+    if (blob.size <= target) { best = blob; lo = quality; } else { hi = quality; }
+    if (hi - lo < 0.02) break;
+  }
+  const chosen = best || smallest;
+  return { blob: await setJpegDpi(chosen, 300), overLimit: chosen.size > target };
+}
+
 async function download() {
   if (!state.image) return;
   setBusy(els.download, true, 'Preparing…');
@@ -449,12 +543,58 @@ async function download() {
     const canvas = await renderOutput(false);
     const settings = preset();
     const name = 'letitedit-' + state.preset + '-passport-' + settings.width + 'x' + settings.height + '.jpg';
-    await downloadCanvas(canvas, name, 'image/jpeg', 0.95);
-    setStatus(els.status, 'Downloaded ' + name + '. Check the current rules of the receiving authority before submitting.', 'success');
+    const maxKb = els.maxKb ? Number(els.maxKb.value) || 0 : 0;
+    const encoded = await encodeJpeg(canvas, maxKb);
+    const blob = encoded.blob || encoded;
+    saveBlob(blob, name);
+    const kb = Math.max(1, Math.round(blob.size / 1000));
+    setStatus(els.status, 'Downloaded ' + name + ' (' + kb + ' KB' + (encoded.overLimit ? ', still over your ' + maxKb + ' KB limit — try a larger limit' : '') + '). Check the current rules of the receiving authority before submitting.', encoded.overLimit ? 'error' : 'success');
   } catch (error) {
     showError(els.status, error);
   } finally {
     setBusy(els.download, false);
+  }
+}
+
+async function downloadSheet() {
+  if (!state.image) return;
+  setBusy(els.downloadSheet, true, 'Preparing…');
+  try {
+    if (state.cleanBackground) await ensureMask();
+    const photo = await renderOutput(false);
+    const settings = preset();
+    // 4 × 6 inch sheet at 300 DPI.
+    const sheetW = 1200;
+    const sheetH = 1800;
+    const sheet = createCanvas(sheetW, sheetH);
+    const ctx = sheet.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, sheetW, sheetH);
+    const gap = 36;
+    const cols = Math.max(1, Math.floor((sheetW + gap) / (settings.width + gap)));
+    const rows = Math.max(1, Math.floor((sheetH + gap) / (settings.height + gap)));
+    const usedW = cols * settings.width + (cols - 1) * gap;
+    const usedH = rows * settings.height + (rows - 1) * gap;
+    const startX = Math.round((sheetW - usedW) / 2);
+    const startY = Math.round((sheetH - usedH) / 2);
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 2;
+    for (let r = 0; r < rows; r += 1) {
+      for (let c = 0; c < cols; c += 1) {
+        const x = startX + c * (settings.width + gap);
+        const y = startY + r * (settings.height + gap);
+        ctx.drawImage(photo, x, y);
+        ctx.strokeRect(x, y, settings.width, settings.height);
+      }
+    }
+    const blob = await setJpegDpi(await canvasToBlob(sheet, 'image/jpeg', 0.95), 300);
+    const name = 'letitedit-' + state.preset + '-passport-4x6-sheet.jpg';
+    saveBlob(blob, name);
+    setStatus(els.status, 'Downloaded ' + name + ' with ' + cols * rows + ' copies. Print at 4 × 6 inches (300 DPI) and cut along the guides.', 'success');
+  } catch (error) {
+    showError(els.status, error);
+  } finally {
+    setBusy(els.downloadSheet, false);
   }
 }
 

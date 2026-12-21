@@ -32,6 +32,9 @@
     gtag('js', new Date());
   </script>
   <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Remove the Background From a Logo — Transparent PNG | LetitEdit</title>
   <meta name="description" content="Remove a solid or busy background from a logo and export a transparent PNG. Upload happens only after consent; refine edges before you download.">
@@ -55,6 +58,7 @@
   <link rel="stylesheet" href="/css/saas.css">
   <link rel="stylesheet" href="/css/how-to.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"How-to guides","item":"https://letitedit.com/how-to/"},{"@type":"ListItem","position":3,"name":"Remove the Background From a Logo","item":"https://letitedit.com/how-to/remove-background-from-logo/"}]},{"@type":"HowTo","name":"Remove the Background From a Logo","description":"Remove a solid or busy background from a logo and export a transparent PNG. Upload happens only after consent; refine edges before you download.","totalTime":"PT5M","tool":[{"@type":"HowToTool","name":"AI Background Remover"}],"step":[{"@type":"HowToStep","position":1,"name":"Start with the highest-quality logo you have","text":"A PNG or a large JPG works better than a small screenshot. The limit is 25 MB, and the export keeps the aspect ratio up to 6000 px on the long edge."},{"@type":"HowToStep","position":2,"name":"Read and accept the upload consent","text":"The tool sends the image to Cloudflare Images for segmentation. Nothing is uploaded until you confirm, and the page tells you when the free allowance is exhausted."},{"@type":"HowToStep","position":3,"name":"Remove the background","text":"Run the removal and inspect the result at 100%. Check thin strokes, counters inside letters and the space between elements."},{"@type":"HowToStep","position":4,"name":"Refine the edges","text":"Use the edge controls to clean halos and stray pixels. A small amount of refinement is usually better than a hard threshold."},{"@type":"HowToStep","position":5,"name":"Export a transparent PNG","text":"PNG keeps transparency. WebP also supports alpha and is smaller for the web. JPG cannot store transparency, so it is only suitable for a flat replacement background."}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the background remover free?","acceptedAnswer":{"@type":"Answer","text":"It is free within the Cloudflare Images monthly allowance. When the allowance is exhausted, the tool stops and explains the limit instead of switching to a paid service."}},{"@type":"Question","name":"Does it upload my logo?","acceptedAnswer":{"@type":"Answer","text":"Yes, after you accept the consent prompt. This is the only LetitEdit tool that sends an image to a server. The Image & Photo Editor offers a manual local alternative."}},{"@type":"Question","name":"Can it remove a background from a vector SVG?","acceptedAnswer":{"@type":"Answer","text":"No. The tool works on raster images. Export the SVG to a high-resolution PNG first, or edit the vector paths directly in a vector editor."}},{"@type":"Question","name":"Will the PNG keep transparency?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose PNG or WebP for an alpha channel. JPG will fill the transparent area with a solid colour."}}]}]}</script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="howto-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -219,8 +223,24 @@
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
         </ul>
       </div>
+    </div>
+    <div class="footer-categories">
+      <h3>Live categories</h3>
+      <ul class="footer-category-list">
+        <li><a href="/categories/image-photo-editing/">Image & Photo Editing</a></li>
+        <li><a href="/categories/video-editing/">Video Editing</a></li>
+        <li><a href="/categories/audio-music-editing/">Audio & Music Editing</a></li>
+        <li><a href="/categories/pdf-document-editing/">PDF & Document Editing</a></li>
+        <li><a href="/categories/text-writing-editing/">Text & Writing Editing</a></li>
+        <li><a href="/categories/face-portrait-editing/">Face & Portrait Editing</a></li>
+        <li><a href="/categories/animation-motion-graphics/">Animation & Motion Graphics</a></li>
+        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode & Utility Design</a></li>
+        <li><a href="/categories/web-code-editing/">Developer Tools</a></li>
+      </ul>
+      <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> LetitEdit.com</span>
@@ -228,7 +248,8 @@
     </div>
   </div>
 </footer>
-<script src="/js/search-index.js"></script>
-<script src="/js/site.js"></script>
+<script src="/js/site.js" defer></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>

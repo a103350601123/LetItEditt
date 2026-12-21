@@ -8,8 +8,9 @@ self.onmessage = async function (event) {
   var data = event.data || {};
   try {
     var bitmap = await createImageBitmap(data.blob);
-    var width = bitmap.width;
-    var height = bitmap.height;
+    var scale = Math.min(1, Math.max(0.05, Number(data.scale) || 1));
+    var width = Math.max(1, Math.round(bitmap.width * scale));
+    var height = Math.max(1, Math.round(bitmap.height * scale));
     var canvas = new OffscreenCanvas(width, height);
     var context = canvas.getContext('2d', { alpha: true });
     if (!context) throw new Error('Canvas drawing is unavailable in this browser.');
@@ -18,7 +19,7 @@ self.onmessage = async function (event) {
       context.fillStyle = data.background || '#ffffff';
       context.fillRect(0, 0, width, height);
     }
-    context.drawImage(bitmap, 0, 0);
+    context.drawImage(bitmap, 0, 0, width, height);
     if (bitmap.close) bitmap.close();
 
     var hasAlpha = false;
