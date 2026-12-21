@@ -1,6 +1,6 @@
 # LetitEdit
 
-> LetitEdit is a free, browser-based tool site for editing images, video, audio, documents, animated text and screen recordings. The 77 published tools need no account. Most process files entirely in the browser; the AI Background Remover sends one image to Cloudflare Images only after explicit consent. The site also publishes 10 live category hubs and 23 original guides. Roadmap categories are noindexed until a tool ships.
+> LetitEdit is a free, browser-based tool site for editing images, video, audio, documents, animated text and screen recordings. The 127 published tools need no account. Most process files entirely in the browser; the AI Background Remover sends one image to Cloudflare Images only after explicit consent. The site also publishes 15 live category hubs and 23 original guides. Roadmap categories are noindexed until a tool ships.
 
 Canonical site: https://letitedit.com/
 
@@ -83,6 +83,56 @@ Canonical site: https://letitedit.com/
 - [Instagram Font Generator](https://letitedit.com/media-and-motion/instagram-font-generator/): Generate fancy Unicode font styles for Instagram bios and captions with tap-to-copy.
 - [Social Post Formatter](https://letitedit.com/media-and-motion/social-post-formatter/): Format social posts with preserved line breaks and character counts for Instagram, LinkedIn and X.
 - [X / Twitter Character Counter](https://letitedit.com/media-and-motion/twitter-character-counter/): Weighted X/Twitter character counter with URL and wide-character rules, live remaining count.
+- [Invoice Generator](https://letitedit.com/media-and-motion/invoice-generator/): Free Invoice Generator: create a clean invoice with items, tax and discount, then download it as a PDF. Local browser processing, no sign-up.
+- [Quotation Generator](https://letitedit.com/media-and-motion/quotation-generator/): Free Quotation Generator: create a professional quotation with items, tax and discount, then download it as a PDF. Local browser processing, no sign-up.
+- [Business Identity Generator](https://letitedit.com/media-and-motion/business-identity-generator/): Free Business Identity Generator: generate a business name, tagline, monogram and color palette for a new brand idea. Local browser processing, no sign-up.
+- [Advanced Random Number Generator](https://letitedit.com/media-and-motion/random-number-generator/): Free Advanced Random Number Generator: generate random numbers in any range, with decimals, unique values and sorting. Local browser processing, no sign-up.
+- [Random Word Generator](https://letitedit.com/media-and-motion/random-word-generator/): Free Random Word Generator: generate random English words for games, prompts, passwords ideas and brainstorming. Local browser processing, no sign-up.
+- [Random Word Generator from Text](https://letitedit.com/media-and-motion/random-word-from-text-generator/): Free Random Word Generator from Text: pick random words from your own pasted text. Local browser processing, no sign-up.
+- [Random Name Drawing Generator](https://letitedit.com/media-and-motion/random-name-drawing-generator/): Free Random Name Drawing Generator: draw a fair random winner from a list of names. Local browser processing, no sign-up.
+- [Random Phone Number Generator](https://letitedit.com/media-and-motion/random-phone-number-generator/): Free Random Phone Number Generator: generate fictional phone numbers for forms, mockups and testing. Local browser processing, no sign-up.
+- [California Street Address Generator](https://letitedit.com/media-and-motion/california-street-address-generator/): Free California Street Address Generator: generate fictional California street addresses for testing and mockups. Local browser processing, no sign-up.
+- [Japanese Username Generator](https://letitedit.com/media-and-motion/japanese-username-generator/): Free Japanese Username Generator: generate cute Japanese-style usernames for games and social profiles. Local browser processing, no sign-up.
+- [Xbox Gamertag Generator](https://letitedit.com/media-and-motion/xbox-gamertag-generator/): Free Xbox Gamertag Generator: generate Xbox-style gamertag ideas. Local browser processing, no sign-up.
+- [Godly Name Generator](https://letitedit.com/media-and-motion/godly-name-generator/): Free Godly Name Generator: generate majestic god and goddess names for stories and games. Local browser processing, no sign-up.
+- [Flag Maker](https://letitedit.com/media-and-motion/flag-maker/): Free Flag Maker: design your own flag with stripes, a cross or a circle and download it as PNG. Local browser processing, no sign-up.
+- [Pictionary Word Generator](https://letitedit.com/media-and-motion/pictionary-word-generator/): Free Pictionary Word Generator: get a random word to draw for Pictionary and guessing games. Local browser processing, no sign-up.
+- [Random Anime Character Generator](https://letitedit.com/media-and-motion/random-anime-character-generator/): Free Random Anime Character Generator: generate an original anime character with a name, role and power. Local browser processing, no sign-up.
+- [Random Art Drawing Generator](https://letitedit.com/media-and-motion/random-art-drawing-generator/): Free Random Art Drawing Generator: generate random abstract art and download it as PNG. Local browser processing, no sign-up.
+- [AI Prompt Generator](https://letitedit.com/media-and-motion/ai-prompt-generator/): Free AI Prompt Generator: turn a topic into a clear, ready-to-paste prompt for AI chat tools. Local browser processing, no sign-up.
+- [Tally Counter](https://letitedit.com/media-and-motion/tally-counter/): Free Tally Counter: count anything with big tap targets and keyboard support. Local browser processing, no sign-up.
+- [Automatic Counter](https://letitedit.com/media-and-motion/automatic-counter/): Free Automatic Counter: count up automatically at any speed and step size. Local browser processing, no sign-up.
+- [Digit Counter](https://letitedit.com/media-and-motion/digit-counter/): Free Digit Counter: count digits, letters, words and characters in any text. Local browser processing, no sign-up.
+- [Naam Japa Counter](https://letitedit.com/media-and-motion/naam-japa-counter/): Free Naam Japa Counter: count naam japa repetitions toward a 108 mala. Local browser processing, no sign-up.
+- [Radha Naam Jap Counter](https://letitedit.com/media-and-motion/radha-naam-jap-counter/): Free Radha Naam Jap Counter: count Radha naam jap toward a 108 mala. Local browser processing, no sign-up.
+- [Rosary Prayer Counter](https://letitedit.com/media-and-motion/rosary-prayer-counter/): Free Rosary Prayer Counter: count rosary prayers toward 53 Hail Marys. Local browser processing, no sign-up.
+- [Calculate Year of Birth by Age](https://letitedit.com/media-and-motion/birth-year-calculator/): Free Calculate Year of Birth by Age: work out a birth year from an age. Local browser processing, no sign-up.
+- [Lucky Number Calculator by Name](https://letitedit.com/media-and-motion/lucky-number-calculator/): Free Lucky Number Calculator by Name: find a lucky number from a name using letter values. Local browser processing, no sign-up.
+- [Spin The Wheel](https://letitedit.com/media-and-motion/spin-the-wheel/): Free Spin The Wheel: spin a wheel to pick a random winner from your entries. Local browser processing, no sign-up.
+- [Dice Roller](https://letitedit.com/media-and-motion/dice-roller/): Free Dice Roller: roll one or more six-sided dice. Local browser processing, no sign-up.
+- [D20 Dice Roller](https://letitedit.com/media-and-motion/d20-dice-roller/): Free D20 Dice Roller: roll a twenty-sided die for tabletop games. Local browser processing, no sign-up.
+- [DnD Dice Roller](https://letitedit.com/media-and-motion/dnd-dice-roller/): Free DnD Dice Roller: roll D4 to D100 dice with modifiers for tabletop role-playing. Local browser processing, no sign-up.
+- [D2 Dice Roller](https://letitedit.com/media-and-motion/d2-dice-roller/): Free D2 Dice Roller: roll a two-sided die — a fair 1 or 2. Local browser processing, no sign-up.
+- [Heads or Tails Coin Flip](https://letitedit.com/media-and-motion/heads-or-tails-coin-flip/): Free Heads or Tails Coin Flip: flip a coin and settle a decision. Local browser processing, no sign-up.
+- [Flip an Indian Coin](https://letitedit.com/media-and-motion/flip-indian-coin/): Free Flip an Indian Coin: flip an Indian rupee coin — heads or tails. Local browser processing, no sign-up.
+- [Secret Santa Generator](https://letitedit.com/media-and-motion/secret-santa-generator/): Free Secret Santa Generator: pair everyone for Secret Santa so nobody draws themselves. Local browser processing, no sign-up.
+- [Typing Hacker](https://letitedit.com/media-and-motion/typing-hacker/): Free Typing Hacker: type anything and watch hacker-style code appear on screen. Local browser processing, no sign-up.
+- [Missile Interceptor Game](https://letitedit.com/media-and-motion/missile-interceptor-game/): Free Missile Interceptor Game: intercept incoming missiles and protect the city. Local browser processing, no sign-up.
+- [Computer Mouse Simulator](https://letitedit.com/media-and-motion/mouse-simulator/): Free Computer Mouse Simulator: simulate mouse movement and clicks in a safe practice pad. Local browser processing, no sign-up.
+- [Keyboard Simulator](https://letitedit.com/media-and-motion/keyboard-simulator/): Free Keyboard Simulator: type with an on-screen keyboard. Local browser processing, no sign-up.
+- [Tetris](https://letitedit.com/media-and-motion/tetris-game/): Free Tetris: play the classic falling-blocks game in your browser. Local browser processing, no sign-up.
+- [Keyboard Tester](https://letitedit.com/media-and-motion/keyboard-tester/): Free Keyboard Tester: test every key on your keyboard and see its code. Local browser processing, no sign-up.
+- [Mouse Tester](https://letitedit.com/media-and-motion/mouse-tester/): Free Mouse Tester: test mouse buttons, double-click, scroll and movement. Local browser processing, no sign-up.
+- [Phone Vibration Tester](https://letitedit.com/media-and-motion/phone-vibration-tester/): Free Phone Vibration Tester: test your phone vibration motor with different patterns. Local browser processing, no sign-up.
+- [What Is My Display Type](https://letitedit.com/media-and-motion/display-type-checker/): Free What Is My Display Type: see your screen resolution, pixel ratio, color depth and gamut. Local browser processing, no sign-up.
+- [Location Checker](https://letitedit.com/media-and-motion/location-checker/): Free Location Checker: check your current GPS location and accuracy. Local browser processing, no sign-up.
+- [Open Graph Data Preview & Generator](https://letitedit.com/media-and-motion/open-graph-preview/): Free Open Graph Data Preview & Generator: preview how a page looks when shared and generate its Open Graph meta tags. Local browser processing, no sign-up.
+- [UTM Link Generator](https://letitedit.com/media-and-motion/utm-link-generator/): Free UTM Link Generator: build campaign URLs with UTM parameters for analytics. Local browser processing, no sign-up.
+- [Google Drive Direct Download Link Generator](https://letitedit.com/media-and-motion/google-drive-direct-download/): Free Google Drive Direct Download Link Generator: turn a Drive sharing link into a direct download link. Local browser processing, no sign-up.
+- [Domain Extractor from Webpage](https://letitedit.com/media-and-motion/domain-extractor/): Free Domain Extractor from Webpage: extract every unique domain from pasted text, HTML or link lists. Local browser processing, no sign-up.
+- [Favicon Extractor](https://letitedit.com/media-and-motion/favicon-extractor/): Free Favicon Extractor: find and preview the favicon of any website. Local browser processing, no sign-up.
+- [QR Code Scanner Online](https://letitedit.com/media-and-motion/qr-code-scanner/): Free QR Code Scanner Online: scan a QR code with your camera or from an image. Local browser processing, no sign-up.
+- [URL to QR Code](https://letitedit.com/media-and-motion/url-to-qr-code/): Free URL to QR Code: turn any URL into a downloadable QR code. Local browser processing, no sign-up.
 
 ## Live categories
 
@@ -96,6 +146,11 @@ Canonical site: https://letitedit.com/
 - [Text & Writing Editing](https://letitedit.com/categories/text-writing-editing/): Twenty-two free text tools in your browser: word counter, case converter, text cleaner, diff checker, Morse and Braille translators, slug generator, handwriting converter and more.
 - [Developer Tools](https://letitedit.com/categories/web-code-editing/): Format, encode, hash, convert and debug code in your browser: Base64, JWT, regex, cron, color, CSS generators, JSON/CSV/XML/YAML converters and more. Local processing, no sign-up.
 - [QR, Barcode & Utility Design](https://letitedit.com/categories/qr-barcode-utility-design/): Four live browser utilities: a static QR code generator for Wi-Fi, vCard and WhatsApp, a JSON formatter and validator, an exact age calculator and a credit-weighted CGPA calculator. All local, no account.
+- [Generators](https://letitedit.com/categories/generators/): Invoices, quotations, random names, numbers, words and identities — generated instantly in your browser.
+- [Counters & Calculators](https://letitedit.com/categories/counters-calculators/): Tally, prayer and automatic counters plus small everyday calculators that work with one tap.
+- [Games & Fun](https://letitedit.com/categories/games-fun/): Dice, coins, a spinning wheel, Tetris-style blocks and other quick browser games — no download, no sign-up.
+- [Device Testers](https://letitedit.com/categories/device-testers/): Test your keyboard, mouse, vibration, display and location right in the browser.
+- [Website & SEO Tools](https://letitedit.com/categories/website-seo-tools/): Open Graph previews, UTM links, domain extraction, favicons and QR tools for website owners.
 
 ## How-to guides
 
@@ -153,6 +208,6 @@ Canonical site: https://letitedit.com/
 ## Notes
 
 - Tool pages document their own formats, limits and processing behaviour.
-- 77 tools are live across 10 categories. Roadmap categories are not promoted in navigation and are not indexed until they contain a live tool.
+- 127 tools are live across 15 categories. Roadmap categories are not promoted in navigation and are not indexed until they contain a live tool.
 - XML sitemap: https://letitedit.com/sitemap.xml
 - Robots policy: https://letitedit.com/robots.txt
