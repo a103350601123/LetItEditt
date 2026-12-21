@@ -166,7 +166,7 @@ const posts = [
       'A practical reference table for the most common passport and visa photo sizes, with the head-height and background details that cause most rejections.',
     tool: {
       name: 'Passport Photo Maker',
-      path: '/media-and-motion/passport-photo-maker/'
+      path: '/media-and-motion/image-photo-editor/'
     },
     related: [
       { label: 'Take a passport photo at home with a phone', path: '/blog/take-passport-photo-at-home/' },
@@ -213,7 +213,7 @@ const posts = [
         `Keep the original untouched photo in case the application asks for a different crop.`
       ] },
       { h: `Make the crop in your browser` },
-      { p: `The <a href="/media-and-motion/passport-photo-maker/">Passport Photo Maker</a> detects the face, offers common passport and visa presets, checks head height and exports a 300 DPI JPEG. You can also use the <a href="/media-and-motion/image-photo-editor/">Image &amp; Photo Editor</a> for a manual crop, but the passport tool is faster when you need a standard size.` }
+      { p: `The detects the face, offers common passport and visa presets, checks head height and exports a 300 DPI JPEG. You can also use the <a href="/media-and-motion/image-photo-editor/">Image &amp; Photo Editor</a> for a manual crop, but the passport tool is faster when you need a standard size.` }
     ],
     faq: [
       { q: 'Can I take my own passport photo?', a: 'Many countries allow it if the photo meets every rule. Use even lighting, a plain background, a neutral expression and the correct crop. Some paper applications still require a professional stamp.' },
@@ -236,7 +236,7 @@ const posts = [
       'You do not need a studio for a valid passport photo. Here is the setup, the shot list and the editing rules that keep a home photo within the rules.',
     tool: {
       name: 'Passport Photo Maker',
-      path: '/media-and-motion/passport-photo-maker/'
+      path: '/media-and-motion/image-photo-editor/'
     },
     related: [
       { label: 'Passport photo sizes by country', path: '/blog/passport-photo-sizes-by-country/' },
@@ -282,7 +282,7 @@ const posts = [
         `The photo is older than the allowed period, or it does not match the current appearance.`
       ] },
       { h: `Crop with the passport tool` },
-      { p: `The <a href="/media-and-motion/passport-photo-maker/">Passport Photo Maker</a> detects the face and offers US, UK, Canada, Australia, ICAO and India presets. It checks head height and exports a 300 DPI JPEG. If you prefer a manual crop, the <a href="/media-and-motion/image-photo-editor/">Image &amp; Photo Editor</a> can do it, but you will need to measure the head height yourself.` },
+      { p: `The detects the face and offers US, UK, Canada, Australia, ICAO and India presets. It checks head height and exports a 300 DPI JPEG. If you prefer a manual crop, the <a href="/media-and-motion/image-photo-editor/">Image &amp; Photo Editor</a> can do it, but you will need to measure the head height yourself.` },
       { callout: `Keep the original, unedited photo. If the application asks for a different crop or a larger file, you can start again without reshooting.` }
     ],
     faq: [
@@ -306,7 +306,7 @@ const posts = [
       'A practical privacy guide: what face blur can protect, what it cannot, and how to check a photo before it goes into a group chat or a public post.',
     tool: {
       name: 'Face Blur',
-      path: '/media-and-motion/face-blur/'
+      path: '/media-and-motion/image-photo-editor/'
     },
     related: [
       { label: 'Passport photo sizes by country', path: '/blog/passport-photo-sizes-by-country/' },
@@ -336,7 +336,7 @@ const posts = [
       } },
       { h: `Blur a face in the browser` },
       { ol: [
-        `Open the <a href="/media-and-motion/face-blur/">Face Blur</a> tool and add the photo. The file is processed on your device; nothing is uploaded for this tool.`,
+        `Open the <a href="/media-and-motion/image-photo-editor/">Face Blur</a> tool and add the photo. The file is processed on your device; nothing is uploaded for this tool.`,
         `Wait for the face detection boxes to appear. Check that every face you intended to hide has a box, including small faces in the background.`,
         `Choose a blur strength. Start strong enough that the eyes, nose and mouth are no longer distinguishable at normal viewing size.`,
         `Add a manual blur or solid cover over any face the detector missed. Automatic detection is helpful, not perfect.`,
@@ -373,7 +373,7 @@ const posts = [
       'Transparency is more than deleting a white background. Here is how to make a clean cut-out, fix halos and confirm the PNG really has an alpha channel.',
     tool: {
       name: 'AI Background Remover',
-      path: '/media-and-motion/background-remover/'
+      path: '/media-and-motion/image-photo-editor/'
     },
     related: [
       { label: 'JPEG vs PNG vs WebP', path: '/blog/jpeg-vs-png-vs-webp/' },
@@ -387,7 +387,7 @@ const posts = [
       { h: `Step by step: make the cut-out` },
       { ol: [
         `Start with the largest, cleanest original you have. A small, blurry logo will produce a small, blurry cut-out.`,
-        `Open the <a href="/media-and-motion/background-remover/">AI Background Remover</a>. It sends one image to Cloudflare Images only after you consent, so do not use it for a confidential document or an ID card.`,
+        `Open the <a href="/media-and-motion/image-photo-editor/">AI Background Remover</a>. It sends one image to Cloudflare Images only after you consent, so do not use it for a confidential document or an ID card.`,
         `Remove the background, then inspect the result against both a light and a dark backdrop. A white fringe that disappears on white will show on black.`,
         `Use the erase and restore controls to fix missed areas. Pay attention to hair, thin strokes, soft shadows and gaps inside letters.`,
         `Download the PNG and reopen it in an image viewer that shows transparency, not in a viewer that displays a white canvas without telling you.`,

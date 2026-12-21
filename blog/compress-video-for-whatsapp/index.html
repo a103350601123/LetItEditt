@@ -32,6 +32,9 @@
     gtag('js', new Date());
   </script>
   <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Compress a Video for WhatsApp Without Ruining It | LetitEdit</title>
   <meta name="description" content="Make a video small enough to send on WhatsApp without turning it into a blocky mess. Learn resolution, bitrate, length and the settings that matter.">
@@ -53,8 +56,9 @@
   <meta name="twitter:card" content="summary_large_image">
   
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/site.css?v=1a597f87bb">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://letitedit.com/blog/"},{"@type":"ListItem","position":3,"name":"Compress a Video for WhatsApp Without Ruining It","item":"https://letitedit.com/blog/compress-video-for-whatsapp/"}]},{"@type":"BlogPosting","headline":"Compress a Video for WhatsApp Without Ruining It","description":"Make a video small enough to send on WhatsApp without turning it into a blocky mess. Learn resolution, bitrate, length and the settings that matter.","datePublished":"2026-12-03","dateModified":"2026-12-03","mainEntityOfPage":"https://letitedit.com/blog/compress-video-for-whatsapp/","url":"https://letitedit.com/blog/compress-video-for-whatsapp/","image":"https://letitedit.com/assets/og-letitedit.jpg","articleSection":"Video Editing","keywords":"Video compression, WhatsApp, Sharing","wordCount":609,"timeRequired":"PT3M","author":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/about/"},"publisher":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/","logo":{"@type":"ImageObject","url":"https://letitedit.com/assets/og-letitedit.jpg"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the best video size for WhatsApp?","acceptedAnswer":{"@type":"Answer","text":"There is no single number because the app and the receiving device change the limit. For a short clip, 720p at a moderate bitrate is a reliable balance between size and clarity."}},{"@type":"Question","name":"Does WhatsApp compress videos again?","acceptedAnswer":{"@type":"Answer","text":"Yes. WhatsApp may reduce the resolution and re-encode the file after you send it. Preparing a clean, reasonably sized source gives it less to damage."}},{"@type":"Question","name":"Is the video uploaded to LetitEdit?","acceptedAnswer":{"@type":"Answer","text":"No. The compressor decodes and re-encodes the video inside your browser tab. Nothing is sent to LetitEdit."}},{"@type":"Question","name":"Why is my compressed video still large?","acceptedAnswer":{"@type":"Answer","text":"Length, resolution and frame rate all contribute. Trim the clip, reduce the resolution and check that the audio bitrate is not unnecessarily high."}}]}]}</script>
+<link rel="stylesheet" href="/css/brand.css?v=a66ba4d466">
 </head>
 <body class="blog-article-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -155,7 +159,7 @@
 <h2 id="a-repeatable-whatsapp-workflow">A repeatable WhatsApp workflow</h2>
 <ol>
   <li>Trim the clip to the part that matters. Use the <a href="/media-and-motion/video-trimmer/">Video Trimmer</a> if the original is much longer than the message.</li>
-  <li>Open the <a href="/media-and-motion/video-compressor/">Video Compressor</a> and add the trimmed file. The video stays in your browser.</li>
+  <li>Open the <a href="/media-and-motion/video-editor/">Video Compressor</a> and add the trimmed file. The video stays in your browser.</li>
   <li>Choose a preset. “Balanced” is a sensible first attempt; “Smallest file” is for a clip where size matters more than detail.</li>
   <li>If the result is still too large, lower the resolution before dropping the bitrate to an extreme value. A clean 720p clip usually looks better than a 1080p clip at a very low bitrate.</li>
   <li>Export and check the result on a phone, not only on a desktop monitor. Small screens hide artifacts, but they also make text harder to read.</li>
@@ -195,7 +199,7 @@
         <span class="eyebrow">Try it</span>
         <h2>Video Compressor</h2>
         <p>Use the free browser tool for this job. No account and no installation.</p>
-        <a class="btn btn-primary btn-small" href="/media-and-motion/video-compressor/" data-track="blog_tool_click" data-track-post="compress-video-for-whatsapp">Open the tool</a>
+        <a class="btn btn-primary btn-small" href="/media-and-motion/video-editor/" data-track="blog_tool_click" data-track-post="compress-video-for-whatsapp">Open the tool</a>
       </div>
         <nav class="blog-side-card" aria-label="On this page">
           <h2>On this page</h2>
@@ -239,7 +243,6 @@
         <ul>
           <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
           <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
-          <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
           <li><a href="/media-and-motion/pdf-editor/">PDF Editor</a></li>
           <li><a href="/media-and-motion/word-counter/">Word Counter</a></li>
           <li><a href="/media-and-motion/text-to-handwriting/">Text to Handwriting</a></li>
@@ -252,8 +255,27 @@
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
         </ul>
       </div>
+    </div>
+    <div class="footer-categories">
+      <h3>Live categories</h3>
+      <ul class="footer-category-list">
+        <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
+        <li><a href="/categories/video-editing/">Video Editing</a></li>
+        <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
+        <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
+        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
+        <li><a href="/categories/web-code-editing/">Developer Tools</a></li>
+        <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a></li>
+        <li><a href="/categories/generators/">Generators</a></li>
+        <li><a href="/categories/counters-calculators/">Counters &amp; Calculators</a></li>
+        <li><a href="/categories/games-fun/">Games &amp; Fun</a></li>
+        <li><a href="/categories/device-testers/">Device Testers</a></li>
+        <li><a href="/categories/website-seo-tools/">Website &amp; SEO Tools</a></li>
+      </ul>
+      <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> LetitEdit.com</span>
@@ -261,7 +283,8 @@
     </div>
   </div>
 </footer>
-<script src="/js/search-index.js"></script>
-<script src="/js/site.js"></script>
+<script src="/js/site.js?v=015c05ad29" defer></script>
+<script src="/js/brand-data.js?v=5a6a708763" defer></script>
+<script src="/js/brand.js?v=47fba100a0" defer></script>
 </body>
 </html>

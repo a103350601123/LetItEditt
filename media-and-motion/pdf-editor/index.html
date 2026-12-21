@@ -37,8 +37,11 @@
   gtag('js', new Date());
 </script>
 <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PDF Editor â€” Cover, Replace &amp; Annotate PDFs | LetitEdit</title>
+<title>PDF Editor — Cover, Replace &amp; Annotate PDFs | LetitEdit</title>
 <meta name="description" content="Edit a PDF in your browser: cover text, add replacement text, highlight, draw ink and add shapes. Font detection, undo and a reopen-verified export.">
 <meta name="theme-color" content="#2563EB">
 <link rel="canonical" href="https://letitedit.com/media-and-motion/pdf-editor/">
@@ -46,22 +49,24 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="LetitEdit â€” free browser tools for images, video, audio and documents">
+<meta property="og:image:alt" content="LetitEdit — free browser tools for images, video, audio and documents">
 <meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
-<meta name="twitter:image:alt" content="LetitEdit â€” free browser tools for images, video, audio and documents">
+<meta name="twitter:image:alt" content="LetitEdit — free browser tools for images, video, audio and documents">
 <meta property="og:type" content="website">
-<meta property="og:title" content="PDF Editor â€” Cover, Replace & Annotate PDFs | LetitEdit">
+<meta property="og:title" content="PDF Editor — Cover, Replace & Annotate PDFs | LetitEdit">
 <meta property="og:description" content="Cover text, add replacement text, highlight and annotate a PDF, then export a flattened file that is reopened and verified before download.">
 <meta property="og:url" content="https://letitedit.com/media-and-motion/pdf-editor/">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563EB'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../../css/site.css">
-<link rel="stylesheet" href="../../css/saas.css">
-<link rel="stylesheet" href="../../css/doc-tools.css">
+<link rel="stylesheet" href="../../css/site.css?v=1a597f87bb">
+<link rel="stylesheet" href="../../css/saas.css?v=1ef6c75226">
+<link rel="stylesheet" href="../../css/doc-tools.css?v=eb9d73565e">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"PDF & Document Editing","item":"https://letitedit.com/categories/pdf-document-editing/"},{"@type":"ListItem","position":4,"name":"PDF Editor","item":"https://letitedit.com/media-and-motion/pdf-editor/"}]},{"@type":"SoftwareApplication","name":"PDF Editor","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/pdf-editor/","description":"Edit a PDF in your browser: cover text, add replacement text, highlight, underline, strike, draw freehand ink and add shapes. Font detection, undo and a reopen-verified export.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Multi-page PDF viewer with thumbnails","Cover and replacement text workflow","Highlight, underline and strikethrough","Freehand ink, rectangles, ellipses, lines and arrows","Detected page fonts and sampled colours","Move, resize, duplicate and delete edits","Undo and redo","Flattened PDF export with reopen verification","Local browser-side processing"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this remove the original text from the PDF?","acceptedAnswer":{"@type":"Answer","text":"No. The Cover tool paints over it and the Text tool adds replacement content on top. The original characters remain in the file underneath the cover. For sensitive redaction, use a tool that removes the underlying text objects."}},{"@type":"Question","name":"Can I edit the text that is already in the PDF?","acceptedAnswer":{"@type":"Answer","text":"Not in place. This is a cover-and-replace editor. Draw a cover over the text, then add a replacement text box. The replacement text is exported as a high-resolution image so it matches the preview exactly."}},{"@type":"Question","name":"Are the fonts preserved exactly?","acceptedAnswer":{"@type":"Answer","text":"No. The editor detects the original font name and approximate size and maps it to a standard sans, serif or monospace stack. Exact embedded font files are not reused."}},{"@type":"Question","name":"Will my annotations appear in other PDF viewers?","acceptedAnswer":{"@type":"Answer","text":"Yes. The export flattens annotations into the page content, so they appear in print and in viewers that do not support interactive annotations."}},{"@type":"Question","name":"How is the export verified?","acceptedAnswer":{"@type":"Answer","text":"The tool reopens the generated PDF with PDF.js, checks the page count, renders every edited page, and samples the position of solid cover rectangles. If the reopened file does not match, the download is stopped."}},{"@type":"Question","name":"Does the tool upload my file?","acceptedAnswer":{"@type":"Answer","text":"No. The PDF is read and written in this browser tab. There is no server-side processing and no account."}},{"@type":"Question","name":"Why does a scanned PDF have no detected fonts?","acceptedAnswer":{"@type":"Answer","text":"A scanned PDF is an image, not text. There are no font resources to detect. You can still cover areas and add annotations, but the tool cannot match a font it cannot see."}},{"@type":"Question","name":"Can I edit password-protected PDFs?","acceptedAnswer":{"@type":"Answer","text":"Not directly. Remove the password in a PDF reader first, then open the unlocked file here."}}]}]}
 </script>
+<link rel="stylesheet" href="/css/brand.css?v=a66ba4d466">
+<link rel="stylesheet" href="/css/workspace-pro.css?v=d2d3b98036">
 </head>
 <body class="tool-page saas-tool doc-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -76,7 +81,7 @@
     </div>
     <div class="nav-actions">
       <button class="search-button" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog" aria-label="Search">
-        <span class="search-button-icon" aria-hidden="true">ðŸ”</span><span class="search-button-label">Search</span>
+        <span class="search-button-icon" aria-hidden="true">🔍</span><span class="search-button-label">Search</span>
       </button>
       <button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false">Menu</button>
     </div>
@@ -87,10 +92,10 @@
   <div class="mobile-menu-panel" role="dialog" aria-modal="true" aria-label="Site menu">
     <div class="mobile-menu-head">
       <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
-      <button class="icon-button" type="button" data-menu-close aria-label="Close menu">âœ•</button>
+      <button class="icon-button" type="button" data-menu-close aria-label="Close menu">✕</button>
     </div>
     <button class="mobile-search" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog">
-      <span aria-hidden="true">ðŸ”</span><span>Search categories and tools</span>
+      <span aria-hidden="true">🔍</span><span>Search categories and tools</span>
     </button>
     <nav class="mobile-nav" aria-label="Mobile navigation">
       <div class="mobile-primary">
@@ -99,55 +104,21 @@
         <a href="/news/">News</a>
         <a href="/faq/">FAQ</a>
       </div>
-      <p class="mobile-nav-title">All 28 categories</p>
-      <details class="mobile-group">
-        <summary><span>Media &amp; Motion</span><span class="mobile-group-count">8</span></summary>
-        <ul>
-          <li><a href="/categories/image-photo-editing/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ–¼ï¸</span><span>Image &amp; Photo Editing</span></a></li>
-          <li><a href="/categories/video-editing/"><span class="mobile-cat-icon" aria-hidden="true">ðŸŽ¬</span><span>Video Editing</span></a></li>
-          <li><a href="/categories/audio-music-editing/"><span class="mobile-cat-icon" aria-hidden="true">ðŸŽ§</span><span>Audio &amp; Music Editing</span></a></li>
-          <li><a href="/categories/face-portrait-editing/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ‘¤</span><span>Face &amp; Portrait Editing</span></a></li>
-          <li><a href="/categories/ai-image-enhancement-restoration/"><span class="mobile-cat-icon" aria-hidden="true">âœ¨</span><span>AI Image Enhancement &amp; Restoration</span></a></li>
-          <li><a href="/categories/animation-motion-graphics/"><span class="mobile-cat-icon" aria-hidden="true">ðŸŽžï¸</span><span>Animation &amp; Motion Graphics</span></a></li>
-          <li><a href="/categories/screenshot-screen-image-editing/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ–¥ï¸</span><span>Screenshot &amp; Screen Image Editing</span></a></li>
-          <li><a href="/categories/sound-effects-voice-design/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ”Š</span><span>Sound Effects &amp; Voice Design</span></a></li>
-        </ul>
-      </details>
-      <details class="mobile-group">
-        <summary><span>Design &amp; Branding</span><span class="mobile-group-count">7</span></summary>
-        <ul>
-          <li><a href="/categories/graphic-design-creative-editing/"><span class="mobile-cat-icon" aria-hidden="true">ðŸŽ¨</span><span>Graphic Design &amp; Creative Editing</span></a></li>
-          <li><a href="/categories/font-typography-editing/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ”¤</span><span>Font &amp; Typography Editing</span></a></li>
-          <li><a href="/categories/color-gradient-tools/"><span class="mobile-cat-icon" aria-hidden="true">ðŸŒˆ</span><span>Color &amp; Gradient Tools</span></a></li>
-          <li><a href="/categories/logo-branding-tools/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ’ </span><span>Logo &amp; Branding Tools</span></a></li>
-          <li><a href="/categories/social-media-design-tools/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ“±</span><span>Social Media Design Tools</span></a></li>
-          <li><a href="/categories/print-marketing-material-design/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ–¨ï¸</span><span>Print &amp; Marketing Material Design</span></a></li>
-          <li><a href="/categories/digital-drawing-illustration/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ–Œï¸</span><span>Digital Drawing &amp; Illustration</span></a></li>
-        </ul>
-      </details>
-      <details class="mobile-group">
-        <summary><span>Documents &amp; Publishing</span><span class="mobile-group-count">6</span></summary>
-        <ul>
-          <li><a href="/categories/pdf-document-editing/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ“„</span><span>PDF &amp; Document Editing</span></a></li>
-          <li><a href="/categories/text-writing-editing/"><span class="mobile-cat-icon" aria-hidden="true">âœï¸</span><span>Text &amp; Writing Editing</span></a></li>
-          <li><a href="/categories/ebook-publishing-tools/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ“š</span><span>eBook &amp; Publishing Tools</span></a></li>
-          <li><a href="/categories/email-newsletter-design/"><span class="mobile-cat-icon" aria-hidden="true">âœ‰ï¸</span><span>Email &amp; Newsletter Design</span></a></li>
-          <li><a href="/categories/signature-document-annotation/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ–‹ï¸</span><span>Signature &amp; Document Annotation</span></a></li>
-          <li><a href="/categories/metadata-file-information-editing/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ·ï¸</span><span>Metadata &amp; File Information Editing</span></a></li>
-        </ul>
-      </details>
-      <details class="mobile-group">
-        <summary><span>Web, Data &amp; Technical</span><span class="mobile-group-count">7</span></summary>
-        <ul>
-          <li><a href="/categories/web-code-editing/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ’»</span><span>Web &amp; Code Editing</span></a></li>
-          <li><a href="/categories/diagram-presentation-productivity-design/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ§©</span><span>Diagram, Presentation &amp; Productivity Design</span></a></li>
-          <li><a href="/categories/qr-barcode-utility-design/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ”³</span><span>QR, Barcode &amp; Utility Design</span></a></li>
-          <li><a href="/categories/3d-design-model-editing/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ§Š</span><span>3D Design &amp; Model Editing</span></a></li>
-          <li><a href="/categories/data-visualization-infographic-editing/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ“Š</span><span>Data Visualization &amp; Infographic Editing</span></a></li>
-          <li><a href="/categories/cad-technical-drawing/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ“</span><span>CAD &amp; Technical Drawing</span></a></li>
-          <li><a href="/categories/ui-ux-website-design-tools/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ§­</span><span>UI/UX &amp; Website Design Tools</span></a></li>
-        </ul>
-      </details>
+      <p class="mobile-nav-title">Live categories</p>
+      <ul class="mobile-cat-list">
+        <li><a href="/categories/image-photo-editing/"><span>Image &amp; Photo Editing</span><span class="mobile-cat-count">30 tools</span></a></li>
+        <li><a href="/categories/video-editing/"><span>Video Editing</span><span class="mobile-cat-count">11 tools</span></a></li>
+        <li><a href="/categories/pdf-document-editing/"><span>PDF &amp; Document Editing</span><span class="mobile-cat-count">2 tools</span></a></li>
+        <li><a href="/categories/text-writing-editing/"><span>Text &amp; Writing Editing</span><span class="mobile-cat-count">25 tools</span></a></li>
+        <li><a href="/categories/qr-barcode-utility-design/"><span>QR, Barcode &amp; Utility Design</span><span class="mobile-cat-count">2 tools</span></a></li>
+        <li><a href="/categories/web-code-editing/"><span>Developer Tools</span><span class="mobile-cat-count">60 tools</span></a></li>
+        <li><a href="/categories/social-media-design-tools/"><span>Social Media Design Tools</span><span class="mobile-cat-count">11 tools</span></a></li>
+        <li><a href="/categories/generators/"><span>Generators</span><span class="mobile-cat-count">20 tools</span></a></li>
+        <li><a href="/categories/counters-calculators/"><span>Counters &amp; Calculators</span><span class="mobile-cat-count">8 tools</span></a></li>
+        <li><a href="/categories/games-fun/"><span>Games &amp; Fun</span><span class="mobile-cat-count">14 tools</span></a></li>
+        <li><a href="/categories/device-testers/"><span>Device Testers</span><span class="mobile-cat-count">6 tools</span></a></li>
+        <li><a href="/categories/website-seo-tools/"><span>Website &amp; SEO Tools</span><span class="mobile-cat-count">7 tools</span></a></li>
+      </ul>
       <div class="mobile-secondary">
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a>
@@ -162,14 +133,14 @@
   <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-title">
     <div class="search-head">
       <h2 id="search-title">Search LetitEdit</h2>
-      <button class="icon-button" type="button" data-search-close aria-label="Close search">âœ•</button>
+      <button class="icon-button" type="button" data-search-close aria-label="Close search">✕</button>
     </div>
     <form class="search-form" role="search" data-search-form>
       <label class="visually-hidden" for="site-search">Search tools and categories</label>
-      <input id="site-search" name="q" type="search" placeholder="Try â€œupscaleâ€, â€œPDFâ€ or â€œgradientâ€" autocomplete="off" enterkeyhint="search">
+      <input id="site-search" name="q" type="search" placeholder="Try “compress”, “PDF” or “passport”" autocomplete="off" enterkeyhint="search">
       <button class="btn btn-hero-primary" type="submit">Search</button>
     </form>
-    <p class="search-hint">Search every category, live tool and published article.</p>
+    <p class="search-hint">Search live categories, tools and published articles.</p>
     <p class="search-status" role="status" aria-live="polite"></p>
     <div class="search-results" id="search-results"></div>
   </div>
@@ -184,7 +155,7 @@
 
 <section class="container">
   <div class="doc-hero">
-    <span class="eyebrow">PDF &amp; Document Editing Â· Live tool</span>
+    <span class="eyebrow">PDF &amp; Document Editing · Live tool</span>
     <h1>PDF Editor</h1>
     <p class="doc-hero-lede">Open a PDF, cover text you need to change, type replacement text, and annotate with highlights, underlines, freehand ink, shapes and arrows. The editor detects the fonts already on the page, samples the surrounding colours, and exports a flattened PDF that keeps the original pages.</p>
     <div class="doc-hero-actions">
@@ -197,6 +168,7 @@
       <li>Highlight, ink and shapes</li>
       <li>Reopen-verified export</li>
     </ul>
+      <p class="tool-jump"><a class="doc-btn doc-btn-primary" href="#workspace" data-jump-workspace>Use the PDF Editor now ↓</a></p>
   </div>
 </section>
 
@@ -212,7 +184,7 @@
       <div class="doc-dropzone" id="pdf-dropzone" role="button" tabindex="0" aria-label="Open a PDF file">
         <input id="pdf-file" type="file" accept="application/pdf,.pdf">
         <strong>Open a PDF</strong>
-        <span>Choose a file or drop it here Â· up to 100 MB</span>
+        <span>Choose a file or drop it here · up to 100 MB</span>
         <span class="doc-btn doc-btn-soft doc-btn-small" aria-hidden="true">Choose a PDF</span>
       </div>
       <div class="doc-notice" id="pdf-import-status" role="status" aria-live="polite" hidden></div>
@@ -231,13 +203,13 @@
       <span class="doc-small doc-mono" id="pdf-file-name"></span>
       <span class="doc-small doc-muted" id="pdf-file-meta"></span>
       <div class="doc-divider" aria-hidden="true"></div>
-      <button class="doc-btn doc-btn-small" id="pdf-prev" type="button" aria-label="Previous page">â†</button>
+      <button class="doc-btn doc-btn-small" id="pdf-prev" type="button" aria-label="Previous page">←</button>
       <label class="doc-visually-hidden" for="pdf-page-input">Page number</label>
       <input class="doc-input doc-input-small pdf-page-input" id="pdf-page-input" type="number" min="1" value="1" inputmode="numeric">
       <span class="doc-small doc-muted">of <span id="pdf-page-total">1</span></span>
-      <button class="doc-btn doc-btn-small" id="pdf-next" type="button" aria-label="Next page">â†’</button>
+      <button class="doc-btn doc-btn-small" id="pdf-next" type="button" aria-label="Next page">→</button>
       <div class="doc-divider" aria-hidden="true"></div>
-      <button class="doc-btn doc-btn-small doc-btn-icon" id="pdf-zoom-out" type="button" aria-label="Zoom out">âˆ’</button>
+      <button class="doc-btn doc-btn-small doc-btn-icon" id="pdf-zoom-out" type="button" aria-label="Zoom out">−</button>
       <span class="doc-small doc-muted" id="pdf-zoom-label">125%</span>
       <button class="doc-btn doc-btn-small doc-btn-icon" id="pdf-zoom-in" type="button" aria-label="Zoom in">+</button>
       <button class="doc-btn doc-btn-small" id="pdf-zoom-fit" type="button">Fit</button>
@@ -259,23 +231,28 @@
         <div class="pdf-tool-strip" role="toolbar" aria-label="PDF editing tools">
           <div class="pdf-tool-group">
             <span class="pdf-tool-label">Edit</span>
-            <button class="doc-btn doc-btn-small" type="button" data-pdf-tool="select" aria-pressed="true" title="Select and move (V)">â†– Select</button>
-            <button class="doc-btn doc-btn-small" type="button" data-pdf-tool="cover" aria-pressed="false" title="Cover / whiteout (C)">â–­ Cover</button>
+            <button class="doc-btn doc-btn-small" type="button" data-pdf-tool="select" aria-pressed="true" title="Select and move (V)">↖ Select</button>
+            <button class="doc-btn doc-btn-small" type="button" data-pdf-tool="cover" aria-pressed="false" title="Cover / whiteout (C)">▭ Cover</button>
             <button class="doc-btn doc-btn-small" type="button" data-pdf-tool="text" aria-pressed="false" title="Replacement text (T)">T Text</button>
           </div>
           <div class="pdf-tool-group">
             <span class="pdf-tool-label">Annotate</span>
-            <button class="doc-btn doc-btn-small" type="button" data-pdf-tool="highlight" aria-pressed="false" title="Highlight (H)">â–® Highlight</button>
+            <button class="doc-btn doc-btn-small" type="button" data-pdf-tool="highlight" aria-pressed="false" title="Highlight (H)">▮ Highlight</button>
             <button class="doc-btn doc-btn-small" type="button" data-pdf-tool="underline" aria-pressed="false" title="Underline (U)">U Underline</button>
             <button class="doc-btn doc-btn-small" type="button" data-pdf-tool="strike" aria-pressed="false" title="Strikethrough (S)">S Strike</button>
-            <button class="doc-btn doc-btn-small" type="button" data-pdf-tool="freehand" aria-pressed="false" title="Freehand (P)">âœŽ Ink</button>
+            <button class="doc-btn doc-btn-small" type="button" data-pdf-tool="freehand" aria-pressed="false" title="Freehand (P)">✎ Ink</button>
           </div>
           <div class="pdf-tool-group">
             <span class="pdf-tool-label">Shapes</span>
-            <button class="doc-btn doc-btn-small" type="button" data-pdf-tool="rect" aria-pressed="false" title="Rectangle (R)">â–¡ Rectangle</button>
-            <button class="doc-btn doc-btn-small" type="button" data-pdf-tool="ellipse" aria-pressed="false" title="Ellipse (E)">â—‹ Ellipse</button>
-            <button class="doc-btn doc-btn-small" type="button" data-pdf-tool="line" aria-pressed="false" title="Line (L)">â•± Line</button>
-            <button class="doc-btn doc-btn-small" type="button" data-pdf-tool="arrow" aria-pressed="false" title="Arrow (A)">â†’ Arrow</button>
+            <button class="doc-btn doc-btn-small" type="button" data-pdf-tool="rect" aria-pressed="false" title="Rectangle (R)">□ Rectangle</button>
+            <button class="doc-btn doc-btn-small" type="button" data-pdf-tool="ellipse" aria-pressed="false" title="Ellipse (E)">○ Ellipse</button>
+            <button class="doc-btn doc-btn-small" type="button" data-pdf-tool="line" aria-pressed="false" title="Line (L)">╱ Line</button>
+            <button class="doc-btn doc-btn-small" type="button" data-pdf-tool="arrow" aria-pressed="false" title="Arrow (A)">→ Arrow</button>
+          </div>
+          <div class="pdf-tool-group">
+            <span class="pdf-tool-label">Sign &amp; protect</span>
+            <button class="doc-btn doc-btn-small" type="button" data-pdf-tool="signature" aria-pressed="false" title="Place a signature">✍ Signature</button>
+            <button class="doc-btn doc-btn-small" type="button" data-pdf-tool="redact" aria-pressed="false" title="Redact sensitive content (page is rasterized on export)">⬛ Redact</button>
           </div>
         </div>
         <p class="doc-hint" id="pdf-tool-hint">Click an edit or annotation to select it. Drag to move. Drag a handle to resize.</p>
@@ -302,7 +279,7 @@
 
         <div class="doc-progress" id="pdf-progress" hidden>
           <div class="doc-progress-track"><div class="doc-progress-fill"></div></div>
-          <div class="doc-progress-label"><span>Exporting</span><span>Preparingâ€¦</span></div>
+          <div class="doc-progress-label"><span>Exporting</span><span>Preparing…</span></div>
         </div>
         <p class="doc-hint" id="pdf-export-status">Exports are reopened and every edited page is rendered before the download starts.</p>
       </div>
@@ -315,7 +292,7 @@
           </div>
           <div class="doc-panel-body doc-stack">
             <div class="doc-empty" id="pdf-props-empty">
-              <span class="doc-empty-icon" aria-hidden="true">â†–</span>
+              <span class="doc-empty-icon" aria-hidden="true">↖</span>
               <strong>Nothing selected</strong>
               <p>Choose a tool, draw on the page, or click an existing edit with the Select tool to change its colour, size and position.</p>
             </div>
@@ -353,7 +330,7 @@
               <div class="doc-stack" id="pdf-group-text" hidden>
                 <div class="doc-field">
                   <label class="doc-label" for="pdf-prop-text">Replacement text</label>
-                  <textarea class="doc-textarea" id="pdf-prop-text" rows="4" placeholder="Type the replacement textâ€¦"></textarea>
+                  <textarea class="doc-textarea" id="pdf-prop-text" rows="4" placeholder="Type the replacement text…"></textarea>
                   <p class="doc-hint">The background fill covers the original text underneath. The text is exported as a high-resolution image so the chosen font, alignment and non-Latin characters render exactly as previewed.</p>
                 </div>
                 <div class="doc-grid doc-grid-2">
@@ -382,7 +359,7 @@
                   </select>
                 </div>
                 <div class="doc-field">
-                  <label class="doc-label" for="pdf-prop-line-height">Line height <span class="doc-muted" id="pdf-prop-line-height-value">1.25Ã—</span></label>
+                  <label class="doc-label" for="pdf-prop-line-height">Line height <span class="doc-muted" id="pdf-prop-line-height-value">1.25×</span></label>
                   <input class="doc-range" id="pdf-prop-line-height" type="range" min="0.9" max="2.2" step="0.05" value="1.25">
                 </div>
               </div>
@@ -406,7 +383,7 @@
         </section>
 
         <div class="doc-notice doc-notice-warn">
-          <span aria-hidden="true">â“˜</span>
+          <span aria-hidden="true">ⓘ</span>
           <span><strong>Font preservation is a closest-match workflow.</strong> The tool reports the original font name and size, then uses a standard sans, serif or monospace stack. Exact embedded font files are not reused, so replacement text is visually close but not guaranteed identical.</span>
         </div>
       </aside>
@@ -448,11 +425,9 @@
     <p>When you draw a cover or text box, the editor reads the selectable text underneath, reports the most common font and approximate point size, and samples the background and text colours from the rendered page.</p>
   </div>
   <div class="doc-feature-grid">
-    <article class="doc-feature"><h3>Detected font name</h3><p>PDF.js exposes the font resources used by each text item. The panel lists the font names on the current page, how many items use them and the approximate size.</p></article>
-    <article class="doc-feature"><h3>Closest available match</h3><p>The detected font is mapped to a sans-serif, serif or monospace stack available in the browser. Use <strong>Match detected font and colour</strong> to apply it to the selected text box.</p></article>
-    <article class="doc-feature"><h3>Sampled colours</h3><p>The rendered page is sampled under the box. The dominant colour becomes the background fill and the darkest common colour becomes the text colour. You can override both.</p></article>
-    <article class="doc-feature"><h3>Scanned pages</h3><p>Image-only pages have no font resources. The editor says so instead of inventing a match. Cover and annotation tools still work.</p></article>
-    <article class="doc-feature"><h3>Non-Latin text</h3><p>Replacement text is rendered as a high-resolution image, so Arabic, Hebrew, Chinese, Japanese, Korean and other scripts keep the browser's shaping and font fallback.</p></article>
+    <article class="doc-feature"><h3>What the PDF Editor does</h3><p>Edit a PDF in your browser. Cover text and add replacement text, highlight, underline, strike, draw freehand ink… It is one of 2 PDF &amp; Documents tools, and the workspace above is the whole tool — no separate app to install.</p></article>
+    <article class="doc-feature"><h3>Input in, result out</h3><p>You provide your PDF or document details; you get a finished PDF or document file. The preview updates in the workspace so you can check the result before you take it.</p></article>
+    <article class="doc-feature"><h3>Your data stays here</h3><p>The PDF Editor runs in this browser tab. Your input is not uploaded to a server, not stored, and is discarded when you close the tab.</p></article>
     <article class="doc-feature"><h3>Honest limits</h3><p>Exact embedded font files are not extracted or reused. Letter spacing, ligatures and unusual encodings can differ slightly from the original.</p></article>
   </div>
 </section>
@@ -527,9 +502,13 @@
     <h2>Related tools and categories</h2>
   </div>
   <div class="doc-related">
-    <a href="/media-and-motion/word-counter/"><span class="doc-related-icon" aria-hidden="true">ðŸ”¢</span><span>Word Counter &amp; Text Analyzer</span></a>
-    <a href="/media-and-motion/text-to-handwriting/"><span class="doc-related-icon" aria-hidden="true">âœï¸</span><span>Text to Handwriting Converter</span></a>
-    <a href="/categories/pdf-document-editing/"><span class="doc-related-icon" aria-hidden="true">ðŸ“š</span><span>PDF &amp; Document Editing</span></a>
+    
+    
+    
+    
+    <a href="/media-and-motion/word-counter/"><span class="doc-related-icon" aria-hidden="true">🔢</span><span>Word Counter &amp; Text Analyzer</span></a>
+    <a href="/media-and-motion/text-to-handwriting/"><span class="doc-related-icon" aria-hidden="true">✍️</span><span>Text to Handwriting Converter</span></a>
+    <a href="/categories/pdf-document-editing/"><span class="doc-related-icon" aria-hidden="true">📚</span><span>PDF &amp; Document Editing</span></a>
   </div>
 </section>
 </main>
@@ -555,11 +534,11 @@
         <h3>Popular tools</h3>
         <ul>
           <li><a href="/media-and-motion/image-photo-editor/">Image &amp; Photo Editor</a></li>
-          <li><a href="/media-and-motion/background-remover/">AI Background Remover</a></li>
+          
           <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
           <li><a href="/media-and-motion/video-editor/">Video Editor</a></li>
           <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
-          <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
+          
           <li><a href="/media-and-motion/screen-recorder/">Screen Recorder</a></li>
         </ul>
       </div>
@@ -570,55 +549,42 @@
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-categories">
-      <h3>All categories</h3>
+      <h3>Live categories</h3>
       <ul class="footer-category-list">
         <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
-          <li><a href="/categories/video-editing/">Video Editing</a></li>
-          <li><a href="/categories/audio-music-editing/">Audio &amp; Music Editing</a></li>
-          <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
-          <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
-          <li><a href="/categories/graphic-design-creative-editing/">Graphic Design &amp; Creative Editing</a></li>
-          <li><a href="/categories/web-code-editing/">Web &amp; Code Editing</a></li>
-          <li><a href="/categories/diagram-presentation-productivity-design/">Diagram, Presentation &amp; Productivity Design</a></li>
-          <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
-          <li><a href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></li>
-          <li><a href="/categories/ai-image-enhancement-restoration/">AI Image Enhancement &amp; Restoration</a></li>
-          <li><a href="/categories/3d-design-model-editing/">3D Design &amp; Model Editing</a></li>
-          <li><a href="/categories/animation-motion-graphics/">Animation &amp; Motion Graphics</a></li>
-          <li><a href="/categories/font-typography-editing/">Font &amp; Typography Editing</a></li>
-          <li><a href="/categories/color-gradient-tools/">Color &amp; Gradient Tools</a></li>
-          <li><a href="/categories/logo-branding-tools/">Logo &amp; Branding Tools</a></li>
-          <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a></li>
-          <li><a href="/categories/screenshot-screen-image-editing/">Screenshot &amp; Screen Image Editing</a></li>
-          <li><a href="/categories/data-visualization-infographic-editing/">Data Visualization &amp; Infographic Editing</a></li>
-          <li><a href="/categories/ebook-publishing-tools/">eBook &amp; Publishing Tools</a></li>
-          <li><a href="/categories/email-newsletter-design/">Email &amp; Newsletter Design</a></li>
-          <li><a href="/categories/sound-effects-voice-design/">Sound Effects &amp; Voice Design</a></li>
-          <li><a href="/categories/cad-technical-drawing/">CAD &amp; Technical Drawing</a></li>
-          <li><a href="/categories/signature-document-annotation/">Signature &amp; Document Annotation</a></li>
-          <li><a href="/categories/ui-ux-website-design-tools/">UI/UX &amp; Website Design Tools</a></li>
-          <li><a href="/categories/print-marketing-material-design/">Print &amp; Marketing Material Design</a></li>
-          <li><a href="/categories/metadata-file-information-editing/">Metadata &amp; File Information Editing</a></li>
-          <li><a href="/categories/digital-drawing-illustration/">Digital Drawing &amp; Illustration</a></li>
+        <li><a href="/categories/video-editing/">Video Editing</a></li>
+        <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
+        <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
+        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
+        <li><a href="/categories/web-code-editing/">Developer Tools</a></li>
+        <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a></li>
+        <li><a href="/categories/generators/">Generators</a></li>
+        <li><a href="/categories/counters-calculators/">Counters &amp; Calculators</a></li>
+        <li><a href="/categories/games-fun/">Games &amp; Fun</a></li>
+        <li><a href="/categories/device-testers/">Device Testers</a></li>
+        <li><a href="/categories/website-seo-tools/">Website &amp; SEO Tools</a></li>
       </ul>
-      <a class="footer-all-categories" href="/categories/">Browse all 28 categories â†’</a>
+      <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
     </div>
     <div class="footer-promise">
-      <span aria-hidden="true">ðŸ”’</span>
+      <span aria-hidden="true">🔒</span>
       <p><strong>Privacy by design.</strong> Most tools keep files in your browser. The Background Remover uploads one image to Cloudflare Images only after you consent.</p>
     </div>
     <div class="footer-bottom">
-      <span>Â© <span data-year>2026</span> LetitEdit.com</span>
+      <span>© <span data-year>2026</span> LetitEdit.com</span>
       <span>Built for privacy, accuracy and plain-English tooling.</span>
     </div>
   </div>
 </footer>
-<script src="../../js/search-index.js"></script>
-<script src="../../js/site.js"></script>
-<script type="module" src="../../js/doc-tools/pdf-editor.js"></script>
+<script src="../../js/site.js?v=015c05ad29" defer></script>
+<script type="module" src="../../js/doc-tools/pdf-editor.js?v=8951e4894b"></script>
+<script src="/js/brand-data.js?v=5a6a708763" defer></script>
+<script src="/js/brand.js?v=47fba100a0" defer></script>
+<script src="/js/workspace-pro.js?v=7f2e1c1a32" defer></script>
 </body>
 </html>

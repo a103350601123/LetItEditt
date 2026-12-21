@@ -32,6 +32,9 @@
     gtag('js', new Date());
   </script>
   <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Remove a Product Photo Background for Online Listings | LetitEdit</title>
   <meta name="description" content="Cut out a product photo background for a transparent PNG, white studio or colour backdrop. Where the AI edges work and need cleanup.">
@@ -53,8 +56,9 @@
   <meta name="twitter:card" content="summary_large_image">
   
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/site.css?v=1a597f87bb">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://letitedit.com/blog/"},{"@type":"ListItem","position":3,"name":"Remove a Product Photo Background for Online Listings","item":"https://letitedit.com/blog/remove-product-photo-background/"}]},{"@type":"BlogPosting","headline":"Remove a Product Photo Background for Online Listings","description":"Cut out a product photo background for a transparent PNG, white studio or colour backdrop. Where the AI edges work and need cleanup.","datePublished":"2026-12-02","dateModified":"2026-12-02","mainEntityOfPage":"https://letitedit.com/blog/remove-product-photo-background/","url":"https://letitedit.com/blog/remove-product-photo-background/","image":"https://letitedit.com/assets/og-letitedit.jpg","articleSection":"Image & Photo Editing","keywords":"Product photos, Background removal, E-commerce","wordCount":710,"timeRequired":"PT3M","author":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/about/"},"publisher":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/","logo":{"@type":"ImageObject","url":"https://letitedit.com/assets/og-letitedit.jpg"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the image uploaded?","acceptedAnswer":{"@type":"Answer","text":"Only after you consent. Each image prompts separately, and declining leaves it on your device. The upload goes to Cloudflare Images for foreground segmentation; LetitEdit does not store it."}},{"@type":"Question","name":"Can I keep the original resolution?","acceptedAnswer":{"@type":"Answer","text":"Yes, up to 6000 pixels on the long edge and about 24 megapixels. Larger images are capped for browser memory safety, not upscaled."}},{"@type":"Question","name":"Which export should I use for a marketplace?","acceptedAnswer":{"@type":"Answer","text":"Check the listing rules. Many require a white JPG at a minimum size; others accept PNG with transparency. WebP is convenient for your own site but less widely accepted."}},{"@type":"Question","name":"Why are the edges imperfect?","acceptedAnswer":{"@type":"Answer","text":"Low contrast, motion blur, transparent materials and very fine hair are hard for segmentation. Refine with Erase and Restore, or reshoot against a contrasting background."}}]}]}</script>
+<link rel="stylesheet" href="/css/brand.css?v=a66ba4d466">
 </head>
 <body class="blog-article-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -145,7 +149,7 @@
     <div class="container blog-layout">
       <article class="article-card blog-article">
         <p>Marketplace listings look more consistent when the product sits on a clean white or transparent background. The usual advice is “just remove the background”, but the result depends heavily on the source photo: a hard shadow, a cluttered desk or a product the same colour as the wall will defeat any automatic cutout.</p>
-<p>The <a href="/media-and-motion/background-remover/">AI Background Remover</a> sends one image to Cloudflare Images for foreground segmentation only after you confirm a consent dialog. Cloudflare returns a transparent PNG, and the editor then lets you refine edges, erase or restore areas, and place the product on white, a colour, a gradient, an image or a studio backdrop. The export can be PNG, JPG or WebP.</p>
+<p>The <a href="/media-and-motion/image-photo-editor/">AI Background Remover</a> sends one image to Cloudflare Images for foreground segmentation only after you confirm a consent dialog. Cloudflare returns a transparent PNG, and the editor then lets you refine edges, erase or restore areas, and place the product on white, a colour, a gradient, an image or a studio backdrop. The export can be PNG, JPG or WebP.</p>
 <h2 id="shoot-for-the-cutout-not-just-for-the-product">Shoot for the cutout, not just for the product</h2>
 <ul>
   <li>Use even, diffuse light. A window with a white sheet or a softbox is better than direct sun.</li>
@@ -200,7 +204,7 @@
         <span class="eyebrow">Try it</span>
         <h2>AI Background Remover</h2>
         <p>Use the free browser tool for this job. No account and no installation.</p>
-        <a class="btn btn-primary btn-small" href="/media-and-motion/background-remover/" data-track="blog_tool_click" data-track-post="remove-product-photo-background">Open the tool</a>
+        <a class="btn btn-primary btn-small" href="/media-and-motion/image-photo-editor/" data-track="blog_tool_click" data-track-post="remove-product-photo-background">Open the tool</a>
       </div>
         <nav class="blog-side-card" aria-label="On this page">
           <h2>On this page</h2>
@@ -245,7 +249,6 @@
         <ul>
           <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
           <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
-          <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
           <li><a href="/media-and-motion/pdf-editor/">PDF Editor</a></li>
           <li><a href="/media-and-motion/word-counter/">Word Counter</a></li>
           <li><a href="/media-and-motion/text-to-handwriting/">Text to Handwriting</a></li>
@@ -258,8 +261,27 @@
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
         </ul>
       </div>
+    </div>
+    <div class="footer-categories">
+      <h3>Live categories</h3>
+      <ul class="footer-category-list">
+        <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
+        <li><a href="/categories/video-editing/">Video Editing</a></li>
+        <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
+        <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
+        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
+        <li><a href="/categories/web-code-editing/">Developer Tools</a></li>
+        <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a></li>
+        <li><a href="/categories/generators/">Generators</a></li>
+        <li><a href="/categories/counters-calculators/">Counters &amp; Calculators</a></li>
+        <li><a href="/categories/games-fun/">Games &amp; Fun</a></li>
+        <li><a href="/categories/device-testers/">Device Testers</a></li>
+        <li><a href="/categories/website-seo-tools/">Website &amp; SEO Tools</a></li>
+      </ul>
+      <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> LetitEdit.com</span>
@@ -267,7 +289,8 @@
     </div>
   </div>
 </footer>
-<script src="/js/search-index.js"></script>
-<script src="/js/site.js"></script>
+<script src="/js/site.js?v=015c05ad29" defer></script>
+<script src="/js/brand-data.js?v=5a6a708763" defer></script>
+<script src="/js/brand.js?v=47fba100a0" defer></script>
 </body>
 </html>

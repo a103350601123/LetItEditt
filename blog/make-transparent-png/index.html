@@ -32,6 +32,9 @@
     gtag('js', new Date());
   </script>
   <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How to Make a Transparent PNG for a Logo or Product | LetitEdit</title>
   <meta name="description" content="Create a transparent PNG from a logo, signature or product photo. Learn how transparency works, how to clean up edges and how to verify the alpha channel.">
@@ -53,8 +56,9 @@
   <meta name="twitter:card" content="summary_large_image">
   
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/site.css?v=1a597f87bb">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://letitedit.com/blog/"},{"@type":"ListItem","position":3,"name":"How to Make a Transparent PNG for a Logo or Product","item":"https://letitedit.com/blog/make-transparent-png/"}]},{"@type":"BlogPosting","headline":"How to Make a Transparent PNG for a Logo or Product","description":"Create a transparent PNG from a logo, signature or product photo. Learn how transparency works, how to clean up edges and how to verify the alpha channel.","datePublished":"2026-12-05","dateModified":"2026-12-05","mainEntityOfPage":"https://letitedit.com/blog/make-transparent-png/","url":"https://letitedit.com/blog/make-transparent-png/","image":"https://letitedit.com/assets/og-letitedit.jpg","articleSection":"Image & Photo Editing","keywords":"Transparency, PNG, Logos","wordCount":708,"timeRequired":"PT3M","author":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/about/"},"publisher":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/","logo":{"@type":"ImageObject","url":"https://letitedit.com/assets/og-letitedit.jpg"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I make a transparent PNG on a phone?","acceptedAnswer":{"@type":"Answer","text":"Yes, if the browser and tool support the image. Fine edge cleanup is easier with a larger screen, so check the result at 100% before using it in a design."}},{"@type":"Question","name":"Why is my PNG still white in the background?","acceptedAnswer":{"@type":"Answer","text":"The export probably flattened the image, or the viewer is showing transparency as white. Check the file in an editor with a checkerboard background."}},{"@type":"Question","name":"Is a transparent PNG better than a JPEG?","acceptedAnswer":{"@type":"Answer","text":"Only when you need transparency or sharp edges. For ordinary photographs, JPEG or WebP is usually smaller and just as good visually."}},{"@type":"Question","name":"Does background removal work on signatures?","acceptedAnswer":{"@type":"Answer","text":"It can, especially on clean white paper. Faint pencil, textured paper and shadows often need manual cleanup, and you should avoid uploading a signature that could be misused."}}]}]}</script>
+<link rel="stylesheet" href="/css/brand.css?v=a66ba4d466">
 </head>
 <body class="blog-article-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -150,7 +154,7 @@
 <h2 id="step-by-step-make-the-cut-out">Step by step: make the cut-out</h2>
 <ol>
   <li>Start with the largest, cleanest original you have. A small, blurry logo will produce a small, blurry cut-out.</li>
-  <li>Open the <a href="/media-and-motion/background-remover/">AI Background Remover</a>. It sends one image to Cloudflare Images only after you consent, so do not use it for a confidential document or an ID card.</li>
+  <li>Open the <a href="/media-and-motion/image-photo-editor/">AI Background Remover</a>. It sends one image to Cloudflare Images only after you consent, so do not use it for a confidential document or an ID card.</li>
   <li>Remove the background, then inspect the result against both a light and a dark backdrop. A white fringe that disappears on white will show on black.</li>
   <li>Use the erase and restore controls to fix missed areas. Pay attention to hair, thin strokes, soft shadows and gaps inside letters.</li>
   <li>Download the PNG and reopen it in an image viewer that shows transparency, not in a viewer that displays a white canvas without telling you.</li>
@@ -198,7 +202,7 @@
         <span class="eyebrow">Try it</span>
         <h2>AI Background Remover</h2>
         <p>Use the free browser tool for this job. No account and no installation.</p>
-        <a class="btn btn-primary btn-small" href="/media-and-motion/background-remover/" data-track="blog_tool_click" data-track-post="make-transparent-png">Open the tool</a>
+        <a class="btn btn-primary btn-small" href="/media-and-motion/image-photo-editor/" data-track="blog_tool_click" data-track-post="make-transparent-png">Open the tool</a>
       </div>
         <nav class="blog-side-card" aria-label="On this page">
           <h2>On this page</h2>
@@ -243,7 +247,6 @@
         <ul>
           <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
           <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
-          <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
           <li><a href="/media-and-motion/pdf-editor/">PDF Editor</a></li>
           <li><a href="/media-and-motion/word-counter/">Word Counter</a></li>
           <li><a href="/media-and-motion/text-to-handwriting/">Text to Handwriting</a></li>
@@ -256,8 +259,27 @@
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
         </ul>
       </div>
+    </div>
+    <div class="footer-categories">
+      <h3>Live categories</h3>
+      <ul class="footer-category-list">
+        <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
+        <li><a href="/categories/video-editing/">Video Editing</a></li>
+        <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
+        <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
+        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
+        <li><a href="/categories/web-code-editing/">Developer Tools</a></li>
+        <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a></li>
+        <li><a href="/categories/generators/">Generators</a></li>
+        <li><a href="/categories/counters-calculators/">Counters &amp; Calculators</a></li>
+        <li><a href="/categories/games-fun/">Games &amp; Fun</a></li>
+        <li><a href="/categories/device-testers/">Device Testers</a></li>
+        <li><a href="/categories/website-seo-tools/">Website &amp; SEO Tools</a></li>
+      </ul>
+      <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> LetitEdit.com</span>
@@ -265,7 +287,8 @@
     </div>
   </div>
 </footer>
-<script src="/js/search-index.js"></script>
-<script src="/js/site.js"></script>
+<script src="/js/site.js?v=015c05ad29" defer></script>
+<script src="/js/brand-data.js?v=5a6a708763" defer></script>
+<script src="/js/brand.js?v=47fba100a0" defer></script>
 </body>
 </html>

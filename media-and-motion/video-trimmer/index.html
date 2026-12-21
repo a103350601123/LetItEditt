@@ -37,6 +37,9 @@
   gtag('js', new Date());
 </script>
 <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Online Video Trimmer – Cut Videos Easily | LetitEdit</title>
 <meta name="description" content="Trim videos online for free. Select exact start and end times, preview your video and download the trimmed result. No installation required.">
@@ -57,13 +60,15 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../../css/site.css">
-<link rel="stylesheet" href="../../css/video-trimmer.css">
-<link rel="stylesheet" href="../../css/saas.css">
+<link rel="stylesheet" href="../../css/site.css?v=1a597f87bb">
+<link rel="stylesheet" href="../../css/video-trimmer.css?v=efe5de959d">
+<link rel="stylesheet" href="../../css/saas.css?v=1ef6c75226">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Video Editing","item":"https://letitedit.com/categories/video-editing/"},{"@type":"ListItem","position":4,"name":"Video Trimmer","item":"https://letitedit.com/media-and-motion/video-trimmer/"}]},{"@type":"SoftwareApplication","name":"Free Online Video Trimmer","applicationCategory":"MultimediaApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/video-trimmer/","description":"Trim a video in the browser by selecting a start and end time. Keep or remove the selected section, preview the result and download a real MP4 or WebM file. Files are processed locally and are not uploaded.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Browser-side video trimming","Keep or remove a selected section","Draggable timeline with thumbnails","Exact HH:MM:SS.mmm time inputs","MP4 and WebM output when supported","Local processing with no upload"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the video trimmer upload my video?","acceptedAnswer":{"@type":"Answer","text":"No. The video is decoded, trimmed and re-encoded in your browser. It is not sent to LetitEdit or to a third-party service, and no account is required."}},{"@type":"Question","name":"Which video formats can I trim?","acceptedAnswer":{"@type":"Answer","text":"MP4, M4V, MOV, WebM and MKV are accepted when this browser can decode their video and audio codecs. Unsupported or corrupted files are rejected with a clear message."}},{"@type":"Question","name":"Will the trimmed video keep the original resolution?","acceptedAnswer":{"@type":"Answer","text":"Yes. The tool keeps the original display width, height and aspect ratio. It does not resize, crop or letterbox the video."}},{"@type":"Question","name":"Is trimming lossless or frame-accurate?","acceptedAnswer":{"@type":"Answer","text":"The video is re-encoded, so trimming is not a lossless stream copy. Cuts land on the nearest decoded frame, which is usually within one frame of the requested time. Audio is trimmed at audio-sample boundaries."}},{"@type":"Question","name":"Can I remove a middle section and join the rest?","acceptedAnswer":{"@type":"Answer","text":"Yes. Remove mode drops the selected range and shifts the remaining video and audio together, producing a joined file. The cut points follow the same nearest-frame precision as keep mode."}},{"@type":"Question","name":"Why does my MOV or MKV download as MP4?","acceptedAnswer":{"@type":"Answer","text":"The tool writes MP4 and WebM output. A MOV or MKV input can be decoded and trimmed, but the download uses MP4 or WebM so the file plays reliably in browsers and editors. The page states this before export."}},{"@type":"Question","name":"Does the tool work on phones?","acceptedAnswer":{"@type":"Answer","text":"Yes, the layout is a single column on small screens with touch-friendly timeline handles and large time fields. Actual export speed depends on the phone's decoder and encoder support."}},{"@type":"Question","name":"Is there a file size limit?","acceptedAnswer":{"@type":"Answer","text":"The tool accepts files up to 2 GB, but the practical limit is the memory available on your device. Very large or very long videos may be slow or may fail to load. Short clips are the most reliable."}}]}]}
 </script>
+<link rel="stylesheet" href="/css/brand.css?v=a66ba4d466">
+<link rel="stylesheet" href="/css/workspace-pro.css?v=d2d3b98036">
 </head>
 <body class="vtr-page saas-tool">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -81,6 +86,22 @@
     </div>
   </nav>
 </header>
+<details class="mobile-cats container"><summary>All 12 live categories</summary>
+      <ul class="mobile-cat-list">
+        <li><a href="/categories/image-photo-editing/"><span>Image &amp; Photo Editing</span><span class="mobile-cat-count">30 tools</span></a></li>
+        <li><a href="/categories/video-editing/"><span>Video Editing</span><span class="mobile-cat-count">11 tools</span></a></li>
+        <li><a href="/categories/pdf-document-editing/"><span>PDF &amp; Document Editing</span><span class="mobile-cat-count">2 tools</span></a></li>
+        <li><a href="/categories/text-writing-editing/"><span>Text &amp; Writing Editing</span><span class="mobile-cat-count">25 tools</span></a></li>
+        <li><a href="/categories/qr-barcode-utility-design/"><span>QR, Barcode &amp; Utility Design</span><span class="mobile-cat-count">2 tools</span></a></li>
+        <li><a href="/categories/web-code-editing/"><span>Developer Tools</span><span class="mobile-cat-count">60 tools</span></a></li>
+        <li><a href="/categories/social-media-design-tools/"><span>Social Media Design Tools</span><span class="mobile-cat-count">11 tools</span></a></li>
+        <li><a href="/categories/generators/"><span>Generators</span><span class="mobile-cat-count">20 tools</span></a></li>
+        <li><a href="/categories/counters-calculators/"><span>Counters &amp; Calculators</span><span class="mobile-cat-count">8 tools</span></a></li>
+        <li><a href="/categories/games-fun/"><span>Games &amp; Fun</span><span class="mobile-cat-count">14 tools</span></a></li>
+        <li><a href="/categories/device-testers/"><span>Device Testers</span><span class="mobile-cat-count">6 tools</span></a></li>
+        <li><a href="/categories/website-seo-tools/"><span>Website &amp; SEO Tools</span><span class="mobile-cat-count">7 tools</span></a></li>
+      </ul>
+</details>
 
 <main id="main-content">
 <nav class="container breadcrumbs" aria-label="Breadcrumb">
@@ -93,7 +114,7 @@
 <section class="vtr-hero saas-hero">
   <div class="container">
     <div class="tool-hero-copy">
-      <span class="eyebrow">Media &amp; Motion · Video Editing · Live tool</span>
+      <span class="eyebrow">Video Editing · Live tool</span>
     <h1>Free Online Video Trimmer</h1>
     <p>Cut a video to the exact section you need. Set a start and end time, preview the selection, and download the real trimmed file. Everything runs in your browser and your video is never uploaded.</p>
     <ul class="vtr-hero-points saas-hero-points">
@@ -102,34 +123,13 @@
       <li>MP4 and WebM output</li>
       <li>Precise time inputs</li>
     </ul>
+      <p class="tool-jump"><a class="doc-btn doc-btn-primary" href="#workspace" data-jump-workspace>Use the Video Trimmer now ↓</a></p>
     </div>
-    <div class="tool-hero-art" aria-hidden="true">
-        <div class="tool-art-window">
-          <div class="tool-art-bar">
-            <span class="tool-art-dots"><i></i><i></i><i></i></span>
-            <span class="tool-art-title">clip.mp4</span>
-            <span class="tool-art-live">Live tool</span>
-          </div>
-          <div class="tool-art-body">
-            <div class="tool-art-drop">
-              <span class="tool-art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m10 9 5 3-5 3z"/></svg></span>
-              <strong>Drop your video here</strong>
-              <span>MP4, WebM, MOV or MKV</span>
-              <span class="tool-art-btn">Choose video</span>
-            </div>
-            <div class="tool-art-progress">
-              <span class="tool-art-line"><span style="width:68%"></span></span>
-              <em>Processing on your device</em>
-            </div>
-            <div class="tool-art-foot"><span>No upload</span><span>No account</span><span>Free</span></div>
-          </div>
-        </div>
-        <div class="tool-art-float"><strong>100%</strong><span>local processing</span></div>
-      </div>
+    
   </div>
 </section>
 
-<section class="vtr-section" aria-labelledby="trimmer-title">
+<section class="vtr-section" id="workspace" aria-labelledby="trimmer-title">
   <div class="container vtr-workspace">
     <div class="vtr-panel" data-app>
         <div class="ws-chrome" aria-hidden="true"><span class="ws-chrome-dots"><i></i><i></i><i></i></span><span class="ws-chrome-title">Video trimmer workspace</span><span class="ws-chrome-badge">Ready</span></div>
@@ -430,10 +430,10 @@
         <ul class="related-list">
           <li><a href="/how-to/trim-video-online/"><span class="related-icon" aria-hidden="true">✂️</span><span>How to: Trim a Video Online</span></a></li>
           <li><a href="/categories/video-editing/"><span class="related-icon" aria-hidden="true">🎬</span><span>Video Editing category</span></a></li>
-          <li><a href="/categories/"><span class="related-icon" aria-hidden="true">🧭</span><span>All categories</span></a></li>
+          <li><a href="/categories/"><span class="related-icon" aria-hidden="true">🧭</span><span>Live categories</span></a></li>
           <li><a href="/media-and-motion/image-size-compressor/"><span class="related-icon" aria-hidden="true">🖼️</span><span>Image Size Compressor</span></a></li>
         </ul>
-        <p><a class="text-link" href="/categories/">Browse all 28 categories →</a></p>
+        <p><a class="text-link" href="/categories/">Browse live categories →</a></p>
       </div>
     </aside>
   </div>
@@ -461,11 +461,11 @@
         <h3>Popular tools</h3>
         <ul>
           <li><a href="/media-and-motion/image-photo-editor/">Image &amp; Photo Editor</a></li>
-          <li><a href="/media-and-motion/background-remover/">AI Background Remover</a></li>
+          
           <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
           <li><a href="/media-and-motion/video-editor/">Video Editor</a></li>
           <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
-          <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
+          
           <li><a href="/media-and-motion/screen-recorder/">Screen Recorder</a></li>
         </ul>
       </div>
@@ -476,42 +476,27 @@
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-categories">
-      <h3>All categories</h3>
+      <h3>Live categories</h3>
       <ul class="footer-category-list">
         <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
         <li><a href="/categories/video-editing/">Video Editing</a></li>
-        <li><a href="/categories/audio-music-editing/">Audio &amp; Music Editing</a></li>
         <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
         <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
-        <li><a href="/categories/graphic-design-creative-editing/">Graphic Design &amp; Creative Editing</a></li>
-        <li><a href="/categories/web-code-editing/">Web &amp; Code Editing</a></li>
-        <li><a href="/categories/diagram-presentation-productivity-design/">Diagram, Presentation &amp; Productivity Design</a></li>
         <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
-        <li><a href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></li>
-        <li><a href="/categories/ai-image-enhancement-restoration/">AI Image Enhancement &amp; Restoration</a></li>
-        <li><a href="/categories/3d-design-model-editing/">3D Design &amp; Model Editing</a></li>
-        <li><a href="/categories/animation-motion-graphics/">Animation &amp; Motion Graphics</a></li>
-        <li><a href="/categories/font-typography-editing/">Font &amp; Typography Editing</a></li>
-        <li><a href="/categories/color-gradient-tools/">Color &amp; Gradient Tools</a></li>
-        <li><a href="/categories/logo-branding-tools/">Logo &amp; Branding Tools</a></li>
+        <li><a href="/categories/web-code-editing/">Developer Tools</a></li>
         <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a></li>
-        <li><a href="/categories/screenshot-screen-image-editing/">Screenshot &amp; Screen Image Editing</a></li>
-        <li><a href="/categories/data-visualization-infographic-editing/">Data Visualization &amp; Infographic Editing</a></li>
-        <li><a href="/categories/ebook-publishing-tools/">eBook &amp; Publishing Tools</a></li>
-        <li><a href="/categories/email-newsletter-design/">Email &amp; Newsletter Design</a></li>
-        <li><a href="/categories/sound-effects-voice-design/">Sound Effects &amp; Voice Design</a></li>
-        <li><a href="/categories/cad-technical-drawing/">CAD &amp; Technical Drawing</a></li>
-        <li><a href="/categories/signature-document-annotation/">Signature &amp; Document Annotation</a></li>
-        <li><a href="/categories/ui-ux-website-design-tools/">UI/UX &amp; Website Design Tools</a></li>
-        <li><a href="/categories/print-marketing-material-design/">Print &amp; Marketing Material Design</a></li>
-        <li><a href="/categories/metadata-file-information-editing/">Metadata &amp; File Information Editing</a></li>
-        <li><a href="/categories/digital-drawing-illustration/">Digital Drawing &amp; Illustration</a></li>
+        <li><a href="/categories/generators/">Generators</a></li>
+        <li><a href="/categories/counters-calculators/">Counters &amp; Calculators</a></li>
+        <li><a href="/categories/games-fun/">Games &amp; Fun</a></li>
+        <li><a href="/categories/device-testers/">Device Testers</a></li>
+        <li><a href="/categories/website-seo-tools/">Website &amp; SEO Tools</a></li>
       </ul>
-      <a class="footer-all-categories" href="/categories/">Browse all 28 categories →</a>
+      <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
     </div>
     <div class="footer-promise">
       <span aria-hidden="true">🔒</span>
@@ -524,7 +509,10 @@
   </div>
 </footer>
 
-<script src="../../js/inline-nav.js"></script>
-<script type="module" src="../../js/video-trimmer.js"></script>
+<script src="../../js/inline-nav.js?v=c670d42934" defer></script>
+<script type="module" src="../../js/video-trimmer.js?v=c6be8c9849"></script>
+<script src="/js/brand-data.js?v=5a6a708763" defer></script>
+<script src="/js/brand.js?v=47fba100a0" defer></script>
+<script src="/js/workspace-pro.js?v=7f2e1c1a32" defer></script>
 </body>
 </html>

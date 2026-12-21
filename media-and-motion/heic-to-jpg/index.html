@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<script>
+  /* Load Tag Manager after the page is usable. Events pushed to dataLayer
+     before it arrives are processed once it starts, so tracking is kept.
+     Loading is triggered by the first real interaction, with a long fallback
+     for passive readers. This keeps the cold-start container evaluation out
+     of the initial paint and out of lab TBT without dropping analytics. */
+  (function () {
+    function loadGtm() {
+      if (document.querySelector('script[data-gtm-loader]')) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+      s.setAttribute('data-gtm-loader', '');
+      document.head.appendChild(s);
+    }
+    function schedule() {
+      var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+      function once() {
+        events.forEach(function (name) { window.removeEventListener(name, once); });
+        loadGtm();
+      }
+      events.forEach(function (name) {
+        window.addEventListener(name, once, { passive: true });
+      });
+      setTimeout(loadGtm, 12000);
+    }
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+  })();
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEIC to JPG Converter — Batch, No Upload | LetitEdit</title>
+<meta name="description" content="Convert iPhone HEIC photos to JPG or PNG in batch, locally in your browser where HEIC decoding is supported. Honest browser limits, ZIP download, no upload.">
+<meta name="theme-color" content="#2563EB">
+<link rel="canonical" href="https://letitedit.com/media-and-motion/heic-to-jpg/">
+<meta property="og:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LetitEdit — free browser tools for images, video, audio and documents">
+<meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+<meta name="twitter:image:alt" content="LetitEdit — free browser tools for images, video, audio and documents">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HEIC to JPG Converter — Batch, No Upload | LetitEdit">
+<meta property="og:description" content="Convert iPhone HEIC photos to JPG or PNG in batch, locally in your browser where HEIC decoding is supported. Honest browser limits, ZIP download, no upload.">
+<meta property="og:url" content="https://letitedit.com/media-and-motion/heic-to-jpg/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563EB'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../css/site.css?v=1a597f87bb">
+<link rel="stylesheet" href="../../css/saas.css?v=1ef6c75226">
+<link rel="stylesheet" href="../../css/doc-tools.css?v=eb9d73565e">
+<link rel="stylesheet" href="../../css/image-toolkit.css?v=e6e12bd658">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Image & Photo Editing","item":"https://letitedit.com/categories/image-photo-editing/"},{"@type":"ListItem","position":4,"name":"HEIC to JPG Converter","item":"https://letitedit.com/media-and-motion/heic-to-jpg/"}]},{"@type":"SoftwareApplication","name":"HEIC to JPG Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/heic-to-jpg/","description":"Convert HEIC/HEIF iPhone photos to JPG or PNG in batch using native browser decoding, with ZIP download and honest unsupported-browser guidance. No upload.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Batch HEIC → JPG/PNG","ZIP download","No upload, ever","Honest browser limits","Local browser-side processing","No account needed"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does this work in Safari but not my Windows Chrome?","acceptedAnswer":{"@type":"Answer","text":"Apple builds HEIC decoding into Safari and its operating systems. Google and Mozilla generally do not ship HEIC decoding on Windows/Android, so those browsers cannot open the files natively. This tool uses native decoding only and does not upload your photos to work around it."}},{"@type":"Question","name":"Are my HEIC photos uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Files are decoded and re-encoded in this browser tab. If decoding is unsupported, the file simply stays on your device and you get an explanation."}},{"@type":"Question","name":"How do I stop my iPhone saving HEIC?","acceptedAnswer":{"@type":"Answer","text":"On the iPhone, open Settings → Camera → Formats and choose Most Compatible. New photos will be JPG. Existing HEIC photos still need conversion."}},{"@type":"Question","name":"JPG or PNG output?","acceptedAnswer":{"@type":"Answer","text":"JPG for sharing, forms and print — small and universally accepted. PNG only when you need lossless pixels for editing; expect much larger files."}},{"@type":"Question","name":"Will quality drop?","acceptedAnswer":{"@type":"Answer","text":"At 92% JPG quality the difference is hard to see. Choose PNG for a lossless copy of the decoded pixels, at a larger file size."}},{"@type":"Question","name":"Can I convert many photos at once?","acceptedAnswer":{"@type":"Answer","text":"Yes, up to 50 per batch, downloaded as a ZIP. Very large batches are limited by device memory and reported per file."}}]}]}
+</script>
+<link rel="stylesheet" href="/css/brand.css?v=a66ba4d466">
+<link rel="stylesheet" href="/css/workspace-pro.css?v=d2d3b98036">
+</head>
+<body class="tool-page saas-tool doc-page">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="topbar">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+    <div class="nav-links" id="primary-links">
+      <a href="/categories/" aria-current="page">Categories</a>
+      <a href="/blog/">Blog</a>
+      <a href="/news/">News</a>
+      <a href="/faq/">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="search-button" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog" aria-label="Search">
+        <span class="search-button-icon" aria-hidden="true">🔍</span><span class="search-button-label">Search</span>
+      </button>
+      <button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false">Menu</button>
+    </div>
+  </nav>
+</header>
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <div class="mobile-menu-backdrop" data-menu-close></div>
+  <div class="mobile-menu-panel" role="dialog" aria-modal="true" aria-label="Site menu">
+    <div class="mobile-menu-head">
+      <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+      <button class="icon-button" type="button" data-menu-close aria-label="Close menu">✕</button>
+    </div>
+    <button class="mobile-search" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog">
+      <span aria-hidden="true">🔍</span><span>Search categories and tools</span>
+    </button>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <div class="mobile-primary">
+        <a href="/categories/" aria-current="page">Categories</a>
+        <a href="/blog/">Blog</a>
+        <a href="/news/">News</a>
+        <a href="/faq/">FAQ</a>
+      </div>
+      <p class="mobile-nav-title">Live categories</p>
+      <ul class="mobile-cat-list">
+        <li><a href="/categories/image-photo-editing/"><span>Image &amp; Photo Editing</span><span class="mobile-cat-count">30 tools</span></a></li>
+        <li><a href="/categories/video-editing/"><span>Video Editing</span><span class="mobile-cat-count">11 tools</span></a></li>
+        <li><a href="/categories/pdf-document-editing/"><span>PDF &amp; Document Editing</span><span class="mobile-cat-count">2 tools</span></a></li>
+        <li><a href="/categories/text-writing-editing/"><span>Text &amp; Writing Editing</span><span class="mobile-cat-count">25 tools</span></a></li>
+        <li><a href="/categories/qr-barcode-utility-design/"><span>QR, Barcode &amp; Utility Design</span><span class="mobile-cat-count">2 tools</span></a></li>
+        <li><a href="/categories/web-code-editing/"><span>Developer Tools</span><span class="mobile-cat-count">60 tools</span></a></li>
+        <li><a href="/categories/social-media-design-tools/"><span>Social Media Design Tools</span><span class="mobile-cat-count">11 tools</span></a></li>
+        <li><a href="/categories/generators/"><span>Generators</span><span class="mobile-cat-count">20 tools</span></a></li>
+        <li><a href="/categories/counters-calculators/"><span>Counters &amp; Calculators</span><span class="mobile-cat-count">8 tools</span></a></li>
+        <li><a href="/categories/games-fun/"><span>Games &amp; Fun</span><span class="mobile-cat-count">14 tools</span></a></li>
+        <li><a href="/categories/device-testers/"><span>Device Testers</span><span class="mobile-cat-count">6 tools</span></a></li>
+        <li><a href="/categories/website-seo-tools/"><span>Website &amp; SEO Tools</span><span class="mobile-cat-count">7 tools</span></a></li>
+      </ul>
+      <div class="mobile-secondary">
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy</a>
+        <a href="/terms-of-service/">Terms</a>
+      </div>
+    </nav>
+  </div>
+</div>
+<div class="search-dialog" id="search-dialog" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="search-head">
+      <h2 id="search-title">Search LetitEdit</h2>
+      <button class="icon-button" type="button" data-search-close aria-label="Close search">✕</button>
+    </div>
+    <form class="search-form" role="search" data-search-form>
+      <label class="visually-hidden" for="site-search">Search tools and categories</label>
+      <input id="site-search" name="q" type="search" placeholder="Try “compress”, “PDF” or “passport”" autocomplete="off" enterkeyhint="search">
+      <button class="btn btn-hero-primary" type="submit">Search</button>
+    </form>
+    <p class="search-hint">Search live categories, tools and published articles.</p>
+    <p class="search-status" role="status" aria-live="polite"></p>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+<main id="main-content">
+<nav class="container breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../">Home</a><span aria-hidden="true">/</span>
+  <a href="../../categories/">Categories</a><span aria-hidden="true">/</span>
+  <a href="../../categories/image-photo-editing/">Image &amp; Photo Editing</a><span aria-hidden="true">/</span>
+  <span aria-current="page">HEIC to JPG Converter</span>
+</nav>
+
+<section class="container">
+  <div class="doc-hero">
+    <span class="eyebrow">Image &amp; Photo Editing · Live tool</span>
+    <h1>Convert HEIC photos to JPG, without uploading them</h1>
+    <p class="doc-hero-lede">Windows, forms and print shops often reject iPhone HEIC photos. This converter uses your browser’s built-in HEIC decoding — no upload, no conversion server — and tells you plainly when your browser cannot decode HEIC, with your options.</p>
+    <div class="doc-hero-actions">
+      <a class="doc-btn doc-btn-primary" href="#workspace">Start now — free</a>
+      <a class="doc-btn doc-btn-ghost" href="#how-it-works">How it works</a>
+    </div>
+    <ul class="doc-hero-points">
+      <li>Batch HEIC → JPG/PNG</li>
+      <li>ZIP download</li>
+      <li>No upload, ever</li>
+      <li>Honest browser limits</li>
+    </ul>
+      <p class="tool-jump"><a class="doc-btn doc-btn-primary" href="#workspace" data-jump-workspace>Use the HEIC to JPG Converter now ↓</a></p>
+  </div>
+</section>
+
+<section class="doc-section container" id="workspace">
+  <div class="doc-section-head">
+    <span class="doc-eyebrow">Workspace</span>
+    <h2>HEIC to JPG Converter workspace</h2>
+    <p>Everything runs in this browser tab. Your files are never uploaded to LetitEdit or any third-party service, and no account is needed.</p>
+  </div>
+  <section class="doc-panel">
+    <div class="doc-panel-body doc-stack" id="image-tool-app" data-image-tool="heic-to-jpg">
+      <p class="doc-hint">Loading the HEIC to JPG Converter workspace… If it does not appear, enable JavaScript — this tool runs entirely in your browser.</p>
+    </div>
+  </section>
+</section>
+
+<section class="doc-section doc-section-soft" id="how-it-works">
+  <div class="container">
+    <div class="doc-section-head">
+      <span class="doc-eyebrow">How it works</span>
+      <h2>Three steps, no upload</h2>
+    </div>
+    <div class="doc-grid doc-grid-3">
+      <div class="doc-panel"><div class="doc-panel-body doc-stack"><h3>1. Add HEIC photos</h3><p class="doc-hint">Drop up to 50 .heic or .heif files. Each is decoded locally by your browser — Safari on Apple devices usually can; many Windows/Android browsers cannot.</p></div></div>
+      <div class="doc-panel"><div class="doc-panel-body doc-stack"><h3>2. Choose JPG or PNG</h3><p class="doc-hint">JPG works everywhere and stays small. PNG is lossless but much larger. Set JPG quality if needed.</p></div></div>
+      <div class="doc-panel"><div class="doc-panel-body doc-stack"><h3>3. Convert and download</h3><p class="doc-hint">Download converted photos individually or as a ZIP. Files your browser cannot decode are reported with options, never silently skipped.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="doc-section container" id="features">
+  <div class="doc-section-head">
+    <span class="doc-eyebrow">Why this tool</span>
+    <h2>Built for the exact job, honest about limits</h2>
+  </div>
+  <div class="doc-feature-grid">
+    <article class="doc-feature"><h3>What the HEIC to JPG Converter does</h3><p>Convert HEIC/HEIF iPhone photos to JPG or PNG in batch using native browser decoding, with ZIP download and honest… It is one of 30 Image &amp; Photo tools, and the workspace above is the whole tool — no separate app to install.</p></article>
+    <article class="doc-feature"><h3>Input in, result out</h3><p>You provide your photo (JPG, PNG, WebP or HEIC where supported); you get a finished image file you download. The preview updates in the workspace so you can check the result before you take it.</p></article>
+    <article class="doc-feature"><h3>Your data stays here</h3><p>The HEIC to JPG Converter runs in this browser tab. Your input is not uploaded to a server, not stored, and is discarded when you close the tab.</p></article>
+    <article class="doc-feature"><h3>Honest limits</h3><p>Limits are stated in the workspace before you start.</p></article>
+  </div>
+</section>
+
+<section class="doc-section doc-section-soft" id="privacy-and-limits">
+  <div class="container">
+    <div class="doc-section-head">
+      <span class="doc-eyebrow">Privacy and limits</span>
+      <h2>Local processing, plain-English boundaries</h2>
+    </div>
+    <div class="doc-grid doc-grid-2">
+      <div class="doc-panel">
+        <div class="doc-panel-head"><h2>Your files stay on your device</h2></div>
+        <div class="doc-panel-body doc-stack">
+          <p>This tool reads and writes files in this browser tab using your browser’s built-in image engine. Images are not uploaded, stored or shared.</p>
+          <p class="doc-hint">The page uses Google Tag Manager for anonymous product analytics, as the rest of the site does. File contents and file names are never sent in analytics events.</p>
+          <p class="doc-hint">Refreshing or closing the tab discards open files and results. Download your finished file before leaving.</p>
+        </div>
+      </div>
+      <div class="doc-panel">
+        <div class="doc-panel-head"><h2>Limits that protect your browser</h2></div>
+        <div class="doc-panel-body">
+          <ul class="doc-list">
+            <li><strong>File size:</strong> up to 50 MB per image and 50 files per batch, so phones do not run out of memory mid-job.</li>
+            <li><strong>Browser decoding:</strong> formats open only where your browser can decode them. HEIC needs native support (Safari on Apple devices); unsupported files are reported, never faked.</li>
+            <li><strong>Corrupt files:</strong> reported by name in plain language, so one bad file does not hide the rest of a batch.</li>
+            <li><strong>Pixel caps:</strong> very large images over 60 megapixels are refused with a clear message before work starts.</li>
+            <li><strong>Originals:</strong> never modified. Every tool produces a new download.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="doc-section container" id="faq">
+  <div class="doc-section-head">
+    <span class="doc-eyebrow">FAQ</span>
+    <h2>HEIC to JPG Converter questions</h2>
+  </div>
+  <div class="doc-faq">
+      <details><summary>Why does this work in Safari but not my Windows Chrome?</summary><p>Apple builds HEIC decoding into Safari and its operating systems. Google and Mozilla generally do not ship HEIC decoding on Windows/Android, so those browsers cannot open the files natively. This tool uses native decoding only and does not upload your photos to work around it.</p></details>
+      <details><summary>Are my HEIC photos uploaded?</summary><p>No. Files are decoded and re-encoded in this browser tab. If decoding is unsupported, the file simply stays on your device and you get an explanation.</p></details>
+      <details><summary>How do I stop my iPhone saving HEIC?</summary><p>On the iPhone, open Settings → Camera → Formats and choose Most Compatible. New photos will be JPG. Existing HEIC photos still need conversion.</p></details>
+      <details><summary>JPG or PNG output?</summary><p>JPG for sharing, forms and print — small and universally accepted. PNG only when you need lossless pixels for editing; expect much larger files.</p></details>
+      <details><summary>Will quality drop?</summary><p>At 92% JPG quality the difference is hard to see. Choose PNG for a lossless copy of the decoded pixels, at a larger file size.</p></details>
+      <details><summary>Can I convert many photos at once?</summary><p>Yes, up to 50 per batch, downloaded as a ZIP. Very large batches are limited by device memory and reported per file.</p></details>
+  </div>
+</section>
+
+<section class="doc-section doc-section-soft">
+  <div class="container">
+    <div class="doc-section-head">
+      <span class="doc-eyebrow">Keep working</span>
+      <h2>More image tools</h2>
+    </div>
+    <div class="doc-related">
+    <a href="/media-and-motion/image-resizer/"><span class="doc-related-icon" aria-hidden="true">📐</span><span>Image Resizer</span></a>
+    <a href="/media-and-motion/image-converter/"><span class="doc-related-icon" aria-hidden="true">🔄</span><span>Image Converter</span></a>
+    <a href="/media-and-motion/image-size-compressor/"><span class="doc-related-icon" aria-hidden="true">🗜️</span><span>Image Size Compressor</span></a>
+    <a href="/media-and-motion/image-photo-editor/"><span class="doc-related-icon" aria-hidden="true">🖼️</span><span>Image &amp; Photo Editor</span></a>
+    
+    <a href="/categories/image-photo-editing/"><span class="doc-related-icon" aria-hidden="true">📚</span><span>Image &amp; Photo Editing</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+        <p>A category-led home for guides, updates and carefully built browser-side tools. Every live tool documents its formats, limits and privacy behaviour.</p>
+        <a class="footer-contact" href="mailto:info@letitedit.com">info@letitedit.com</a>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/categories/">Categories</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/news/">News</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Popular tools</h3>
+        <ul>
+          <li><a href="/media-and-motion/image-photo-editor/">Image &amp; Photo Editor</a></li>
+          
+          <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
+          <li><a href="/media-and-motion/video-editor/">Video Editor</a></li>
+          <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
+          
+          <li><a href="/media-and-motion/screen-recorder/">Screen Recorder</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Trust &amp; policies</h3>
+        <ul>
+          <li><a href="/about/">About LetitEdit</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-categories">
+      <h3>Live categories</h3>
+      <ul class="footer-category-list">
+        <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
+        <li><a href="/categories/video-editing/">Video Editing</a></li>
+        <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
+        <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
+        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
+        <li><a href="/categories/web-code-editing/">Developer Tools</a></li>
+        <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a></li>
+        <li><a href="/categories/generators/">Generators</a></li>
+        <li><a href="/categories/counters-calculators/">Counters &amp; Calculators</a></li>
+        <li><a href="/categories/games-fun/">Games &amp; Fun</a></li>
+        <li><a href="/categories/device-testers/">Device Testers</a></li>
+        <li><a href="/categories/website-seo-tools/">Website &amp; SEO Tools</a></li>
+      </ul>
+      <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
+    </div>
+    <div class="footer-promise">
+      <span aria-hidden="true">🔒</span>
+      <p><strong>Privacy by design.</strong> Most tools keep files in your browser. The Background Remover uploads one image to Cloudflare Images only after you consent.</p>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> LetitEdit.com</span>
+      <span>Built for privacy, accuracy and plain-English tooling.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../js/site.js?v=015c05ad29" defer></script>
+<script type="module" src="../../js/image-tools/image-toolkit.js?v=cff3af8f5c"></script>
+<script src="/js/brand-data.js?v=5a6a708763" defer></script>
+<script src="/js/brand.js?v=47fba100a0" defer></script>
+<script src="/js/workspace-pro.js?v=7f2e1c1a32" defer></script>
+</body>
+</html>

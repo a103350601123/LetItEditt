@@ -141,17 +141,54 @@
     var resultsList = document.getElementById('search-results');
     var statusEl = search ? search.querySelector('.search-status') : null;
     var searchReturnFocus = null;
-    var index = (window.LETITEDIT_SEARCH && window.LETITEDIT_SEARCH.categories) || [];
-    var publishedTools = (window.LETITEDIT_SEARCH && window.LETITEDIT_SEARCH.tools) || [];
-    var articles = (window.LETITEDIT_SEARCH && window.LETITEDIT_SEARCH.posts) || [];
-    var categoryTerms = index.map(function (item) {
-      return normalize([item.name, item.short, item.group, item.description, [].concat(item.keywords || []).join(' ')].join(' '));
-    });
+    /* The search index (~40 KB) is lazy-loaded on first search open so it
+       does not weigh down every page view. */
+    var publishedTools = [];
+    var index = [];
+    var articles = [];
+    var categoryTerms = [];
+    var searchIndexPromise = null;
+
+    function applySearchIndex() {
+      publishedTools = (window.LETITEDIT_SEARCH && window.LETITEDIT_SEARCH.tools) || [];
+      /* Only promote categories that contain a live tool. Roadmap categories
+         stay in the index data for the build, but are not search results. */
+      var liveCategoryNames = {};
+      publishedTools.forEach(function (tool) { liveCategoryNames[tool.category] = true; });
+      index = ((window.LETITEDIT_SEARCH && window.LETITEDIT_SEARCH.categories) || []).filter(function (item) {
+        return liveCategoryNames[item.name];
+      });
+      articles = (window.LETITEDIT_SEARCH && window.LETITEDIT_SEARCH.posts) || [];
+      categoryTerms = index.map(function (item) {
+        return normalize([item.name, item.short, item.group, item.description, [].concat(item.keywords || []).join(' ')].join(' '));
+      });
+      if (searchHint) {
+        searchHint.textContent = 'Search ' + index.length + ' live categories, ' + publishedTools.length + ' live tools and ' + articles.length + ' articles.';
+      }
+    }
+
+    function loadSearchIndex() {
+      if (window.LETITEDIT_SEARCH) {
+        if (!publishedTools.length) applySearchIndex();
+        return Promise.resolve();
+      }
+      if (!searchIndexPromise) {
+        searchIndexPromise = new Promise(function (resolve, reject) {
+          var script = document.createElement('script');
+          script.src = '/js/search-index.js?v=0f7e6397c9';
+          script.onload = function () { applySearchIndex(); resolve(); };
+          script.onerror = function () {
+            searchIndexPromise = null;
+            reject(new Error('Search index failed to load'));
+          };
+          document.head.appendChild(script);
+        });
+      }
+      return searchIndexPromise;
+    }
 
     var searchHint = search ? search.querySelector('.search-hint') : null;
-    if (searchHint) {
-      searchHint.textContent = 'Search all ' + index.length + ' categories, ' + publishedTools.length + ' live tools and ' + articles.length + ' articles.';
-    }
+    if (window.LETITEDIT_SEARCH) applySearchIndex();
     if (searchInput && searchInput.placeholder.indexOf('upscale') !== -1) {
       searchInput.placeholder = 'Try “compress”, “PDF” or “handwriting”';
     }
@@ -239,7 +276,7 @@
       var link = document.createElement('a');
       link.className = 'btn btn-secondary btn-small';
       link.href = '/categories/';
-      link.textContent = 'Browse all categories';
+      link.textContent = 'Browse live categories';
       empty.appendChild(title);
       empty.appendChild(copy);
       empty.appendChild(link);
@@ -263,12 +300,48 @@
       var categoryMatches = index.filter(function (item, position) {
         return matchesQuery(categoryTerms[position], query);
       });
-      var toolMatches = publishedTools.filter(function (tool) {
-        return matchesQuery(normalize([tool.name, tool.category, tool.description, [].concat(tool.keywords || []).join(' ')].join(' ')), query);
-      });
-      var articleMatches = articles.filter(function (post) {
-        return matchesQuery(normalize([post.name, post.category, post.description, [].concat(post.keywords || []).join(' ')].join(' ')), query);
-      });
+      /* Ranked + tightened (round 3): exact name first; multi-word
+         queries need a name/keyword hit, not description-only; an
+         exact tool match caps the list to strongly related tools. */
+      function rankMatches(items) {
+        var tokens = query.split(' ').filter(Boolean);
+        var scored = items.map(function (item) {
+          var name = normalize(item.name);
+          var keys = normalize([item.category, [].concat(item.keywords || []).join(' ')].join(' '));
+          var desc = normalize(item.description || '');
+          var score = 0, nameHits = 0;
+          for (var i = 0; i < tokens.length; i++) {
+            var token = tokens[i];
+            if (name.indexOf(token) === 0) { score += 5; nameHits++; }
+            else if (name.indexOf(token) !== -1) { score += 4; nameHits++; }
+            else if (keys.indexOf(token) !== -1) score += 3;
+            else if (desc.indexOf(token) !== -1) score += 2;
+            else return null;
+          }
+          if (tokens.length > 1 && nameHits === 0) return null;
+          if (name === query) score += 10;
+          return { item: item, score: score, name: name };
+        }).filter(Boolean).sort(function (a, b) {
+          return b.score - a.score || a.item.name.localeCompare(b.item.name);
+        });
+        var exact = scored.filter(function (x) { return x.name === query; })[0];
+        if (exact) {
+          var tokens2 = query.split(' ').filter(Boolean);
+          scored = scored.filter(function (x) {
+            if (x === exact) return true;
+            var words = x.name.split(/[^a-z0-9]+/);
+            var allInName = tokens2.every(function (token) {
+              return words.some(function (word) { return word.indexOf(token) === 0; });
+            });
+            var sameCat = x.item.category === exact.item.category &&
+              tokens2.some(function (token) { return x.name.indexOf(token) !== -1; });
+            return allInName || sameCat;
+          }).slice(0, 6);
+        }
+        return scored.map(function (x) { return x.item; });
+      }
+      var toolMatches = rankMatches(publishedTools);
+      var articleMatches = rankMatches(articles);
 
       var total = categoryMatches.length + toolMatches.length + articleMatches.length;
       if (statusEl) {
@@ -284,13 +357,13 @@
 
       if (toolMatches.length) {
         addHeading('Live tools');
-        toolMatches.slice(0, 8).forEach(function (tool) {
+        toolMatches.slice(0, 6).forEach(function (tool) {
           resultsList.appendChild(toolResult(tool));
         });
       }
       if (articleMatches.length) {
         addHeading('Guides & articles');
-        articleMatches.slice(0, 8).forEach(function (post) {
+        articleMatches.slice(0, 4).forEach(function (post) {
           resultsList.appendChild(articleResult(post));
         });
       }
@@ -309,7 +382,13 @@
       document.body.classList.add('overlay-open');
       if (searchInput) {
         searchInput.value = query || '';
-        runSearch(searchInput.value);
+        if (statusEl && !window.LETITEDIT_SEARCH) statusEl.textContent = 'Loading search…';
+        loadSearchIndex().then(function () {
+          if (!search.hidden) runSearch(searchInput.value);
+        }).catch(function () {
+          if (statusEl) statusEl.textContent = 'Search could not load. Browse the live categories instead.';
+        });
+        if (window.LETITEDIT_SEARCH) runSearch(searchInput.value);
         searchInput.focus();
         if (searchInput.value) searchInput.select();
       }
@@ -410,8 +489,8 @@
         });
         if (directoryStatus) {
           directoryStatus.textContent = query
-            ? 'Showing ' + shown + ' of ' + totalCategories + ' categories'
-            : 'Showing all ' + totalCategories + ' categories';
+            ? 'Showing ' + shown + ' of ' + totalCategories + ' live categories'
+            : 'Showing all ' + totalCategories + ' live categories';
         }
         if (directoryEmpty) directoryEmpty.hidden = shown !== 0;
       };

@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html>
-<head><meta charset="utf-8"><title>Fixture generator</title></head>
+<head><meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script><title>Fixture generator</title><link rel="stylesheet" href="/css/brand.css">
+</head>
 <body>
 <p>Generating fixtures…</p>
 <script type="module">
@@ -266,5 +270,7 @@ window.makeFixtures = async () => {
 window.fixturesReady = true;
 window.makeMultiTrackFixture = encodeMultiTrackMkv;
 </script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>

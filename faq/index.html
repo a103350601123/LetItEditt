@@ -37,8 +37,11 @@
   gtag('js', new Date());
 </script>
 <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FAQ â€” LetitEdit Questions and Answers</title>
+<title>FAQ — LetitEdit Questions and Answers</title>
 <meta name="description" content="Answers about browser-side processing, privacy, accounts, mobile use and how new tools will be added to LetitEdit.">
 <meta name="theme-color" content="#2563EB">
 <link rel="canonical" href="https://letitedit.com/faq/">
@@ -46,22 +49,23 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="LetitEdit â€” free browser tools for images, video and audio">
+<meta property="og:image:alt" content="LetitEdit — free browser tools for images, video and audio">
 <meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
-<meta name="twitter:image:alt" content="LetitEdit â€” free browser tools for images, video and audio">
+<meta name="twitter:image:alt" content="LetitEdit — free browser tools for images, video and audio">
 <meta property="og:type" content="website">
-<meta property="og:title" content="FAQ â€” LetitEdit Questions and Answers">
+<meta property="og:title" content="FAQ — LetitEdit Questions and Answers">
 <meta property="og:description" content="Answers about browser-side processing, privacy, accounts, mobile use and how new tools will be added to LetitEdit.">
 <meta property="og:url" content="https://letitedit.com/faq/">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563EB'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/site.css?v=1a597f87bb">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are any tools available right now?","acceptedAnswer":{"@type":"Answer","text":"Yes. The site currently publishes 27 free browser tools across 28 categories, including image compression and background removal, passport photos, video trimming and compression, audio trimming and merging, PDF editing, word counting and text-to-handwriting. Each live tool has its own page with its formats and limits."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No. The tools do not require an account, sign-up, subscription or payment."}},{"@type":"Question","name":"Do the tools upload my files?","acceptedAnswer":{"@type":"Answer","text":"Most tools read and write files entirely in your browser tab. The AI Background Remover is the documented exception: it sends one image to Cloudflare Images only after you explicitly consent. The Text to Handwriting Converter loads font files from Google Fonts when you choose a font, but your document text is not sent with that request."}},{"@type":"Question","name":"Are you tracking visitors?","acceptedAnswer":{"@type":"Answer","text":"The site loads Google Tag Manager for aggregate analytics after your first interaction or a 12-second fallback timer. It does not use advertising cookies or cross-site tracking scripts, and file contents are not sent to analytics. A hosting provider may keep ordinary server access logs for security and troubleshooting."}},{"@type":"Question","name":"Why do some categories have no live tool?","acceptedAnswer":{"@type":"Answer","text":"The 28 categories are the permanent taxonomy, and tools currently live in seven of them. A category without a live tool is still useful for browsing and navigation, but it is marked noindex,follow so search engines do not treat a roadmap as a finished product."}},{"@type":"Question","name":"How are new tools checked before they go live?","acceptedAnswer":{"@type":"Answer","text":"A tool is published only with a real page, documented formats and limits, a privacy note that matches its actual behaviour, and a tested export. There are no placeholder tool pages; the listing, metadata and sitemap entry are generated only after the tool works."}},{"@type":"Question","name":"Do you support mobile screens and non-English text?","acceptedAnswer":{"@type":"Answer","text":"The pages are responsive and stay usable on phones and tablets. The Text to Handwriting Converter detects right-to-left scripts and covers Arabic, Hebrew, Chinese, Japanese, Korean, Hindi, Bengali and more, with a labelled fallback where no verified handwriting family exists. Punjabi in Gurmukhi currently uses that fallback."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are any tools available right now?","acceptedAnswer":{"@type":"Answer","text":"Yes. The site currently publishes 196 free browser tools across 12 live categories, including image, video and PDF editing, text and developer tools, generators, counters, games, device testers and website & SEO tools. Each live tool has its own page with its formats and limits."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No. The tools do not require an account, sign-up, subscription or payment."}},{"@type":"Question","name":"Do the tools upload my files?","acceptedAnswer":{"@type":"Answer","text":"Most tools read and write files entirely in your browser tab. The Text to Handwriting Converter loads font files from Google Fonts when you choose a font, but your document text is not sent with that request."}},{"@type":"Question","name":"Are you tracking visitors?","acceptedAnswer":{"@type":"Answer","text":"The site loads Google Tag Manager for aggregate analytics after your first interaction or a 12-second fallback timer. It does not use advertising cookies or cross-site tracking scripts, and file contents are not sent to analytics. A hosting provider may keep ordinary server access logs for security and troubleshooting."}},{"@type":"Question","name":"Why do some categories have no live tool?","acceptedAnswer":{"@type":"Answer","text":"Tools currently live in 12 categories. Roadmap categories are not promoted in navigation and are marked noindex,follow so search engines do not treat a roadmap as a finished product."}},{"@type":"Question","name":"How are new tools checked before they go live?","acceptedAnswer":{"@type":"Answer","text":"A tool is published only with a real page, documented formats and limits, a privacy note that matches its actual behaviour, and a tested export. There are no placeholder tool pages; the listing, metadata and sitemap entry are generated only after the tool works."}},{"@type":"Question","name":"Do you support mobile screens and non-English text?","acceptedAnswer":{"@type":"Answer","text":"The pages are responsive and stay usable on phones and tablets. The Text to Handwriting Converter detects right-to-left scripts and covers Arabic, Hebrew, Chinese, Japanese, Korean, Hindi, Bengali and more, with a labelled fallback where no verified handwriting family exists. Punjabi in Gurmukhi currently uses that fallback."}}]}
 </script>
+<link rel="stylesheet" href="/css/brand.css?v=a66ba4d466">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -76,7 +80,7 @@
     </div>
     <div class="nav-actions">
       <button class="search-button" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog" aria-label="Search">
-        <span class="search-button-icon" aria-hidden="true">ðŸ”</span><span class="search-button-label">Search</span>
+        <span class="search-button-icon" aria-hidden="true">🔍</span><span class="search-button-label">Search</span>
       </button>
       <button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false">Menu</button>
     </div>
@@ -87,10 +91,10 @@
   <div class="mobile-menu-panel" role="dialog" aria-modal="true" aria-label="Site menu">
     <div class="mobile-menu-head">
       <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
-      <button class="icon-button" type="button" data-menu-close aria-label="Close menu">âœ•</button>
+      <button class="icon-button" type="button" data-menu-close aria-label="Close menu">✕</button>
     </div>
     <button class="mobile-search" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog">
-      <span aria-hidden="true">ðŸ”</span><span>Search categories and tools</span>
+      <span aria-hidden="true">🔍</span><span>Search categories and tools</span>
     </button>
     <nav class="mobile-nav" aria-label="Mobile navigation">
       <div class="mobile-primary">
@@ -99,55 +103,21 @@
         <a href="/news/">News</a>
         <a href="/faq/" aria-current="page">FAQ</a>
       </div>
-      <p class="mobile-nav-title">All 28 categories</p>
-      <details class="mobile-group">
-        <summary><span>Media &amp; Motion</span><span class="mobile-group-count">8</span></summary>
-        <ul>
-          <li><a href="/categories/image-photo-editing/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ–¼ï¸</span><span>Image &amp; Photo Editing</span></a></li>
-          <li><a href="/categories/video-editing/"><span class="mobile-cat-icon" aria-hidden="true">ðŸŽ¬</span><span>Video Editing</span></a></li>
-          <li><a href="/categories/audio-music-editing/"><span class="mobile-cat-icon" aria-hidden="true">ðŸŽ§</span><span>Audio &amp; Music Editing</span></a></li>
-          <li><a href="/categories/face-portrait-editing/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ‘¤</span><span>Face &amp; Portrait Editing</span></a></li>
-          <li><a href="/categories/ai-image-enhancement-restoration/"><span class="mobile-cat-icon" aria-hidden="true">âœ¨</span><span>AI Image Enhancement &amp; Restoration</span></a></li>
-          <li><a href="/categories/animation-motion-graphics/"><span class="mobile-cat-icon" aria-hidden="true">ðŸŽžï¸</span><span>Animation &amp; Motion Graphics</span></a></li>
-          <li><a href="/categories/screenshot-screen-image-editing/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ–¥ï¸</span><span>Screenshot &amp; Screen Image Editing</span></a></li>
-          <li><a href="/categories/sound-effects-voice-design/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ”Š</span><span>Sound Effects &amp; Voice Design</span></a></li>
-        </ul>
-      </details>
-      <details class="mobile-group">
-        <summary><span>Design &amp; Branding</span><span class="mobile-group-count">7</span></summary>
-        <ul>
-          <li><a href="/categories/graphic-design-creative-editing/"><span class="mobile-cat-icon" aria-hidden="true">ðŸŽ¨</span><span>Graphic Design &amp; Creative Editing</span></a></li>
-          <li><a href="/categories/font-typography-editing/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ”¤</span><span>Font &amp; Typography Editing</span></a></li>
-          <li><a href="/categories/color-gradient-tools/"><span class="mobile-cat-icon" aria-hidden="true">ðŸŒˆ</span><span>Color &amp; Gradient Tools</span></a></li>
-          <li><a href="/categories/logo-branding-tools/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ’ </span><span>Logo &amp; Branding Tools</span></a></li>
-          <li><a href="/categories/social-media-design-tools/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ“±</span><span>Social Media Design Tools</span></a></li>
-          <li><a href="/categories/print-marketing-material-design/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ–¨ï¸</span><span>Print &amp; Marketing Material Design</span></a></li>
-          <li><a href="/categories/digital-drawing-illustration/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ–Œï¸</span><span>Digital Drawing &amp; Illustration</span></a></li>
-        </ul>
-      </details>
-      <details class="mobile-group">
-        <summary><span>Documents &amp; Publishing</span><span class="mobile-group-count">6</span></summary>
-        <ul>
-          <li><a href="/categories/pdf-document-editing/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ“„</span><span>PDF &amp; Document Editing</span></a></li>
-          <li><a href="/categories/text-writing-editing/"><span class="mobile-cat-icon" aria-hidden="true">âœï¸</span><span>Text &amp; Writing Editing</span></a></li>
-          <li><a href="/categories/ebook-publishing-tools/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ“š</span><span>eBook &amp; Publishing Tools</span></a></li>
-          <li><a href="/categories/email-newsletter-design/"><span class="mobile-cat-icon" aria-hidden="true">âœ‰ï¸</span><span>Email &amp; Newsletter Design</span></a></li>
-          <li><a href="/categories/signature-document-annotation/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ–‹ï¸</span><span>Signature &amp; Document Annotation</span></a></li>
-          <li><a href="/categories/metadata-file-information-editing/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ·ï¸</span><span>Metadata &amp; File Information Editing</span></a></li>
-        </ul>
-      </details>
-      <details class="mobile-group">
-        <summary><span>Web, Data &amp; Technical</span><span class="mobile-group-count">7</span></summary>
-        <ul>
-          <li><a href="/categories/web-code-editing/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ’»</span><span>Web &amp; Code Editing</span></a></li>
-          <li><a href="/categories/diagram-presentation-productivity-design/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ§©</span><span>Diagram, Presentation &amp; Productivity Design</span></a></li>
-          <li><a href="/categories/qr-barcode-utility-design/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ”³</span><span>QR, Barcode &amp; Utility Design</span></a></li>
-          <li><a href="/categories/3d-design-model-editing/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ§Š</span><span>3D Design &amp; Model Editing</span></a></li>
-          <li><a href="/categories/data-visualization-infographic-editing/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ“Š</span><span>Data Visualization &amp; Infographic Editing</span></a></li>
-          <li><a href="/categories/cad-technical-drawing/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ“</span><span>CAD &amp; Technical Drawing</span></a></li>
-          <li><a href="/categories/ui-ux-website-design-tools/"><span class="mobile-cat-icon" aria-hidden="true">ðŸ§­</span><span>UI/UX &amp; Website Design Tools</span></a></li>
-        </ul>
-      </details>
+      <p class="mobile-nav-title">Live categories</p>
+      <ul class="mobile-cat-list">
+        <li><a href="/categories/image-photo-editing/"><span>Image &amp; Photo Editing</span><span class="mobile-cat-count">30 tools</span></a></li>
+        <li><a href="/categories/video-editing/"><span>Video Editing</span><span class="mobile-cat-count">11 tools</span></a></li>
+        <li><a href="/categories/pdf-document-editing/"><span>PDF &amp; Document Editing</span><span class="mobile-cat-count">2 tools</span></a></li>
+        <li><a href="/categories/text-writing-editing/"><span>Text &amp; Writing Editing</span><span class="mobile-cat-count">25 tools</span></a></li>
+        <li><a href="/categories/qr-barcode-utility-design/"><span>QR, Barcode &amp; Utility Design</span><span class="mobile-cat-count">2 tools</span></a></li>
+        <li><a href="/categories/web-code-editing/"><span>Developer Tools</span><span class="mobile-cat-count">60 tools</span></a></li>
+        <li><a href="/categories/social-media-design-tools/"><span>Social Media Design Tools</span><span class="mobile-cat-count">11 tools</span></a></li>
+        <li><a href="/categories/generators/"><span>Generators</span><span class="mobile-cat-count">20 tools</span></a></li>
+        <li><a href="/categories/counters-calculators/"><span>Counters &amp; Calculators</span><span class="mobile-cat-count">8 tools</span></a></li>
+        <li><a href="/categories/games-fun/"><span>Games &amp; Fun</span><span class="mobile-cat-count">14 tools</span></a></li>
+        <li><a href="/categories/device-testers/"><span>Device Testers</span><span class="mobile-cat-count">6 tools</span></a></li>
+        <li><a href="/categories/website-seo-tools/"><span>Website &amp; SEO Tools</span><span class="mobile-cat-count">7 tools</span></a></li>
+      </ul>
       <div class="mobile-secondary">
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a>
@@ -162,14 +132,14 @@
   <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-title">
     <div class="search-head">
       <h2 id="search-title">Search LetitEdit</h2>
-      <button class="icon-button" type="button" data-search-close aria-label="Close search">âœ•</button>
+      <button class="icon-button" type="button" data-search-close aria-label="Close search">✕</button>
     </div>
     <form class="search-form" role="search" data-search-form>
       <label class="visually-hidden" for="site-search">Search tools and categories</label>
-      <input id="site-search" name="q" type="search" placeholder="Try â€œupscaleâ€, â€œPDFâ€ or â€œgradientâ€" autocomplete="off" enterkeyhint="search">
+      <input id="site-search" name="q" type="search" placeholder="Try “compress”, “PDF” or “passport”" autocomplete="off" enterkeyhint="search">
       <button class="btn btn-hero-primary" type="submit">Search</button>
     </form>
-    <p class="search-hint">Search every category, live tool and published article.</p>
+    <p class="search-hint">Search live categories, tools and published articles.</p>
     <p class="search-status" role="status" aria-live="polite"></p>
     <div class="search-results" id="search-results"></div>
   </div>
@@ -188,7 +158,7 @@
     <h2>About this site</h2>
     <details class="faq-item">
       <summary>Are any tools available right now?</summary>
-      <p>Yes. The site currently publishes 27 free browser tools across 28 categories, including image compression and background removal, passport photos, video trimming and compression, audio trimming and merging, PDF editing, word counting and text-to-handwriting. Each live tool has its own page with its formats and limits.</p>
+      <p>Yes. The site currently publishes 196 free browser tools across 12 live categories, including image, video and PDF editing, text and developer tools, generators, counters, games, device testers and website & SEO tools. Each live tool has its own page with its formats and limits.</p>
     </details><details class="faq-item">
       <summary>Do I need an account?</summary>
       <p>No. The tools do not require an account, sign-up, subscription or payment.</p>
@@ -197,7 +167,7 @@
     <h2>Privacy and safety</h2>
     <details class="faq-item">
       <summary>Do the tools upload my files?</summary>
-      <p>Most tools read and write files entirely in your browser tab. The AI Background Remover is the documented exception: it sends one image to Cloudflare Images only after you explicitly consent. The Text to Handwriting Converter loads font files from Google Fonts when you choose a font, but your document text is not sent with that request.</p>
+      <p>Most tools read and write files entirely in your browser tab. The Text to Handwriting Converter loads font files from Google Fonts when you choose a font, but your document text is not sent with that request.</p>
     </details><details class="faq-item">
       <summary>Are you tracking visitors?</summary>
       <p>The site loads Google Tag Manager for aggregate analytics after your first interaction or a 12-second fallback timer. It does not use advertising cookies or cross-site tracking scripts, and file contents are not sent to analytics. A hosting provider may keep ordinary server access logs for security and troubleshooting.</p>
@@ -206,7 +176,7 @@
     <h2>Site structure</h2>
     <details class="faq-item">
       <summary>Why do some categories have no live tool?</summary>
-      <p>The 28 categories are the permanent taxonomy, and tools currently live in seven of them. A category without a live tool is still useful for browsing and navigation, but it is marked noindex,follow so search engines do not treat a roadmap as a finished product.</p>
+      <p>Tools currently live in 12 categories. Roadmap categories are not promoted in navigation and are marked noindex,follow so search engines do not treat a roadmap as a finished product.</p>
     </details><details class="faq-item">
       <summary>How are new tools checked before they go live?</summary>
       <p>A tool is published only with a real page, documented formats and limits, a privacy note that matches its actual behaviour, and a tested export. There are no placeholder tool pages; the listing, metadata and sitemap entry are generated only after the tool works.</p>
@@ -240,11 +210,11 @@
         <h3>Popular tools</h3>
         <ul>
           <li><a href="/media-and-motion/image-photo-editor/">Image &amp; Photo Editor</a></li>
-          <li><a href="/media-and-motion/background-remover/">AI Background Remover</a></li>
+          
           <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
           <li><a href="/media-and-motion/video-editor/">Video Editor</a></li>
           <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
-          <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
+          
           <li><a href="/media-and-motion/screen-recorder/">Screen Recorder</a></li>
         </ul>
       </div>
@@ -255,55 +225,41 @@
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-categories">
-      <h3>All categories</h3>
+      <h3>Live categories</h3>
       <ul class="footer-category-list">
         <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
-          <li><a href="/categories/video-editing/">Video Editing</a></li>
-          <li><a href="/categories/audio-music-editing/">Audio &amp; Music Editing</a></li>
-          <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
-          <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
-          <li><a href="/categories/graphic-design-creative-editing/">Graphic Design &amp; Creative Editing</a></li>
-          <li><a href="/categories/web-code-editing/">Web &amp; Code Editing</a></li>
-          <li><a href="/categories/diagram-presentation-productivity-design/">Diagram, Presentation &amp; Productivity Design</a></li>
-          <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
-          <li><a href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></li>
-          <li><a href="/categories/ai-image-enhancement-restoration/">AI Image Enhancement &amp; Restoration</a></li>
-          <li><a href="/categories/3d-design-model-editing/">3D Design &amp; Model Editing</a></li>
-          <li><a href="/categories/animation-motion-graphics/">Animation &amp; Motion Graphics</a></li>
-          <li><a href="/categories/font-typography-editing/">Font &amp; Typography Editing</a></li>
-          <li><a href="/categories/color-gradient-tools/">Color &amp; Gradient Tools</a></li>
-          <li><a href="/categories/logo-branding-tools/">Logo &amp; Branding Tools</a></li>
-          <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a></li>
-          <li><a href="/categories/screenshot-screen-image-editing/">Screenshot &amp; Screen Image Editing</a></li>
-          <li><a href="/categories/data-visualization-infographic-editing/">Data Visualization &amp; Infographic Editing</a></li>
-          <li><a href="/categories/ebook-publishing-tools/">eBook &amp; Publishing Tools</a></li>
-          <li><a href="/categories/email-newsletter-design/">Email &amp; Newsletter Design</a></li>
-          <li><a href="/categories/sound-effects-voice-design/">Sound Effects &amp; Voice Design</a></li>
-          <li><a href="/categories/cad-technical-drawing/">CAD &amp; Technical Drawing</a></li>
-          <li><a href="/categories/signature-document-annotation/">Signature &amp; Document Annotation</a></li>
-          <li><a href="/categories/ui-ux-website-design-tools/">UI/UX &amp; Website Design Tools</a></li>
-          <li><a href="/categories/print-marketing-material-design/">Print &amp; Marketing Material Design</a></li>
-          <li><a href="/categories/metadata-file-information-editing/">Metadata &amp; File Information Editing</a></li>
-          <li><a href="/categories/digital-drawing-illustration/">Digital Drawing &amp; Illustration</a></li>
+        <li><a href="/categories/video-editing/">Video Editing</a></li>
+        <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
+        <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
+        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
+        <li><a href="/categories/web-code-editing/">Developer Tools</a></li>
+        <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a></li>
+        <li><a href="/categories/generators/">Generators</a></li>
+        <li><a href="/categories/counters-calculators/">Counters &amp; Calculators</a></li>
+        <li><a href="/categories/games-fun/">Games &amp; Fun</a></li>
+        <li><a href="/categories/device-testers/">Device Testers</a></li>
+        <li><a href="/categories/website-seo-tools/">Website &amp; SEO Tools</a></li>
       </ul>
-      <a class="footer-all-categories" href="/categories/">Browse all 28 categories â†’</a>
+      <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
     </div>
     <div class="footer-promise">
-      <span aria-hidden="true">ðŸ”’</span>
-      <p><strong>Privacy by design.</strong> Most tools keep files in your browser. The Background Remover uploads one image to Cloudflare Images only after you consent.</p>
+      <span aria-hidden="true">🔒</span>
+      <p><strong>Privacy by design.</strong> Most tools keep files in your browser; each tool page states its own processing.</p>
     </div>
     <div class="footer-bottom">
-      <span>Â© <span data-year>2026</span> LetitEdit.com</span>
+      <span>© <span data-year>2026</span> LetitEdit.com</span>
       <span>Built for privacy, accuracy and plain-English tooling.</span>
     </div>
   </div>
 </footer>
-<script src="../js/search-index.js"></script>
-<script src="../js/site.js"></script>
+<script src="../js/site.js?v=015c05ad29" defer></script>
 
+<script src="/js/brand-data.js?v=5a6a708763" defer></script>
+<script src="/js/brand.js?v=47fba100a0" defer></script>
 </body>
 </html>
