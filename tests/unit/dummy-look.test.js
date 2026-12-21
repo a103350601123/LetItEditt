@@ -93,7 +93,7 @@ describe('professional workspace system', () => {
   });
   it('toolbar actions are conditional, never dummy', () => {
     const js = read('js/workspace-pro.js');
-    expect(js).toContain('sampleBtn && TYPE');
+    expect(js).toContain('outer.sample.style.display = merged.sample'); // round 3 merged toolbar
     expect(js).toContain('navigator.clipboard.readText');
     expect(js).toContain('Nothing to copy yet');
     expect(js).toContain('pro-stats');

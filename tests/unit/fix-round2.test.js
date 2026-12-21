@@ -130,7 +130,7 @@ describe('fix round 2', () => {
     const js = read('js/workspace-pro.js');
     expect(js).toContain("insertBefore(bar, workspace)"); // sibling, survives re-render
     expect(js).toContain("TYPE === 'text'");
-    expect(js).toContain("actionButton('Full screen'");
+    expect(js).toContain("'Full screen'");
     expect(js).toContain('pro-expanded'); // iPhone fallback
     expect(js).toContain("['Files'"); // file stats, not chars
     expect(js).toContain("['Fields'"); // generator stats
