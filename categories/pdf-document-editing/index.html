@@ -37,6 +37,9 @@
   gtag('js', new Date());
 </script>
 <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PDF &amp; Document Editing Tools — LetitEdit</title>
 <meta name="description" content="Eight free PDF and document tools in your browser: edit, merge, split, compress, organize, JPG to PDF, PDF to JPG and a resume builder. No upload, no account.">
@@ -63,6 +66,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"PDF \u0026 Document Editing","item":"https://letitedit.com/categories/pdf-document-editing/"}]}]}
 </script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="cat-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -344,5 +348,7 @@
 </footer>
 <script src="../../js/site.js" defer></script>
 
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>

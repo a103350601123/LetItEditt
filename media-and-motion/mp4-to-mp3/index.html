@@ -40,6 +40,9 @@
   gtag('js', new Date());
 </script>
 <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MP4 to MP3 Converter — Extract Audio, No Upload | LetitEdit</title>
 <meta name="description" content="Convert MP4 to MP3 and extract the audio from MP4, MOV, WebM or MKV video locally in your browser. Choose 64–320 kbps, trim start/end, no upload, no account.">
@@ -66,6 +69,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Audio & Music Editing","item":"https://letitedit.com/categories/audio-music-editing/"},{"@type":"ListItem","position":4,"name":"MP4 to MP3 Converter","item":"https://letitedit.com/media-and-motion/mp4-to-mp3/"}]},{"@type":"SoftwareApplication","name":"MP4 to MP3 Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/mp4-to-mp3/","description":"Extract audio from MP4, M4V, MOV, WebM or MKV video and save it as MP3 (64–320 kbps), WAV or M4A, with optional trim. Runs locally in your browser, no upload.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["MP4, MOV, WebM, MKV in","64–320 kbps MP3 out","Trim start / end","Local only — no upload","Local browser-side processing","No account needed"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I convert MP4 to MP3 without uploading the video?","acceptedAnswer":{"@type":"Answer","text":"Add the file above, choose a bitrate and click Extract. Decoding and MP3 encoding run locally in your browser tab, so the video is never sent to a server."}},{"@type":"Question","name":"Which bitrate should I choose?","acceptedAnswer":{"@type":"Answer","text":"128 kbps suits most listening and keeps files small. Choose 192 or 320 kbps for music you care about, and 64–96 kbps for voice recordings where size matters more. Higher bitrate cannot exceed the quality of the audio already in the video."}},{"@type":"Question","name":"Can I extract audio from MOV, WebM or MKV too?","acceptedAnswer":{"@type":"Answer","text":"Yes — MP4, M4V, MOV, WebM and MKV containers are accepted for inspection. Success then depends on the audio codec inside and whether your browser can decode it; unsupported codecs are reported plainly."}},{"@type":"Question","name":"Why does it say my video has no audio track?","acceptedAnswer":{"@type":"Answer","text":"The file genuinely contains no audio stream (common with screen recordings made while muted, or silent clips). There is nothing to extract; check the original recording settings."}},{"@type":"Question","name":"What are the size and length limits?","acceptedAnswer":{"@type":"Answer","text":"Up to 500 MB per file and 2 hours of audio. Decoding a soundtrack into browser memory is the constraint; longer recordings should be split or trimmed first, for example with the Video Trimmer."}},{"@type":"Question","name":"MP3, WAV or M4A — which output?","acceptedAnswer":{"@type":"Answer","text":"MP3 plays almost everywhere. WAV is uncompressed and much larger, for editing software. M4A suits Apple devices where your browser supports AAC encoding. None of them can restore detail the source audio already lost."}}]}]}
 </script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="tool-page saas-tool doc-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -352,5 +356,7 @@
 
 <script src="../../js/site.js" defer></script>
 <script type="module" src="../../js/media-tools/media-toolkit.js"></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>

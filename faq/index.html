@@ -37,6 +37,9 @@
   gtag('js', new Date());
 </script>
 <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FAQ — LetitEdit Questions and Answers</title>
 <meta name="description" content="Answers about browser-side processing, privacy, accounts, mobile use and how new tools will be added to LetitEdit.">
@@ -62,6 +65,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are any tools available right now?","acceptedAnswer":{"@type":"Answer","text":"Yes. The site currently publishes 44 free browser tools across 8 live categories, including image compression, signature resizing, image resizing and conversion, HEIC to JPG and background removal, passport photos, video trimming, exact-MB compression and video-to-GIF, audio trimming, merging and MP4-to-MP3 extraction, PDF editing, merging, splitting and compression, word counting, text-to-handwriting, a resume builder, QR code generator, JSON formatter, age calculator and CGPA calculator. Each live tool has its own page with its formats and limits."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No. The tools do not require an account, sign-up, subscription or payment."}},{"@type":"Question","name":"Do the tools upload my files?","acceptedAnswer":{"@type":"Answer","text":"Most tools read and write files entirely in your browser tab. The AI Background Remover is the documented exception: it sends one image to Cloudflare Images only after you explicitly consent. The Text to Handwriting Converter loads font files from Google Fonts when you choose a font, but your document text is not sent with that request."}},{"@type":"Question","name":"Are you tracking visitors?","acceptedAnswer":{"@type":"Answer","text":"The site loads Google Tag Manager for aggregate analytics after your first interaction or a 12-second fallback timer. It does not use advertising cookies or cross-site tracking scripts, and file contents are not sent to analytics. A hosting provider may keep ordinary server access logs for security and troubleshooting."}},{"@type":"Question","name":"Why do some categories have no live tool?","acceptedAnswer":{"@type":"Answer","text":"Tools currently live in eight categories. Roadmap categories are not promoted in navigation and are marked noindex,follow so search engines do not treat a roadmap as a finished product."}},{"@type":"Question","name":"How are new tools checked before they go live?","acceptedAnswer":{"@type":"Answer","text":"A tool is published only with a real page, documented formats and limits, a privacy note that matches its actual behaviour, and a tested export. There are no placeholder tool pages; the listing, metadata and sitemap entry are generated only after the tool works."}},{"@type":"Question","name":"Do you support mobile screens and non-English text?","acceptedAnswer":{"@type":"Answer","text":"The pages are responsive and stay usable on phones and tablets. The Text to Handwriting Converter detects right-to-left scripts and covers Arabic, Hebrew, Chinese, Japanese, Korean, Hindi, Bengali and more, with a labelled fallback where no verified handwriting family exists. Punjabi in Gurmukhi currently uses that fallback."}}]}
 </script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -260,5 +264,7 @@
 </footer>
 <script src="../js/site.js" defer></script>
 
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>

@@ -40,6 +40,9 @@
   gtag('js', new Date());
 </script>
 <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compress PDF to 100KB, 200KB or 1MB Online Free | LetitEdit</title>
 <meta name="description" content="Compress a PDF to a target size like 100KB, 200KB or 1MB in your browser. Keeps text when possible and labels image rebuilds honestly. No upload.">
@@ -66,6 +69,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"PDF & Document Editing","item":"https://letitedit.com/categories/pdf-document-editing/"},{"@type":"ListItem","position":4,"name":"PDF Compressor","item":"https://letitedit.com/media-and-motion/pdf-compressor/"}]},{"@type":"SoftwareApplication","name":"PDF Compressor","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/pdf-compressor/","description":"Compress a PDF to a target size such as 100KB, 200KB, 500KB or 1MB in your browser. Efficient re-save keeps selectable text; image rebuilds are clearly labelled. No upload.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["100KB / 200KB / 500KB / 1MB presets","Keeps text when possible","Honest method label","No upload, no account","Local browser-side processing","No account needed"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can you compress my PDF to exactly 100 KB?","acceptedAnswer":{"@type":"Answer","text":"The tool aims at or under your target. Whether 100 KB is reachable depends on the document: a few text pages usually fit with text kept; a 40-page scan may need the image rebuild and still miss. The result always reports the real final size."}},{"@type":"Question","name":"Will my text stay selectable?","acceptedAnswer":{"@type":"Answer","text":"In Auto and Keep-text modes, yes — unless Auto has to fall back to rebuilding pages as images, which the result panel labels clearly. Choose “Keep text” to forbid rasterizing entirely."}},{"@type":"Question","name":"Why is my compressed PDF barely smaller?","acceptedAnswer":{"@type":"Answer","text":"It was probably already saved efficiently, or it is mostly compressed images. The tool compares outputs and offers the smaller one; if nothing helps, it says so."}},{"@type":"Question","name":"Are my PDFs uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. All compression happens locally in your browser."}},{"@type":"Question","name":"What target should I pick for email or forms?","acceptedAnswer":{"@type":"Answer","text":"Use the limit stated by the form or mailbox. Common ones are 100 KB, 200 KB, 500 KB and 1 MB, which is why those presets exist. 1 KB here means 1,000 bytes, so results also fit 1,024-byte counting."}},{"@type":"Question","name":"Can I compress a password-protected PDF?","acceptedAnswer":{"@type":"Answer","text":"Not directly. Unlock it in a PDF reader with its password first, then compress the unlocked copy."}}]}]}
 </script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="tool-page saas-tool doc-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -353,5 +357,7 @@
 
 <script src="../../js/site.js" defer></script>
 <script type="module" src="../../js/doc-tools/pdf-toolkit.js"></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>

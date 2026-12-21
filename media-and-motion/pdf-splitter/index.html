@@ -40,6 +40,9 @@
   gtag('js', new Date());
 </script>
 <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Split PDF Online Free — Extract Pages, No Upload | LetitEdit</title>
 <meta name="description" content="Split a PDF by page ranges or into single pages in your browser. Extract pages like 1-3, 5 into a new PDF. No upload, no account.">
@@ -66,6 +69,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"PDF & Document Editing","item":"https://letitedit.com/categories/pdf-document-editing/"},{"@type":"ListItem","position":4,"name":"PDF Splitter","item":"https://letitedit.com/media-and-motion/pdf-splitter/"}]},{"@type":"SoftwareApplication","name":"PDF Splitter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/pdf-splitter/","description":"Split a PDF by page ranges, extract selected pages into one PDF, or save every page as its own PDF in a ZIP. Runs locally in your browser with no upload.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Ranges like 1-3, 5","Single-page ZIP mode","Page thumbnails","No upload, no account","Local browser-side processing","No account needed"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I extract pages 2 to 5?","acceptedAnswer":{"@type":"Answer","text":"Choose “Extract pages into one PDF”, type 2-5, and split. Add more entries with commas, for example 2-5, 9, 12- to also keep page 9 and everything from page 12 onward."}},{"@type":"Question","name":"Can I split a PDF into single pages?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose “Every page as its own PDF” and you will get a ZIP with one PDF per page, named in order. This mode supports up to 200 pages at a time."}},{"@type":"Question","name":"Are my files uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Splitting happens entirely in your browser. The PDF never leaves your device."}},{"@type":"Question","name":"Will the split PDFs keep selectable text?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pages are copied, not photographed, so text and quality are preserved exactly."}},{"@type":"Question","name":"Can I split a password-protected PDF?","acceptedAnswer":{"@type":"Answer","text":"Not directly. Unlock it in a PDF reader with its password first, then split the unlocked copy."}},{"@type":"Question","name":"What if I type a wrong range?","acceptedAnswer":{"@type":"Answer","text":"The tool names the entry that is wrong — for example a page beyond the end of the document — and does not produce a broken file. Fix the entry and split again."}}]}]}
 </script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="tool-page saas-tool doc-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -353,5 +357,7 @@
 
 <script src="../../js/site.js" defer></script>
 <script type="module" src="../../js/doc-tools/pdf-toolkit.js"></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>

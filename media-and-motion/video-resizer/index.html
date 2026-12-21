@@ -37,6 +37,9 @@
   gtag('js', new Date());
 </script>
 <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Online Video Resizer – Resize to Any Size | LetitEdit</title>
 <meta name="description" content="Resize videos for free to 4K, 1440p, 1080p, 720p, 480p or a custom size with fit or fill, keep the audio and download MP4 or WebM. No upload.">
@@ -158,6 +161,7 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="vr-page saas-tool">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -669,5 +673,7 @@
 
 <script src="../../js/inline-nav.js" defer></script>
 <script type="module" src="../../js/video-resizer.js"></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>

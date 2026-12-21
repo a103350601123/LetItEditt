@@ -40,6 +40,9 @@
   gtag('js', new Date());
 </script>
 <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Organize PDF Pages Online Free — Reorder, Rotate, Delete | LetitEdit</title>
 <meta name="description" content="Reorder, rotate and delete PDF pages in your browser with page thumbnails. Touch-friendly controls, selectable text kept, no upload and no account.">
@@ -66,6 +69,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"PDF & Document Editing","item":"https://letitedit.com/categories/pdf-document-editing/"},{"@type":"ListItem","position":4,"name":"PDF Organizer","item":"https://letitedit.com/media-and-motion/pdf-organizer/"}]},{"@type":"SoftwareApplication","name":"PDF Organizer","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/pdf-organizer/","description":"Reorder, rotate and delete PDF pages in your browser with thumbnails and touch-friendly controls. Download a reorganized PDF with selectable text kept. No upload.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Page thumbnails","Reorder, rotate, delete","Text stays selectable","No upload, no account","Local browser-side processing","No account needed"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I reorder pages on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each page card has large up and down buttons designed for touch. Drag-and-drop also works with a mouse."}},{"@type":"Question","name":"Does rotating change the page permanently?","acceptedAnswer":{"@type":"Answer","text":"In the downloaded copy, yes — rotation is stored in the PDF so all viewers agree. Your original file is never modified."}},{"@type":"Question","name":"What if I delete the wrong page?","acceptedAnswer":{"@type":"Answer","text":"Deleted pages remain visible and marked until download. Tap Restore to bring one back, or Reset order to start over."}},{"@type":"Question","name":"Are my PDFs uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs locally in your browser."}},{"@type":"Question","name":"Will text stay selectable?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pages are copied exactly; only order, rotation and deletions change."}},{"@type":"Question","name":"Can I organize a password-protected PDF?","acceptedAnswer":{"@type":"Answer","text":"Not directly. Unlock it in a PDF reader with its password first, then organize the unlocked copy."}}]}]}
 </script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="tool-page saas-tool doc-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -353,5 +357,7 @@
 
 <script src="../../js/site.js" defer></script>
 <script type="module" src="../../js/doc-tools/pdf-toolkit.js"></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>

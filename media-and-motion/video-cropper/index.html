@@ -37,6 +37,9 @@
   gtag('js', new Date());
 </script>
 <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Online Video Cropper – Crop Videos to Any Size | LetitEdit</title>
 <meta name="description" content="Crop videos online for free. Select custom crop areas or use aspect ratio presets for YouTube, Instagram and TikTok. Preview and download your cropped video.">
@@ -151,6 +154,7 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="vc-page saas-tool">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -627,5 +631,7 @@
 
 <script src="../../js/inline-nav.js" defer></script>
 <script type="module" src="../../js/video-cropper.js"></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>

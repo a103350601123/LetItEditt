@@ -37,6 +37,9 @@
   gtag('js', new Date());
 </script>
 <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Word Counter &amp; Text Analyzer — Free Online Tool | LetitEdit</title>
 <meta name="description" content="Count words, characters, sentences and paragraphs, then analyse repeated words, frequency, punctuation and approximate parts of speech. Import TXT, DOCX or PDF.">
@@ -62,6 +65,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Text & Writing Editing","item":"https://letitedit.com/categories/text-writing-editing/"},{"@type":"ListItem","position":4,"name":"Word Counter & Text Analyzer","item":"https://letitedit.com/media-and-motion/word-counter/"}]},{"@type":"SoftwareApplication","name":"Word Counter & Text Analyzer","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/word-counter/","description":"Count words, characters, sentences and paragraphs, then analyse repeated words, estimated parts of speech, punctuation, numbers and proverbs. Import TXT, DOCX or PDF. Free and local.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Live word, character, sentence and paragraph counts","TXT, DOCX and text-based PDF import","Selected-text analysis","Repeated and unique word frequency","English part-of-speech estimates","Punctuation, number and proverb analysis","TXT and PDF report export","Local browser-side processing"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the tool upload my document?","acceptedAnswer":{"@type":"Answer","text":"No. TXT, DOCX and PDF files are read in the browser with the File API, JSZip and PDF.js. The text and generated reports stay on your device."}},{"@type":"Question","name":"Why does the word count differ from Microsoft Word or Google Docs?","acceptedAnswer":{"@type":"Answer","text":"Different tools define a word differently. This counter splits on whitespace and strips surrounding punctuation. Word processors may treat hyphenated compounds, numbers, URLs or East Asian text differently."}},{"@type":"Question","name":"Can I count only part of the text?","acceptedAnswer":{"@type":"Answer","text":"Yes. Select a passage and choose Selected text. The next analysis uses only that passage. Choosing Entire text returns to the full document."}},{"@type":"Question","name":"Are the parts-of-speech counts exact?","acceptedAnswer":{"@type":"Answer","text":"No. They are English lexicon and suffix estimates, not a trained grammar model. Use them for trends, not for grading grammar."}},{"@type":"Question","name":"Can I import a scanned PDF?","acceptedAnswer":{"@type":"Answer","text":"Not directly. A scanned PDF contains images rather than selectable text. Run OCR first, then import the resulting text or searchable PDF."}},{"@type":"Question","name":"Are the TXT and PDF reports editable?","acceptedAnswer":{"@type":"Answer","text":"The TXT report is plain text. The PDF report is a fixed-layout document generated from the analysis and is not an editable Word file."}}]}]}
 </script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="tool-page saas-tool doc-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -434,5 +438,7 @@
 </footer>
 <script src="../../js/site.js" defer></script>
 <script type="module" src="../../js/doc-tools/word-counter.js"></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>

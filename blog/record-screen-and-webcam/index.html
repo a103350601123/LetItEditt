@@ -32,6 +32,9 @@
     gtag('js', new Date());
   </script>
   <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How to Record Your Screen and Webcam in a Browser | LetitEdit</title>
   <meta name="description" content="Record a screen, tab or window with microphone, system audio and a webcam overlay. What the browser can capture, and what it cannot.">
@@ -55,6 +58,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/css/site.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://letitedit.com/blog/"},{"@type":"ListItem","position":3,"name":"How to Record Your Screen and Webcam in a Browser","item":"https://letitedit.com/blog/record-screen-and-webcam/"}]},{"@type":"BlogPosting","headline":"How to Record Your Screen and Webcam in a Browser","description":"Record a screen, tab or window with microphone, system audio and a webcam overlay. What the browser can capture, and what it cannot.","datePublished":"2026-12-06","dateModified":"2026-12-06","mainEntityOfPage":"https://letitedit.com/blog/record-screen-and-webcam/","url":"https://letitedit.com/blog/record-screen-and-webcam/","image":"https://letitedit.com/assets/og-letitedit.jpg","articleSection":"Video Editing","keywords":"Screen recording, Webcam, Tutorials","wordCount":602,"timeRequired":"PT3M","author":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/about/"},"publisher":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/","logo":{"@type":"ImageObject","url":"https://letitedit.com/assets/og-letitedit.jpg"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I record system audio in the browser?","acceptedAnswer":{"@type":"Answer","text":"It depends on the browser and operating system. Chrome and Edge on Windows can offer system audio when sharing a screen, and Chrome can offer tab audio. The browser’s sharing dialog controls the options."}},{"@type":"Question","name":"Does the webcam appear in the final file?","acceptedAnswer":{"@type":"Answer","text":"Yes. When the webcam is enabled, the screen and camera are drawn into one canvas and that composition is recorded, so the overlay is part of the download."}},{"@type":"Question","name":"Why is my recording WebM instead of MP4?","acceptedAnswer":{"@type":"Answer","text":"MediaRecorder support varies. Chromium-based browsers and Firefox usually produce WebM; some Safari versions can produce MP4. The extension always matches the real bytes."}},{"@type":"Question","name":"Can I record on a phone?","acceptedAnswer":{"@type":"Answer","text":"Most mobile browsers do not implement screen capture with getDisplayMedia. A desktop browser is the reliable option."}}]}]}</script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="blog-article-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -272,5 +276,7 @@
   </div>
 </footer>
 <script src="/js/site.js" defer></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>

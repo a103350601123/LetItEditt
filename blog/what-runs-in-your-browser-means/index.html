@@ -32,6 +32,9 @@
     gtag('js', new Date());
   </script>
   <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>What “Runs in Your Browser” Actually Means | LetitEdit</title>
   <meta name="description" content="Browser-based tools can still use the network. Learn what local processing does and does not guarantee, and how to check a privacy claim before uploading.">
@@ -55,6 +58,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/css/site.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://letitedit.com/blog/"},{"@type":"ListItem","position":3,"name":"What “Runs in Your Browser” Actually Means","item":"https://letitedit.com/blog/what-runs-in-your-browser-means/"}]},{"@type":"BlogPosting","headline":"What “Runs in Your Browser” Actually Means","description":"Browser-based tools can still use the network. Learn what local processing does and does not guarantee, and how to check a privacy claim before uploading.","datePublished":"2026-11-25","dateModified":"2026-11-25","mainEntityOfPage":"https://letitedit.com/blog/what-runs-in-your-browser-means/","url":"https://letitedit.com/blog/what-runs-in-your-browser-means/","image":"https://letitedit.com/assets/og-letitedit.jpg","articleSection":"Site notes","keywords":"Privacy, Browser tools, Security","wordCount":609,"timeRequired":"PT3M","author":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/about/"},"publisher":{"@type":"Organization","name":"LetitEdit","url":"https://letitedit.com/","logo":{"@type":"ImageObject","url":"https://letitedit.com/assets/og-letitedit.jpg"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does “runs in your browser” mean nothing is uploaded?","acceptedAnswer":{"@type":"Answer","text":"Usually the file is processed locally, but the page may still load fonts, analytics or models over the network. Check the specific feature and the privacy policy."}},{"@type":"Question","name":"Can I use a browser tool offline?","acceptedAnswer":{"@type":"Answer","text":"Sometimes. Load the page first, then disconnect and test the feature. A tool that needs a font or model from a CDN may not work fully offline."}},{"@type":"Question","name":"Which LetitEdit tool uploads a file?","acceptedAnswer":{"@type":"Answer","text":"The AI Background Remover sends one image to Cloudflare Images only after you consent. Other tools process files in the browser, with documented exceptions such as Google Fonts requests for handwriting fonts."}},{"@type":"Question","name":"Is local processing more secure?","acceptedAnswer":{"@type":"Answer","text":"It reduces the number of copies of your file and removes the need to trust a server with the content. It does not protect against a compromised device, a malicious browser extension or a phishing page."}}]}]}</script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="blog-article-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -273,5 +277,7 @@
   </div>
 </footer>
 <script src="/js/site.js" defer></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>

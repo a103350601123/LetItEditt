@@ -37,6 +37,9 @@
   gtag('js', new Date());
 </script>
 <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Online Tools for Images, Video, Audio &amp; Documents | LetitEdit</title>
 <meta name="description" content="Edit images, video, audio and documents free in your browser. Explore 44 live tools across 8 live categories, including PDF and text tools. No account needed.">
@@ -65,6 +68,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://letitedit.com/#website","name":"LetitEdit","url":"https://letitedit.com/","inLanguage":"en","description":"Free browser-based tools for images, video and audio, organised into 8 live categories."},{"@type":"Organization","@id":"https://letitedit.com/#organization","name":"LetitEdit","url":"https://letitedit.com/","email":"info@letitedit.com"},{"@type":"FAQPage","@id":"https://letitedit.com/#faq","mainEntity":[{"@type":"Question","name":"What is LetitEdit?","acceptedAnswer":{"@type":"Answer","text":"LetitEdit is a collection of free online tools for editing images, video, audio, documents and screen recordings. The library is organised into 8 live categories, with 44 tools published so far."}},{"@type":"Question","name":"Are the tools free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The published tools are free to use and do not require a subscription or payment."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No. You can open any published tool and start working without signing up or logging in."}},{"@type":"Question","name":"Can I use LetitEdit on mobile?","acceptedAnswer":{"@type":"Answer","text":"Yes. The homepage and published tools are responsive and work in modern mobile browsers. Larger video jobs may be limited by your device's memory and browser support."}},{"@type":"Question","name":"Are my files uploaded?","acceptedAnswer":{"@type":"Answer","text":"The published editing tools are designed to process your files locally in your browser. They do not send your media to a LetitEdit server. Each tool page explains its own processing, and the hosting provider may keep ordinary access logs for the pages themselves."}},{"@type":"Question","name":"Which tools are available?","acceptedAnswer":{"@type":"Answer","text":"There are 44 live tools: an image editor, image compressor, signature resizer, image resizer, image converter, HEIC to JPG converter, AI background remover and seven face and portrait tools; a video editor, trimmer, merger, cropper, resizer, compressor, converter, video-to-GIF maker and image to video generator; an animated text generator; an audio trimmer, merger, converter, MP4-to-MP3 extractor and AI voice enhancer; a screen recorder; a PDF editor, merger, splitter, compressor, organizer, JPG-to-PDF and PDF-to-JPG converters, a word counter, text to handwriting converter, resume builder, QR code generator, JSON formatter, age calculator and CGPA calculator. New tools are added when they are ready."}},{"@type":"Question","name":"Are there PDF tools?","acceptedAnswer":{"@type":"Answer","text":"Yes. Eight PDF and document tools are live: an editor, merger, splitter, compressor, organizer, JPG-to-PDF and PDF-to-JPG converters, and a resume builder. They run in your browser without uploading your documents."}}]}]}
 </script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="hp-page">
 
@@ -188,7 +192,7 @@
 <section class="hp-hero" aria-labelledby="hero-title">
   <div class="hp-container hp-hero-grid">
     <div class="hp-hero-copy">
-      <span class="hp-hero-eyebrow">Free browser-based tools</span>
+      <span class="hp-hero-eyebrow">44 free tools · No sign-up · Works on your phone</span>
       <h1 id="hero-title">Everything you need to <span class="hp-hero-grad">create, edit &amp; convert.</span></h1>
       <p>Free tools for images, video and audio, organised into 8 live categories. Open a tool, work on your device and download the result &mdash; no account, no installation.</p>
 
@@ -240,7 +244,7 @@
       </ul>
       <div class="hp-panel-stats">
         <div><strong>44</strong><span>Live tools</span></div>
-        <div><strong>7</strong><span>Live categories</span></div>
+        <div><strong>8</strong><span>Live categories</span></div>
         <div><strong>0</strong><span>Accounts needed</span></div>
         <div><strong>Free</strong><span>To use</span></div>
       </div>
@@ -255,6 +259,33 @@
     <div class="hp-trust-item"><svg class="hp-icon" aria-hidden="true"><use href="#i-layers"/></svg><span>8 live categories</span></div>
     <div class="hp-trust-item"><svg class="hp-icon" aria-hidden="true"><use href="#i-lock"/></svg><span>No account needed</span></div>
     <div class="hp-trust-item"><svg class="hp-icon" aria-hidden="true"><use href="#i-device"/></svg><span>Browser-based processing</span></div>
+  </div>
+</section>
+
+
+<section class="hp-section" id="brand-favorites" aria-labelledby="brand-favorites-title" hidden>
+  <div class="hp-container">
+    <div class="brand-row-head"><div><span class="hp-eyebrow">Saved by you</span><h2 id="brand-favorites-title">Your favorite tools</h2></div></div>
+    <div class="brand-scroll-row"></div>
+  </div>
+</section>
+<section class="hp-section" id="brand-recent" aria-labelledby="brand-recent-title" hidden>
+  <div class="hp-container">
+    <div class="brand-row-head"><div><span class="hp-eyebrow">Pick up where you left off</span><h2 id="brand-recent-title">Recently used</h2></div></div>
+    <div class="brand-scroll-row"></div>
+  </div>
+</section>
+<section class="hp-section" aria-labelledby="brand-new-title">
+  <div class="hp-container">
+    <div class="brand-row-head"><div><span class="hp-eyebrow">Just shipped</span><h2 id="brand-new-title">New tools</h2></div>
+    <a class="hp-text-link" href="/categories/">Browse categories</a></div>
+    <div class="brand-scroll-row" id="brand-new-row"></div>
+  </div>
+</section>
+<section class="hp-section hp-section-soft" aria-labelledby="brand-popular-title">
+  <div class="hp-container">
+    <div class="brand-row-head"><div><span class="hp-eyebrow">Start here</span><h2 id="brand-popular-title">Popular right now</h2></div></div>
+    <div class="brand-scroll-row" id="brand-popular-row"></div>
   </div>
 </section>
 
@@ -698,6 +729,16 @@
   </div>
 </section>
 
+
+<section class="hp-section" id="directory" aria-labelledby="directory-title">
+  <div class="hp-container">
+    <div class="hp-section-head"><div><span class="hp-eyebrow">Full directory</span>
+    <h2 id="directory-title">Every tool, in one place</h2>
+    <p>All 44 live tools grouped by category. Star a tool to pin it to your favorites.</p></div></div>
+    <div id="brand-directory"></div>
+  </div>
+</section>
+
 <section class="hp-section" aria-labelledby="why-title">
   <div class="hp-container hp-why-grid">
     <div class="hp-why-copy">
@@ -899,5 +940,7 @@
 </footer>
 
 <script src="js/home.js" defer></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>

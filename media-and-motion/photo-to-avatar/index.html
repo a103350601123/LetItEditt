@@ -34,6 +34,9 @@
     gtag('js', new Date());
   </script>
   <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Photo to Avatar Maker – Local Cartoon Style | LetitEdit</title>
   <meta name="description" content="Turn a portrait into a flat illustrated avatar in your browser. Local segmentation, face-aware cropping and four posterised styles. No AI generation, no upload.">
@@ -56,6 +59,7 @@
   <link rel="stylesheet" href="../../css/site.css">
   <link rel="stylesheet" href="../../css/face-tools.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Face & Portrait Editing","item":"https://letitedit.com/categories/face-portrait-editing/"},{"@type":"ListItem","position":4,"name":"Photo to Avatar","item":"https://letitedit.com/media-and-motion/photo-to-avatar/"}]},{"@type":"SoftwareApplication","name":"Photo to Avatar","applicationCategory":"MultimediaApplication","operatingSystem":"Any modern desktop or mobile browser","url":"https://letitedit.com/media-and-motion/photo-to-avatar/","description":"Turn a portrait into a flat illustrated avatar in your browser. Local segmentation, face-aware cropping and four posterised styles. No AI generation, no upload.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["On-device person segmentation","Four posterised illustration styles","Palette extraction from the photo","Face-aware crop and zoom","Outline strength control","Transparent PNG at 1024 px","No upload, no account and no watermark"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this photo to avatar tool free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Face detection, segmentation and the illustration pipeline run in your browser. There is no account, subscription or watermark."}},{"@type":"Question","name":"Does it use AI to generate a new face?","acceptedAnswer":{"@type":"Answer","text":"No. It uses local machine-learning models to find the face and separate the person, then a deterministic posterise-and-outline pipeline. It does not generate a new likeness."}},{"@type":"Question","name":"Does it upload my photo?","acceptedAnswer":{"@type":"Answer","text":"No. The photo stays in this browser tab. Only the local models and runtime are downloaded from LetitEdit."}},{"@type":"Question","name":"What styles are available?","acceptedAnswer":{"@type":"Answer","text":"Paper, Pop, Ink and Duotone. Each uses a different palette treatment and outline strength."}},{"@type":"Question","name":"Can I get a transparent avatar?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tick “Transparent background” and download the PNG. The area outside the person is transparent."}},{"@type":"Question","name":"Why does the avatar look different from the photo?","acceptedAnswer":{"@type":"Answer","text":"The tool reduces the image to a small palette and draws edges. Detail is deliberately simplified, and fine features may disappear."}},{"@type":"Question","name":"Can it add glasses, a hat or a different hairstyle?","acceptedAnswer":{"@type":"Answer","text":"No. It only stylises the pixels in the photo. It cannot invent objects or change the person."}},{"@type":"Question","name":"What size is the avatar?","acceptedAnswer":{"@type":"Answer","text":"1024 × 1024 pixels, PNG. Most platforms accept it and resize it down automatically."}},{"@type":"Question","name":"Can I use it for a group photo?","acceptedAnswer":{"@type":"Answer","text":"It centres on the first detected face and keeps the main foreground person. A solo portrait is much more reliable."}},{"@type":"Question","name":"Does it work on a phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. The layout and controls are mobile-first. Segmentation can take a few seconds on an older phone, and very large photos use more memory."}}]}]}</script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="fx-page fx-avatar">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -425,5 +429,7 @@
 </footer>
 <script src="../../js/site.js" defer></script>
 <script type="module" src="../../js/face/avatar.js"></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>

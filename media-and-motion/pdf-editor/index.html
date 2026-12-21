@@ -37,6 +37,9 @@
   gtag('js', new Date());
 </script>
 <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PDF Editor — Cover, Replace &amp; Annotate PDFs | LetitEdit</title>
 <meta name="description" content="Edit a PDF in your browser: cover text, add replacement text, highlight, draw ink and add shapes. Font detection, undo and a reopen-verified export.">
@@ -62,6 +65,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"PDF & Document Editing","item":"https://letitedit.com/categories/pdf-document-editing/"},{"@type":"ListItem","position":4,"name":"PDF Editor","item":"https://letitedit.com/media-and-motion/pdf-editor/"}]},{"@type":"SoftwareApplication","name":"PDF Editor","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/pdf-editor/","description":"Edit a PDF in your browser: cover text, add replacement text, highlight, underline, strike, draw freehand ink and add shapes. Font detection, undo and a reopen-verified export.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Multi-page PDF viewer with thumbnails","Cover and replacement text workflow","Highlight, underline and strikethrough","Freehand ink, rectangles, ellipses, lines and arrows","Detected page fonts and sampled colours","Move, resize, duplicate and delete edits","Undo and redo","Flattened PDF export with reopen verification","Local browser-side processing"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this remove the original text from the PDF?","acceptedAnswer":{"@type":"Answer","text":"No. The Cover tool paints over it and the Text tool adds replacement content on top. The original characters remain in the file underneath the cover. For sensitive redaction, use a tool that removes the underlying text objects."}},{"@type":"Question","name":"Can I edit the text that is already in the PDF?","acceptedAnswer":{"@type":"Answer","text":"Not in place. This is a cover-and-replace editor. Draw a cover over the text, then add a replacement text box. The replacement text is exported as a high-resolution image so it matches the preview exactly."}},{"@type":"Question","name":"Are the fonts preserved exactly?","acceptedAnswer":{"@type":"Answer","text":"No. The editor detects the original font name and approximate size and maps it to a standard sans, serif or monospace stack. Exact embedded font files are not reused."}},{"@type":"Question","name":"Will my annotations appear in other PDF viewers?","acceptedAnswer":{"@type":"Answer","text":"Yes. The export flattens annotations into the page content, so they appear in print and in viewers that do not support interactive annotations."}},{"@type":"Question","name":"How is the export verified?","acceptedAnswer":{"@type":"Answer","text":"The tool reopens the generated PDF with PDF.js, checks the page count, renders every edited page, and samples the position of solid cover rectangles. If the reopened file does not match, the download is stopped."}},{"@type":"Question","name":"Does the tool upload my file?","acceptedAnswer":{"@type":"Answer","text":"No. The PDF is read and written in this browser tab. There is no server-side processing and no account."}},{"@type":"Question","name":"Why does a scanned PDF have no detected fonts?","acceptedAnswer":{"@type":"Answer","text":"A scanned PDF is an image, not text. There are no font resources to detect. You can still cover areas and add annotations, but the tool cannot match a font it cannot see."}},{"@type":"Question","name":"Can I edit password-protected PDFs?","acceptedAnswer":{"@type":"Answer","text":"Not directly. Remove the password in a PDF reader first, then open the unlocked file here."}}]}]}
 </script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="tool-page saas-tool doc-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -581,5 +585,7 @@
 </footer>
 <script src="../../js/site.js" defer></script>
 <script type="module" src="../../js/doc-tools/pdf-editor.js"></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>

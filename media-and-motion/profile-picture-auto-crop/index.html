@@ -34,6 +34,9 @@
     gtag('js', new Date());
   </script>
   <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Profile Picture Auto-Crop Online – Face Centred | LetitEdit</title>
   <meta name="description" content="Crop a profile picture around the face in your browser. Choose Facebook, LinkedIn, Instagram, X or WhatsApp sizes and download a square JPEG. No upload.">
@@ -56,6 +59,7 @@
   <link rel="stylesheet" href="../../css/site.css">
   <link rel="stylesheet" href="../../css/face-tools.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Face & Portrait Editing","item":"https://letitedit.com/categories/face-portrait-editing/"},{"@type":"ListItem","position":4,"name":"Profile Picture Auto-Crop","item":"https://letitedit.com/media-and-motion/profile-picture-auto-crop/"}]},{"@type":"SoftwareApplication","name":"Profile Picture Auto-Crop","applicationCategory":"MultimediaApplication","operatingSystem":"Any modern desktop or mobile browser","url":"https://letitedit.com/media-and-motion/profile-picture-auto-crop/","description":"Crop a profile picture around the face in your browser. Choose Facebook, LinkedIn, Instagram, X or WhatsApp sizes and download a square JPEG. No upload.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["On-device face detection","Six square size presets","Zoom and drag positioning","Circular preview guide","Safe-area guides","Platform-sized JPEG output","No upload, no account and no watermark"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this profile picture cropper free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Face detection and cropping run in your browser. There is no account, subscription or watermark."}},{"@type":"Question","name":"Does it upload my photo?","acceptedAnswer":{"@type":"Answer","text":"No. The photo stays in this browser tab. Only the local face model and runtime are downloaded."}},{"@type":"Question","name":"What size should a profile picture be?","acceptedAnswer":{"@type":"Answer","text":"Use the platform preset: Facebook 320 × 320, LinkedIn 400 × 400, Instagram 1080 × 1080, X 400 × 400 or WhatsApp 500 × 500. A larger square usually works too."}},{"@type":"Question","name":"Why does the download stay square?","acceptedAnswer":{"@type":"Answer","text":"Platforms apply their own circular mask. A square master gives them the full image and avoids transparent corners."}},{"@type":"Question","name":"Can I crop a group photo?","acceptedAnswer":{"@type":"Answer","text":"The tool centres on the left-most detected face. You can drag and zoom to frame a different person, but the automatic crop follows the first face."}},{"@type":"Question","name":"Why was no face detected?","acceptedAnswer":{"@type":"Answer","text":"The face may be turned, small, covered or badly lit. Use the manual zoom and position controls to place the crop."}},{"@type":"Question","name":"Does it remove the background?","acceptedAnswer":{"@type":"Answer","text":"No. It only crops. Use the Background Replacer or Photo to Profile Picture converter for a new background."}},{"@type":"Question","name":"Is WhatsApp 500 × 500 official?","acceptedAnswer":{"@type":"Answer","text":"No. WhatsApp does not publish an exact pixel size. 500 × 500 is a practical recommendation that avoids soft edges on most phones."}},{"@type":"Question","name":"Can I use these sizes for YouTube thumbnails?","acceptedAnswer":{"@type":"Answer","text":"No. YouTube thumbnails and channel art have different landscape sizes. These presets are for square profile photos only."}},{"@type":"Question","name":"Does it work on a phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. The page is mobile-first, the controls are touch-sized and the crop can be dragged directly on the preview."}}]}]}</script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="fx-page fx-profilecrop">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -407,5 +411,7 @@
 </footer>
 <script src="../../js/site.js" defer></script>
 <script type="module" src="../../js/face/profile-crop.js"></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>

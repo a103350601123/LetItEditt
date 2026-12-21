@@ -40,6 +40,9 @@
   gtag('js', new Date());
 </script>
 <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Merge PDF Files Online Free — No Upload | LetitEdit</title>
 <meta name="description" content="Merge PDF files into one document in your browser. Reorder files, keep selectable text, no upload, no account and no page limit tricks.">
@@ -66,6 +69,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"PDF & Document Editing","item":"https://letitedit.com/categories/pdf-document-editing/"},{"@type":"ListItem","position":4,"name":"PDF Merger","item":"https://letitedit.com/media-and-motion/pdf-merger/"}]},{"@type":"SoftwareApplication","name":"PDF Merger","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/pdf-merger/","description":"Merge multiple PDF files into one document in your browser. Reorder files, keep selectable text and download the combined PDF. No upload and no account.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Reorder before merging","Selectable text kept","Up to 50 files","No upload, no account","Local browser-side processing","No account needed"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is merging PDFs here really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is no account, watermark or per-day limit. The only limits are technical ones that protect your browser: 50 files, 100 MB each, 500 pages total."}},{"@type":"Question","name":"Are my PDFs uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Files are read and merged entirely in this browser tab using pdf-lib. Closing the tab discards everything."}},{"@type":"Question","name":"Will text stay selectable after merging?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pages are copied as PDF page objects, not converted to images, so text, fonts and links are preserved."}},{"@type":"Question","name":"Can I merge password-protected PDFs?","acceptedAnswer":{"@type":"Answer","text":"Not directly. Unlock each file in a PDF reader with its password first, then merge the unlocked copies. This tool does not remove passwords."}},{"@type":"Question","name":"What order will the pages be in?","acceptedAnswer":{"@type":"Answer","text":"Exactly the order of the file list, top to bottom, and each file keeps its internal page order. Reorder with the arrow buttons before merging."}},{"@type":"Question","name":"Why did a file fail to open?","acceptedAnswer":{"@type":"Answer","text":"It may be corrupt, encrypted, larger than 100 MB, or not a real PDF. The error message says which. Opening it in a PDF reader and saving a fresh copy usually fixes corrupt files."}}]}]}
 </script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="tool-page saas-tool doc-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -353,5 +357,7 @@
 
 <script src="../../js/site.js" defer></script>
 <script type="module" src="../../js/doc-tools/pdf-toolkit.js"></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>
