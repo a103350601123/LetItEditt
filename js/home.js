@@ -176,7 +176,7 @@
         addEntry({
           title: t.name, desc: t.desc || '',
           keys: t.slug.replace(/-/g, ' ') + ' ' + (catName[t.cat] || '') + ' ' + (t.catName || ''),
-          type: 'tool', url: t.path, icon: null
+          type: 'tool', url: t.path, icon: null, cat: t.cat
         });
       });
       return index.length > 0;
@@ -219,24 +219,28 @@
 
     function scoreEntry(entry, tokens) {
       var total = 0;
+      var titleHits = 0;
       for (var i = 0; i < tokens.length; i += 1) {
         var token = tokens[i];
         var part = 0;
-        if (entry.titleLower.indexOf(token) === 0) part = 5;
-        else if (entry.titleLower.indexOf(token) !== -1) part = 4;
+        if (entry.titleLower.indexOf(token) === 0) { part = 5; titleHits += 1; }
+        else if (entry.titleLower.indexOf(token) !== -1) { part = 4; titleHits += 1; }
         else if (entry.keys.indexOf(token) !== -1) part = 3;
         else if (entry.descLower.indexOf(token) !== -1) part = 2;
         else return -1;
         total += part;
       }
-      if (entry.titleLower === tokens.join(' ')) total += 4;
+      /* Multi-word queries must hit the name/keywords, not only the
+         description — that is what appended loosely related tools. */
+      if (tokens.length > 1 && titleHits === 0) return -1;
+      if (entry.titleLower === tokens.join(' ')) total += 10;
       return total;
     }
 
     function findMatches(query, limit) {
       var tokens = tokensOf(query);
       if (!tokens.length) return [];
-      return index
+      var scored = index
         .map(function (entry) {
           return { entry: entry, score: scoreEntry(entry, tokens) };
         })
@@ -247,7 +251,27 @@
           if (a.score !== b.score) return b.score - a.score;
           if (a.entry.type !== b.entry.type) return a.entry.type === 'tool' ? -1 : 1;
           return a.entry.title.localeCompare(b.entry.title);
-        })
+        });
+      /* Exact-name match: show it plus only strongly related tools
+         (every query word in the name, or same category with a name
+         hit), capped — no loosely related tail. */
+      var exact = scored.filter(function (item) {
+        return item.entry.titleLower === tokens.join(' ');
+      })[0];
+      if (exact) {
+        scored = scored.filter(function (item) {
+          if (item === exact) return true;
+          var nameWords = item.entry.titleLower.split(/[^a-z0-9]+/);
+          var allInName = tokens.every(function (token) {
+            return nameWords.some(function (word) { return word.indexOf(token) === 0; });
+          });
+          var sameCatNameHit = exact.entry.cat && item.entry.cat === exact.entry.cat &&
+            tokens.some(function (token) { return item.entry.titleLower.indexOf(token) !== -1; });
+          return allInName || sameCatNameHit;
+        });
+        limit = Math.min(limit || 8, 6);
+      }
+      return scored
         .slice(0, limit)
         .map(function (item) {
           return item.entry;
