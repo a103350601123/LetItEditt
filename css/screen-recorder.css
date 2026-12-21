@@ -695,3 +695,25 @@
   .sr-btn { font-size: .86rem; padding: 10px 14px; }
   .sr-result-actions .sr-btn { flex: 1 1 100%; }
 }
+
+/* ---------- Recording modes ---------- */
+.sr-modes { display: grid; gap: 8px; }
+.sr-mode {
+  display: flex; gap: 10px; align-items: flex-start; min-height: 44px;
+  padding: 11px 12px; border: 1px solid #dbe3ef; border-radius: 11px; cursor: pointer; background: #fff;
+}
+.sr-mode:has(input:checked) { border-color: #2563eb; background: #eff6ff; }
+.sr-mode:has(input:disabled) { opacity: .55; cursor: not-allowed; }
+.sr-mode input { width: 20px; height: 20px; margin-top: 2px; flex: 0 0 auto; }
+.sr-mode strong { display: block; font-size: .92rem; }
+.sr-mode small { display: block; margin-top: 2px; color: #64748b; font-size: .78rem; line-height: 1.45; }
+.sr-mode-unavailable { color: #92400e; font-weight: 600; }
+.sr-result-audio { display: block; width: 100%; max-width: 100%; margin-top: 12px; }
+.sr-page video, .sr-page canvas, .sr-page img, .sr-page audio { max-width: 100%; }
+.sr-result-video { height: auto; }
+@media (max-width: 640px) {
+  .sr-page button, .sr-page input, .sr-page select, .sr-page textarea,
+  .sr-page summary, .sr-btn, .sr-position { min-height: 44px; }
+  .sr-panel, .sr-article, .sr-side, .sr-settings, .sr-stage { min-width: 0; max-width: 100%; }
+  .sr-result-meta dd, .sr-facts span { overflow-wrap: anywhere; }
+}

@@ -1,21 +1,25 @@
 # LetitEdit
 
-> LetitEdit is a free, browser-based tool site for editing images, video, audio, documents, animated text and screen recordings. The 27 published tools need no account. Most process files entirely in the browser; the AI Background Remover sends one image to Cloudflare Images only after explicit consent. The site also publishes 7 live category hubs and 23 original guides. Roadmap categories are noindexed until a tool ships.
+> LetitEdit is a free, browser-based tool site for editing images, video, audio, documents, animated text and screen recordings. The 44 published tools need no account. Most process files entirely in the browser; the AI Background Remover sends one image to Cloudflare Images only after explicit consent. The site also publishes 8 live category hubs and 23 original guides. Roadmap categories are noindexed until a tool ships.
 
 Canonical site: https://letitedit.com/
 
 ## Live tools
 
 - [AI Voice Enhancer](https://letitedit.com/media-and-motion/voice-enhancer/): Reduce background noise and clarify spoken audio with the RNNoise neural network running locally in the browser. Compare the original and enhanced recording, then download a 48 kHz WAV. No upload and no account.
-- [Audio Converter](https://letitedit.com/media-and-motion/audio-converter/): Convert audio files in your browser: MP3, WAV, FLAC, M4A/AAC, OGG/Opus and AIFF. Batch convert, choose bitrate and sample rate, and download real files. Consent before upload.
+- [Audio Converter](https://letitedit.com/media-and-motion/audio-converter/): Convert audio in your browser: M4A, Opus, OGG, WAV, FLAC to MP3 and more. Batch convert, choose bitrate and sample rate. No upload.
 - [Audio Merger](https://letitedit.com/media-and-motion/audio-merger/): Merge audio files online for free. Combine MP3, WAV, M4A, AAC, OGG or FLAC tracks in your browser, reorder them, add gaps or equal-power crossfades, and download a real WAV or MP3 file. Consent before upload.
 - [Audio Trimmer](https://letitedit.com/media-and-motion/audio-trimmer/): Trim audio in your browser for free. Drag start and end handles on the waveform, preview the selection and download a real trimmed WAV or MP3 file. No upload, no account.
 - [Image & Photo Editor](https://letitedit.com/media-and-motion/image-photo-editor/): Edit photos online with LetitEdit. Crop, resize, compress, rotate, adjust colours, add text and shapes, apply filters, and export images in popular formats.
 - [Image Size Compressor](https://letitedit.com/media-and-motion/image-size-compressor/): Compress JPG, PNG and WebP images in your browser. Reduce file size, keep dimensions and transparency, and download results free — no upload.
 - [AI Background Remover](https://letitedit.com/media-and-motion/background-remover/): Remove image backgrounds with Cloudflare AI. Keep hair detail, add transparent, white, colour or studio backgrounds, refine edges and download PNG, JPG or WebP. Consent before upload.
+- [Signature Resizer & Maker](https://letitedit.com/media-and-motion/signature-resizer/): Resize a signature image to exact form sizes such as 140×60px and under 10KB, 20KB or 50KB. Remove the paper background and download a transparent PNG or white JPG. Runs locally, no upload.
+- [Image Resizer](https://letitedit.com/media-and-motion/image-resizer/): Resize images to exact pixel sizes for social media, forms and documents. Batch processing with ZIP download, fit/fill/stretch modes and JPG, PNG or WebP output. No upload.
+- [Image Converter](https://letitedit.com/media-and-motion/image-converter/): Convert images between JPG, PNG and WebP in batch with quality control, transparency background choice and ZIP download. Runs locally in your browser, no upload.
+- [HEIC to JPG Converter](https://letitedit.com/media-and-motion/heic-to-jpg/): Convert HEIC/HEIF iPhone photos to JPG or PNG in batch using native browser decoding, with ZIP download and honest unsupported-browser guidance. No upload.
 - [Image to Video Generator](https://letitedit.com/media-and-motion/image-to-video/): Turn photos into a video with music in your browser. Choose a Reels, TikTok, Shorts, feed, square or YouTube size, set photo timing, motion and transitions, add music, and export a real MP4 or WebM file locally. No upload.
-- [Screen Recorder](https://letitedit.com/media-and-motion/screen-recorder/): Record your screen, browser tab or application window in your browser. Add microphone or system audio and a webcam overlay, pause and resume, then preview and download the recording. Consent before upload.
-- [Video Compressor](https://letitedit.com/media-and-motion/video-compressor/): Compress MP4, WebM, MOV, M4V and MKV videos in your browser. Choose High, Balanced or Smallest File, set a target bitrate or file size, resize, keep the audio and download a genuinely re-encoded MP4 or WebM file. Consent before upload.
+- [Screen Recorder](https://letitedit.com/media-and-motion/screen-recorder/): Record your screen on desktop, or webcam-only and voice-only on any device including phones. Local preview and download, no upload.
+- [Video Compressor](https://letitedit.com/media-and-motion/video-compressor/): Compress video to an exact MB target for Discord, WhatsApp or email, or by quality mode. Re-encoded MP4 or WebM locally, no upload.
 - [Video Converter](https://letitedit.com/media-and-motion/video-converter/): Convert video to MP4, WebM, MOV or MKV, or extract MP3 audio in your browser. Choose codec, resolution, quality and audio settings, then download a genuinely re-encoded file. No upload, no account.
 - [Video Cropper](https://letitedit.com/media-and-motion/video-cropper/): Crop videos online for free. Select custom crop areas or use aspect ratio presets for YouTube, Instagram and TikTok. Preview and download your cropped video.
 - [Video Editor](https://letitedit.com/media-and-motion/video-editor/): A simple, touch-first video editor in your browser. Upload a video, pick a moment, add text, music, filters or motion, then export a real MP4 or WebM. Files never leave your device.
@@ -31,18 +35,32 @@ Canonical site: https://letitedit.com/
 - [Photo to Profile Picture](https://letitedit.com/media-and-motion/photo-to-profile-picture/): Convert a photo into a profile picture in your browser. Face-aware crop, platform sizes, colour or transparent background, circle PNG and light enhancement. No upload.
 - [Animated Text Generator](https://letitedit.com/media-and-motion/animated-text-generator/): Create animated text in your browser with multiple layers, 131 presets, 140 fonts and 34 templates. Export GIF, WebM, MP4 where supported, PNG, SVG or a PNG sequence. No upload.
 - [PDF Editor](https://letitedit.com/media-and-motion/pdf-editor/): Edit a PDF in your browser. Cover text and add replacement text, highlight, underline, strike, draw freehand ink and add shapes, lines and arrows. Detect page fonts, move and resize edits, undo and redo, then export a flattened PDF that is reopened and verified.
+- [PDF Merger](https://letitedit.com/media-and-motion/pdf-merger/): Merge multiple PDF files into one document in your browser. Reorder files, keep selectable text and download the combined PDF. No upload and no account.
+- [PDF Splitter](https://letitedit.com/media-and-motion/pdf-splitter/): Split a PDF by page ranges, extract selected pages into one PDF, or save every page as its own PDF in a ZIP. Runs locally in your browser with no upload.
+- [PDF Compressor](https://letitedit.com/media-and-motion/pdf-compressor/): Compress a PDF to a target size such as 100KB, 200KB, 500KB or 1MB in your browser. Efficient re-save keeps selectable text; image rebuilds are clearly labelled. No upload.
+- [JPG to PDF Converter](https://letitedit.com/media-and-motion/jpg-to-pdf/): Convert JPG, PNG and WebP images into a PDF in your browser. Reorder images, choose A4, Letter or fit-image page size, orientation and margins. No upload.
+- [PDF to JPG Converter](https://letitedit.com/media-and-motion/pdf-to-jpg/): Convert PDF pages to JPG or PNG images in your browser. Choose pages, resolution from 72 to 300 DPI and JPG quality; multiple pages download as a ZIP. No upload.
+- [PDF Organizer](https://letitedit.com/media-and-motion/pdf-organizer/): Reorder, rotate and delete PDF pages in your browser with thumbnails and touch-friendly controls. Download a reorganized PDF with selectable text kept. No upload.
 - [Word Counter & Text Analyzer](https://letitedit.com/media-and-motion/word-counter/): Count words, characters, sentences and paragraphs as you type, or import TXT, DOCX and PDF files. Analyse selected text, repeated words, vocabulary frequency and approximate parts of speech, then download a TXT or PDF report. Processing stays in the browser.
 - [Text to Handwriting Converter](https://letitedit.com/media-and-motion/text-to-handwriting/): Turn typed text into handwriting on lined, grid, dotted or blank paper. Choose from 108 handwriting fonts and 20 paper designs, write in Arabic, Urdu, Persian, Hebrew, Chinese, Japanese, Korean, Hindi, Bengali, Punjabi, Russian and more with automatic right-to-left layout, preview every page, and export a multi-page PDF that matches the preview. Import TXT, DOCX or PDF text, or upload your own font, all processed locally.
+- [MP4 to MP3 Converter](https://letitedit.com/media-and-motion/mp4-to-mp3/): Extract audio from MP4, MOV, WebM or MKV video to MP3, WAV or M4A in your browser. Bitrate and trim controls, no upload.
+- [Video to GIF Maker](https://letitedit.com/media-and-motion/video-to-gif/): Turn a short video clip into an animated GIF in your browser. Trim start and duration, set fps and width, preview and download. No upload.
+- [QR Code Generator](https://letitedit.com/media-and-motion/qr-code-generator/): Create static QR codes for URLs, Wi-Fi, contact cards, WhatsApp, email and SMS in your browser. No expiry, no tracking, PNG and SVG download.
+- [Resume Builder](https://letitedit.com/media-and-motion/resume-builder/): ATS-friendly resume builder with three templates and free real-text PDF and DOCX export. No sign-up, data stays in your browser.
+- [JSON Formatter & Validator](https://letitedit.com/media-and-motion/json-formatter/): Format, validate, minify and sort JSON locally with line and column error locations. No upload.
+- [Age Calculator](https://letitedit.com/media-and-motion/age-calculator/): Exact age in years, months and days from date of birth, with total days, weekday born, age on any date and next birthday countdown.
+- [CGPA Calculator](https://letitedit.com/media-and-motion/cgpa-calculator/): Credit-weighted CGPA calculator for 4.0 and 5.0 scales with letter grades, percentage approximation and marks percentage mode.
 
 ## Live categories
 
-- [Image & Photo Editing](https://letitedit.com/categories/image-photo-editing/): Compress, edit, resize and clean up images in your browser. Photo editing, image compression and AI background removal, with documented limits and consent before upload.
+- [Image & Photo Editing](https://letitedit.com/categories/image-photo-editing/): Edit, compress, resize and convert images in your browser: photo editor, exact-KB compressor, signature resizer, batch resizer and converter, HEIC to JPG and AI background removal with consent before upload.
 - [Video Editing](https://letitedit.com/categories/video-editing/): Explore LetitEdit video editing tools. Trim a video in your browser, keep or remove a section, and download a real MP4 or WebM file without uploading it.
 - [Audio & Music Editing](https://letitedit.com/categories/audio-music-editing/): Trim, merge and convert audio in your browser. Cut a waveform, join tracks with gaps or crossfades, or convert to MP3, WAV, FLAC, M4A, OGG or AIFF. Consent before upload.
 - [Face & Portrait Editing](https://letitedit.com/categories/face-portrait-editing/): Seven free on-device tools for passport photos, face blur, portrait background blur and replacement, profile crops, illustrated avatars and profile pictures.
 - [Animation & Motion Graphics](https://letitedit.com/categories/animation-motion-graphics/): Create animated text and motion graphics in your browser. Explore live tools, honest export limits and practical guides for GIF, WebM and kinetic typography.
-- [PDF & Document Editing](https://letitedit.com/categories/pdf-document-editing/): Edit and annotate PDFs in your browser. Cover text, add replacement text, highlight, underline, strike, draw freehand ink and add shapes, then export a flattened PDF. Font detection and a reopen-verified export.
+- [PDF & Document Editing](https://letitedit.com/categories/pdf-document-editing/): Eight live PDF and document tools: editor, merger, splitter, compressor, organizer, JPG-to-PDF, PDF-to-JPG and an ATS-friendly resume builder with PDF and DOCX export. All in your browser.
 - [Text & Writing Editing](https://letitedit.com/categories/text-writing-editing/): Count and analyse words in TXT, DOCX and PDF files, and convert text into handwriting on 20 paper designs. All processing stays in the browser.
+- [QR, Barcode & Utility Design](https://letitedit.com/categories/qr-barcode-utility-design/): Four live browser utilities: a static QR code generator for Wi-Fi, vCard and WhatsApp, a JSON formatter and validator, an exact age calculator and a credit-weighted CGPA calculator. All local, no account.
 
 ## How-to guides
 
@@ -85,7 +103,7 @@ Canonical site: https://letitedit.com/
 
 ## Site pages
 
-- [All categories](https://letitedit.com/categories/): Directory of the category pages.
+- [Live categories](https://letitedit.com/categories/): Directory of categories with live tools.
 - [How-to guides](https://letitedit.com/how-to/): Practical task guides for images, audio and video.
 - [About LetitEdit](https://letitedit.com/about/): How the site is organised and how the tools are built.
 - [FAQ](https://letitedit.com/faq/): Answers about accounts, file handling and tool availability.
@@ -95,10 +113,11 @@ Canonical site: https://letitedit.com/
 - [Contact](https://letitedit.com/contact/): Contact information.
 - [Privacy Policy](https://letitedit.com/privacy-policy/): How data is handled.
 - [Terms of Service](https://letitedit.com/terms-of-service/): Terms for using the site.
+- [Open-source licences](https://letitedit.com/licenses/): Third-party libraries and models used by the tools, with licences.
 
 ## Notes
 
 - Tool pages document their own formats, limits and processing behaviour.
-- 27 tools are live across 7 categories. Roadmap categories remain public for navigation but are not indexed until they contain a live tool.
+- 44 tools are live across 8 categories. Roadmap categories are not promoted in navigation and are not indexed until they contain a live tool.
 - XML sitemap: https://letitedit.com/sitemap.xml
 - Robots policy: https://letitedit.com/robots.txt

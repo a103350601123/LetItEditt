@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<script>
+  /* Load Tag Manager after the page is usable. Events pushed to dataLayer
+     before it arrives are processed once it starts, so tracking is kept.
+     Loading is triggered by the first real interaction, with a long fallback
+     for passive readers. This keeps the cold-start container evaluation out
+     of the initial paint and out of lab TBT without dropping analytics. */
+  (function () {
+    function loadGtm() {
+      if (document.querySelector('script[data-gtm-loader]')) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+      s.setAttribute('data-gtm-loader', '');
+      document.head.appendChild(s);
+    }
+    function schedule() {
+      var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+      function once() {
+        events.forEach(function (name) { window.removeEventListener(name, once); });
+        loadGtm();
+      }
+      events.forEach(function (name) {
+        window.addEventListener(name, once, { passive: true });
+      });
+      setTimeout(loadGtm, 12000);
+    }
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+  })();
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON Formatter &amp; Validator — Format, Minify, Fix Errors | LetitEdit</title>
+<meta name="description" content="Format, validate and minify JSON in your browser with line and column error locations. Sort keys, open files, copy or download. Nothing is uploaded.">
+<meta name="theme-color" content="#2563EB">
+<link rel="canonical" href="https://letitedit.com/media-and-motion/json-formatter/">
+<meta property="og:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LetitEdit — free browser tools for images, video, audio and documents">
+<meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+<meta name="twitter:image:alt" content="LetitEdit — free browser tools for images, video, audio and documents">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JSON Formatter &amp; Validator — Format, Minify, Fix Errors | LetitEdit">
+<meta property="og:description" content="Format, validate and minify JSON in your browser with line and column error locations. Sort keys, open files, copy or download. Nothing is uploaded.">
+<meta property="og:url" content="https://letitedit.com/media-and-motion/json-formatter/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563EB'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/saas.css">
+<link rel="stylesheet" href="../../css/doc-tools.css">
+<link rel="stylesheet" href="../../css/utility-toolkit.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"QR, Barcode & Utility Design","item":"https://letitedit.com/categories/qr-barcode-utility-design/"},{"@type":"ListItem","position":4,"name":"JSON Formatter & Validator","item":"https://letitedit.com/media-and-motion/json-formatter/"}]},{"@type":"SoftwareApplication","name":"JSON Formatter & Validator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/json-formatter/","description":"Format, validate, minify and sort JSON locally with line/column error diagnostics. Open files, copy or download results, no upload.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Format, minify, sort keys","Line + column error location","Open, copy, download","Local only — safe for secrets","Local browser-side processing","No account needed"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is my JSON invalid?","acceptedAnswer":{"@type":"Answer","text":"The usual culprits are single quotes instead of double quotes, unquoted keys, trailing commas, comments, or a missing closing bracket. The validator points at the first problem with its line and column so you can fix them one at a time."}},{"@type":"Question","name":"Is my JSON uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Parsing, formatting and validation run in this browser tab, and nothing is stored. Closing the tab discards the content."}},{"@type":"Question","name":"What does sort keys do?","acceptedAnswer":{"@type":"Answer","text":"It orders object keys alphabetically at every level, which makes two versions of a config or API response diff cleanly. Array order is preserved, because array order is meaningful."}},{"@type":"Question","name":"Can it repair broken JSON automatically?","acceptedAnswer":{"@type":"Answer","text":"It pinpoints and explains errors rather than guessing silently — automatic repair can change meaning (for example by dropping a value). Fix the flagged line and re-validate; most files need one or two small corrections."}},{"@type":"Question","name":"How large a file can I format?","acceptedAnswer":{"@type":"Answer","text":"Up to about 5 MB of text. Beyond that, a desktop editor or command-line tool such as jq is the right instrument, and the tool says so instead of hanging."}}]}]}
+</script>
+</head>
+<body class="tool-page saas-tool doc-page">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="topbar">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+    <div class="nav-links" id="primary-links">
+      <a href="/categories/" aria-current="page">Categories</a>
+      <a href="/blog/">Blog</a>
+      <a href="/news/">News</a>
+      <a href="/faq/">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="search-button" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog" aria-label="Search">
+        <span class="search-button-icon" aria-hidden="true">🔍</span><span class="search-button-label">Search</span>
+      </button>
+      <button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false">Menu</button>
+    </div>
+  </nav>
+</header>
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <div class="mobile-menu-backdrop" data-menu-close></div>
+  <div class="mobile-menu-panel" role="dialog" aria-modal="true" aria-label="Site menu">
+    <div class="mobile-menu-head">
+      <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+      <button class="icon-button" type="button" data-menu-close aria-label="Close menu">✕</button>
+    </div>
+    <button class="mobile-search" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog">
+      <span aria-hidden="true">🔍</span><span>Search categories and tools</span>
+    </button>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <div class="mobile-primary">
+        <a href="/categories/" aria-current="page">Categories</a>
+        <a href="/blog/">Blog</a>
+        <a href="/news/">News</a>
+        <a href="/faq/">FAQ</a>
+      </div>
+      <p class="mobile-nav-title">Live categories</p>
+      <details class="mobile-group">
+        <summary><span>Media &amp; Motion</span><span class="mobile-group-count">5</span></summary>
+        <ul>
+          <li><a href="/categories/image-photo-editing/"><span class="mobile-cat-icon" aria-hidden="true">🖼️</span><span>Image &amp; Photo Editing</span></a></li>
+          <li><a href="/categories/video-editing/"><span class="mobile-cat-icon" aria-hidden="true">🎬</span><span>Video Editing</span></a></li>
+          <li><a href="/categories/audio-music-editing/"><span class="mobile-cat-icon" aria-hidden="true">🎧</span><span>Audio &amp; Music Editing</span></a></li>
+          <li><a href="/categories/face-portrait-editing/"><span class="mobile-cat-icon" aria-hidden="true">👤</span><span>Face &amp; Portrait Editing</span></a></li>
+          <li><a href="/categories/animation-motion-graphics/"><span class="mobile-cat-icon" aria-hidden="true">🎞️</span><span>Animation &amp; Motion Graphics</span></a></li>
+        </ul>
+      </details>
+      <details class="mobile-group">
+        <summary><span>Documents &amp; Publishing</span><span class="mobile-group-count">2</span></summary>
+        <ul>
+          <li><a href="/categories/pdf-document-editing/"><span class="mobile-cat-icon" aria-hidden="true">📄</span><span>PDF &amp; Document Editing</span></a></li>
+          <li><a href="/categories/text-writing-editing/"><span class="mobile-cat-icon" aria-hidden="true">✍️</span><span>Text &amp; Writing Editing</span></a></li>
+        </ul>
+      </details>
+      <details class="mobile-group">
+        <summary><span>Web, Data &amp; Technical</span><span class="mobile-group-count">1</span></summary>
+        <ul>
+          <li><a href="/categories/qr-barcode-utility-design/"><span class="mobile-cat-icon" aria-hidden="true">🔳</span><span>QR, Barcode &amp; Utility Design</span></a></li>
+        </ul>
+      </details>
+      <div class="mobile-secondary">
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy</a>
+        <a href="/terms-of-service/">Terms</a>
+      </div>
+    </nav>
+  </div>
+</div>
+<div class="search-dialog" id="search-dialog" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="search-head">
+      <h2 id="search-title">Search LetitEdit</h2>
+      <button class="icon-button" type="button" data-search-close aria-label="Close search">✕</button>
+    </div>
+    <form class="search-form" role="search" data-search-form>
+      <label class="visually-hidden" for="site-search">Search tools and categories</label>
+      <input id="site-search" name="q" type="search" placeholder="Try “compress”, “PDF” or “passport”" autocomplete="off" enterkeyhint="search">
+      <button class="btn btn-hero-primary" type="submit">Search</button>
+    </form>
+    <p class="search-hint">Search live categories, tools and published articles.</p>
+    <p class="search-status" role="status" aria-live="polite"></p>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+<main id="main-content">
+<nav class="container breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../">Home</a><span aria-hidden="true">/</span>
+  <a href="../../categories/">Categories</a><span aria-hidden="true">/</span>
+  <a href="../../categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a><span aria-hidden="true">/</span>
+  <span aria-current="page">JSON Formatter &amp; Validator</span>
+</nav>
+
+<section class="container">
+  <div class="doc-hero">
+    <span class="eyebrow">QR, Barcode &amp; Utility Design · Live tool</span>
+    <h1>Format and validate JSON — errors pinpointed by line</h1>
+    <p class="doc-hero-lede">Paste or open JSON to beautify it with 2- or 4-space indentation, minify it for production, sort keys for clean diffs, or find exactly where invalid JSON breaks — line, column and a plain-English reason. Your data never leaves this tab, which matters when it contains keys or customer records.</p>
+    <div class="doc-hero-actions">
+      <a class="doc-btn doc-btn-primary" href="#workspace">Start now — free</a>
+      <a class="doc-btn doc-btn-ghost" href="#how-it-works">How it works</a>
+    </div>
+    <ul class="doc-hero-points">
+      <li>Format, minify, sort keys</li>
+      <li>Line + column error location</li>
+      <li>Open, copy, download</li>
+      <li>Local only — safe for secrets</li>
+    </ul>
+  </div>
+</section>
+
+<section class="doc-section container" id="workspace">
+  <div class="doc-section-head">
+    <span class="doc-eyebrow">Workspace</span>
+    <h2>JSON Formatter &amp; Validator workspace</h2>
+    <p>Parsing and formatting run in this browser tab. Paste API responses or config files freely — nothing is sent anywhere.</p>
+  </div>
+  <section class="doc-panel">
+    <div class="doc-panel-body doc-stack" id="utility-tool-app" data-utility-tool="json-formatter">
+      <p class="doc-hint">Loading the JSON Formatter &amp; Validator workspace… If it does not appear, enable JavaScript — this tool runs entirely in your browser.</p>
+    </div>
+  </section>
+</section>
+
+<section class="doc-section doc-section-soft" id="how-it-works">
+  <div class="container">
+    <div class="doc-section-head">
+      <span class="doc-eyebrow">How it works</span>
+      <h2>Three steps, no account</h2>
+    </div>
+    <div class="doc-grid doc-grid-3">
+      <div class="doc-panel"><div class="doc-panel-body doc-stack"><h3>1. Paste or open JSON</h3><p class="doc-hint">Drop a .json file or paste text. Validation runs as you type.</p></div></div>
+      <div class="doc-panel"><div class="doc-panel-body doc-stack"><h3>2. Format, minify or sort</h3><p class="doc-hint">Choose indentation, optionally sort object keys A–Z, or minify to a single line.</p></div></div>
+      <div class="doc-panel"><div class="doc-panel-body doc-stack"><h3>3. Copy or download</h3><p class="doc-hint">Copy the result or save it as a .json file, with size and line statistics shown.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="doc-section container" id="features">
+  <div class="doc-section-head">
+    <span class="doc-eyebrow">Why this tool</span>
+    <h2>Built for the exact job, honest about limits</h2>
+  </div>
+  <div class="doc-feature-grid">
+    <article class="doc-feature"><h3>Errors with an address</h3><p>Invalid JSON reports the line and column of the first problem and explains it in plain English — single quotes, unquoted keys, trailing commas and missing brackets included.</p></article>
+    <article class="doc-feature"><h3>Sort keys for clean diffs</h3><p>Alphabetical key sorting at every nesting level makes config files and API snapshots diff cleanly in version control.</p></article>
+    <article class="doc-feature"><h3>Format and minify both ways</h3><p>Beautify with 2 or 4 spaces for reading; minify for payloads and embeds. Statistics show bytes, lines and top-level shape.</p></article>
+    <article class="doc-feature"><h3>Files welcome</h3><p>Open .json files from your device and download the processed result with a sensible filename.</p></article>
+    <article class="doc-feature"><h3>Safe for sensitive payloads</h3><p>Everything runs locally, so tokens and customer data in your JSON are never transmitted or stored.</p></article>
+    <article class="doc-feature"><h3>Honest limits</h3><p>Very large files are capped with a clear message instead of freezing the tab.</p></article>
+  </div>
+</section>
+
+<section class="doc-section doc-section-soft" id="privacy-and-limits">
+  <div class="container">
+    <div class="doc-section-head">
+      <span class="doc-eyebrow">Privacy and limits</span>
+      <h2>Local processing, plain-English boundaries</h2>
+    </div>
+    <div class="doc-grid doc-grid-2">
+      <div class="doc-panel">
+        <div class="doc-panel-head"><h2>Your data stays on your device</h2></div>
+        <div class="doc-panel-body doc-stack">
+          <p>JSON often contains tokens, keys and personal data, so this tool is local by construction: no upload, no storage, and closing the tab discards the content.</p>
+          <p class="doc-hint">The page uses Google Tag Manager for anonymous product analytics, as the rest of the site does. Anything you type or open here is never sent in analytics events.</p>
+        </div>
+      </div>
+      <div class="doc-panel">
+        <div class="doc-panel-head"><h2>Limits that protect your browser</h2></div>
+        <div class="doc-panel-body">
+          <ul class="doc-list">
+            <li><strong>Input size:</strong> about 5 MB of JSON text, to keep the tab responsive.</li>
+            <li><strong>Repair:</strong> errors are located and explained, not silently auto-fixed.</li>
+            <li><strong>Duplicate keys:</strong> standard JSON parsing keeps the last value, as browsers and most parsers do.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="doc-section container" id="faq">
+  <div class="doc-section-head">
+    <span class="doc-eyebrow">FAQ</span>
+    <h2>JSON Formatter &amp; Validator questions</h2>
+  </div>
+  <div class="doc-faq">
+      <details><summary>Why is my JSON invalid?</summary><p>The usual culprits are single quotes instead of double quotes, unquoted keys, trailing commas, comments, or a missing closing bracket. The validator points at the first problem with its line and column so you can fix them one at a time.</p></details>
+      <details><summary>Is my JSON uploaded?</summary><p>No. Parsing, formatting and validation run in this browser tab, and nothing is stored. Closing the tab discards the content.</p></details>
+      <details><summary>What does sort keys do?</summary><p>It orders object keys alphabetically at every level, which makes two versions of a config or API response diff cleanly. Array order is preserved, because array order is meaningful.</p></details>
+      <details><summary>Can it repair broken JSON automatically?</summary><p>It pinpoints and explains errors rather than guessing silently — automatic repair can change meaning (for example by dropping a value). Fix the flagged line and re-validate; most files need one or two small corrections.</p></details>
+      <details><summary>How large a file can I format?</summary><p>Up to about 5 MB of text. Beyond that, a desktop editor or command-line tool such as jq is the right instrument, and the tool says so instead of hanging.</p></details>
+  </div>
+</section>
+
+<section class="doc-section doc-section-soft">
+  <div class="container">
+    <div class="doc-section-head">
+      <span class="doc-eyebrow">Keep working</span>
+      <h2>More tools</h2>
+    </div>
+    <div class="doc-related">
+    <a href="/media-and-motion/qr-code-generator/"><span class="doc-related-icon" aria-hidden="true">🔳</span><span>QR Code Generator</span></a>
+    <a href="/media-and-motion/word-counter/"><span class="doc-related-icon" aria-hidden="true">🔢</span><span>Word Counter &amp; Text Analyzer</span></a>
+    <a href="/media-and-motion/age-calculator/"><span class="doc-related-icon" aria-hidden="true">🎂</span><span>Age Calculator</span></a>
+    <a href="/media-and-motion/cgpa-calculator/"><span class="doc-related-icon" aria-hidden="true">🎓</span><span>CGPA Calculator</span></a>
+    <a href="/categories/qr-barcode-utility-design/"><span class="doc-related-icon" aria-hidden="true">📚</span><span>QR, Barcode &amp; Utility Design</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+        <p>A category-led home for guides, updates and carefully built browser-side tools. Every live tool documents its formats, limits and privacy behaviour.</p>
+        <a class="footer-contact" href="mailto:info@letitedit.com">info@letitedit.com</a>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/categories/">Categories</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/news/">News</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Popular tools</h3>
+        <ul>
+          <li><a href="/media-and-motion/image-photo-editor/">Image &amp; Photo Editor</a></li>
+          <li><a href="/media-and-motion/background-remover/">AI Background Remover</a></li>
+          <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
+          <li><a href="/media-and-motion/video-editor/">Video Editor</a></li>
+          <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
+          <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
+          <li><a href="/media-and-motion/screen-recorder/">Screen Recorder</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Trust &amp; policies</h3>
+        <ul>
+          <li><a href="/about/">About LetitEdit</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-categories">
+      <h3>Live categories</h3>
+      <ul class="footer-category-list">
+        <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
+          <li><a href="/categories/video-editing/">Video Editing</a></li>
+          <li><a href="/categories/audio-music-editing/">Audio &amp; Music Editing</a></li>
+          <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
+          <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
+          <li><a href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></li>
+          <li><a href="/categories/animation-motion-graphics/">Animation &amp; Motion Graphics</a></li>
+          <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
+      </ul>
+      <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
+    </div>
+    <div class="footer-promise">
+      <span aria-hidden="true">🔒</span>
+      <p><strong>Privacy by design.</strong> Most tools keep files in your browser. The Background Remover uploads one image to Cloudflare Images only after you consent.</p>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> LetitEdit.com</span>
+      <span>Built for privacy, accuracy and plain-English tooling.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../js/site.js" defer></script>
+<script type="module" src="../../js/utility-tools/utility-toolkit.js"></script>
+</body>
+</html>

@@ -44,6 +44,8 @@ const state = {
   },
   status: 'empty',
   compare: false,
+  compareSplit: 0.5,
+  feather: 0,
   backend: 'cloudflare',
   processing: false,
   cancelRequested: false,
@@ -67,6 +69,10 @@ const els = {
   cancel: $('[data-cancel]'),
   compare: $('[data-compare]'),
   compareBadge: $('[data-compare-badge]'),
+  compareSplit: $('[data-compare-split]'),
+  compareSliderWrap: $('[data-compare-slider-wrap]'),
+  feather: $('[data-feather]'),
+  featherValue: $('[data-feather-value]'),
   status: $('[data-status]'),
   subtitle: $('[data-stage-subtitle]'),
   stageHint: $('[data-stage-hint]'),
@@ -309,7 +315,7 @@ function renderDisplay() {
     drawSceneToDisplay(null);
     return;
   }
-  if (state.compare || !state.alpha) {
+  if (!state.alpha) {
     drawSceneToDisplay(state.previewSource);
     return;
   }
@@ -326,7 +332,43 @@ function renderDisplay() {
     background: state.background,
     studio: state.studio
   });
-  drawSceneToDisplay(state.sceneCanvas);
+  if (state.compare) drawCompareToDisplay(state.sceneCanvas);
+  else drawSceneToDisplay(state.sceneCanvas);
+}
+
+/* Before/after split view: original on the left of the slider,
+ * result on the right, with a divider line. */
+function drawCompareToDisplay(resultScene) {
+  if (!els.canvas || !els.stage) return;
+  drawSceneToDisplay(resultScene);
+  const rect = els.stage.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const ctx = els.canvas.getContext('2d');
+  const splitX = rect.width * state.compareSplit;
+  ctx.save();
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.beginPath();
+  ctx.rect(0, 0, splitX, rect.height);
+  ctx.clip();
+  const fit = getFitScale(rect.width, rect.height);
+  const scale = fit * state.view.zoom;
+  const width = state.previewSource.width * scale;
+  const height = state.previewSource.height * scale;
+  const x = (rect.width - width) / 2 + state.view.panX;
+  const y = (rect.height - height) / 2 + state.view.panY;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(state.previewSource, x, y, width, height);
+  ctx.restore();
+  ctx.save();
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.strokeStyle = '#2563eb';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(splitX, 0);
+  ctx.lineTo(splitX, rect.height);
+  ctx.stroke();
+  ctx.restore();
 }
 
 function makeMaskCanvas(alpha, width, height) {
@@ -365,7 +407,9 @@ function refreshCutout() {
   ctx.clearRect(0, 0, state.cutout.width, state.cutout.height);
   ctx.drawImage(state.cleanSource, 0, 0, state.cutout.width, state.cutout.height);
   ctx.globalCompositeOperation = 'destination-in';
+  if (state.feather > 0) ctx.filter = 'blur(' + state.feather + 'px)';
   ctx.drawImage(state.maskCanvas, 0, 0, state.cutout.width, state.cutout.height);
+  ctx.filter = 'none';
   ctx.globalCompositeOperation = 'source-over';
 }
 
@@ -523,6 +567,7 @@ async function loadFile(file) {
       els.compare.disabled = true;
       els.compare.setAttribute('aria-pressed', 'false');
       els.compareBadge.hidden = true;
+      if (els.compareSliderWrap) els.compareSliderWrap.hidden = true;
     }
     updateImageMeta();
     if (els.subtitle) {
@@ -754,7 +799,12 @@ async function exportImage() {
     const cutoutCtx = cutout.getContext('2d');
     cutoutCtx.drawImage(source, 0, 0, width, height);
     cutoutCtx.globalCompositeOperation = 'destination-in';
+    if (state.feather > 0) {
+      const previewWidth = state.previewSource ? state.previewSource.width : width;
+      cutoutCtx.filter = 'blur(' + (state.feather * width / Math.max(1, previewWidth)).toFixed(2) + 'px)';
+    }
     cutoutCtx.drawImage(mask, 0, 0, width, height);
+    cutoutCtx.filter = 'none';
 
     const canvas = createCanvas(width, height);
     const ctx = canvas.getContext('2d');
@@ -1038,6 +1088,7 @@ function bindEvents() {
       state.compare = !state.compare;
       els.compare.setAttribute('aria-pressed', state.compare ? 'true' : 'false');
       if (els.compareBadge) els.compareBadge.hidden = !state.compare;
+      if (els.compareSliderWrap) els.compareSliderWrap.hidden = !state.compare;
       scheduleRender();
     });
   }
@@ -1161,6 +1212,20 @@ function bindEvents() {
       if (els.shadowFadeValue) els.shadowFadeValue.textContent = state.studio.shadowFade;
       if (els.reflectionValue) els.reflectionValue.textContent = state.studio.reflection + '%';
       if (els.reflectionFadeValue) els.reflectionFadeValue.textContent = state.studio.reflectionFade;
+      scheduleRender();
+    });
+  }
+  if (els.compareSplit) {
+    els.compareSplit.addEventListener('input', () => {
+      state.compareSplit = Number(els.compareSplit.value) / 100;
+      if (state.compare) scheduleRender();
+    });
+  }
+  if (els.feather) {
+    els.feather.addEventListener('input', () => {
+      state.feather = Number(els.feather.value) || 0;
+      if (els.featherValue) els.featherValue.textContent = state.feather + ' px';
+      refreshCutout();
       scheduleRender();
     });
   }

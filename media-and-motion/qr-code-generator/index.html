@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<script>
+  /* Load Tag Manager after the page is usable. Events pushed to dataLayer
+     before it arrives are processed once it starts, so tracking is kept.
+     Loading is triggered by the first real interaction, with a long fallback
+     for passive readers. This keeps the cold-start container evaluation out
+     of the initial paint and out of lab TBT without dropping analytics. */
+  (function () {
+    function loadGtm() {
+      if (document.querySelector('script[data-gtm-loader]')) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRTFBNML';
+      s.setAttribute('data-gtm-loader', '');
+      document.head.appendChild(s);
+    }
+    function schedule() {
+      var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+      function once() {
+        events.forEach(function (name) { window.removeEventListener(name, once); });
+        loadGtm();
+      }
+      events.forEach(function (name) {
+        window.addEventListener(name, once, { passive: true });
+      });
+      setTimeout(loadGtm, 12000);
+    }
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+  })();
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Code Generator — Wi-Fi, vCard, WhatsApp, No Expiry | LetitEdit</title>
+<meta name="description" content="Create static QR codes for a URL, Wi-Fi network, contact card, WhatsApp chat, email or SMS. Generated in your browser, no expiry, no tracking, download PNG or SVG.">
+<meta name="theme-color" content="#2563EB">
+<link rel="canonical" href="https://letitedit.com/media-and-motion/qr-code-generator/">
+<meta property="og:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LetitEdit — free browser tools for images, video, audio and documents">
+<meta name="twitter:image" content="https://letitedit.com/assets/og-letitedit.jpg">
+<meta name="twitter:image:alt" content="LetitEdit — free browser tools for images, video, audio and documents">
+<meta property="og:type" content="website">
+<meta property="og:title" content="QR Code Generator — Wi-Fi, vCard, WhatsApp, No Expiry | LetitEdit">
+<meta property="og:description" content="Create static QR codes for a URL, Wi-Fi network, contact card, WhatsApp chat, email or SMS. Generated in your browser, no expiry, no tracking, download PNG or SVG.">
+<meta property="og:url" content="https://letitedit.com/media-and-motion/qr-code-generator/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563EB'/%3E%3Cpath d='M6 17V7h3l3 5 3-5h3v10' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/saas.css">
+<link rel="stylesheet" href="../../css/doc-tools.css">
+<link rel="stylesheet" href="../../css/utility-toolkit.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"QR, Barcode & Utility Design","item":"https://letitedit.com/categories/qr-barcode-utility-design/"},{"@type":"ListItem","position":4,"name":"QR Code Generator","item":"https://letitedit.com/media-and-motion/qr-code-generator/"}]},{"@type":"SoftwareApplication","name":"QR Code Generator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/qr-code-generator/","description":"Generate static QR codes for URLs, Wi-Fi, vCard contacts, WhatsApp, email and SMS in your browser. No expiry, no tracking, PNG and SVG download.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["URL, Wi-Fi, vCard, WhatsApp","Static — no expiry or tracking","PNG + SVG download","Generated locally, no upload","Local browser-side processing","No account needed"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do these QR codes expire?","acceptedAnswer":{"@type":"Answer","text":"No. They are static codes: the URL, Wi-Fi details or contact data are encoded in the pattern itself. There is no redirect server that could expire, charge you or track scans. The code works until the destination itself changes."}},{"@type":"Question","name":"Is my Wi-Fi password sent to a server?","acceptedAnswer":{"@type":"Answer","text":"No — generation happens in your browser. But understand what a Wi-Fi QR code is: the password is stored inside it in readable form, so anyone who scans it can see and reuse the password. Only display it where that is acceptable."}},{"@type":"Question","name":"Which error-correction level should I choose?","acceptedAnswer":{"@type":"Answer","text":"M suits most uses. Choose Q or H for print that may get scuffed, folded or partially covered; choose L for the smallest, simplest pattern when the code will be large and clean. Higher levels make the pattern denser."}},{"@type":"Question","name":"Why does the tool warn about my colours?","acceptedAnswer":{"@type":"Answer","text":"Scanners need strong contrast between dark and light modules. Light colours on white, or two similar colours, scan unreliably. Dark modules on a light background with a contrast ratio above about 4:1 is the safe zone."}},{"@type":"Question","name":"PNG or SVG?","acceptedAnswer":{"@type":"Answer","text":"PNG is ready to print or share at the size you choose. SVG scales to any size without blurring, which suits signage and design tools. Both contain the identical code."}},{"@type":"Question","name":"How much text can a code hold?","acceptedAnswer":{"@type":"Answer","text":"This generator makes codes up to version 10 — roughly 200–270 bytes at medium error correction, less at high. URLs, Wi-Fi details and contact cards fit comfortably; long paragraphs do not, and the tool says so plainly instead of producing an unreadable code."}}]}]}
+</script>
+</head>
+<body class="tool-page saas-tool doc-page">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="topbar">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+    <div class="nav-links" id="primary-links">
+      <a href="/categories/" aria-current="page">Categories</a>
+      <a href="/blog/">Blog</a>
+      <a href="/news/">News</a>
+      <a href="/faq/">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="search-button" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog" aria-label="Search">
+        <span class="search-button-icon" aria-hidden="true">🔍</span><span class="search-button-label">Search</span>
+      </button>
+      <button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false">Menu</button>
+    </div>
+  </nav>
+</header>
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <div class="mobile-menu-backdrop" data-menu-close></div>
+  <div class="mobile-menu-panel" role="dialog" aria-modal="true" aria-label="Site menu">
+    <div class="mobile-menu-head">
+      <a class="brand" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+      <button class="icon-button" type="button" data-menu-close aria-label="Close menu">✕</button>
+    </div>
+    <button class="mobile-search" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-dialog">
+      <span aria-hidden="true">🔍</span><span>Search categories and tools</span>
+    </button>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <div class="mobile-primary">
+        <a href="/categories/" aria-current="page">Categories</a>
+        <a href="/blog/">Blog</a>
+        <a href="/news/">News</a>
+        <a href="/faq/">FAQ</a>
+      </div>
+      <p class="mobile-nav-title">Live categories</p>
+      <details class="mobile-group">
+        <summary><span>Media &amp; Motion</span><span class="mobile-group-count">5</span></summary>
+        <ul>
+          <li><a href="/categories/image-photo-editing/"><span class="mobile-cat-icon" aria-hidden="true">🖼️</span><span>Image &amp; Photo Editing</span></a></li>
+          <li><a href="/categories/video-editing/"><span class="mobile-cat-icon" aria-hidden="true">🎬</span><span>Video Editing</span></a></li>
+          <li><a href="/categories/audio-music-editing/"><span class="mobile-cat-icon" aria-hidden="true">🎧</span><span>Audio &amp; Music Editing</span></a></li>
+          <li><a href="/categories/face-portrait-editing/"><span class="mobile-cat-icon" aria-hidden="true">👤</span><span>Face &amp; Portrait Editing</span></a></li>
+          <li><a href="/categories/animation-motion-graphics/"><span class="mobile-cat-icon" aria-hidden="true">🎞️</span><span>Animation &amp; Motion Graphics</span></a></li>
+        </ul>
+      </details>
+      <details class="mobile-group">
+        <summary><span>Documents &amp; Publishing</span><span class="mobile-group-count">2</span></summary>
+        <ul>
+          <li><a href="/categories/pdf-document-editing/"><span class="mobile-cat-icon" aria-hidden="true">📄</span><span>PDF &amp; Document Editing</span></a></li>
+          <li><a href="/categories/text-writing-editing/"><span class="mobile-cat-icon" aria-hidden="true">✍️</span><span>Text &amp; Writing Editing</span></a></li>
+        </ul>
+      </details>
+      <details class="mobile-group">
+        <summary><span>Web, Data &amp; Technical</span><span class="mobile-group-count">1</span></summary>
+        <ul>
+          <li><a href="/categories/qr-barcode-utility-design/"><span class="mobile-cat-icon" aria-hidden="true">🔳</span><span>QR, Barcode &amp; Utility Design</span></a></li>
+        </ul>
+      </details>
+      <div class="mobile-secondary">
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy</a>
+        <a href="/terms-of-service/">Terms</a>
+      </div>
+    </nav>
+  </div>
+</div>
+<div class="search-dialog" id="search-dialog" hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="search-head">
+      <h2 id="search-title">Search LetitEdit</h2>
+      <button class="icon-button" type="button" data-search-close aria-label="Close search">✕</button>
+    </div>
+    <form class="search-form" role="search" data-search-form>
+      <label class="visually-hidden" for="site-search">Search tools and categories</label>
+      <input id="site-search" name="q" type="search" placeholder="Try “compress”, “PDF” or “passport”" autocomplete="off" enterkeyhint="search">
+      <button class="btn btn-hero-primary" type="submit">Search</button>
+    </form>
+    <p class="search-hint">Search live categories, tools and published articles.</p>
+    <p class="search-status" role="status" aria-live="polite"></p>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+<main id="main-content">
+<nav class="container breadcrumbs" aria-label="Breadcrumb">
+  <a href="../../">Home</a><span aria-hidden="true">/</span>
+  <a href="../../categories/">Categories</a><span aria-hidden="true">/</span>
+  <a href="../../categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a><span aria-hidden="true">/</span>
+  <span aria-current="page">QR Code Generator</span>
+</nav>
+
+<section class="container">
+  <div class="doc-hero">
+    <span class="eyebrow">QR, Barcode &amp; Utility Design · Live tool</span>
+    <h1>Create a QR code that never expires — no sign-up</h1>
+    <p class="doc-hero-lede">Make QR codes for your shop Wi-Fi, business card, menu link or WhatsApp number. The code is static — the content is encoded in the pattern itself, with no redirect server — so it cannot expire, cannot be switched off, and scans are not tracked. Everything is generated in this browser tab; your Wi-Fi password is never sent anywhere.</p>
+    <div class="doc-hero-actions">
+      <a class="doc-btn doc-btn-primary" href="#workspace">Start now — free</a>
+      <a class="doc-btn doc-btn-ghost" href="#how-it-works">How it works</a>
+    </div>
+    <ul class="doc-hero-points">
+      <li>URL, Wi-Fi, vCard, WhatsApp</li>
+      <li>Static — no expiry or tracking</li>
+      <li>PNG + SVG download</li>
+      <li>Generated locally, no upload</li>
+    </ul>
+  </div>
+</section>
+
+<section class="doc-section container" id="workspace">
+  <div class="doc-section-head">
+    <span class="doc-eyebrow">Workspace</span>
+    <h2>QR Code Generator workspace</h2>
+    <p>The code updates as you type and is generated entirely in this browser tab. Nothing — including a Wi-Fi password — is sent to LetitEdit or any QR service.</p>
+  </div>
+  <section class="doc-panel">
+    <div class="doc-panel-body doc-stack" id="utility-tool-app" data-utility-tool="qr-code-generator">
+      <p class="doc-hint">Loading the QR Code Generator workspace… If it does not appear, enable JavaScript — this tool runs entirely in your browser.</p>
+    </div>
+  </section>
+</section>
+
+<section class="doc-section doc-section-soft" id="how-it-works">
+  <div class="container">
+    <div class="doc-section-head">
+      <span class="doc-eyebrow">How it works</span>
+      <h2>Three steps, no account</h2>
+    </div>
+    <div class="doc-grid doc-grid-3">
+      <div class="doc-panel"><div class="doc-panel-body doc-stack"><h3>1. Choose a type</h3><p class="doc-hint">URL, plain text, Wi-Fi, contact card (vCard), WhatsApp, email, SMS or phone call. Each type shows only the fields it needs.</p></div></div>
+      <div class="doc-panel"><div class="doc-panel-body doc-stack"><h3>2. Style it safely</h3><p class="doc-hint">Pick a size, error-correction level and colours. The tool warns when contrast is too low for reliable scanning.</p></div></div>
+      <div class="doc-panel"><div class="doc-panel-body doc-stack"><h3>3. Download PNG or SVG</h3><p class="doc-hint">PNG for print and sharing, SVG for crisp scaling at any size. Test-scan with your phone before printing a batch.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="doc-section container" id="features">
+  <div class="doc-section-head">
+    <span class="doc-eyebrow">Why this tool</span>
+    <h2>Built for the exact job, honest about limits</h2>
+  </div>
+  <div class="doc-feature-grid">
+    <article class="doc-feature"><h3>Static means no expiry</h3><p>Dynamic QR services route scans through their server and can expire, paywall or track them. These codes encode the destination directly, so they keep working as long as the destination does.</p></article>
+    <article class="doc-feature"><h3>Wi-Fi without typing passwords</h3><p>Guests scan once and join. The password is encoded in the code itself — convenient, and exactly why you should treat a printed Wi-Fi code like the password written down.</p></article>
+    <article class="doc-feature"><h3>Contact cards that save themselves</h3><p>The vCard type stores name, phone, email, company and website in the standard format phones offer to save as a contact.</p></article>
+    <article class="doc-feature"><h3>WhatsApp click-to-chat</h3><p>Encode a wa.me link with an optional pre-filled message for shop counters, packaging and business cards.</p></article>
+    <article class="doc-feature"><h3>Scannability guardrails</h3><p>Contrast is measured as you pick colours, the quiet zone is always included, and higher error correction keeps codes readable when printed small or slightly damaged.</p></article>
+    <article class="doc-feature"><h3>Private by construction</h3><p>No external QR API is called. The encoder is part of this page, so codes work offline once loaded and nothing you type leaves the tab.</p></article>
+  </div>
+</section>
+
+<section class="doc-section doc-section-soft" id="privacy-and-limits">
+  <div class="container">
+    <div class="doc-section-head">
+      <span class="doc-eyebrow">Privacy and limits</span>
+      <h2>Local processing, plain-English boundaries</h2>
+    </div>
+    <div class="doc-grid doc-grid-2">
+      <div class="doc-panel">
+        <div class="doc-panel-head"><h2>Your data stays on your device</h2></div>
+        <div class="doc-panel-body doc-stack">
+          <p>QR generation runs locally with an encoder bundled with this site. A Wi-Fi QR code contains your network password in readable form: anyone who scans or photographs it can read the password, so only share it where you would share the password itself.</p>
+          <p class="doc-hint">The page uses Google Tag Manager for anonymous product analytics, as the rest of the site does. Anything you type or open here is never sent in analytics events.</p>
+        </div>
+      </div>
+      <div class="doc-panel">
+        <div class="doc-panel-head"><h2>Limits that protect your browser</h2></div>
+        <div class="doc-panel-body">
+          <ul class="doc-list">
+            <li><strong>Capacity:</strong> up to version 10 codes (about 271 bytes at level L, 213 at M, 151 at Q, 119 at H). Longer content is rejected with the exact byte count.</li>
+            <li><strong>Static only:</strong> no scan tracking, no editable destinations, no analytics — by design. If you need those, you need a dynamic QR service and its trade-offs.</li>
+            <li><strong>Wi-Fi codes:</strong> contain the password in readable form. Treat printed copies like the password itself.</li>
+            <li><strong>Scanning:</strong> depends on print size, contrast and camera quality. Always test-scan before printing in quantity.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="doc-section container" id="faq">
+  <div class="doc-section-head">
+    <span class="doc-eyebrow">FAQ</span>
+    <h2>QR Code Generator questions</h2>
+  </div>
+  <div class="doc-faq">
+      <details><summary>Do these QR codes expire?</summary><p>No. They are static codes: the URL, Wi-Fi details or contact data are encoded in the pattern itself. There is no redirect server that could expire, charge you or track scans. The code works until the destination itself changes.</p></details>
+      <details><summary>Is my Wi-Fi password sent to a server?</summary><p>No — generation happens in your browser. But understand what a Wi-Fi QR code is: the password is stored inside it in readable form, so anyone who scans it can see and reuse the password. Only display it where that is acceptable.</p></details>
+      <details><summary>Which error-correction level should I choose?</summary><p>M suits most uses. Choose Q or H for print that may get scuffed, folded or partially covered; choose L for the smallest, simplest pattern when the code will be large and clean. Higher levels make the pattern denser.</p></details>
+      <details><summary>Why does the tool warn about my colours?</summary><p>Scanners need strong contrast between dark and light modules. Light colours on white, or two similar colours, scan unreliably. Dark modules on a light background with a contrast ratio above about 4:1 is the safe zone.</p></details>
+      <details><summary>PNG or SVG?</summary><p>PNG is ready to print or share at the size you choose. SVG scales to any size without blurring, which suits signage and design tools. Both contain the identical code.</p></details>
+      <details><summary>How much text can a code hold?</summary><p>This generator makes codes up to version 10 — roughly 200–270 bytes at medium error correction, less at high. URLs, Wi-Fi details and contact cards fit comfortably; long paragraphs do not, and the tool says so plainly instead of producing an unreadable code.</p></details>
+  </div>
+</section>
+
+<section class="doc-section doc-section-soft">
+  <div class="container">
+    <div class="doc-section-head">
+      <span class="doc-eyebrow">Keep working</span>
+      <h2>More tools</h2>
+    </div>
+    <div class="doc-related">
+    <a href="/media-and-motion/resume-builder/"><span class="doc-related-icon" aria-hidden="true">📄</span><span>Resume Builder</span></a>
+    <a href="/media-and-motion/json-formatter/"><span class="doc-related-icon" aria-hidden="true">{ }</span><span>JSON Formatter &amp; Validator</span></a>
+    <a href="/media-and-motion/age-calculator/"><span class="doc-related-icon" aria-hidden="true">🎂</span><span>Age Calculator</span></a>
+    <a href="/media-and-motion/cgpa-calculator/"><span class="doc-related-icon" aria-hidden="true">🎓</span><span>CGPA Calculator</span></a>
+    <a href="/categories/qr-barcode-utility-design/"><span class="doc-related-icon" aria-hidden="true">📚</span><span>QR, Barcode &amp; Utility Design</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="LetitEdit home"><span class="brand-mark" aria-hidden="true"><span class="brand-mark-letter">L</span></span><span>LetitEdit</span></a>
+        <p>A category-led home for guides, updates and carefully built browser-side tools. Every live tool documents its formats, limits and privacy behaviour.</p>
+        <a class="footer-contact" href="mailto:info@letitedit.com">info@letitedit.com</a>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/categories/">Categories</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/news/">News</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Popular tools</h3>
+        <ul>
+          <li><a href="/media-and-motion/image-photo-editor/">Image &amp; Photo Editor</a></li>
+          <li><a href="/media-and-motion/background-remover/">AI Background Remover</a></li>
+          <li><a href="/media-and-motion/image-size-compressor/">Image Size Compressor</a></li>
+          <li><a href="/media-and-motion/video-editor/">Video Editor</a></li>
+          <li><a href="/media-and-motion/video-trimmer/">Video Trimmer</a></li>
+          <li><a href="/media-and-motion/audio-trimmer/">Audio Trimmer</a></li>
+          <li><a href="/media-and-motion/screen-recorder/">Screen Recorder</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Trust &amp; policies</h3>
+        <ul>
+          <li><a href="/about/">About LetitEdit</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-categories">
+      <h3>Live categories</h3>
+      <ul class="footer-category-list">
+        <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
+          <li><a href="/categories/video-editing/">Video Editing</a></li>
+          <li><a href="/categories/audio-music-editing/">Audio &amp; Music Editing</a></li>
+          <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
+          <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
+          <li><a href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></li>
+          <li><a href="/categories/animation-motion-graphics/">Animation &amp; Motion Graphics</a></li>
+          <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
+      </ul>
+      <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
+    </div>
+    <div class="footer-promise">
+      <span aria-hidden="true">🔒</span>
+      <p><strong>Privacy by design.</strong> Most tools keep files in your browser. The Background Remover uploads one image to Cloudflare Images only after you consent.</p>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> LetitEdit.com</span>
+      <span>Built for privacy, accuracy and plain-English tooling.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../js/site.js" defer></script>
+<script type="module" src="../../js/utility-tools/utility-toolkit.js"></script>
+</body>
+</html>

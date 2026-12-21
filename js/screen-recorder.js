@@ -1,10 +1,20 @@
-/* LetitEdit Screen Recorder — browser-side screen, microphone and webcam capture.
+/* LetitEdit Screen Recorder — browser-side screen, webcam and voice capture.
  *
- * Everything happens in this tab: getDisplayMedia() asks the browser for a
- * screen/window/tab stream, getUserMedia() adds an optional microphone and
- * webcam, the Web Audio API mixes audio sources, and MediaRecorder writes the
- * final file. Nothing is uploaded and no recording is stored outside the page.
+ * Everything happens in this tab. Screen mode uses getDisplayMedia() for a
+ * screen/window/tab stream; Webcam-only and Voice-only modes use
+ * getUserMedia() only, so they can work where screen capture is missing
+ * (for example on phones). The Web Audio API mixes audio sources and
+ * MediaRecorder writes the final file. Nothing is uploaded and no recording
+ * is stored outside the page.
  */
+
+const AUDIO_CANDIDATES = [
+  { mime: 'audio/webm;codecs=opus', label: 'WebM audio \u00b7 Opus', format: 'WebM audio', ext: 'webm' },
+  { mime: 'audio/mp4;codecs=mp4a.40.2', label: 'MP4 audio \u00b7 AAC', format: 'MP4 audio', ext: 'm4a' },
+  { mime: 'audio/mp4', label: 'MP4 audio', format: 'MP4 audio', ext: 'm4a' },
+  { mime: 'audio/ogg;codecs=opus', label: 'OGG audio \u00b7 Opus', format: 'OGG audio', ext: 'ogg' },
+  { mime: 'audio/webm', label: 'WebM audio', format: 'WebM audio', ext: 'webm' }
+];
 
 const CANDIDATES = [
   { mime: 'video/webm;codecs=vp9,opus', label: 'WebM · VP9 + Opus', format: 'WebM', ext: 'webm' },
@@ -59,6 +69,16 @@ const els = {
   audioSupport: document.querySelector('[data-audio-support]'),
   result: document.querySelector('[data-result]'),
   resultVideo: document.querySelector('[data-result-video]'),
+  resultAudioPlayer: document.querySelector('[data-result-audio-player]'),
+  modeRadios: Array.from(document.querySelectorAll('input[name="sr-mode"]')),
+  modeNote: document.querySelector('[data-mode-note]'),
+  screenUnavailable: document.querySelector('[data-screen-unavailable]'),
+  placeholderTitle: document.querySelector('[data-placeholder-title]'),
+  placeholderSub: document.querySelector('[data-placeholder-sub]'),
+  panelIntro: document.querySelector('[data-panel-intro]'),
+  videoSettings: document.querySelector('[data-video-settings]'),
+  audioSettings: document.querySelector('[data-audio-settings]'),
+  webcamSettings: document.querySelector('[data-webcam-settings]'),
   resultName: document.querySelector('[data-result-name]'),
   resultFormat: document.querySelector('[data-result-format]'),
   resultDuration: document.querySelector('[data-result-duration]'),
@@ -78,14 +98,24 @@ const caps = {
   capture: false,
   mic: false,
   webcam: false,
+  overlay: false,
   mime: '',
   format: '',
   ext: '',
-  label: ''
+  label: '',
+  audioMime: '',
+  audioFormat: '',
+  audioExt: '',
+  audioLabel: ''
 };
 
 const state = {
   phase: 'idle',
+  mode: 'screen',
+  recordKind: 'video',
+  recordExt: '',
+  resultWidth: 0,
+  resultHeight: 0,
   recorder: null,
   displayStream: null,
   displayVideo: null,
@@ -223,7 +253,10 @@ function detectCapabilities() {
   caps.recorder = typeof window.MediaRecorder === 'function';
   caps.capture = typeof HTMLCanvasElement === 'function' && typeof HTMLCanvasElement.prototype.captureStream === 'function';
   caps.mic = Boolean(navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === 'function');
-  caps.webcam = caps.mic && caps.capture;
+  /* Webcam-only needs just the camera; the overlay additionally needs a
+   * canvas capture stream to composite screen + camera. */
+  caps.webcam = caps.mic;
+  caps.overlay = caps.mic && caps.capture;
 
   if (caps.recorder) {
     for (const candidate of CANDIDATES) {
@@ -241,16 +274,37 @@ function detectCapabilities() {
         break;
       }
     }
+    for (const candidate of AUDIO_CANDIDATES) {
+      let supported = false;
+      try {
+        supported = window.MediaRecorder.isTypeSupported(candidate.mime);
+      } catch (error) {
+        supported = false;
+      }
+      if (supported) {
+        caps.audioMime = candidate.mime;
+        caps.audioFormat = candidate.format;
+        caps.audioExt = candidate.ext;
+        caps.audioLabel = candidate.label;
+        break;
+      }
+    }
   }
 
+  /* A missing getDisplayMedia only disables Screen mode; it is explained
+   * beside the mode selector instead of blocking the whole tool. */
   const problems = [];
-  if (!caps.secure) problems.push('Screen capture needs HTTPS (or localhost). Open this page over a secure connection.');
-  if (!caps.display) problems.push('This browser does not provide screen capture (getDisplayMedia). Use a desktop version of Chrome, Edge, Firefox or Safari.');
+  if (!caps.secure) problems.push('Camera, microphone and screen capture need HTTPS (or localhost). Open this page over a secure connection.');
   if (!caps.recorder) problems.push('This browser does not support MediaRecorder, so the recording cannot be saved.');
-  if (caps.recorder && !caps.mime) problems.push('No supported recording format was found. Try another browser.');
+  if (caps.recorder && !caps.mime && !caps.audioMime) problems.push('No supported recording format was found. Try another browser.');
+  if (!caps.display && !caps.mic) problems.push('This browser provides neither screen capture (getDisplayMedia) nor camera/microphone access (getUserMedia), so no recording mode can start.');
   if (!caps.capture) {
     /* Not fatal for screen-only recording, but the overlay is impossible. */
     els.webcam.title = 'This browser cannot combine a webcam overlay with the screen recording.';
+  }
+  if (!caps.display && state.mode === 'screen' && caps.mic) {
+    /* Land on a mode that can actually run, e.g. on a phone. */
+    state.mode = 'webcam';
   }
 
   if (problems.length) {
@@ -265,24 +319,93 @@ function detectCapabilities() {
     els.support.hidden = true;
   }
 
-  els.formatNote.textContent = caps.mime
-    ? `This browser records ${caps.label}. The extension always matches the real file type.`
-    : 'No recording format is available in this browser.';
-
-  els.webcam.disabled = !caps.webcam;
-  els.mic.disabled = !caps.mic;
   els.micDevice.disabled = !caps.mic;
   els.micVolume.disabled = !caps.mic;
+  applyModeUi();
 
   const canStart = capsReady();
   els.start.disabled = !canStart;
   if (!canStart) {
     els.start.setAttribute('aria-describedby', 'sr-support-note');
+  } else {
+    els.start.removeAttribute('aria-describedby');
   }
 }
 
-function capsReady() {
-  return caps.secure && caps.display && caps.recorder && Boolean(caps.mime);
+function modeFormat(mode) {
+  if (mode === 'voice') {
+    if (caps.audioMime) {
+      return { mime: caps.audioMime, label: caps.audioLabel, format: caps.audioFormat, ext: caps.audioExt, kind: 'audio' };
+    }
+    /* Some browsers only expose a video container to MediaRecorder; an
+     * audio-only stream in it is still labelled by its real container. */
+    return { mime: caps.mime, label: caps.label, format: caps.format, ext: caps.ext, kind: 'audio' };
+  }
+  return { mime: caps.mime, label: caps.label, format: caps.format, ext: caps.ext, kind: 'video' };
+}
+
+function applyModeUi() {
+  const mode = state.mode;
+  for (const radio of els.modeRadios) {
+    radio.checked = radio.value === mode;
+    radio.disabled =
+      state.phase !== 'idle' ||
+      (radio.value === 'screen' && !caps.display) ||
+      (radio.value !== 'screen' && !caps.mic);
+  }
+  if (els.screenUnavailable) els.screenUnavailable.hidden = caps.display;
+
+  const notes = {
+    screen: 'Screen mode asks the browser which screen, window or tab to share. Microphone and webcam overlay are optional.',
+    webcam: 'Webcam-only mode records your camera with getUserMedia \u2014 no screen capture is requested. Microphone audio is optional.',
+    voice: 'Voice-only mode records microphone audio with getUserMedia \u2014 no picture and no screen capture. The microphone is required.'
+  };
+  if (els.modeNote) els.modeNote.textContent = notes[mode] || notes.screen;
+
+  const placeholders = {
+    screen: ['Your screen preview appears here', 'Click Start recording to choose a screen, window or browser tab. The browser asks for your permission first.'],
+    webcam: ['Your camera preview appears here', 'Click Start recording and allow camera access. No screen is captured in this mode.'],
+    voice: ['Voice-only recording', 'No picture is captured. Click Start recording and allow microphone access; the level meter shows your voice.']
+  };
+  const placeholder = placeholders[mode] || placeholders.screen;
+  if (els.placeholderTitle) els.placeholderTitle.textContent = placeholder[0];
+  if (els.placeholderSub) els.placeholderSub.textContent = placeholder[1];
+  if (els.panelIntro) {
+    els.panelIntro.textContent =
+      mode === 'screen'
+        ? 'Choose your settings, click Start recording, then pick a screen, window or tab in the browser dialog. Nothing is captured until you allow it.'
+        : mode === 'webcam'
+          ? 'Choose your settings, click Start recording, then allow camera access. Nothing is captured until you allow it.'
+          : 'Click Start recording, then allow microphone access. Nothing is captured until you allow it.';
+  }
+
+  if (els.videoSettings) els.videoSettings.hidden = mode === 'voice';
+  if (els.webcamSettings) els.webcamSettings.hidden = mode !== 'screen';
+  if (els.systemAudio) els.systemAudio.disabled = mode !== 'screen';
+  if (els.mic) {
+    if (mode === 'voice') {
+      els.mic.checked = true;
+      els.mic.disabled = true;
+    } else {
+      els.mic.disabled = !caps.mic;
+    }
+  }
+  if (els.webcam) els.webcam.disabled = !caps.overlay || mode !== 'screen';
+
+  const format = modeFormat(mode);
+  els.formatNote.textContent = format.mime
+    ? `This browser records ${format.label} in this mode. The extension always matches the real file type.`
+    : 'No recording format is available in this browser for this mode.';
+
+  if (mode !== 'screen') els.webcamPreview.hidden = true;
+  if (state.phase === 'idle') els.start.disabled = !capsReady();
+}
+
+function capsReady(mode = state.mode) {
+  if (!caps.secure || !caps.recorder) return false;
+  if (mode === 'screen') return caps.display && Boolean(caps.mime);
+  if (mode === 'webcam') return caps.mic && Boolean(caps.mime);
+  return caps.mic && Boolean(caps.audioMime || caps.mime);
 }
 
 /* ------------------------------------------------------------------ */
@@ -325,10 +448,21 @@ function setPhase(phase) {
 }
 
 function refreshStatus(extra) {
+  const mode = (state.settings && state.settings.mode) || state.mode;
+  const starting = {
+    screen: 'Waiting for screen permission…',
+    webcam: 'Waiting for camera permission…',
+    voice: 'Waiting for microphone permission…'
+  };
+  const recording = {
+    screen: 'Recording your screen',
+    webcam: 'Recording your webcam',
+    voice: 'Recording your voice'
+  };
   const messages = {
     idle: 'Ready to record',
-    starting: 'Waiting for screen permission…',
-    recording: state.micMuted ? 'Recording · microphone muted' : 'Recording your screen',
+    starting: starting[mode] || starting.screen,
+    recording: state.micMuted ? 'Recording · microphone muted' : recording[mode] || recording.screen,
     paused: 'Recording paused',
     stopping: 'Finishing the recording…',
     ready: 'Recording ready'
@@ -380,15 +514,17 @@ function screenError(error) {
 /* ------------------------------------------------------------------ */
 
 function readSettings() {
+  const mode = state.mode;
   return {
+    mode,
     resolution: els.resolution.value,
     fps: Number(els.fps.value) || 30,
     quality: els.quality.value,
-    systemAudio: els.systemAudio.checked,
-    mic: els.mic.checked && caps.mic,
+    systemAudio: mode === 'screen' && els.systemAudio.checked,
+    mic: mode === 'voice' ? caps.mic : els.mic.checked && caps.mic,
     micDevice: els.micDevice.value,
     micVolume: clamp(Number(els.micVolume.value) / 100 || 0, 0, 1),
-    webcam: els.webcam.checked && caps.webcam,
+    webcam: mode === 'screen' && els.webcam.checked && caps.overlay,
     webcamPosition: activePosition(),
     webcamSize: clamp(Number(els.webcamSize.value) || 28, 18, 45),
     webcamShape: els.webcamShape.value === 'rectangle' ? 'rectangle' : 'circle'
@@ -420,7 +556,8 @@ function applyWebcamPreview() {
   const frame = els.webcamPreview;
   if (!frame) return;
   const hasStream = Boolean(state.webcamStream && state.webcamStream.getVideoTracks().length);
-  frame.hidden = !hasStream;
+  frame.hidden = !hasStream || state.mode !== 'screen';
+  if (state.mode !== 'screen') return;
   if (!hasStream) return;
 
   const rect = els.stage.getBoundingClientRect();
@@ -451,7 +588,7 @@ function attachWebcamStream(stream) {
 }
 
 async function ensureWebcam() {
-  if (!caps.webcam) {
+  if (!caps.mic) {
     els.webcam.checked = false;
     showError('This browser does not support webcam capture.');
     return false;
@@ -481,7 +618,7 @@ async function ensureWebcam() {
     return false;
   } finally {
     state.webcamBusy = false;
-    els.webcam.disabled = !caps.webcam || state.phase !== 'idle';
+    els.webcam.disabled = !caps.overlay || state.phase !== 'idle' || state.mode !== 'screen';
   }
 }
 
@@ -769,63 +906,131 @@ function updateCapturedLine() {
 /* ------------------------------------------------------------------ */
 
 async function startRecording() {
-  if (state.starting || !capsReady() || state.phase !== 'idle') return;
+  if (state.starting || state.phase !== 'idle') return;
+  const settings = readSettings();
+  const mode = settings.mode;
+  if (!capsReady(mode)) {
+    showError(
+      mode === 'screen'
+        ? 'Screen mode is unavailable because this browser does not provide screen capture (getDisplayMedia). Try Webcam only or Voice only, or use a desktop browser for screen capture.'
+        : 'This mode needs camera/microphone access (getUserMedia) and MediaRecorder, which this browser does not provide.'
+    );
+    return;
+  }
   state.starting = true;
   clearMessages();
   discardResult();
   setPhase('starting');
-  refreshStatus('Waiting for you to choose a screen, window or tab…');
+  refreshStatus(
+    mode === 'screen'
+      ? 'Waiting for you to choose a screen, window or tab…'
+      : mode === 'webcam'
+        ? 'Waiting for camera permission…'
+        : 'Waiting for microphone permission…'
+  );
   els.start.disabled = true;
 
-  const settings = readSettings();
   let displayStream = null;
   let micStream = null;
   const warnings = [];
+  let source = { width: 0, height: 0 };
+  let primaryTrack = null;
 
-  try {
-    displayStream = await requestDisplay(settings);
-  } catch (error) {
-    state.starting = false;
-    setPhase('idle');
-    showError(screenError(error));
-    return;
-  }
-
-  const displayTracks = displayStream ? displayStream.getVideoTracks() : [];
-  if (!displayTracks.length) {
+  const failStart = (message) => {
     stopStream(displayStream);
+    stopStream(micStream);
+    if (mode !== 'screen') {
+      stopStream(state.webcamStream);
+      state.webcamStream = null;
+    }
+    state.micStream = null;
+    state.displayStream = null;
+    cleanupAudio();
+    stopComposition();
     state.starting = false;
     setPhase('idle');
-    showError('The browser returned a screen stream without a video track. Please try again.');
-    return;
-  }
-
-  state.displayStream = displayStream;
-  state.displayVideo = els.screen;
-  els.screen.srcObject = displayStream;
-  els.screen.hidden = false;
-  els.placeholder.hidden = true;
-  els.stage.classList.add('has-stream');
-  await els.screen.play().catch(() => {});
-
-  try {
-    await waitForVideo(els.screen);
-  } catch (error) {
-    stopStream(displayStream);
-    cleanupAfterFailure();
-    state.starting = false;
-    setPhase('idle');
-    showError('The screen capture started but no picture arrived. Stop other screen-sharing apps and try again.');
-    return;
-  }
-
-  const source = {
-    width: els.screen.videoWidth || displayTracks[0].getSettings().width || 1280,
-    height: els.screen.videoHeight || displayTracks[0].getSettings().height || 720
+    applyModeUi();
+    showError(message);
   };
 
-  if (settings.systemAudio && displayStream.getAudioTracks().length === 0) {
-    warnings.push('No system or tab audio track was provided by the browser. Your browser or the selected source does not offer audio capture.');
+  if (mode === 'screen') {
+    try {
+      displayStream = await requestDisplay(settings);
+    } catch (error) {
+      state.starting = false;
+      setPhase('idle');
+      applyModeUi();
+      showError(screenError(error));
+      return;
+    }
+
+    const displayTracks = displayStream ? displayStream.getVideoTracks() : [];
+    if (!displayTracks.length) {
+      stopStream(displayStream);
+      state.starting = false;
+      setPhase('idle');
+      applyModeUi();
+      showError('The browser returned a screen stream without a video track. Please try again.');
+      return;
+    }
+    primaryTrack = displayTracks[0];
+    state.displayStream = displayStream;
+    state.displayVideo = els.screen;
+    els.screen.srcObject = displayStream;
+    els.screen.hidden = false;
+    els.placeholder.hidden = true;
+    els.stage.classList.add('has-stream');
+    await els.screen.play().catch(() => {});
+
+    try {
+      await waitForVideo(els.screen);
+    } catch (error) {
+      stopStream(displayStream);
+      cleanupAfterFailure();
+      state.starting = false;
+      setPhase('idle');
+      applyModeUi();
+      showError('The screen capture started but no picture arrived. Stop other screen-sharing apps and try again.');
+      return;
+    }
+
+    source = {
+      width: els.screen.videoWidth || displayTracks[0].getSettings().width || 1280,
+      height: els.screen.videoHeight || displayTracks[0].getSettings().height || 720
+    };
+
+    if (settings.systemAudio && displayStream.getAudioTracks().length === 0) {
+      warnings.push('No system or tab audio track was provided by the browser. Your browser or the selected source does not offer audio capture.');
+    }
+  } else if (mode === 'webcam') {
+    /* Webcam-only: getUserMedia camera, never getDisplayMedia. */
+    const ready = await ensureWebcam();
+    if (!ready || !state.webcamStream || !state.webcamStream.getVideoTracks().length) {
+      state.starting = false;
+      setPhase('idle');
+      applyModeUi();
+      if (els.error.hidden) {
+        showError('The webcam could not start. Allow camera access for this site, then try again.');
+      }
+      return;
+    }
+    primaryTrack = state.webcamStream.getVideoTracks()[0];
+    els.screen.srcObject = state.webcamStream;
+    els.screen.hidden = false;
+    els.placeholder.hidden = true;
+    els.stage.classList.add('has-stream');
+    await els.screen.play().catch(() => {});
+    try {
+      await waitForVideo(els.screen);
+    } catch (error) {
+      failStart('The camera started but no picture arrived. Check that another app is not using the camera, then try again.');
+      return;
+    }
+    const trackSettings = primaryTrack.getSettings ? primaryTrack.getSettings() : {};
+    source = {
+      width: els.screen.videoWidth || trackSettings.width || 1280,
+      height: els.screen.videoHeight || trackSettings.height || 720
+    };
   }
 
   if (settings.mic) {
@@ -834,6 +1039,15 @@ async function startRecording() {
       state.micStream = micStream;
       refreshDevices();
     } catch (error) {
+      if (mode === 'voice') {
+        const name = error && error.name ? error.name : '';
+        failStart(
+          name === 'NotAllowedError' || name === 'SecurityError'
+            ? 'Microphone access was denied, and voice-only recording cannot continue without it. Allow the microphone for this site in your browser settings, then try again.'
+            : 'No usable microphone was found, and voice-only recording cannot continue without it. Connect a microphone, then try again.'
+        );
+        return;
+      }
       const name = error && error.name ? error.name : '';
       if (name === 'NotAllowedError' || name === 'SecurityError') {
         warnings.push('Microphone access was denied. Recording continues without the microphone.');
@@ -846,7 +1060,7 @@ async function startRecording() {
     }
   }
 
-  if (settings.webcam) {
+  if (mode === 'screen' && settings.webcam) {
     const ready = await ensureWebcam();
     if (!ready) {
       settings.webcam = false;
@@ -854,24 +1068,47 @@ async function startRecording() {
     }
   }
 
-  const audio = await buildAudioMix(displayStream, micStream, settings);
+  const audio = await buildAudioMix(mode === 'screen' ? displayStream : null, micStream, settings);
   const audioTracks = audio.tracks || [];
   state.outputAudioCount = audioTracks.length;
   state.audioDetected = false;
   state.levelPeak = 0;
+
+  if (mode === 'voice' && !audioTracks.length) {
+    failStart('The microphone started but produced no audio track, so there is nothing to record. Try again or choose another microphone.');
+    return;
+  }
 
   const audioProblem = settings.systemAudio && !audio.hasSystem && settings.mic && !audio.hasMic;
   if (audioProblem) {
     warnings.push('Neither microphone nor system audio was available, so this recording has no sound.');
   }
 
+  const format = modeFormat(mode);
   let outputStream = null;
   let captured = '';
   let width = source.width;
   let height = source.height;
 
   try {
-    if (settings.webcam) {
+    if (mode === 'voice') {
+      outputStream = new MediaStream(audioTracks);
+      width = 0;
+      height = 0;
+      captured = `Voice only \u00b7 ${format.format}`;
+      primaryTrack = micStream ? micStream.getAudioTracks()[0] : audioTracks[0];
+    } else if (mode === 'webcam') {
+      const requested = targetSize(source, settings.resolution);
+      width = requested.width;
+      height = requested.height;
+      outputStream = new MediaStream([primaryTrack, ...audioTracks]);
+      captured = `Webcam ${source.width} \u00d7 ${source.height} \u00b7 ${settings.fps} fps requested \u00b7 ${format.format}`;
+      if (requested.width !== source.width || requested.height !== source.height) {
+        captured += ' (camera size kept; live camera tracks are not resized here)';
+        width = source.width;
+        height = source.height;
+      }
+    } else if (settings.webcam) {
       const composition = startComposition(settings);
       width = composition.canvas.width;
       height = composition.canvas.height;
@@ -879,38 +1116,33 @@ async function startRecording() {
       if (!videoTrack) throw new Error('The browser could not capture the composition canvas.');
       state.compositionTrack = videoTrack;
       outputStream = new MediaStream([videoTrack, ...audioTracks]);
-      captured = `Captured ${width} × ${height} · ${settings.fps} fps · ${caps.format} with webcam overlay`;
+      captured = `Captured ${width} \u00d7 ${height} \u00b7 ${settings.fps} fps \u00b7 ${format.format} with webcam overlay`;
     } else {
-      await applyScreenConstraints(displayTracks[0], settings, source);
-      const applied = displayTracks[0].getSettings();
+      const displayTrack = displayStream.getVideoTracks()[0];
+      await applyScreenConstraints(displayTrack, settings, source);
+      const applied = displayTrack.getSettings();
       width = applied.width || source.width;
       height = applied.height || source.height;
       const appliedFps = Math.round(applied.frameRate || settings.fps);
-      outputStream = new MediaStream([displayTracks[0], ...audioTracks]);
-      captured = `Captured ${width} × ${height} · ${appliedFps} fps · ${caps.format}`;
+      outputStream = new MediaStream([displayTrack, ...audioTracks]);
+      captured = `Captured ${width} \u00d7 ${height} \u00b7 ${appliedFps} fps \u00b7 ${format.format}`;
       const requested = targetSize(source, settings.resolution);
       if (settings.resolution !== 'source' && requested.height < source.height && height > requested.height + 2) {
         captured += ' (source size kept; this browser cannot resize a live screen capture)';
       }
     }
   } catch (error) {
-    stopStream(displayStream);
-    stopStream(micStream);
-    stopStream(state.webcamStream);
-    state.webcamStream = null;
-    state.micStream = null;
-    state.displayStream = null;
-    cleanupAudio();
-    stopComposition();
-    state.starting = false;
-    setPhase('idle');
-    showError(error && error.message ? error.message : 'The recording could not be prepared.');
+    failStart(error && error.message ? error.message : 'The recording could not be prepared.');
     return;
   }
 
   state.settings = settings;
-  state.recordMime = caps.mime;
-  state.formatLabel = caps.label;
+  state.recordMime = format.mime;
+  state.formatLabel = format.label;
+  state.recordKind = format.kind;
+  state.recordExt = format.ext;
+  state.resultWidth = width;
+  state.resultHeight = height;
   state.captured = captured;
   state.elapsed = 0;
   state.segmentStart = 0;
@@ -921,26 +1153,20 @@ async function startRecording() {
   state.measuredFps = 0;
   state.levelPeak = 0;
 
-  const videoBitrate = bitrateFor(width, height, settings.fps, settings.quality);
   let recorder = null;
   try {
-    recorder = new MediaRecorder(outputStream, {
-      mimeType: caps.mime,
-      videoBitsPerSecond: videoBitrate,
-      audioBitsPerSecond: 128000
-    });
+    recorder = new MediaRecorder(
+      outputStream,
+      mode === 'voice'
+        ? { mimeType: format.mime, audioBitsPerSecond: 128000 }
+        : {
+            mimeType: format.mime,
+            videoBitsPerSecond: bitrateFor(width, height, settings.fps, settings.quality),
+            audioBitsPerSecond: 128000
+          }
+    );
   } catch (error) {
-    stopStream(displayStream);
-    stopStream(micStream);
-    stopStream(state.webcamStream);
-    state.webcamStream = null;
-    state.micStream = null;
-    state.displayStream = null;
-    cleanupAudio();
-    stopComposition();
-    state.starting = false;
-    setPhase('idle');
-    showError('This browser refused the recording settings. Try a lower resolution or 30 FPS.');
+    failStart('This browser refused the recording settings. Try a lower resolution or 30 FPS.');
     return;
   }
 
@@ -954,7 +1180,7 @@ async function startRecording() {
   };
   recorder.onstop = () => finalizeRecording();
 
-  rsTrackEnded(displayTracks[0]);
+  if (primaryTrack) rsTrackEnded(primaryTrack, mode);
   for (const track of audioTracks) {
     track.addEventListener('ended', () => {
       if (isActive()) showNotice('An audio track stopped while recording. The rest of the recording continues.');
@@ -964,17 +1190,7 @@ async function startRecording() {
   try {
     recorder.start(1000);
   } catch (error) {
-    stopStream(displayStream);
-    stopStream(micStream);
-    stopStream(state.webcamStream);
-    state.webcamStream = null;
-    state.micStream = null;
-    state.displayStream = null;
-    cleanupAudio();
-    stopComposition();
-    state.starting = false;
-    setPhase('idle');
-    showError('The recording could not start. Reload the page and try again.');
+    failStart('The recording could not start. Reload the page and try again.');
     return;
   }
 
@@ -990,10 +1206,15 @@ async function startRecording() {
   updateCapturedLine();
 }
 
-function rsTrackEnded(track) {
+function rsTrackEnded(track, mode = 'screen') {
   track.addEventListener('ended', () => {
     if (state.phase !== 'recording' && state.phase !== 'paused') return;
-    showNotice('Screen sharing ended. The recording was stopped and everything captured so far was kept.');
+    const messages = {
+      screen: 'Screen sharing ended. The recording was stopped and everything captured so far was kept.',
+      webcam: 'The camera stopped. The recording was stopped and everything captured so far was kept.',
+      voice: 'The microphone stopped. The recording was stopped and everything captured so far was kept.'
+    };
+    showNotice(messages[mode] || messages.screen);
     stopRecording('ended');
   });
 }
@@ -1155,29 +1376,32 @@ function finalizeRecording() {
 
   if (!chunks.length) {
     resetToIdle();
-    showError('No recording data was produced. The browser may have stopped the capture before any frames arrived. Try again or choose a smaller resolution.');
+    showError('No recording data was produced. The browser may have stopped the capture before anything arrived. Try again or choose a smaller resolution.');
     return;
   }
 
   const blob = new Blob(chunks, { type: mime });
   if (!blob.size) {
     resetToIdle();
-    showError('The recording file is empty. This can happen if screen sharing stopped immediately. Try again.');
+    showError('The recording file is empty. This can happen if capture stopped immediately. Try again.');
     return;
   }
 
-  const ext = caps.ext;
-  const name = filenameFor(ext);
+  const ext = state.recordExt || caps.ext;
+  const mode = (state.settings && state.settings.mode) || state.mode;
+  const name = filenameFor(ext, mode);
   const url = URL.createObjectURL(blob);
   const result = {
     blob,
     url,
     name,
     mime,
-    formatLabel: caps.label,
-    durationHint: elapsed,
-    width: 0,
-    height: 0,
+    formatLabel: state.formatLabel || caps.label,
+    durationHint: elapsed / 1000,
+    mode,
+    kind: state.recordKind,
+    width: state.resultWidth || 0,
+    height: state.resultHeight || 0,
     hasAudio: audioCount > 0,
     audioDetected,
     measured: false
@@ -1257,7 +1481,7 @@ function showResult(result) {
   els.resultFormat.textContent = result.formatLabel;
   els.resultDuration.textContent = formatClock(result.durationHint * 1000);
   els.resultSize.textContent = formatBytes(result.blob.size);
-  els.resultResolution.textContent = 'Reading…';
+  els.resultResolution.textContent = result.kind === 'audio' ? 'Audio only' : 'Reading…';
   els.resultAudio.textContent = result.hasAudio
     ? result.audioDetected
       ? 'Included · sound detected'
@@ -1266,6 +1490,30 @@ function showResult(result) {
   els.download.href = result.url;
   els.download.download = result.name;
   els.download.setAttribute('aria-disabled', 'false');
+
+  if (result.kind === 'audio') {
+    els.resultVideo.hidden = true;
+    els.resultVideo.removeAttribute('src');
+    if (els.resultAudioPlayer) {
+      els.resultAudioPlayer.hidden = false;
+      els.resultAudioPlayer.src = result.url;
+      els.resultAudioPlayer.load();
+      els.resultAudioPlayer.onloadedmetadata = () => {
+        const duration = els.resultAudioPlayer.duration;
+        if (Number.isFinite(duration) && duration > 0) {
+          result.duration = duration;
+          els.resultDuration.textContent = formatClock(duration * 1000);
+        }
+      };
+    }
+    return;
+  }
+
+  els.resultVideo.hidden = false;
+  if (els.resultAudioPlayer) {
+    els.resultAudioPlayer.hidden = true;
+    els.resultAudioPlayer.removeAttribute('src');
+  }
   els.resultVideo.src = result.url;
   els.resultVideo.load();
 
@@ -1313,10 +1561,11 @@ async function readVideoDuration(video, fallback) {
   return fallback;
 }
 
-function filenameFor(ext) {
+function filenameFor(ext, mode = 'screen') {
   const date = new Date();
   const pad = (value) => String(value).padStart(2, '0');
-  return `letitedit-screen-recording-${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}-${pad(date.getHours())}-${pad(date.getMinutes())}-${pad(date.getSeconds())}.${ext}`;
+  const kind = mode === 'voice' ? 'voice' : mode === 'webcam' ? 'webcam' : 'screen';
+  return `letitedit-${kind}-recording-${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}-${pad(date.getHours())}-${pad(date.getMinutes())}-${pad(date.getSeconds())}.${ext}`;
 }
 
 function discardResult() {
@@ -1328,6 +1577,13 @@ function discardResult() {
   els.resultVideo.pause();
   els.resultVideo.removeAttribute('src');
   els.resultVideo.load();
+  els.resultVideo.hidden = false;
+  if (els.resultAudioPlayer) {
+    els.resultAudioPlayer.pause();
+    els.resultAudioPlayer.removeAttribute('src');
+    els.resultAudioPlayer.load();
+    els.resultAudioPlayer.hidden = true;
+  }
   els.download.removeAttribute('href');
   els.download.removeAttribute('download');
   els.download.setAttribute('aria-disabled', 'true');
@@ -1348,6 +1604,7 @@ function resetToIdle(message = '') {
   els.mute.textContent = 'Mute mic';
   els.mute.setAttribute('aria-pressed', 'false');
   setPhase('idle');
+  applyModeUi();
   if (message) showNotice(message);
 }
 
@@ -1409,8 +1666,24 @@ function wire() {
   els.again.addEventListener('click', recordAgain);
   els.discard.addEventListener('click', recordAgain);
 
+  for (const radio of els.modeRadios) {
+    radio.addEventListener('change', () => {
+      if (!radio.checked || state.phase !== 'idle') return;
+      state.mode = radio.value;
+      if (state.mode === 'voice' && state.webcamStream) {
+        /* Turn the camera fully off in voice-only mode. */
+        releaseWebcam();
+        els.webcam.checked = false;
+      }
+      clearMessages();
+      applyModeUi();
+      applyWebcamPreview();
+      refreshStatus();
+    });
+  }
+
   els.webcam.addEventListener('change', async () => {
-    if (state.phase !== 'idle') return;
+    if (state.phase !== 'idle' || state.mode !== 'screen') return;
     if (els.webcam.checked) {
       await ensureWebcam();
     } else {
@@ -1490,6 +1763,8 @@ function exposeDebug() {
     state: () => state.phase,
     debug: () => ({
       state: state.phase,
+      mode: state.mode,
+      recordKind: state.recordKind,
       capabilities: { ...caps },
       mimeType: state.recordMime || caps.mime,
       format: state.formatLabel || caps.label,
@@ -1512,7 +1787,9 @@ function exposeDebug() {
             width: state.result.width,
             height: state.result.height,
             hasAudio: state.result.hasAudio,
-            audioDetected: state.result.audioDetected
+            audioDetected: state.result.audioDetected,
+            mode: state.result.mode,
+            kind: state.result.kind
           }
         : null
     })
@@ -1527,5 +1804,6 @@ detectCapabilities();
 wire();
 exposeDebug();
 setPhase('idle');
+applyModeUi();
 refreshDevices();
 els.formatNote.hidden = false;

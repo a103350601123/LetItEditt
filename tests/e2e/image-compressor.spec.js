@@ -17,7 +17,7 @@ function formatBytes(bytes) {
 
 async function openTool(page) {
   await page.goto(toolPath);
-  await expect(page.locator('h1')).toHaveText('Image Size Compressor');
+  await expect(page.locator('h1')).toHaveText('Compress an image to an exact KB size');
 }
 
 async function addFile(page, name) {
@@ -31,7 +31,7 @@ async function compressAll(page, expectedRows) {
   await expect(page.locator('[data-status]')).toHaveCount(expectedRows);
   await expect.poll(async () => {
     return page.locator('[data-status]').evaluateAll((nodes) =>
-      nodes.every((node) => /Compressed|larger than the original|Could not/.test(node.textContent))
+      nodes.every((node) => /Compressed|larger than the original|Could not|Under your|Still over your/.test(node.textContent))
     );
   }, { timeout: 60000 }).toBe(true);
 }
@@ -65,9 +65,9 @@ test.describe('image size compressor', () => {
   test('renders one H1, SEO metadata and the real compressor controls', async ({ page }) => {
     await openTool(page);
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page).toHaveTitle('Image Size Compressor – Reduce Image File Size | LetitEdit');
+    await expect(page).toHaveTitle('Compress Image to 20KB, 50KB or 100KB Online Free | LetitEdit');
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://letitedit.com/media-and-motion/image-size-compressor/');
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Compress JPG, PNG and WebP images in your browser/);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Compress an image to 20KB, 50KB, 100KB/);
     const seo = await page.evaluate(() => ({
       title: document.title.length,
       description: document.querySelector('meta[name="description"]').content.length
@@ -77,7 +77,7 @@ test.describe('image size compressor', () => {
     await expect(page.locator('.breadcrumbs')).toContainText('Image Size Compressor');
     await expect(page.locator('[data-compressor]')).toBeVisible();
     await expect(page.locator('[data-browse]')).toBeVisible();
-    await expect(page.locator('input[name="cmp-preset"]')).toHaveCount(4);
+    await expect(page.locator('input[name="cmp-preset"]')).toHaveCount(5);
     await expect(page.locator('[data-compress]')).toBeDisabled();
     await expect(page.locator('[data-file-row]')).toHaveCount(0);
     await expect(page.locator('[data-results]')).toBeHidden();
@@ -440,5 +440,39 @@ test.describe('image size compressor', () => {
     expect(await page.locator('a[href="/media-and-motion/image-size-compressor/"]').count()).toBeGreaterThanOrEqual(1);
     await expect(page.locator('#tools-title')).toHaveText('Tools you can use right now');
     expect(await page.locator('a[href="/media-and-motion/video-trimmer/"]').count()).toBeGreaterThanOrEqual(1);
+  });
+
+  test('exact-KB mode fits a noisy photo under 50 KB', async ({ page }) => {
+    await openTool(page);
+    // Generate a noisy 1200x900 JPEG in-page (hard to compress).
+    const buffer = await page.evaluate(async () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1200; canvas.height = 900;
+      const ctx = canvas.getContext('2d');
+      const img = ctx.createImageData(1200, 900);
+      let seed = 42;
+      const rand = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % 256; };
+      for (let i = 0; i < img.data.length; i += 4) {
+        img.data[i] = rand(); img.data[i + 1] = rand(); img.data[i + 2] = rand(); img.data[i + 3] = 255;
+      }
+      ctx.putImageData(img, 0, 0);
+      const blob = await new Promise((r) => canvas.toBlob(r, 'image/jpeg', 0.92));
+      const bytes = new Uint8Array(await blob.arrayBuffer());
+      let binary = '';
+      bytes.forEach((b) => { binary += String.fromCharCode(b); });
+      return btoa(binary);
+    });
+    await page.locator('[data-file-input]').setInputFiles({
+      name: 'noisy.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(buffer, 'base64')
+    });
+    await expect(page.locator('[data-file-row]')).toHaveCount(1);
+    await page.locator('input[name="cmp-preset"][value="target"]').check({ force: true });
+    await expect(page.locator('[data-target-panel]')).toBeVisible();
+    await page.locator('[data-target-kb="50"]').click();
+    await compressAll(page, 1);
+    await expect(page.locator('[data-status]')).toHaveText('Under your 50 KB target');
+    const result = await downloadFirst(page);
+    expect(result.buffer.length).toBeLessThanOrEqual(50000);
+    await expect(page.locator('[data-stat="dimensions"]')).toContainText('px');
   });
 });

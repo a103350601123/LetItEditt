@@ -141,7 +141,10 @@
           <p data-stage-subtitle>Upload a photo to start.</p>
         </div>
         <div class="bgr-stage-actions">
-          <button class="bgr-btn bgr-btn-quiet" type="button" data-compare aria-pressed="false" disabled>Compare original</button>
+          <button class="bgr-btn bgr-btn-quiet" type="button" data-compare aria-pressed="false" disabled>Compare before / after</button>
+          <label class="bgr-compare-slider" data-compare-slider-wrap hidden>Before
+            <input type="range" min="0" max="100" step="1" value="50" data-compare-split aria-label="Before and after comparison slider">
+            After</label>
           <button class="bgr-btn bgr-btn-quiet" type="button" data-zoom-fit>Fit</button>
         </div>
       </div>
@@ -171,7 +174,7 @@
           </div>
         </div>
 
-        <span class="bgr-compare-badge" data-compare-badge hidden>Original</span>
+        <span class="bgr-compare-badge" data-compare-badge hidden>Original | Result</span>
         <p class="bgr-stage-hint" data-stage-hint>Pan mode: drag the image, pinch to zoom, or use the wheel.</p>
       </div>
 
@@ -281,6 +284,8 @@
           <button class="bgr-tool" type="button" data-tool="pan" aria-pressed="true">Pan</button>
         </div>
         <label class="bgr-field" for="bgr-brush-size"><span>Brush size <output data-brush-size-value>64 px</output></span><input id="bgr-brush-size" type="range" min="2" max="220" value="64" data-brush-size></label>
+        <label class="bgr-field" for="bgr-feather"><span>Edge feather <output data-feather-value>0 px</output></span><input id="bgr-feather" type="range" min="0" max="8" step="0.5" value="0" data-feather></label>
+        <p class="bgr-hint">Feather softens the cutout edge at export size. A little (1–2 px) hides halos; too much eats fine hair.</p>
         <label class="bgr-field" for="bgr-brush-softness"><span>Brush softness <output data-brush-softness-value>65%</output></span><input id="bgr-brush-softness" type="range" min="0" max="100" value="65" data-brush-softness></label>
         <div class="bgr-button-row">
           <button class="bgr-btn bgr-btn-quiet" type="button" data-undo disabled>Undo</button>
@@ -321,7 +326,7 @@
       <ol class="bgr-steps">
         <li><strong>Choose an image.</strong> Drag a JPG, PNG, WebP or AVIF file into the stage, paste it, or use the file picker. The limit is 25 MB per image.</li>
         <li><strong>Select Remove background.</strong> Confirm the Cloudflare consent dialog to process this image. The upload starts only after you choose Send to Cloudflare. If you decline, nothing is transmitted.</li>
-        <li><strong>Check the matte.</strong> Use Compare original to inspect the source. Choose Erase or Restore, set a brush size and softness, then drag over the image to correct missed hair, a leftover background patch or an over-cut edge.</li>
+        <li><strong>Check the matte.</strong> Use Compare before / after and drag the slider to inspect the source against the result. Choose Erase or Restore, set a brush size and softness, then drag over the image to correct missed hair, a leftover background patch or an over-cut edge.</li>
         <li><strong>Pick a background.</strong> Keep transparency, use pure white or black, choose a solid colour, build a gradient, upload your own background image, or apply the studio white effect with a contact shadow and optional floor reflection.</li>
         <li><strong>Download.</strong> PNG preserves transparency, JPG bakes the selected background, and WebP gives a smaller file. The shadow, reflection and background blur you see in the preview are rendered into the exported file.</li>
       </ol>
@@ -336,7 +341,7 @@
 
       <h2>Hair, fur and difficult edges</h2>
       <p>Fine hair is the hardest part of background removal. A binary mask cuts through strands and leaves a helmet-like edge. This tool keeps a soft alpha channel, then uses a guided refinement pass to pull the matte toward real colour boundaries in the photo. That helps with straight hair, curls, beards and fur, and it reduces the light halo that appears when a subject is photographed against a bright background.</p>
-      <p>No segmentation model is perfect. Very fine flyaway hair against a background of a similar colour, motion-blurred edges, semi-transparent glass, smoke, netting and chain-link details may still need manual work. Use a soft Erase brush at a small size for leftover background, and a soft Restore brush for hair the model removed. Compare original makes those corrections easier to judge.</p>
+      <p>No segmentation model is perfect. Very fine flyaway hair against a background of a similar colour, motion-blurred edges, semi-transparent glass, smoke, netting and chain-link details may still need manual work. Use a soft Erase brush at a small size for leftover background, and a soft Restore brush for hair the model removed. The before / after slider makes those corrections easier to judge.</p>
 
       <h2>Background blur and depth blur</h2>
       <p>Background blur softens the original photo or an uploaded background image while keeping the cutout sharp. Depth blur adds a second, stronger blur toward the bottom of the frame, which can suggest a shallow depth of field without pretending to be a physically accurate lens simulation. Both effects are applied to the final export.</p>
@@ -395,7 +400,7 @@
           <li><a href="/media-and-motion/image-size-compressor/"><span class="related-icon" aria-hidden="true">▤</span><span>Image Size Compressor</span></a></li>
           <li><a href="/categories/image-photo-editing/"><span class="related-icon" aria-hidden="true">▦</span><span>Image &amp; Photo Editing</span></a></li>
           <li><a href="/categories/face-portrait-editing/"><span class="related-icon" aria-hidden="true">◉</span><span>Face &amp; Portrait Editing</span></a></li>
-          <li><a href="/categories/"><span class="related-icon" aria-hidden="true">▥</span><span>All categories</span></a></li>
+          <li><a href="/categories/"><span class="related-icon" aria-hidden="true">▥</span><span>Live categories</span></a></li>
         </ul>
       </div>
       <div class="info-card">
@@ -444,42 +449,23 @@
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-categories">
-      <h3>All categories</h3>
+      <h3>Live categories</h3>
       <ul class="footer-category-list">
         <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
         <li><a href="/categories/video-editing/">Video Editing</a></li>
         <li><a href="/categories/audio-music-editing/">Audio &amp; Music Editing</a></li>
         <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
         <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
-        <li><a href="/categories/graphic-design-creative-editing/">Graphic Design &amp; Creative Editing</a></li>
-        <li><a href="/categories/web-code-editing/">Web &amp; Code Editing</a></li>
-        <li><a href="/categories/diagram-presentation-productivity-design/">Diagram, Presentation &amp; Productivity Design</a></li>
-        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
         <li><a href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></li>
-        <li><a href="/categories/ai-image-enhancement-restoration/">AI Image Enhancement &amp; Restoration</a></li>
-        <li><a href="/categories/3d-design-model-editing/">3D Design &amp; Model Editing</a></li>
         <li><a href="/categories/animation-motion-graphics/">Animation &amp; Motion Graphics</a></li>
-        <li><a href="/categories/font-typography-editing/">Font &amp; Typography Editing</a></li>
-        <li><a href="/categories/color-gradient-tools/">Color &amp; Gradient Tools</a></li>
-        <li><a href="/categories/logo-branding-tools/">Logo &amp; Branding Tools</a></li>
-        <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a></li>
-        <li><a href="/categories/screenshot-screen-image-editing/">Screenshot &amp; Screen Image Editing</a></li>
-        <li><a href="/categories/data-visualization-infographic-editing/">Data Visualization &amp; Infographic Editing</a></li>
-        <li><a href="/categories/ebook-publishing-tools/">eBook &amp; Publishing Tools</a></li>
-        <li><a href="/categories/email-newsletter-design/">Email &amp; Newsletter Design</a></li>
-        <li><a href="/categories/sound-effects-voice-design/">Sound Effects &amp; Voice Design</a></li>
-        <li><a href="/categories/cad-technical-drawing/">CAD &amp; Technical Drawing</a></li>
-        <li><a href="/categories/signature-document-annotation/">Signature &amp; Document Annotation</a></li>
-        <li><a href="/categories/ui-ux-website-design-tools/">UI/UX &amp; Website Design Tools</a></li>
-        <li><a href="/categories/print-marketing-material-design/">Print &amp; Marketing Material Design</a></li>
-        <li><a href="/categories/metadata-file-information-editing/">Metadata &amp; File Information Editing</a></li>
-        <li><a href="/categories/digital-drawing-illustration/">Digital Drawing &amp; Illustration</a></li>
+          <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
       </ul>
-      <a class="footer-all-categories" href="/categories/">Browse all 28 categories →</a>
+      <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
     </div>
     <div class="footer-promise">
       <span aria-hidden="true">◆</span>
