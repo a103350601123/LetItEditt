@@ -14,7 +14,7 @@ function chrome() {
   const editor = fs.readFileSync(path.join(ROOT, 'media-and-motion/pdf-editor/index.html'), 'utf8');
   const headScripts = editor.slice(0, editor.indexOf('<meta charset'));
   const header = editor.slice(editor.indexOf('<a class="skip-link"'), editor.indexOf('<main id="main-content">'));
-  const footer = editor.slice(editor.indexOf('<footer class="site-footer">'), editor.indexOf('<script src="../../js/site.js" defer>'));
+  const footer = editor.slice(editor.indexOf('<footer class="site-footer">'), editor.search(/<script src="\.\.\/\.\.\/js\/site\.js(?:\?v=[a-f0-9]+)?" defer>/));
   if (!headScripts || !header || !footer) throw new Error('Could not extract chrome');
   return { headScripts, header, footer };
 }
@@ -124,8 +124,8 @@ ${shell.header}<main id="main-content">
 <section class="doc-section container" id="features">
   <div class="doc-section-head"><span class="doc-eyebrow">Why this tool</span><h2>Built for the exact job, honest about limits</h2></div>
   <div class="doc-feature-grid">
-    <article class="doc-feature"><h3>Made to ${esc(tool.job)}</h3><p>Purpose-built controls for this exact job, in the same professional LetitEdit shell as every other tool.</p></article>
-    <article class="doc-feature"><h3>Instant and live</h3><p>Results update as you type, tap or spin — no submit button, no waiting.</p></article>
+    <article class="doc-feature"><h3>Made to ${esc(tool.job)}</h3><p>The workspace above is the whole tool — no separate app to install.</p></article>
+    <article class="doc-feature"><h3>Instant and live</h3><p>The preview updates in the workspace so you can check the result before you take it.</p></article>
     <article class="doc-feature"><h3>Private by construction</h3><p>Processing happens on your device. Your input is not uploaded or stored.</p></article>
     <article class="doc-feature"><h3>Mobile-first</h3><p>Large tap targets and a layout that fits small phones as well as desktop screens.</p></article>
     <article class="doc-feature"><h3>Dark mode and favorites</h3><p>Star this tool to pin it on the homepage, and switch themes from the header.</p></article>

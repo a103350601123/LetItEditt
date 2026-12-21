@@ -30,7 +30,7 @@ function chrome() {
   const headerStart = editor.indexOf('<a class="skip-link"');
   const headerEnd = editor.indexOf('<main id="main-content">');
   const footerStart = editor.indexOf('<footer class="site-footer">');
-  const footerEnd = editor.indexOf('<script src="../../js/site.js" defer>');
+  const footerEnd = editor.search(/<script src="\.\.\/\.\.\/js\/site\.js(?:\?v=[a-f0-9]+)?" defer>/);
   if ([headScripts, headerStart, headerEnd, footerStart, footerEnd].some((v) => v === -1 || v === '')) {
     throw new Error('Could not extract chrome from pdf-editor page');
   }
