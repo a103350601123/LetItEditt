@@ -300,12 +300,48 @@
       var categoryMatches = index.filter(function (item, position) {
         return matchesQuery(categoryTerms[position], query);
       });
-      var toolMatches = publishedTools.filter(function (tool) {
-        return matchesQuery(normalize([tool.name, tool.category, tool.description, [].concat(tool.keywords || []).join(' ')].join(' ')), query);
-      });
-      var articleMatches = articles.filter(function (post) {
-        return matchesQuery(normalize([post.name, post.category, post.description, [].concat(post.keywords || []).join(' ')].join(' ')), query);
-      });
+      /* Ranked + tightened (round 3): exact name first; multi-word
+         queries need a name/keyword hit, not description-only; an
+         exact tool match caps the list to strongly related tools. */
+      function rankMatches(items) {
+        var tokens = query.split(' ').filter(Boolean);
+        var scored = items.map(function (item) {
+          var name = normalize(item.name);
+          var keys = normalize([item.category, [].concat(item.keywords || []).join(' ')].join(' '));
+          var desc = normalize(item.description || '');
+          var score = 0, nameHits = 0;
+          for (var i = 0; i < tokens.length; i++) {
+            var token = tokens[i];
+            if (name.indexOf(token) === 0) { score += 5; nameHits++; }
+            else if (name.indexOf(token) !== -1) { score += 4; nameHits++; }
+            else if (keys.indexOf(token) !== -1) score += 3;
+            else if (desc.indexOf(token) !== -1) score += 2;
+            else return null;
+          }
+          if (tokens.length > 1 && nameHits === 0) return null;
+          if (name === query) score += 10;
+          return { item: item, score: score, name: name };
+        }).filter(Boolean).sort(function (a, b) {
+          return b.score - a.score || a.item.name.localeCompare(b.item.name);
+        });
+        var exact = scored.filter(function (x) { return x.name === query; })[0];
+        if (exact) {
+          var tokens2 = query.split(' ').filter(Boolean);
+          scored = scored.filter(function (x) {
+            if (x === exact) return true;
+            var words = x.name.split(/[^a-z0-9]+/);
+            var allInName = tokens2.every(function (token) {
+              return words.some(function (word) { return word.indexOf(token) === 0; });
+            });
+            var sameCat = x.item.category === exact.item.category &&
+              tokens2.some(function (token) { return x.name.indexOf(token) !== -1; });
+            return allInName || sameCat;
+          }).slice(0, 6);
+        }
+        return scored.map(function (x) { return x.item; });
+      }
+      var toolMatches = rankMatches(publishedTools);
+      var articleMatches = rankMatches(articles);
 
       var total = categoryMatches.length + toolMatches.length + articleMatches.length;
       if (statusEl) {
@@ -321,13 +357,13 @@
 
       if (toolMatches.length) {
         addHeading('Live tools');
-        toolMatches.slice(0, 8).forEach(function (tool) {
+        toolMatches.slice(0, 6).forEach(function (tool) {
           resultsList.appendChild(toolResult(tool));
         });
       }
       if (articleMatches.length) {
         addHeading('Guides & articles');
-        articleMatches.slice(0, 8).forEach(function (post) {
+        articleMatches.slice(0, 4).forEach(function (post) {
           resultsList.appendChild(articleResult(post));
         });
       }
