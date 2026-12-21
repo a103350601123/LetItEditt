@@ -32,10 +32,10 @@ describe('brand directory filter and theme', () => {
     expect(brand.resolveTheme(null, true)).toBe('dark');
     expect(brand.resolveTheme('bogus', false)).toBe('light');
   });
-  it('brand data covers 198 tools in 15 live categories', () => {
-    expect(data.tools).toHaveLength(198);
+  it('brand data covers 225 tools in 15 live categories', () => {
+    expect(data.tools).toHaveLength(225);
     expect(data.categories).toHaveLength(15);
-    expect(data.categories.reduce((n, c) => n + c.count, 0)).toBe(198);
+    expect(data.categories.reduce((n, c) => n + c.count, 0)).toBe(225);
     for (const tool of data.tools) {
       expect(tool.icon, tool.slug).toBeTruthy();
       expect(data.categories.some((c) => c.id === tool.cat), tool.slug).toBe(true);
