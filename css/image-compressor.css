@@ -643,3 +643,19 @@
   0%, 100% { opacity: 1; }
   50% { opacity: .35; }
 }
+
+/* Group 1: exact-KB target mode + mobile touch targets */
+.cmp-target { margin-top: 16px; padding: 16px; border: 1px solid #bfdbfe; border-radius: 14px; background: #eff6ff; }
+.cmp-target-presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+.cmp-target-btn { min-height: 44px; min-width: 72px; padding: 10px 16px; border: 1px solid #bfdbfe; border-radius: 999px; background: #fff; color: #0f172a; font: inherit; font-weight: 700; cursor: pointer; }
+.cmp-target-btn[aria-pressed="true"] { background: #2563eb; border-color: #2563eb; color: #fff; }
+.cmp-target-btn:focus-visible, .cmp-target-input:focus-visible { outline: 3px solid #60a5fa; outline-offset: 2px; }
+.cmp-target label { display: block; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+.cmp-target-input { width: 160px; max-width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #bfdbfe; border-radius: 10px; font: inherit; background: #fff; color: #0f172a; }
+.cmp-btn, .cmp-select, .cmp-preset span { min-height: 44px; }
+.cmp-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 480px) {
+  .cmp-target { padding: 14px; }
+  .cmp-target-btn { flex: 1 1 40%; }
+  .cmp-target-input { width: 100%; }
+}
