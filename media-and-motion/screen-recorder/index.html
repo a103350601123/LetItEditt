@@ -60,15 +60,15 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Crect x='5' y='5' width='14' height='10' rx='2' fill='none' stroke='white' stroke-width='1.8'/%3E%3Ccircle cx='12' cy='10' r='2.2' fill='white'/%3E%3Cpath d='M9 19h6' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../../css/site.css">
-<link rel="stylesheet" href="../../css/screen-recorder.css">
-<link rel="stylesheet" href="../../css/saas.css">
+<link rel="stylesheet" href="../../css/site.css?v=1a597f87bb">
+<link rel="stylesheet" href="../../css/screen-recorder.css?v=66c7f36525">
+<link rel="stylesheet" href="../../css/saas.css?v=1ef6c75226">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Video Editing","item":"https://letitedit.com/categories/video-editing/"},{"@type":"ListItem","position":4,"name":"Screen Recorder","item":"https://letitedit.com/media-and-motion/screen-recorder/"}]},{"@type":"SoftwareApplication","name":"Free Online Screen Recorder","applicationCategory":"MultimediaApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/screen-recorder/","description":"Record a screen, browser tab or application window with optional microphone and system audio plus a webcam overlay, or switch to webcam-only or voice-only recording that uses getUserMedia and works on phones without screen capture. Preview and download locally without uploading.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Screen, webcam-only and voice-only recording modes","Entire screen, window or browser tab capture","Optional microphone and system or tab audio","Webcam overlay with corner position, size and shape","Pause, resume, stop and discard","Live timer and recording indicator","Local preview and download","WebM or MP4 only when the browser genuinely supports it","No upload and no account"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the screen recording uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The screen, microphone and webcam streams stay in your browser tab. The recording is written by MediaRecorder on your device and downloaded directly from a local blob. There is no upload, no account and no server-side copy."}},{"@type":"Question","name":"Can I record system audio or browser-tab audio?","acceptedAnswer":{"@type":"Answer","text":"It depends on the browser and operating system. Chrome and Edge on Windows can offer system audio when you share a screen, and Chrome can offer tab audio when you share a tab. The browser decides which audio options appear in its sharing dialog, and this page cannot force an option the browser does not provide."}},{"@type":"Question","name":"Which file format will I get?","acceptedAnswer":{"@type":"Answer","text":"The page detects the formats MediaRecorder genuinely supports. Chromium-based browsers and Firefox usually produce WebM with VP9 or VP8 video and Opus audio. Some Safari versions can produce MP4 with H.264 and AAC. The download extension always matches the real bytes, and WebM is never renamed to MP4."}},{"@type":"Question","name":"Does the webcam appear in the final recording?","acceptedAnswer":{"@type":"Answer","text":"Yes. When the webcam is enabled, the screen and camera are drawn into a composition canvas and the canvas stream is recorded, so the webcam overlay is part of the downloaded file, not just a preview."}},{"@type":"Question","name":"Can I use the screen recorder on a phone?","acceptedAnswer":{"@type":"Answer","text":"Most mobile browsers do not implement screen capture with getDisplayMedia, so Screen mode is disabled there with an explanation. Webcam-only and Voice-only modes use getUserMedia instead and can work on phones that support camera/microphone access and MediaRecorder. Screen capture itself still needs a browser that provides getDisplayMedia, usually a desktop browser."}},{"@type":"Question","name":"What happens if I click Stop sharing in the browser?","acceptedAnswer":{"@type":"Answer","text":"The tool detects the ended capture track, stops the recorder and keeps everything captured so far. It then shows the normal preview and download controls."}},{"@type":"Question","name":"Is there a time limit or a risk with long recordings?","acceptedAnswer":{"@type":"Answer","text":"There is no fixed time limit, but MediaRecorder keeps the recording in memory until you stop. Very long or high-resolution recordings can use a lot of memory and may fail on devices with limited RAM. Shorter takes and a lower resolution are safer."}},{"@type":"Question","name":"Why is my microphone or webcam not working?","acceptedAnswer":{"@type":"Answer","text":"Check the site permissions in your browser, make sure another application is not using the device, and choose the right microphone. If you deny the microphone, the screen recording continues without it; if you deny the camera, the recording continues with the screen only."}},{"@type":"Question","name":"Can I record just my webcam or just my voice?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose Webcam only to record camera video with optional microphone audio, or Voice only to record microphone audio with no picture. Both use getUserMedia and never call getDisplayMedia, so they can work on phones and other devices where screen capture is unavailable. The browser still asks for camera or microphone permission, and MediaRecorder support is still required."}},{"@type":"Question","name":"What file does a voice-only recording produce?","acceptedAnswer":{"@type":"Answer","text":"An audio-only file in a format this browser's MediaRecorder genuinely supports, such as WebM/Opus, MP4/AAC or OGG/Opus. The download extension matches the real bytes; an audio recording is never dressed up as a video file. The result panel previews it with an audio player."}}]}]}
 </script>
-<link rel="stylesheet" href="/css/brand.css">
-<link rel="stylesheet" href="/css/workspace-pro.css">
+<link rel="stylesheet" href="/css/brand.css?v=a66ba4d466">
+<link rel="stylesheet" href="/css/workspace-pro.css?v=3cf15c3daf">
 </head>
 <body class="sr-page saas-tool">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -86,6 +86,22 @@
     </div>
   </nav>
 </header>
+<details class="mobile-cats container"><summary>All 12 live categories</summary>
+      <ul class="mobile-cat-list">
+        <li><a href="/categories/image-photo-editing/"><span>Image &amp; Photo Editing</span><span class="mobile-cat-count">30 tools</span></a></li>
+        <li><a href="/categories/video-editing/"><span>Video Editing</span><span class="mobile-cat-count">11 tools</span></a></li>
+        <li><a href="/categories/pdf-document-editing/"><span>PDF &amp; Document Editing</span><span class="mobile-cat-count">2 tools</span></a></li>
+        <li><a href="/categories/text-writing-editing/"><span>Text &amp; Writing Editing</span><span class="mobile-cat-count">25 tools</span></a></li>
+        <li><a href="/categories/qr-barcode-utility-design/"><span>QR, Barcode &amp; Utility Design</span><span class="mobile-cat-count">2 tools</span></a></li>
+        <li><a href="/categories/web-code-editing/"><span>Developer Tools</span><span class="mobile-cat-count">60 tools</span></a></li>
+        <li><a href="/categories/social-media-design-tools/"><span>Social Media Design Tools</span><span class="mobile-cat-count">11 tools</span></a></li>
+        <li><a href="/categories/generators/"><span>Generators</span><span class="mobile-cat-count">20 tools</span></a></li>
+        <li><a href="/categories/counters-calculators/"><span>Counters &amp; Calculators</span><span class="mobile-cat-count">8 tools</span></a></li>
+        <li><a href="/categories/games-fun/"><span>Games &amp; Fun</span><span class="mobile-cat-count">14 tools</span></a></li>
+        <li><a href="/categories/device-testers/"><span>Device Testers</span><span class="mobile-cat-count">6 tools</span></a></li>
+        <li><a href="/categories/website-seo-tools/"><span>Website &amp; SEO Tools</span><span class="mobile-cat-count">7 tools</span></a></li>
+      </ul>
+</details>
 
 <main id="main-content">
 <nav class="container breadcrumbs" aria-label="Breadcrumb">
@@ -478,12 +494,16 @@
       <ul class="footer-category-list">
         <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
         <li><a href="/categories/video-editing/">Video Editing</a></li>
-        <li></li>
         <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
         <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
-        <li></li>
-        <li></li>
-          <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
+        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
+        <li><a href="/categories/web-code-editing/">Developer Tools</a></li>
+        <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a></li>
+        <li><a href="/categories/generators/">Generators</a></li>
+        <li><a href="/categories/counters-calculators/">Counters &amp; Calculators</a></li>
+        <li><a href="/categories/games-fun/">Games &amp; Fun</a></li>
+        <li><a href="/categories/device-testers/">Device Testers</a></li>
+        <li><a href="/categories/website-seo-tools/">Website &amp; SEO Tools</a></li>
       </ul>
       <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
     </div>
@@ -498,10 +518,10 @@
   </div>
 </footer>
 
-<script src="../../js/site.js" defer></script>
-<script type="module" src="../../js/screen-recorder.js"></script>
-<script src="/js/brand-data.js" defer></script>
-<script src="/js/brand.js" defer></script>
-<script src="/js/workspace-pro.js" defer></script>
+<script src="../../js/site.js?v=e9c6828a61" defer></script>
+<script type="module" src="../../js/screen-recorder.js?v=4fbb45bde7"></script>
+<script src="/js/brand-data.js?v=5a6a708763" defer></script>
+<script src="/js/brand.js?v=47fba100a0" defer></script>
+<script src="/js/workspace-pro.js?v=2d739990d1" defer></script>
 </body>
 </html>
