@@ -37,6 +37,9 @@
   gtag('js', new Date());
 </script>
 <meta charset="utf-8">
+<script>/* LetItEdit theme: stored choice wins, else OS preference (no flash). */
+(function(){try{var t=localStorage.getItem('letitedit:theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Online Audio Trimmer – Cut Audio Precisely | LetitEdit</title>
 <meta name="description" content="Trim audio free in your browser. Drag start and end handles on the waveform, preview the selection and download a trimmed WAV or MP3. No upload.">
@@ -64,6 +67,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Audio & Music Editing","item":"https://letitedit.com/categories/audio-music-editing/"},{"@type":"ListItem","position":4,"name":"Audio Trimmer","item":"https://letitedit.com/media-and-motion/audio-trimmer/"}]},{"@type":"SoftwareApplication","name":"Free Online Audio Trimmer","applicationCategory":"MultimediaApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/audio-trimmer/","description":"Trim an audio file in the browser by selecting a start and end time on a waveform. Preview the selection and download a real WAV or MP3 file. Files are processed locally and are not uploaded.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Browser-side audio trimming","Waveform with draggable start and end handles","Exact time inputs","Selection preview and looping","WAV output with source sample rate and channels where supported","MP3 output when the local encoder supports the file","Local processing with no upload"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the audio trimmer upload my file?","acceptedAnswer":{"@type":"Answer","text":"No. The audio is decoded, trimmed and encoded inside your browser tab. It is not sent to LetitEdit or to a third-party service, and no account is required."}},{"@type":"Question","name":"Which audio formats can I trim?","acceptedAnswer":{"@type":"Answer","text":"MP3, WAV, M4A, AAC, OGG, Opus, FLAC and WebM are accepted when this browser can decode them. AIFF may also work. A file the browser cannot decode is rejected with a clear message."}},{"@type":"Question","name":"Does the WAV export keep the original sample rate and channels?","acceptedAnswer":{"@type":"Answer","text":"The tool asks the browser to decode at the source sample rate and writes uncompressed 16-bit PCM with the decoded channel count. The actual rate used is shown before and after export. If the browser cannot decode at that rate, it falls back to its own rate and says so."}},{"@type":"Question","name":"Is MP3 export always available?","acceptedAnswer":{"@type":"Answer","text":"No. MP3 uses a local LAME encoder and is offered only when the encoder starts and the decoded audio is mono or stereo at 32 kHz, 44.1 kHz or 48 kHz. Otherwise the MP3 option is disabled and WAV remains available."}},{"@type":"Question","name":"Is trimming lossless?","acceptedAnswer":{"@type":"Answer","text":"WAV export copies the decoded PCM samples in the selected range into a new 16-bit PCM file, so no additional lossy encoding is applied. MP3 export re-encodes the selection and is lossy, with a short amount of encoder padding."}},{"@type":"Question","name":"Can I remove a middle section and join the rest?","acceptedAnswer":{"@type":"Answer","text":"Not in this version. The Audio Trimmer keeps the selected section and removes everything outside it. Removing a middle section would need a separate join workflow, so the option is not offered."}},{"@type":"Question","name":"Does the tool work on phones and tablets?","acceptedAnswer":{"@type":"Answer","text":"Yes. The layout is responsive and the waveform handles are touch-friendly. Long files can still exhaust the memory of a phone, so shorter clips are the most reliable."}},{"@type":"Question","name":"Is there a file size limit?","acceptedAnswer":{"@type":"Answer","text":"The input limit is 500 MB, but the practical limit is the memory available on your device. Very long files may fail to decode. The page reports the failure instead of producing a broken download."}}]}]}
 </script>
+<link rel="stylesheet" href="/css/brand.css">
 </head>
 <body class="atr-page saas-tool">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -391,9 +395,9 @@
           <li><a href="/categories/audio-music-editing/"><span class="related-icon" aria-hidden="true">🎧</span><span>Audio &amp; Music Editing category</span></a></li>
           <li><a href="/media-and-motion/video-trimmer/"><span class="related-icon" aria-hidden="true">🎬</span><span>Video Trimmer</span></a></li>
           <li><a href="/media-and-motion/video-converter/"><span class="related-icon" aria-hidden="true">🔄</span><span>Video Converter</span></a></li>
-          <li><a href="/categories/"><span class="related-icon" aria-hidden="true">🧭</span><span>All categories</span></a></li>
+          <li><a href="/categories/"><span class="related-icon" aria-hidden="true">🧭</span><span>Live categories</span></a></li>
         </ul>
-        <p><a class="text-link" href="/categories/">Browse all 28 categories →</a></p>
+        <p><a class="text-link" href="/categories/">Browse live categories →</a></p>
       </div>
     </aside>
   </div>
@@ -436,42 +440,23 @@
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/licenses/">Open-source licences</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-categories">
-      <h3>All categories</h3>
+      <h3>Live categories</h3>
       <ul class="footer-category-list">
         <li><a href="/categories/image-photo-editing/">Image &amp; Photo Editing</a></li>
         <li><a href="/categories/video-editing/">Video Editing</a></li>
         <li><a href="/categories/audio-music-editing/">Audio &amp; Music Editing</a></li>
         <li><a href="/categories/pdf-document-editing/">PDF &amp; Document Editing</a></li>
         <li><a href="/categories/text-writing-editing/">Text &amp; Writing Editing</a></li>
-        <li><a href="/categories/graphic-design-creative-editing/">Graphic Design &amp; Creative Editing</a></li>
-        <li><a href="/categories/web-code-editing/">Web &amp; Code Editing</a></li>
-        <li><a href="/categories/diagram-presentation-productivity-design/">Diagram, Presentation &amp; Productivity Design</a></li>
-        <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
         <li><a href="/categories/face-portrait-editing/">Face &amp; Portrait Editing</a></li>
-        <li><a href="/categories/ai-image-enhancement-restoration/">AI Image Enhancement &amp; Restoration</a></li>
-        <li><a href="/categories/3d-design-model-editing/">3D Design &amp; Model Editing</a></li>
         <li><a href="/categories/animation-motion-graphics/">Animation &amp; Motion Graphics</a></li>
-        <li><a href="/categories/font-typography-editing/">Font &amp; Typography Editing</a></li>
-        <li><a href="/categories/color-gradient-tools/">Color &amp; Gradient Tools</a></li>
-        <li><a href="/categories/logo-branding-tools/">Logo &amp; Branding Tools</a></li>
-        <li><a href="/categories/social-media-design-tools/">Social Media Design Tools</a></li>
-        <li><a href="/categories/screenshot-screen-image-editing/">Screenshot &amp; Screen Image Editing</a></li>
-        <li><a href="/categories/data-visualization-infographic-editing/">Data Visualization &amp; Infographic Editing</a></li>
-        <li><a href="/categories/ebook-publishing-tools/">eBook &amp; Publishing Tools</a></li>
-        <li><a href="/categories/email-newsletter-design/">Email &amp; Newsletter Design</a></li>
-        <li><a href="/categories/sound-effects-voice-design/">Sound Effects &amp; Voice Design</a></li>
-        <li><a href="/categories/cad-technical-drawing/">CAD &amp; Technical Drawing</a></li>
-        <li><a href="/categories/signature-document-annotation/">Signature &amp; Document Annotation</a></li>
-        <li><a href="/categories/ui-ux-website-design-tools/">UI/UX &amp; Website Design Tools</a></li>
-        <li><a href="/categories/print-marketing-material-design/">Print &amp; Marketing Material Design</a></li>
-        <li><a href="/categories/metadata-file-information-editing/">Metadata &amp; File Information Editing</a></li>
-        <li><a href="/categories/digital-drawing-illustration/">Digital Drawing &amp; Illustration</a></li>
+          <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode &amp; Utility Design</a></li>
       </ul>
-      <a class="footer-all-categories" href="/categories/">Browse all 28 categories →</a>
+      <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
     </div>
     <div class="footer-promise">
       <span aria-hidden="true">🔒</span>
@@ -484,7 +469,9 @@
   </div>
 </footer>
 
-<script src="../../js/site.js"></script>
+<script src="../../js/site.js" defer></script>
 <script type="module" src="../../js/audio-trimmer.js"></script>
+<script src="/js/brand-data.js" defer></script>
+<script src="/js/brand.js" defer></script>
 </body>
 </html>
