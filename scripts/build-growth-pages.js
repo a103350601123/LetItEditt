@@ -185,6 +185,7 @@ function footer() {
         <li><a href="/categories/face-portrait-editing/">Face & Portrait Editing</a></li>
         <li><a href="/categories/animation-motion-graphics/">Animation & Motion Graphics</a></li>
         <li><a href="/categories/qr-barcode-utility-design/">QR, Barcode & Utility Design</a></li>
+        <li><a href="/categories/web-code-editing/">Developer Tools</a></li>
       </ul>
       <a class="footer-all-categories" href="/categories/">Browse live categories →</a>
     </div>

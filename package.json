@@ -4,7 +4,7 @@
   "private": true,
   "description": "LetitEdit \u2014 free browser tools for images, video and audio, with practical how-to guides.",
   "scripts": {
-    "build": "npm run build:blog && npm run build:face && npm run build:pdf && npm run build:image && npm run build:media && npm run build:utility && npm run build:growth && npm run build:brand && npm run build:pages",
+    "build": "npm run build:blog && npm run build:face && npm run build:pdf && npm run build:image && npm run build:media && npm run build:utility && npm run build:devtext && npm run build:growth && npm run build:brand && npm run build:pages",
     "build:blog": "node scripts/build-blog.js",
     "build:growth": "node scripts/build-growth-pages.js",
     "build:pages": "node scripts/build-pages.js",
@@ -18,7 +18,8 @@
     "build:image": "node scripts/build-image-tools.js",
     "build:media": "node scripts/build-media-tools.js",
     "build:utility": "node scripts/build-utility-tools.js",
-    "build:brand": "node scripts/apply-brand-shell.js"
+    "build:brand": "node scripts/apply-brand-shell.js",
+    "build:devtext": "node scripts/build-dev-text-tools.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.55.0",
