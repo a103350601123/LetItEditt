@@ -140,7 +140,8 @@
             blob: blob,
             type: options.type,
             quality: options.quality,
-            background: options.background
+            background: options.background,
+            scale: options.scale || 1
           });
         } catch (error) {
           jobs.delete(id);
@@ -188,8 +189,9 @@
 
   function encodeOnMainThread(blob, options) {
     return decodeToCanvas(blob).then(function (source) {
-      var width = source.width;
-      var height = source.height;
+      var scale = Math.min(1, Math.max(0.05, Number(options.scale) || 1));
+      var width = Math.max(1, Math.round(source.width * scale));
+      var height = Math.max(1, Math.round(source.height * scale));
       var canvas = document.createElement('canvas');
       canvas.width = width;
       canvas.height = height;
@@ -198,7 +200,7 @@
         context.fillStyle = options.background || '#ffffff';
         context.fillRect(0, 0, width, height);
       }
-      context.drawImage(source, 0, 0);
+      context.drawImage(source, 0, 0, width, height);
 
       var hasAlpha = false;
       if (options.type !== 'image/jpeg') {
@@ -349,6 +351,12 @@
     return PRESETS[preset] || PRESETS.balanced;
   }
 
+  function targetKb() {
+    var value = Number(els.targetCustom && els.targetCustom.value);
+    if (!isFinite(value) || value < 5) value = 50;
+    return clamp(Math.round(value), 5, 5120);
+  }
+
   function hasTransparencyCapableFile() {
     return state.files.some(function (item) {
       return item.mime === 'image/png' || item.mime === 'image/webp' || item.mime === 'image/avif';
@@ -358,10 +366,11 @@
   function updateSettingsUI() {
     var preset = selectedPreset();
     els.custom.hidden = preset !== 'custom';
+    if (els.targetPanel) els.targetPanel.hidden = preset !== 'target';
     els.qualityOutput.textContent = Math.round(currentQuality() * 100) + '%';
 
     var format = els.format.value;
-    els.bgField.hidden = format !== 'image/jpeg';
+    els.bgField.hidden = !(format === 'image/jpeg' || (preset === 'target' && format !== 'image/webp' && format !== 'image/avif'));
     if (format === 'image/jpeg') {
       els.bgHint.textContent = hasTransparencyCapableFile()
         ? 'JPEG has no transparency. Transparent areas will be filled with this colour.'
@@ -417,11 +426,22 @@
     }
 
     var quality = type === 'image/png' ? null : currentQuality();
+    var targetBytes = null;
+    if (selectedPreset() === 'target') {
+      targetBytes = targetKb() * 1000;
+      if (type === 'image/png') {
+        var converted = state.capabilities['image/webp'] ? 'image/webp' : 'image/jpeg';
+        note = (note ? note + ' ' : '') + 'PNG is lossless and cannot hit an exact size, so ' + MIME_LABEL[converted] + ' was used for the ' + targetKb() + ' KB target.';
+        type = converted;
+        quality = 0.85;
+      }
+    }
     return {
       type: type,
       quality: quality,
       background: els.bg.value || '#ffffff',
-      note: note
+      note: note,
+      targetBytes: targetBytes
     };
   }
 
@@ -431,6 +451,45 @@
     els.progressBar.style.width = percent + '%';
     els.progressTrack.setAttribute('aria-valuenow', String(Math.round(percent)));
     if (label) els.progressLabel.textContent = label;
+  }
+
+  /* Exact-KB mode: binary-search quality at full size first; shrink pixel
+     dimensions only when the lowest quality is still over target. */
+  async function encodeToTarget(item, target) {
+    var best = null;
+    var scale = 1;
+    for (var round = 0; round < 5; round += 1) {
+      var lo = 0.05;
+      var hi = 0.95;
+      var roundBest = null;
+      var smallest = null;
+      for (var i = 0; i < 8; i += 1) {
+        var quality = i === 0 ? 0.85 : (lo + hi) / 2;
+        var encoded = await encodeImage(item.file, {
+          type: target.type,
+          quality: quality,
+          background: target.background,
+          scale: scale
+        });
+        var size = encoded.blob ? encoded.blob.size : (encoded.buffer ? encoded.buffer.byteLength : 0);
+        var candidate = { encoded: encoded, size: size, quality: quality, scale: scale };
+        if (!smallest || size < smallest.size) smallest = candidate;
+        if (size <= target.targetBytes) {
+          if (!roundBest || quality > roundBest.quality) roundBest = candidate;
+          lo = quality;
+          if (quality >= 0.94) break;
+        } else {
+          hi = quality;
+        }
+        if (hi - lo < 0.02) break;
+      }
+      if (roundBest) { best = roundBest; break; }
+      best = smallest;
+      if (!smallest || scale <= 0.12) break;
+      var factor = Math.sqrt(target.targetBytes / Math.max(1, smallest.size)) * 0.92;
+      scale = Math.max(0.08, scale * Math.min(0.9, factor));
+    }
+    return best;
   }
 
   async function compressAll() {
@@ -459,7 +518,8 @@
 
       try {
         var target = resolveTarget(item);
-        var encoded = await encodeImage(item.file, target);
+        var targetResult = target.targetBytes ? await encodeToTarget(item, target) : null;
+        var encoded = targetResult ? targetResult.encoded : await encodeImage(item.file, target);
         var blob = encoded.blob || new Blob([encoded.buffer], { type: encoded.mime });
         if (!blob.size) throw new Error('The encoder returned an empty file.');
         if (encoded.mime && encoded.mime !== target.type) {
@@ -477,6 +537,10 @@
           height: encoded.height || item.height,
           hasAlpha: !!encoded.hasAlpha,
           note: target.note,
+          targetBytes: target.targetBytes,
+          overTarget: !!(target.targetBytes && blob.size > target.targetBytes),
+          qualityUsed: targetResult ? targetResult.quality : target.quality,
+          scaleUsed: targetResult ? targetResult.scale : 1,
           saved: saved,
           percent: item.size ? (saved / item.size) * 100 : 0,
           filename: outputName(item, blob.type || target.type)
@@ -506,6 +570,8 @@
     if (item.status === 'compressing') return { tone: 'working', label: 'Compressing…' };
     if (item.status === 'reading') return { tone: 'working', label: 'Reading image…' };
     if (item.status === 'done') {
+      if (item.result && item.result.overTarget) return { tone: 'warn', label: 'Still over your ' + Math.round(item.result.targetBytes / 1000) + ' KB target' };
+      if (item.result && item.result.targetBytes) return { tone: 'done', label: 'Under your ' + Math.round(item.result.targetBytes / 1000) + ' KB target' };
       return item.result && item.result.saved < 0
         ? { tone: 'warn', label: 'Output is larger than the original' }
         : { tone: 'done', label: 'Compressed' };
@@ -519,8 +585,13 @@
     if (!result) return '';
     var parts = [];
     if (result.note) parts.push(result.note);
+    if (result.targetBytes) {
+      parts.push(result.overTarget
+        ? 'Warning: the smallest result we could make is ' + formatBytes(result.size) + ', still over your ' + Math.round(result.targetBytes / 1000) + ' KB target at ' + result.width + ' × ' + result.height + ' px. Try a larger target or a smaller starting image.'
+        : 'Fits under your ' + Math.round(result.targetBytes / 1000) + ' KB target at ' + result.width + ' × ' + result.height + ' px' + (result.scaleUsed < 1 ? ' (dimensions were reduced because quality alone was not enough)' : ' (dimensions unchanged)') + '.');
+    }
     if (result.saved > 0) {
-      parts.push('Dimensions are unchanged at ' + item.width + ' × ' + item.height + ' px.');
+      if (!result.targetBytes) parts.push('Dimensions are unchanged at ' + item.width + ' × ' + item.height + ' px.');
       if (result.mime !== 'image/jpeg' && result.hasAlpha) parts.push('Transparency was preserved.');
     } else if (result.saved === 0) {
       parts.push('The output is exactly the same size as the original. Try a different format or a lower quality.');
@@ -568,6 +639,7 @@
             '<div><dt>Compressed</dt><dd data-stat="compressed">' + formatBytes(item.result.size) + '</dd></div>' +
             '<div><dt>Saved</dt><dd data-stat="saved"' + savedClass + '>' + savedText + '</dd></div>' +
             '<div><dt>Reduction</dt><dd data-stat="percent"' + percentClass + '>' + formatPercent(item.result.percent) + '</dd></div>' +
+            '<div><dt>Output</dt><dd data-stat="dimensions">' + item.result.width + ' × ' + item.result.height + ' px</dd></div>' +
           '</dl>' +
           '<p class="cmp-advice' + adviceClass + '" data-stat="advice">' + escapeHtml(adviceFor(item)) + '</p>' +
         '</div>';
@@ -821,6 +893,10 @@
     if (balanced) balanced.checked = true;
     els.quality.value = '80';
     els.qualityOutput.textContent = '80%';
+    if (els.targetCustom) els.targetCustom.value = '50';
+    if (els.targetButtons) els.targetButtons.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-target-kb') === '50'));
+    });
     els.bg.value = '#ffffff';
     els.bgCode.textContent = '#ffffff';
     clearGlobalError();
@@ -845,6 +921,9 @@
     els.quality = $('[data-quality]');
     els.qualityOutput = $('[data-quality-output]');
     els.lossyNote = $('[data-lossy-note]');
+    els.targetPanel = $('[data-target-panel]');
+    els.targetCustom = $('[data-target-custom]');
+    els.targetButtons = Array.prototype.slice.call(document.querySelectorAll('[data-target-kb]'));
     els.compress = $('[data-compress]');
     els.downloadAll = $('[data-download-all]');
     els.reset = $('[data-reset]');
@@ -911,6 +990,21 @@
       els.qualityOutput.textContent = Math.round(currentQuality() * 100) + '%';
     });
     els.quality.addEventListener('change', onSettingsChange);
+    if (els.targetButtons) els.targetButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        if (els.targetCustom) els.targetCustom.value = button.getAttribute('data-target-kb');
+        els.targetButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
+        onSettingsChange();
+      });
+    });
+    if (els.targetCustom) els.targetCustom.addEventListener('change', function () {
+      var value = String(targetKb());
+      els.targetCustom.value = value;
+      if (els.targetButtons) els.targetButtons.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-target-kb') === value));
+      });
+      onSettingsChange();
+    });
     els.format.addEventListener('change', onSettingsChange);
     els.bg.addEventListener('input', function () {
       els.bgCode.textContent = els.bg.value;
