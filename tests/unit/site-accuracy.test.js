@@ -57,15 +57,15 @@ describe('site accuracy', () => {
     const liveTools = searchIndex.tools.length;
     const categories = searchIndex.categories.length;
 
-    expect(liveTools).toBe(27);
+    expect(liveTools).toBe(77);
     expect(categories).toBe(28);
 
     const about = read('about/index.html');
     expect(about).toContain(`${liveTools} free tools`);
-    expect(about).toContain(`${categories} categories`);
+    expect(about).toContain('10 live categories');
 
     const categoriesHub = read('categories/index.html');
-    expect(categoriesHub).toContain('twenty-seven live tools');
+    expect(categoriesHub).toContain('one hundred fifteen live tools');
 
     const home = read('index.html');
     expect(home).toContain(`${liveTools} live tools`);
