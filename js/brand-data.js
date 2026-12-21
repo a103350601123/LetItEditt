@@ -104,6 +104,56 @@
    "icon": "share",
    "path": "/categories/social-media-design-tools/",
    "count": 4
+  },
+  {
+   "id": "generators",
+   "name": "Generators",
+   "full": "Generators",
+   "color": "#b45309",
+   "tint": "#fffbeb",
+   "icon": "spark",
+   "path": "/categories/generators/",
+   "count": 17
+  },
+  {
+   "id": "counters",
+   "name": "Counters & Calculators",
+   "full": "Counters & Calculators",
+   "color": "#0e7490",
+   "tint": "#ecfeff",
+   "icon": "count",
+   "path": "/categories/counters-calculators/",
+   "count": 8
+  },
+  {
+   "id": "games",
+   "name": "Games & Fun",
+   "full": "Games & Fun",
+   "color": "#be185d",
+   "tint": "#fdf2f8",
+   "icon": "game",
+   "path": "/categories/games-fun/",
+   "count": 13
+  },
+  {
+   "id": "device",
+   "name": "Device Testers",
+   "full": "Device Testers",
+   "color": "#334155",
+   "tint": "#f1f5f9",
+   "icon": "device",
+   "path": "/categories/device-testers/",
+   "count": 5
+  },
+  {
+   "id": "seo",
+   "name": "Website & SEO",
+   "full": "Website & SEO Tools",
+   "color": "#15803d",
+   "tint": "#f0fdf4",
+   "icon": "globe",
+   "path": "/categories/website-seo-tools/",
+   "count": 7
   }
  ],
  "tools": [
@@ -799,6 +849,506 @@
    "catName": "Social Media",
    "icon": "text",
    "desc": "Weighted X/Twitter character counter with URL and wide-character rules, live remaining count."
+  },
+  {
+   "slug": "invoice-generator",
+   "name": "Invoice Generator",
+   "path": "/media-and-motion/invoice-generator/",
+   "cat": "generators",
+   "catName": "Generators",
+   "icon": "doc",
+   "desc": "Free Invoice Generator: create a clean invoice with items, tax and discount, then download it as a PDF. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "quotation-generator",
+   "name": "Quotation Generator",
+   "path": "/media-and-motion/quotation-generator/",
+   "cat": "generators",
+   "catName": "Generators",
+   "icon": "doc",
+   "desc": "Free Quotation Generator: create a professional quotation with items, tax and discount, then download it as a PDF. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "business-identity-generator",
+   "name": "Business Identity Generator",
+   "path": "/media-and-motion/business-identity-generator/",
+   "cat": "generators",
+   "catName": "Generators",
+   "icon": "spark",
+   "desc": "Free Business Identity Generator: generate a business name, tagline, monogram and color palette for a new brand idea. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "random-number-generator",
+   "name": "Advanced Random Number Generator",
+   "path": "/media-and-motion/random-number-generator/",
+   "cat": "generators",
+   "catName": "Generators",
+   "icon": "dice",
+   "desc": "Free Advanced Random Number Generator: generate random numbers in any range, with decimals, unique values and sorting. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "random-word-generator",
+   "name": "Random Word Generator",
+   "path": "/media-and-motion/random-word-generator/",
+   "cat": "generators",
+   "catName": "Generators",
+   "icon": "text",
+   "desc": "Free Random Word Generator: generate random English words for games, prompts, passwords ideas and brainstorming. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "random-word-from-text-generator",
+   "name": "Random Word Generator from Text",
+   "path": "/media-and-motion/random-word-from-text-generator/",
+   "cat": "generators",
+   "catName": "Generators",
+   "icon": "text",
+   "desc": "Free Random Word Generator from Text: pick random words from your own pasted text. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "random-name-drawing-generator",
+   "name": "Random Name Drawing Generator",
+   "path": "/media-and-motion/random-name-drawing-generator/",
+   "cat": "generators",
+   "catName": "Generators",
+   "icon": "draw",
+   "desc": "Free Random Name Drawing Generator: draw a fair random winner from a list of names. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "random-phone-number-generator",
+   "name": "Random Phone Number Generator",
+   "path": "/media-and-motion/random-phone-number-generator/",
+   "cat": "generators",
+   "catName": "Generators",
+   "icon": "phone",
+   "desc": "Free Random Phone Number Generator: generate fictional phone numbers for forms, mockups and testing. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "california-street-address-generator",
+   "name": "California Street Address Generator",
+   "path": "/media-and-motion/california-street-address-generator/",
+   "cat": "generators",
+   "catName": "Generators",
+   "icon": "pin",
+   "desc": "Free California Street Address Generator: generate fictional California street addresses for testing and mockups. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "japanese-username-generator",
+   "name": "Japanese Username Generator",
+   "path": "/media-and-motion/japanese-username-generator/",
+   "cat": "generators",
+   "catName": "Generators",
+   "icon": "user",
+   "desc": "Free Japanese Username Generator: generate cute Japanese-style usernames for games and social profiles. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "xbox-gamertag-generator",
+   "name": "Xbox Gamertag Generator",
+   "path": "/media-and-motion/xbox-gamertag-generator/",
+   "cat": "generators",
+   "catName": "Generators",
+   "icon": "game",
+   "desc": "Free Xbox Gamertag Generator: generate Xbox-style gamertag ideas. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "godly-name-generator",
+   "name": "Godly Name Generator",
+   "path": "/media-and-motion/godly-name-generator/",
+   "cat": "generators",
+   "catName": "Generators",
+   "icon": "spark",
+   "desc": "Free Godly Name Generator: generate majestic god and goddess names for stories and games. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "flag-maker",
+   "name": "Flag Maker",
+   "path": "/media-and-motion/flag-maker/",
+   "cat": "generators",
+   "catName": "Generators",
+   "icon": "flag",
+   "desc": "Free Flag Maker: design your own flag with stripes, a cross or a circle and download it as PNG. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "pictionary-word-generator",
+   "name": "Pictionary Word Generator",
+   "path": "/media-and-motion/pictionary-word-generator/",
+   "cat": "generators",
+   "catName": "Generators",
+   "icon": "draw",
+   "desc": "Free Pictionary Word Generator: get a random word to draw for Pictionary and guessing games. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "random-anime-character-generator",
+   "name": "Random Anime Character Generator",
+   "path": "/media-and-motion/random-anime-character-generator/",
+   "cat": "generators",
+   "catName": "Generators",
+   "icon": "spark",
+   "desc": "Free Random Anime Character Generator: generate an original anime character with a name, role and power. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "random-art-drawing-generator",
+   "name": "Random Art Drawing Generator",
+   "path": "/media-and-motion/random-art-drawing-generator/",
+   "cat": "generators",
+   "catName": "Generators",
+   "icon": "draw",
+   "desc": "Free Random Art Drawing Generator: generate random abstract art and download it as PNG. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "ai-prompt-generator",
+   "name": "AI Prompt Generator",
+   "path": "/media-and-motion/ai-prompt-generator/",
+   "cat": "generators",
+   "catName": "Generators",
+   "icon": "spark",
+   "desc": "Free AI Prompt Generator: turn a topic into a clear, ready-to-paste prompt for AI chat tools. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "tally-counter",
+   "name": "Tally Counter",
+   "path": "/media-and-motion/tally-counter/",
+   "cat": "counters",
+   "catName": "Counters & Calculators",
+   "icon": "count",
+   "desc": "Free Tally Counter: count anything with big tap targets and keyboard support. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "automatic-counter",
+   "name": "Automatic Counter",
+   "path": "/media-and-motion/automatic-counter/",
+   "cat": "counters",
+   "catName": "Counters & Calculators",
+   "icon": "count",
+   "desc": "Free Automatic Counter: count up automatically at any speed and step size. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "digit-counter",
+   "name": "Digit Counter",
+   "path": "/media-and-motion/digit-counter/",
+   "cat": "counters",
+   "catName": "Counters & Calculators",
+   "icon": "count",
+   "desc": "Free Digit Counter: count digits, letters, words and characters in any text. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "naam-japa-counter",
+   "name": "Naam Japa Counter",
+   "path": "/media-and-motion/naam-japa-counter/",
+   "cat": "counters",
+   "catName": "Counters & Calculators",
+   "icon": "count",
+   "desc": "Free Naam Japa Counter: count naam japa repetitions toward a 108 mala. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "radha-naam-jap-counter",
+   "name": "Radha Naam Jap Counter",
+   "path": "/media-and-motion/radha-naam-jap-counter/",
+   "cat": "counters",
+   "catName": "Counters & Calculators",
+   "icon": "count",
+   "desc": "Free Radha Naam Jap Counter: count Radha naam jap toward a 108 mala. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "rosary-prayer-counter",
+   "name": "Rosary Prayer Counter",
+   "path": "/media-and-motion/rosary-prayer-counter/",
+   "cat": "counters",
+   "catName": "Counters & Calculators",
+   "icon": "count",
+   "desc": "Free Rosary Prayer Counter: count rosary prayers toward 53 Hail Marys. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "birth-year-calculator",
+   "name": "Calculate Year of Birth by Age",
+   "path": "/media-and-motion/birth-year-calculator/",
+   "cat": "counters",
+   "catName": "Counters & Calculators",
+   "icon": "calendar",
+   "desc": "Free Calculate Year of Birth by Age: work out a birth year from an age. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "lucky-number-calculator",
+   "name": "Lucky Number Calculator by Name",
+   "path": "/media-and-motion/lucky-number-calculator/",
+   "cat": "counters",
+   "catName": "Counters & Calculators",
+   "icon": "spark",
+   "desc": "Free Lucky Number Calculator by Name: find a lucky number from a name using letter values. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "spin-the-wheel",
+   "name": "Spin The Wheel",
+   "path": "/media-and-motion/spin-the-wheel/",
+   "cat": "games",
+   "catName": "Games & Fun",
+   "icon": "wheel",
+   "desc": "Free Spin The Wheel: spin a wheel to pick a random winner from your entries. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "dice-roller",
+   "name": "Dice Roller",
+   "path": "/media-and-motion/dice-roller/",
+   "cat": "games",
+   "catName": "Games & Fun",
+   "icon": "dice",
+   "desc": "Free Dice Roller: roll one or more six-sided dice. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "d20-dice-roller",
+   "name": "D20 Dice Roller",
+   "path": "/media-and-motion/d20-dice-roller/",
+   "cat": "games",
+   "catName": "Games & Fun",
+   "icon": "dice",
+   "desc": "Free D20 Dice Roller: roll a twenty-sided die for tabletop games. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "dnd-dice-roller",
+   "name": "DnD Dice Roller",
+   "path": "/media-and-motion/dnd-dice-roller/",
+   "cat": "games",
+   "catName": "Games & Fun",
+   "icon": "dice",
+   "desc": "Free DnD Dice Roller: roll D4 to D100 dice with modifiers for tabletop role-playing. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "d2-dice-roller",
+   "name": "D2 Dice Roller",
+   "path": "/media-and-motion/d2-dice-roller/",
+   "cat": "games",
+   "catName": "Games & Fun",
+   "icon": "dice",
+   "desc": "Free D2 Dice Roller: roll a two-sided die — a fair 1 or 2. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "heads-or-tails-coin-flip",
+   "name": "Heads or Tails Coin Flip",
+   "path": "/media-and-motion/heads-or-tails-coin-flip/",
+   "cat": "games",
+   "catName": "Games & Fun",
+   "icon": "coin",
+   "desc": "Free Heads or Tails Coin Flip: flip a coin and settle a decision. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "flip-indian-coin",
+   "name": "Flip an Indian Coin",
+   "path": "/media-and-motion/flip-indian-coin/",
+   "cat": "games",
+   "catName": "Games & Fun",
+   "icon": "coin",
+   "desc": "Free Flip an Indian Coin: flip an Indian rupee coin — heads or tails. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "secret-santa-generator",
+   "name": "Secret Santa Generator",
+   "path": "/media-and-motion/secret-santa-generator/",
+   "cat": "games",
+   "catName": "Games & Fun",
+   "icon": "gift",
+   "desc": "Free Secret Santa Generator: pair everyone for Secret Santa so nobody draws themselves. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "typing-hacker",
+   "name": "Typing Hacker",
+   "path": "/media-and-motion/typing-hacker/",
+   "cat": "games",
+   "catName": "Games & Fun",
+   "icon": "code",
+   "desc": "Free Typing Hacker: type anything and watch hacker-style code appear on screen. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "missile-interceptor-game",
+   "name": "Missile Interceptor Game",
+   "path": "/media-and-motion/missile-interceptor-game/",
+   "cat": "games",
+   "catName": "Games & Fun",
+   "icon": "game",
+   "desc": "Free Missile Interceptor Game: intercept incoming missiles and protect the city. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "mouse-simulator",
+   "name": "Computer Mouse Simulator",
+   "path": "/media-and-motion/mouse-simulator/",
+   "cat": "games",
+   "catName": "Games & Fun",
+   "icon": "mouse",
+   "desc": "Free Computer Mouse Simulator: simulate mouse movement and clicks in a safe practice pad. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "keyboard-simulator",
+   "name": "Keyboard Simulator",
+   "path": "/media-and-motion/keyboard-simulator/",
+   "cat": "games",
+   "catName": "Games & Fun",
+   "icon": "keyboard",
+   "desc": "Free Keyboard Simulator: type with an on-screen keyboard. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "tetris-game",
+   "name": "Tetris",
+   "path": "/media-and-motion/tetris-game/",
+   "cat": "games",
+   "catName": "Games & Fun",
+   "icon": "game",
+   "desc": "Free Tetris: play the classic falling-blocks game in your browser. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "keyboard-tester",
+   "name": "Keyboard Tester",
+   "path": "/media-and-motion/keyboard-tester/",
+   "cat": "device",
+   "catName": "Device Testers",
+   "icon": "keyboard",
+   "desc": "Free Keyboard Tester: test every key on your keyboard and see its code. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "mouse-tester",
+   "name": "Mouse Tester",
+   "path": "/media-and-motion/mouse-tester/",
+   "cat": "device",
+   "catName": "Device Testers",
+   "icon": "mouse",
+   "desc": "Free Mouse Tester: test mouse buttons, double-click, scroll and movement. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "phone-vibration-tester",
+   "name": "Phone Vibration Tester",
+   "path": "/media-and-motion/phone-vibration-tester/",
+   "cat": "device",
+   "catName": "Device Testers",
+   "icon": "phone",
+   "desc": "Free Phone Vibration Tester: test your phone vibration motor with different patterns. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "display-type-checker",
+   "name": "What Is My Display Type",
+   "path": "/media-and-motion/display-type-checker/",
+   "cat": "device",
+   "catName": "Device Testers",
+   "icon": "device",
+   "desc": "Free What Is My Display Type: see your screen resolution, pixel ratio, color depth and gamut. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "location-checker",
+   "name": "Location Checker",
+   "path": "/media-and-motion/location-checker/",
+   "cat": "device",
+   "catName": "Device Testers",
+   "icon": "pin",
+   "desc": "Free Location Checker: check your current GPS location and accuracy. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "open-graph-preview",
+   "name": "Open Graph Data Preview & Generator",
+   "path": "/media-and-motion/open-graph-preview/",
+   "cat": "seo",
+   "catName": "Website & SEO",
+   "icon": "globe",
+   "desc": "Free Open Graph Data Preview & Generator: preview how a page looks when shared and generate its Open Graph meta tags. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "utm-link-generator",
+   "name": "UTM Link Generator",
+   "path": "/media-and-motion/utm-link-generator/",
+   "cat": "seo",
+   "catName": "Website & SEO",
+   "icon": "link",
+   "desc": "Free UTM Link Generator: build campaign URLs with UTM parameters for analytics. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "google-drive-direct-download",
+   "name": "Google Drive Direct Download Link Generator",
+   "path": "/media-and-motion/google-drive-direct-download/",
+   "cat": "seo",
+   "catName": "Website & SEO",
+   "icon": "link",
+   "desc": "Free Google Drive Direct Download Link Generator: turn a Drive sharing link into a direct download link. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "domain-extractor",
+   "name": "Domain Extractor from Webpage",
+   "path": "/media-and-motion/domain-extractor/",
+   "cat": "seo",
+   "catName": "Website & SEO",
+   "icon": "globe",
+   "desc": "Free Domain Extractor from Webpage: extract every unique domain from pasted text, HTML or link lists. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "favicon-extractor",
+   "name": "Favicon Extractor",
+   "path": "/media-and-motion/favicon-extractor/",
+   "cat": "seo",
+   "catName": "Website & SEO",
+   "icon": "image",
+   "desc": "Free Favicon Extractor: find and preview the favicon of any website. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "qr-code-scanner",
+   "name": "QR Code Scanner Online",
+   "path": "/media-and-motion/qr-code-scanner/",
+   "cat": "seo",
+   "catName": "Website & SEO",
+   "icon": "qr",
+   "desc": "Free QR Code Scanner Online: scan a QR code with your camera or from an image. Local browser processing, no sign-up.",
+   "isNew": true
+  },
+  {
+   "slug": "url-to-qr-code",
+   "name": "URL to QR Code",
+   "path": "/media-and-motion/url-to-qr-code/",
+   "cat": "seo",
+   "catName": "Website & SEO",
+   "icon": "qr",
+   "desc": "Free URL to QR Code: turn any URL into a downloadable QR code. Local browser processing, no sign-up.",
+   "isNew": true
   }
  ],
  "flagship": [
@@ -828,6 +1378,8 @@
   "screenshot-beautifier"
  ]
 };
+
+
   global.LETITEDIT_BRAND = data;
   if (typeof module !== 'undefined' && module.exports) module.exports = data;
 })(typeof window !== 'undefined' ? window : globalThis);
