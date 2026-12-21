@@ -802,9 +802,10 @@ export function formatJson(text, { indent = 2, sortKeys = false, minify = false 
 /* ------------------------------------------------------------------ */
 
 export const RESUME_TEMPLATES = [
-  { id: 'classic', name: 'Classic Blue', accent: '#2563eb' },
-  { id: 'slate', name: 'Slate Professional', accent: '#0f172a' },
-  { id: 'sky', name: 'Sky Modern', accent: '#0284c7' }
+  { id: 'classic', name: 'Classic Blue', accent: '#2563eb', layout: 'classic' },
+  { id: 'slate', name: 'Slate Professional', accent: '#0f172a', layout: 'classic' },
+  { id: 'sky', name: 'Sky Modern', accent: '#0284c7', layout: 'banner' },
+  { id: 'emerald', name: 'Emerald Sidebar', accent: '#047857', layout: 'sidebar' }
 ];
 
 export function emptyResume() {

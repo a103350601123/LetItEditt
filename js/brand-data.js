@@ -73,7 +73,7 @@
    "tint": "#ecfdf5",
    "icon": "text",
    "path": "/categories/text-writing-editing/",
-   "count": 26
+   "count": 28
   },
   {
    "id": "utility",
@@ -93,7 +93,7 @@
    "tint": "#f0fdfa",
    "icon": "code",
    "path": "/categories/web-code-editing/",
-   "count": 35
+   "count": 60
   },
   {
    "id": "social",
@@ -2059,6 +2059,276 @@
    "icon": "globe",
    "desc": "Detect your public IP address and internet provider.",
    "isNew": true
+  },
+  {
+   "slug": "html-beautifier",
+   "name": "HTML Beautifier",
+   "path": "/media-and-motion/html-beautifier/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "code",
+   "desc": "Beautify messy HTML with clean indentation, or minify it.",
+   "isNew": true
+  },
+  {
+   "slug": "css-beautifier",
+   "name": "CSS Beautifier",
+   "path": "/media-and-motion/css-beautifier/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "code",
+   "desc": "Beautify compressed CSS into readable rules, or minify it.",
+   "isNew": true
+  },
+  {
+   "slug": "javascript-beautifier",
+   "name": "JavaScript Beautifier",
+   "path": "/media-and-motion/javascript-beautifier/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "code",
+   "desc": "Beautify JavaScript with brace-based indentation, or compact blank lines.",
+   "isNew": true
+  },
+  {
+   "slug": "json-beautifier",
+   "name": "JSON Beautifier",
+   "path": "/media-and-motion/json-beautifier/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "code",
+   "desc": "Beautify JSON with two-space indentation, or minify it to one line.",
+   "isNew": true
+  },
+  {
+   "slug": "graphql-beautifier",
+   "name": "GraphQL Beautifier",
+   "path": "/media-and-motion/graphql-beautifier/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "code",
+   "desc": "Beautify GraphQL queries and schemas with clean indentation.",
+   "isNew": true
+  },
+  {
+   "slug": "xml-beautifier",
+   "name": "XML Beautifier",
+   "path": "/media-and-motion/xml-beautifier/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "code",
+   "desc": "Beautify XML with nested indentation, or minify it.",
+   "isNew": true
+  },
+  {
+   "slug": "typescript-beautifier",
+   "name": "TypeScript Beautifier",
+   "path": "/media-and-motion/typescript-beautifier/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "code",
+   "desc": "Beautify TypeScript interfaces and code with clean indentation.",
+   "isNew": true
+  },
+  {
+   "slug": "scss-beautifier",
+   "name": "SCSS Beautifier",
+   "path": "/media-and-motion/scss-beautifier/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "code",
+   "desc": "Beautify SCSS with nested-rule indentation, or minify it.",
+   "isNew": true
+  },
+  {
+   "slug": "babel-beautifier",
+   "name": "Babel Beautifier",
+   "path": "/media-and-motion/babel-beautifier/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "code",
+   "desc": "Beautify modern JavaScript (ES6+/Babel syntax) with clean indentation.",
+   "isNew": true
+  },
+  {
+   "slug": "markdown-beautifier",
+   "name": "Markdown Beautifier",
+   "path": "/media-and-motion/markdown-beautifier/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "text",
+   "desc": "Tidy Markdown spacing: collapse extra blank lines and trailing spaces.",
+   "isNew": true
+  },
+  {
+   "slug": "yaml-beautifier",
+   "name": "YAML Beautifier",
+   "path": "/media-and-motion/yaml-beautifier/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "code",
+   "desc": "Tidy YAML indentation and spacing without changing values.",
+   "isNew": true
+  },
+  {
+   "slug": "elixir-beautifier",
+   "name": "Elixir Code Beautifier",
+   "path": "/media-and-motion/elixir-beautifier/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "code",
+   "desc": "Beautify Elixir modules and functions with clean indentation.",
+   "isNew": true
+  },
+  {
+   "slug": "plsql-beautifier",
+   "name": "PL/SQL Beautifier",
+   "path": "/media-and-motion/plsql-beautifier/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "code",
+   "desc": "Beautify PL/SQL and SQL queries with keyword line breaks.",
+   "isNew": true
+  },
+  {
+   "slug": "css-minifier",
+   "name": "CSS Minifier",
+   "path": "/media-and-motion/css-minifier/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "scissors",
+   "desc": "Minify CSS by removing comments and whitespace for faster pages.",
+   "isNew": true
+  },
+  {
+   "slug": "html-minifier",
+   "name": "HTML Minifier",
+   "path": "/media-and-motion/html-minifier/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "scissors",
+   "desc": "Minify HTML by collapsing whitespace between tags.",
+   "isNew": true
+  },
+  {
+   "slug": "sha-224-hash-generator",
+   "name": "SHA-224 Hash Generator",
+   "path": "/media-and-motion/sha-224-hash-generator/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "hash",
+   "desc": "Generate a SHA-224 hash of any text instantly.",
+   "isNew": true
+  },
+  {
+   "slug": "sha-256-hash-generator",
+   "name": "SHA-256 Hash Generator",
+   "path": "/media-and-motion/sha-256-hash-generator/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "hash",
+   "desc": "Generate a SHA-256 hash, with optional HMAC key.",
+   "isNew": true
+  },
+  {
+   "slug": "sha-384-hash-generator",
+   "name": "SHA-384 Hash Generator",
+   "path": "/media-and-motion/sha-384-hash-generator/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "hash",
+   "desc": "Generate a SHA-384 hash, with optional HMAC key.",
+   "isNew": true
+  },
+  {
+   "slug": "sha-512-hash-generator",
+   "name": "SHA-512 Hash Generator",
+   "path": "/media-and-motion/sha-512-hash-generator/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "hash",
+   "desc": "Generate a SHA-512 hash, with optional HMAC key.",
+   "isNew": true
+  },
+  {
+   "slug": "sha-1-hash-generator",
+   "name": "SHA-1 Hash Generator",
+   "path": "/media-and-motion/sha-1-hash-generator/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "hash",
+   "desc": "Generate a SHA-1 hash for legacy checksums.",
+   "isNew": true
+  },
+  {
+   "slug": "md5-hash-generator",
+   "name": "MD5 Hash Generator with Salt",
+   "path": "/media-and-motion/md5-hash-generator/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "hash",
+   "desc": "Generate an MD5 hash with an optional salt before or after your text.",
+   "isNew": true
+  },
+  {
+   "slug": "camel-case-converter",
+   "name": "Camel Case Converter",
+   "path": "/media-and-motion/camel-case-converter/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "type",
+   "desc": "Convert any text to camelCase for variables and keys.",
+   "isNew": true
+  },
+  {
+   "slug": "constant-case-converter",
+   "name": "Constant Case Converter",
+   "path": "/media-and-motion/constant-case-converter/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "type",
+   "desc": "Convert any text to CONSTANT_CASE for constants and env vars.",
+   "isNew": true
+  },
+  {
+   "slug": "dot-case-converter",
+   "name": "Dot Case Converter",
+   "path": "/media-and-motion/dot-case-converter/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "type",
+   "desc": "Convert any text to dot.case for config keys.",
+   "isNew": true
+  },
+  {
+   "slug": "snake-case-converter",
+   "name": "Snake Case Converter",
+   "path": "/media-and-motion/snake-case-converter/",
+   "cat": "developer",
+   "catName": "Developer Tools",
+   "icon": "type",
+   "desc": "Convert any text to snake_case for Python, SQL and filenames.",
+   "isNew": true
+  },
+  {
+   "slug": "ap-case-converter",
+   "name": "AP Case Converter",
+   "path": "/media-and-motion/ap-case-converter/",
+   "cat": "text",
+   "catName": "Text & Writing",
+   "icon": "type",
+   "desc": "Convert headlines to AP title case, keeping small words lowercase.",
+   "isNew": true
+  },
+  {
+   "slug": "handwriting-to-font-converter",
+   "name": "Handwriting to Font Converter",
+   "path": "/media-and-motion/handwriting-to-font-converter/",
+   "cat": "text",
+   "catName": "Text & Writing",
+   "icon": "draw",
+   "desc": "Draw each letter in your own handwriting and export a letter sheet, SVG sprite and stroke data.",
+   "isNew": true
   }
  ],
  "flagship": [
@@ -2088,6 +2358,9 @@
   "screenshot-beautifier"
  ]
 };
+
+
+
 
 
 

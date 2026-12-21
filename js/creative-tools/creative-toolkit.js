@@ -268,6 +268,56 @@ function initCollage(root) {
     $(root, '#cr-stats').innerHTML = statsHtml([`${items.length} photos`, `${w} × ${h} px`]);
   }
   controls.addEventListener('input', render);
+  $(root, '#cr-use-emoji').addEventListener('click', () => {
+    const text = (val(root, 'cr-emoji') || '🚀').trim().slice(0, 4) || '🚀';
+    const c = makeCanvas(512, 512);
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = val(root, 'cr-bg'); ctx.fillRect(0, 0, 512, 512);
+    ctx.fillStyle = val(root, 'cr-emoji-color');
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = `700 ${text.length > 2 ? 200 : 300}px system-ui, sans-serif`;
+    ctx.fillText(text, 256, 268);
+    state.img = c; render();
+    status(root, `Emoji / letter favicon ready: ${text}. Download the ZIP below.`);
+  });
+  $(root, '#cr-use-url').addEventListener('click', async () => {
+    const url = (val(root, 'cr-url') || '').trim();
+    if (!/^https?:\/\//i.test(url)) return status(root, 'Paste a full image URL starting with https://', true);
+    try {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = url; });
+      state.img = img; render();
+      status(root, 'Image loaded from URL. Download the ZIP below.');
+    } catch (e) {
+      status(root, 'That site blocked cross-origin loading (CORS) or the URL is not an image. Download it and upload above instead.', true);
+    }
+  });
+  const drawCanvas = $(root, '#cr-draw');
+  const dctx = drawCanvas.getContext('2d');
+  dctx.lineWidth = 14; dctx.lineCap = 'round'; dctx.strokeStyle = '#0f172a';
+  let drawing = false, lastPoint = null;
+  const drawPoint = (e) => {
+    const rect = drawCanvas.getBoundingClientRect();
+    return { x: (e.clientX - rect.left) / rect.width * 256, y: (e.clientY - rect.top) / rect.height * 256 };
+  };
+  drawCanvas.addEventListener('pointerdown', (e) => { drawing = true; lastPoint = drawPoint(e); drawCanvas.setPointerCapture(e.pointerId); });
+  drawCanvas.addEventListener('pointermove', (e) => {
+    if (!drawing) return;
+    const pt = drawPoint(e);
+    dctx.beginPath(); dctx.moveTo(lastPoint.x, lastPoint.y); dctx.lineTo(pt.x, pt.y); dctx.stroke();
+    lastPoint = pt;
+  });
+  drawCanvas.addEventListener('pointerup', () => { drawing = false; });
+  $(root, '#cr-draw-clear').addEventListener('click', () => dctx.clearRect(0, 0, 256, 256));
+  $(root, '#cr-use-draw').addEventListener('click', () => {
+    const c = makeCanvas(512, 512);
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = val(root, 'cr-bg'); ctx.fillRect(0, 0, 512, 512);
+    ctx.drawImage(drawCanvas, 0, 0, 512, 512);
+    state.img = c; render();
+    status(root, 'Drawing favicon ready. Download the ZIP below.');
+  });
   $(root, '#cr-download').addEventListener('click', () => {
     if (picker.items.length < 2) return status(root, 'Add at least 2 photos first.', true);
     downloadCanvas(root, canvas, 'letitedit-collage.png');
@@ -749,6 +799,23 @@ function initFavicon(root) {
   controls.innerHTML = `<div class="cr-controls">
     ${colorField('cr-bg', 'Background (for transparency)', '#2563eb')}
     ${rangeField('cr-padding', 'Padding (%)', 8, 0, 30)}
+    ${textField('cr-emoji', 'Or use an emoji / letters', '🚀', 'e.g. 🚀 or LE')}
+    ${colorField('cr-emoji-color', 'Letter colour', '#ffffff')}
+  </div>
+  <div class="cr-toolbar">
+    <button type="button" class="cr-btn" id="cr-use-emoji">Use emoji / letters</button>
+  </div>
+  <div class="cr-controls">
+    ${textField('cr-url', 'Or load an image URL', '', 'https://example.com/logo.png')}
+  </div>
+  <div class="cr-toolbar">
+    <button type="button" class="cr-btn" id="cr-use-url">Load from URL</button>
+  </div>
+  <p class="doc-hint">URL loading only works when the other site allows cross-origin use (CORS). If it is blocked, download the image and upload it above instead.</p>
+  <div class="cr-canvas-wrap"><canvas id="cr-draw" width="256" height="256" aria-label="Draw your favicon" style="width:192px;height:192px;touch-action:none;background:#fff;border:1px solid var(--border,#ccc);border-radius:12px"></canvas></div>
+  <div class="cr-toolbar">
+    <button type="button" class="cr-btn" id="cr-draw-clear">Clear drawing</button>
+    <button type="button" class="cr-btn" id="cr-use-draw">Use drawing</button>
   </div>
   <div class="cr-grid" id="cr-previews"></div>
   <div class="cr-toolbar">
@@ -784,7 +851,7 @@ function initFavicon(root) {
   controls.addEventListener('input', render);
   $(root, '#cr-copy-html').addEventListener('click', () => copyText(root, snippet, 'HTML snippet copied.'));
   $(root, '#cr-download').addEventListener('click', async () => {
-    if (!state.img) return status(root, 'Add a logo image first.', true);
+    if (!state.img) return status(root, 'Add a logo image, emoji, drawing or URL first.', true);
     const entries = [];
     const icoEntries = [];
     for (const size of FAVICON_SIZES) {
@@ -1268,9 +1335,11 @@ function initSubtitles(root) {
       <button type="button" class="cr-btn" id="cr-dl-srt">Download SRT</button>
       <button type="button" class="cr-btn" id="cr-dl-vtt">Download VTT</button>
       <button type="button" class="cr-btn" id="cr-copy">Copy SRT</button>
+      <button type="button" class="cr-btn" id="cr-auto">🎙 Auto-caption draft (microphone)</button>
+      <button type="button" class="cr-btn" id="cr-burn">Burn captions into video (WebM)</button>
     </div>
     <div id="cr-cues"></div>
-    <p class="doc-hint">Times are in seconds. This is a manual caption editor — automatic transcription is not claimed.</p>`;
+    <p class="doc-hint">Times are in seconds. Auto-caption uses your browser speech recognition on your microphone (play the video aloud or speak the lines); it is a draft you must correct, and audio may be processed by the browser vendor service. Burn-in records in real time to WebM with captions drawn into the pixels.</p>`;
   root.appendChild(controls);
 
   function render() {
@@ -1314,6 +1383,79 @@ function initSubtitles(root) {
     status(root, 'WebVTT downloaded.');
   });
   $(root, '#cr-copy').addEventListener('click', () => copyText(root, buildSubtitles(cues, 'srt'), 'SRT copied.'));
+  let recognition = null;
+  $(root, '#cr-auto').addEventListener('click', () => {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) return status(root, 'Speech recognition is not available in this browser. Try Chrome or Edge, or add cues manually.', true);
+    if (recognition) { recognition.stop(); recognition = null; $(root, '#cr-auto').textContent = '🎙 Auto-caption draft (microphone)'; return; }
+    recognition = new SR();
+    recognition.lang = 'en-US';
+    recognition.interimResults = false;
+    recognition.continuous = true;
+    recognition.onresult = (event) => {
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        if (!event.results[i].isFinal) continue;
+        const text = event.results[i][0].transcript.trim();
+        if (!text) continue;
+        const at = video.currentTime || (cues.length ? cues[cues.length - 1].end : 0);
+        cues.push({ start: Math.round(at * 10) / 10, end: Math.round((at + Math.max(1.5, text.split(/\s+/).length * 0.4)) * 10) / 10, text });
+      }
+      cues.sort((a, b) => a.start - b.start);
+      render();
+    };
+    recognition.onerror = (e) => status(root, 'Speech recognition stopped: ' + (e.error || 'unknown error') + '. Check microphone permission.', true);
+    recognition.onend = () => { recognition = null; const b = $(root, '#cr-auto'); if (b) b.textContent = '🎙 Auto-caption draft (microphone)'; };
+    recognition.start();
+    $(root, '#cr-auto').textContent = '⏹ Stop auto-caption';
+    status(root, 'Listening… play the video aloud or speak. Tap Stop when done, then correct the draft cues.');
+  });
+  $(root, '#cr-burn').addEventListener('click', async () => {
+    if (!video.src) return status(root, 'Add your video first, then burn captions in.', true);
+    if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) {
+      return status(root, 'Burn-in recording is not supported in this browser. Export SRT/VTT instead.', true);
+    }
+    const w = video.videoWidth || 1280, h = video.videoHeight || 720;
+    const canvas = makeCanvas(w, h);
+    const ctx = canvas.getContext('2d');
+    const stream = canvas.captureStream(30);
+    try {
+      const vStream = video.captureStream ? video.captureStream() : null;
+      if (vStream) vStream.getAudioTracks().forEach((t) => stream.addTrack(t));
+    } catch (e) { /* audio track optional */ }
+    const chunks = [];
+    const recorder = new MediaRecorder(stream, { mimeType: MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm' });
+    recorder.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+    recorder.onstop = () => {
+      download(new Blob(chunks, { type: 'video/webm' }), 'letitedit-captioned-video.webm');
+      status(root, 'Captioned WebM downloaded. Captions are burned into the pixels.');
+    };
+    video.currentTime = 0;
+    await video.play();
+    recorder.start(250);
+    status(root, 'Burning captions in real time — keep this tab open until the video ends…');
+    const drawFrame = () => {
+      ctx.drawImage(video, 0, 0, w, h);
+      const t = video.currentTime;
+      const cue = cues.find((c) => t >= c.start && t <= c.end);
+      if (cue) {
+        ctx.font = `700 ${Math.max(20, Math.round(h * 0.045))}px system-ui, sans-serif`;
+        ctx.textAlign = 'center';
+        const lines = cue.text.split('\n');
+        lines.forEach((line, i) => {
+          const y = h - Math.round(h * 0.06) - (lines.length - 1 - i) * Math.round(h * 0.055);
+          const tw = ctx.measureText(line).width;
+          ctx.fillStyle = 'rgba(0,0,0,0.65)';
+          ctx.fillRect(w / 2 - tw / 2 - 14, y - Math.round(h * 0.045), tw + 28, Math.round(h * 0.06));
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(line, w / 2, y);
+        });
+      }
+      if (!video.ended && !video.paused) requestAnimationFrame(drawFrame);
+      else if (recorder.state !== 'inactive') recorder.stop();
+    };
+    video.addEventListener('ended', () => { if (recorder.state !== 'inactive') recorder.stop(); }, { once: true });
+    drawFrame();
+  });
   render();
 }
 

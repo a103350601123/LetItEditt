@@ -372,6 +372,7 @@ function initResume(app) {
   function renderPreview() {
     const template = RESUME_TEMPLATES.find((t) => t.id === resume.template) || RESUME_TEMPLATES[0];
     preview.style.setProperty('--resume-accent', template.accent);
+    preview.dataset.layout = template.layout || 'classic';
     preview.replaceChildren();
     preview.append(h('h3', '', resume.contact.name.trim() || 'Your Name'));
     if (resume.contact.title.trim()) preview.append(h('p', 'util-resume-role', resume.contact.title.trim()));

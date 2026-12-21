@@ -16,7 +16,8 @@ const TEXT_EXPORT_SCALE = 3;
 const FONT_STACKS = {
   sans: '"Helvetica Neue", Helvetica, Arial, "Segoe UI", sans-serif',
   serif: 'Georgia, "Times New Roman", Times, serif',
-  mono: '"Courier New", Courier, monospace'
+  mono: '"Courier New", Courier, monospace',
+  script: '"Segoe Script", "Brush Script MT", "Snell Roundhand", cursive'
 };
 const FONT_LABELS = {
   sans: 'Sans-serif (Helvetica / Arial)',
@@ -67,6 +68,14 @@ const TOOL_INFO = {
   arrow: {
     label: 'Arrow',
     hint: 'Drag from the tail to the tip. The arrowhead is drawn at the end point.'
+  },
+  signature: {
+    label: 'Signature',
+    hint: 'Drag a box where you want to sign, then type your name in the properties panel. It is placed as a script-style signature image. This is a visual signature, not a cryptographic digital signature.'
+  },
+  redact: {
+    label: 'Redact',
+    hint: 'Drag over sensitive content. On export, any page with a redaction is rasterized to an image so the hidden text is truly removed, not just covered. That page will no longer have selectable text.'
   }
 };
 
@@ -678,7 +687,8 @@ function drawAnnotation(ctx, ann, widthPx, heightPx) {
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
 
-  if (ann.type === 'cover') {
+  if (ann.type === 'cover' || ann.type === 'redact') {
+    ctx.fillStyle = ann.type === 'redact' ? '#000000' : (ann.color || '#ffffff');
     ctx.fillRect(x, y, w, h);
   } else if (ann.type === 'highlight') {
     ctx.fillRect(x, y, w, h);
@@ -740,7 +750,7 @@ function drawAnnotation(ctx, ann, widthPx, heightPx) {
       }
       ctx.stroke();
     }
-  } else if (ann.type === 'text') {
+  } else if (ann.type === 'text' || ann.type === 'signature') {
     drawTextContent(ctx, ann, x, y, w, h, heightPx);
   }
   ctx.restore();
@@ -1011,7 +1021,7 @@ function setTool(tool) {
 
 function propertyGroupsFor(type) {
   return {
-    text: type === 'text',
+    text: type === 'text' || type === 'signature',
     fill: type === 'rect' || type === 'ellipse' || type === 'text',
     stroke: true,
     line: ['underline', 'strike', 'freehand', 'rect', 'ellipse', 'line', 'arrow'].includes(type)
@@ -1143,6 +1153,20 @@ function createAnnotation(type, box) {
     base.align = 'left';
     base.lineHeight = 1.25;
     base.text = '';
+  }
+  if (type === 'redact') {
+    base.color = '#000000';
+    base.opacity = 1;
+  } else if (type === 'signature') {
+    base.color = '#111827';
+    base.fill = '';
+    base.size = 0.032;
+    base.family = 'script';
+    base.bold = false;
+    base.italic = true;
+    base.align = 'left';
+    base.lineHeight = 1.1;
+    base.text = 'Your Name';
   }
   if (type === 'rect' || type === 'ellipse') {
     base.fill = '';
@@ -1395,7 +1419,7 @@ async function drawAnnotationOnPdf(pdfPage, ann, viewport, toPdf, theta, PDFLib,
   const opacity = clamp(ann.opacity ?? 1, 0, 1);
   const lineWidthPt = Math.max(0.4, (ann.lineWidth || 0.002) * viewport.height);
 
-  if (ann.type === 'cover' || ann.type === 'highlight') {
+  if (ann.type === 'cover' || ann.type === 'highlight' || ann.type === 'redact') {
     pdfPage.drawRectangle({
       x: bottomLeft.x,
       y: bottomLeft.y,
@@ -1509,7 +1533,7 @@ async function drawAnnotationOnPdf(pdfPage, ann, viewport, toPdf, theta, PDFLib,
     return;
   }
 
-  if (ann.type === 'text') {
+  if (ann.type === 'text' || ann.type === 'signature') {
     const canvas = await textAnnotationCanvas(ann, viewport);
     const bytes = await canvasToBytes(canvas, 'image/png');
     const image = await doc.embedPng(bytes);
@@ -1589,8 +1613,29 @@ async function exportPdf() {
     for (let index = 0; index < state.pages.length; index += 1) {
       const annotations = state.pages[index].annotations;
       if (!annotations.length) continue;
-      const pdfPage = pages[index];
       const jsPage = await state.pdfjsDoc.getPage(index + 1);
+      if (annotations.some((ann) => ann.type === 'redact')) {
+        /* True redaction: rasterize the whole page with annotations baked
+           in, then replace the page with that image so hidden text is gone. */
+        const canvas = document.createElement('canvas');
+        await renderPdfPageToCanvas(jsPage, canvas, 2);
+        const rctx = canvas.getContext('2d');
+        for (const ann of annotations) drawAnnotation(rctx, ann, canvas.width, canvas.height);
+        const imgBytes = await canvasToBytes(canvas, 'image/jpeg', 0.92);
+        const embedded = await doc.embedJpg(imgBytes);
+        const oldPage = pages[index];
+        const { width: pw, height: ph } = oldPage.getSize();
+        const rotation = oldPage.getRotation().angle;
+        doc.removePage(index);
+        const newPage = doc.insertPage(index, [pw, ph]);
+        newPage.setRotation(PDFLib.degrees(rotation));
+        newPage.drawImage(embedded, { x: 0, y: 0, width: pw, height: ph });
+        pages[index] = newPage;
+        done += annotations.length;
+        setProgress(els.progress, 8 + Math.round((done / Math.max(1, totalAnnotated)) * 66), `Redacting page ${index + 1} (rasterized)`);
+        continue;
+      }
+      const pdfPage = pages[index];
       const viewport = jsPage.getViewport({ scale: 1 });
       const toPdf = (x, y) => {
         const point = viewport.convertToPdfPoint(x * viewport.width, y * viewport.height);

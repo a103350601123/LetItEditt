@@ -1,6 +1,6 @@
 # LetitEdit
 
-> LetitEdit is a free, browser-based tool site for editing images, video, audio, documents, animated text and screen recordings. The 198 published tools need no account. Most process files entirely in the browser; the AI Background Remover sends one image to Cloudflare Images only after explicit consent. The site also publishes 15 live category hubs and 23 original guides. Roadmap categories are noindexed until a tool ships.
+> LetitEdit is a free, browser-based tool site for editing images, video, audio, documents, animated text and screen recordings. The 225 published tools need no account. Most process files entirely in the browser; the AI Background Remover sends one image to Cloudflare Images only after explicit consent. The site also publishes 15 live category hubs and 23 original guides. Roadmap categories are noindexed until a tool ships.
 
 Canonical site: https://letitedit.com/
 
@@ -204,6 +204,33 @@ Canonical site: https://letitedit.com/
 - [Poe Prompt Generator](https://letitedit.com/media-and-motion/poe-prompt-generator/): Generate clear prompts for Poe AI chat.
 - [Infinite Craft](https://letitedit.com/media-and-motion/infinite-craft/): Combine elements to discover new ones, starting from water, fire, earth and air.
 - [Internet Provider Detector](https://letitedit.com/media-and-motion/internet-provider-detector/): Detect your public IP address and internet provider.
+- [HTML Beautifier](https://letitedit.com/media-and-motion/html-beautifier/): Beautify messy HTML with clean indentation, or minify it.
+- [CSS Beautifier](https://letitedit.com/media-and-motion/css-beautifier/): Beautify compressed CSS into readable rules, or minify it.
+- [JavaScript Beautifier](https://letitedit.com/media-and-motion/javascript-beautifier/): Beautify JavaScript with brace-based indentation, or compact blank lines.
+- [JSON Beautifier](https://letitedit.com/media-and-motion/json-beautifier/): Beautify JSON with two-space indentation, or minify it to one line.
+- [GraphQL Beautifier](https://letitedit.com/media-and-motion/graphql-beautifier/): Beautify GraphQL queries and schemas with clean indentation.
+- [XML Beautifier](https://letitedit.com/media-and-motion/xml-beautifier/): Beautify XML with nested indentation, or minify it.
+- [TypeScript Beautifier](https://letitedit.com/media-and-motion/typescript-beautifier/): Beautify TypeScript interfaces and code with clean indentation.
+- [SCSS Beautifier](https://letitedit.com/media-and-motion/scss-beautifier/): Beautify SCSS with nested-rule indentation, or minify it.
+- [Babel Beautifier](https://letitedit.com/media-and-motion/babel-beautifier/): Beautify modern JavaScript (ES6+/Babel syntax) with clean indentation.
+- [Markdown Beautifier](https://letitedit.com/media-and-motion/markdown-beautifier/): Tidy Markdown spacing: collapse extra blank lines and trailing spaces.
+- [YAML Beautifier](https://letitedit.com/media-and-motion/yaml-beautifier/): Tidy YAML indentation and spacing without changing values.
+- [Elixir Code Beautifier](https://letitedit.com/media-and-motion/elixir-beautifier/): Beautify Elixir modules and functions with clean indentation.
+- [PL/SQL Beautifier](https://letitedit.com/media-and-motion/plsql-beautifier/): Beautify PL/SQL and SQL queries with keyword line breaks.
+- [CSS Minifier](https://letitedit.com/media-and-motion/css-minifier/): Minify CSS by removing comments and whitespace for faster pages.
+- [HTML Minifier](https://letitedit.com/media-and-motion/html-minifier/): Minify HTML by collapsing whitespace between tags.
+- [SHA-224 Hash Generator](https://letitedit.com/media-and-motion/sha-224-hash-generator/): Generate a SHA-224 hash of any text instantly.
+- [SHA-256 Hash Generator](https://letitedit.com/media-and-motion/sha-256-hash-generator/): Generate a SHA-256 hash, with optional HMAC key.
+- [SHA-384 Hash Generator](https://letitedit.com/media-and-motion/sha-384-hash-generator/): Generate a SHA-384 hash, with optional HMAC key.
+- [SHA-512 Hash Generator](https://letitedit.com/media-and-motion/sha-512-hash-generator/): Generate a SHA-512 hash, with optional HMAC key.
+- [SHA-1 Hash Generator](https://letitedit.com/media-and-motion/sha-1-hash-generator/): Generate a SHA-1 hash for legacy checksums.
+- [MD5 Hash Generator with Salt](https://letitedit.com/media-and-motion/md5-hash-generator/): Generate an MD5 hash with an optional salt before or after your text.
+- [Camel Case Converter](https://letitedit.com/media-and-motion/camel-case-converter/): Convert any text to camelCase for variables and keys.
+- [Constant Case Converter](https://letitedit.com/media-and-motion/constant-case-converter/): Convert any text to CONSTANT_CASE for constants and env vars.
+- [Dot Case Converter](https://letitedit.com/media-and-motion/dot-case-converter/): Convert any text to dot.case for config keys.
+- [Snake Case Converter](https://letitedit.com/media-and-motion/snake-case-converter/): Convert any text to snake_case for Python, SQL and filenames.
+- [AP Case Converter](https://letitedit.com/media-and-motion/ap-case-converter/): Convert headlines to AP title case, keeping small words lowercase.
+- [Handwriting to Font Converter](https://letitedit.com/media-and-motion/handwriting-to-font-converter/): Draw each letter in your own handwriting and export a letter sheet, SVG sprite and stroke data.
 
 ## Live categories
 
@@ -279,6 +306,6 @@ Canonical site: https://letitedit.com/
 ## Notes
 
 - Tool pages document their own formats, limits and processing behaviour.
-- 198 tools are live across 15 categories. Roadmap categories are not promoted in navigation and are not indexed until they contain a live tool.
+- 225 tools are live across 15 categories. Roadmap categories are not promoted in navigation and are not indexed until they contain a live tool.
 - XML sitemap: https://letitedit.com/sitemap.xml
 - Robots policy: https://letitedit.com/robots.txt

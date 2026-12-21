@@ -209,9 +209,13 @@
     },
     'hash-generator': {
       sample: 'password123',
-      controls: [sel('algo', 'Algorithm', [['SHA-256', 'SHA-256'], ['SHA-1', 'SHA-1'], ['SHA-384', 'SHA-384'], ['SHA-512', 'SHA-512'], ['MD5', 'MD5 (legacy, not for passwords)']]),
+      controls: [sel('algo', 'Algorithm', [['SHA-256', 'SHA-256'], ['SHA-224', 'SHA-224'], ['SHA-1', 'SHA-1'], ['SHA-384', 'SHA-384'], ['SHA-512', 'SHA-512'], ['MD5', 'MD5 (legacy, not for passwords)']]),
         txt('hmacKey', 'HMAC key (optional, SHA only)', '', 'Leave empty for a plain hash')],
       compute: async function (input, o) {
+        if (o.algo === 'SHA-224') {
+          if (o.hmacKey) throw new Error('HMAC is available for SHA-256/384/512/1 here; clear the key for SHA-224.');
+          return C.sha224(input);
+        }
         if (o.algo === 'MD5') {
           if (o.hmacKey) throw new Error('HMAC is available for SHA algorithms here; clear the key for MD5.');
           return C.md5(input);
@@ -256,8 +260,17 @@
     },
     'jwt-decoder': {
       sample: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c',
-      controls: [txt('secret', 'HS256 secret (optional, to verify)', '', 'Leave empty to only decode')],
+      controls: [sel('mode', 'Mode', [['decode', 'Decode / verify token'], ['encode', 'Encode / sign payload (HS256)']]), txt('secret', 'HS256 secret (verify or sign)', '', 'Stays in your browser; never sent')],
       compute: async function (input, o) {
+        if (o.mode === 'encode') {
+          if (!o.secret) throw new Error('Enter an HS256 secret to sign the token. It stays in your browser.');
+          var signingInput = C.jwtSigningInput(input.trim() || '{}');
+          var signKey = await crypto.subtle.importKey('raw', new TextEncoder().encode(o.secret),
+            { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+          var sigBytes = new Uint8Array(await crypto.subtle.sign('HMAC', signKey, new TextEncoder().encode(signingInput)));
+          return { output: signingInput + '.' + C.base64UrlEncode(sigBytes),
+            stats: 'Signed locally with HS256. Anyone with the secret can verify — and forge — tokens, so keep it private.' };
+        }
         var decoded = C.jwtDecode(input);
         var lines = [
           'HEADER', JSON.stringify(decoded.header, null, 2), '',
@@ -484,6 +497,83 @@
       });
     } catch (e) { /* audio unavailable */ }
   }
+
+
+  /* Batch F: separate exact source pages sharing this workspace with presets.
+     Beautifiers/minifiers/hash/case pages from the source inventory. */
+  (function addPresetPages() {
+    var beautifiers = {
+      'html-beautifier': ['html', '<div class="card"><h2>Hello</h2><p>World</p></div>'],
+      'css-beautifier': ['css', '.card{color:#2563eb;padding:16px}.card h2{margin:0}'],
+      'javascript-beautifier': ['javascript', 'function greet(name) {\nif (name) {\nreturn "Hello " + name;\n}\nreturn "Hello";\n}'],
+      'json-beautifier': ['json', '{"name":"LetitEdit","free":true,"tools":198}'],
+      'graphql-beautifier': ['graphql', 'query {\nuser(id: 1) {\nname\nemail\n}\n}'],
+      'xml-beautifier': ['xml', '<catalog><book><title>Tools</title><price>0</price></book></catalog>'],
+      'typescript-beautifier': ['typescript', 'interface User {\nname: string;\nage: number;\n}'],
+      'scss-beautifier': ['scss', '.card{color:#2563eb;.title{font-weight:700}}'],
+      'babel-beautifier': ['babel', 'const greet = (name) => {\nreturn `Hello ${name}`;\n};'],
+      'markdown-beautifier': ['markdown', '# Title\n\n\n\nSome text with trailing spaces   \n\n- one\n- two'],
+      'yaml-beautifier': ['yaml', 'name: LetitEdit\nfree: true\ntools:\n  - image\n  - pdf'],
+      'elixir-beautifier': ['elixir', 'defmodule Greeter do\ndef hello(name) do\n"Hello " <> name\nend\nend'],
+      'plsql-beautifier': ['plsql', 'select id, name from users where active = 1 order by name;']
+    };
+    Object.keys(beautifiers).forEach(function (pageSlug) {
+      var lang = beautifiers[pageSlug][0];
+      TOOLS[pageSlug] = {
+        sample: beautifiers[pageSlug][1], fileInput: true,
+        controls: [sel('mode', 'Action', [['beautify', 'Beautify'], ['minify', 'Minify']])],
+        compute: function (input, o) { return C.formatCode(input, lang, o.mode); }
+      };
+    });
+    [['css-minifier', 'css', '.card { color: #2563eb; padding: 16px; }'],
+     ['html-minifier', 'html', '<div class="card">\n  <h2>Hello</h2>\n  <p>World</p>\n</div>']].forEach(function (row) {
+      TOOLS[row[0]] = {
+        sample: row[2], fileInput: true,
+        controls: [sel('mode', 'Action', [['minify', 'Minify'], ['beautify', 'Beautify']])],
+        compute: function (input, o) { return C.formatCode(input, row[1], o.mode); }
+      };
+    });
+    [['sha-224-hash-generator', 'SHA-224'], ['sha-256-hash-generator', 'SHA-256'],
+     ['sha-384-hash-generator', 'SHA-384'], ['sha-512-hash-generator', 'SHA-512'],
+     ['sha-1-hash-generator', 'SHA-1']].forEach(function (row) {
+      TOOLS[row[0]] = {
+        sample: 'password123',
+        controls: [txt('hmacKey', 'HMAC key (optional)', '', 'Leave empty for a plain hash')],
+        compute: async function (input, o) {
+          if (row[1] === 'SHA-224') {
+            if (o.hmacKey) throw new Error('HMAC is not offered for SHA-224 here; clear the key.');
+            return C.sha224(input);
+          }
+          var data = new TextEncoder().encode(input);
+          if (o.hmacKey) {
+            var key = await crypto.subtle.importKey('raw', new TextEncoder().encode(o.hmacKey),
+              { name: 'HMAC', hash: row[1] }, false, ['sign']);
+            return C.bytesToHex(await crypto.subtle.sign('HMAC', key, data));
+          }
+          return C.bytesToHex(await crypto.subtle.digest(row[1], data));
+        }
+      };
+    });
+    TOOLS['md5-hash-generator'] = {
+      sample: 'password123',
+      controls: [txt('salt', 'Salt (optional)', '', 'Appended before hashing'),
+        sel('saltPos', 'Salt position', [['after', 'After text'], ['before', 'Before text']])],
+      compute: function (input, o) {
+        var salted = o.saltPos === 'before' ? o.salt + input : input + o.salt;
+        return { output: C.md5(salted),
+          stats: 'MD5 is legacy and fast — never use it for passwords. Use a password hashing function instead.' };
+      }
+    };
+    [['camel-case-converter', 'camel'], ['constant-case-converter', 'constant'],
+     ['dot-case-converter', 'dot'], ['snake-case-converter', 'snake'],
+     ['ap-case-converter', 'ap']].forEach(function (row) {
+      TOOLS[row[0]] = {
+        sample: row[1] === 'ap' ? 'the lord of the rings: the fellowship of the ring' : 'the quick brown fox jumps over the lazy dog',
+        controls: [],
+        compute: function (input) { return C.convertCase(input, row[1]); }
+      };
+    });
+  })();
 
   var config = TOOLS[slug];
   if (!config) { host.innerHTML = '<p class="doc-hint">This tool is loading…</p>'; return; }
