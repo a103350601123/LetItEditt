@@ -14,7 +14,7 @@ body[data-cat="text"]{--pro-accent:#059669;--pro-accent-2:#34d399}
 body[data-cat="utility"]{--pro-accent:#4f46e5;--pro-accent-2:#818cf8}
 body[data-cat="developer"]{--pro-accent:#0f766e;--pro-accent-2:#2dd4bf}
 body[data-cat="social"]{--pro-accent:#db2777;--pro-accent-2:#f472b6}
-body[data-cat="generators"]{--pro-accent:#b45309;--pro-accent-2:#f59e0b}
+body[data-cat="generators"]{--pro-accent:#2563eb;--pro-accent-2:#60a5fa}
 body[data-cat="counters"]{--pro-accent:#0e7490;--pro-accent-2:#22d3ee}
 body[data-cat="games"]{--pro-accent:#be185d;--pro-accent-2:#fb7185}
 body[data-cat="device"]{--pro-accent:#334155;--pro-accent-2:#94a3b8}
@@ -173,4 +173,21 @@ body[data-cat="counters"] .bd-btn{min-height:64px;font-size:1.1rem}
   .pro-btn,.doc-btn,.bd-btn,.dt-btn,.cr-btn{transition:none}
   .bd-spinning{animation:none}
   .pro-toast{transition:opacity .2s}
+}
+
+/* Round 2: shell is a sibling of #workspace; align + never clip labels */
+.pro-bar,.pro-stats{width:min(1200px,calc(100% - 40px));margin-inline:auto}
+.pro-bar{margin-top:18px}
+.pro-bar-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pro-btn{white-space:nowrap;flex:none}
+.pro-bar-actions{flex-wrap:wrap;justify-content:flex-end}
+#workspace{scroll-margin-top:132px}
+#workspace.pro-expanded{position:fixed;inset:0;z-index:900;overflow:auto;background:var(--pro-surface-2);padding:18px;margin:0;width:100%}
+body.pro-expanded-lock{overflow:hidden}
+@media(max-width:720px){
+  .pro-bar,.pro-stats{width:calc(100% - 24px)}
+  .pro-bar{top:118px}
+  .pro-bar-actions{margin-left:0;width:100%}
+  .pro-btn{flex:1 1 auto;text-align:center}
+  #workspace{scroll-margin-top:150px}
 }

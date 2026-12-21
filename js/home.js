@@ -183,7 +183,7 @@
     }
     if (!indexBrandData()) {
       var brandScript = document.createElement('script');
-      brandScript.src = '/js/brand-data.js';
+      brandScript.src = '/js/brand-data.js?v=5a6a708763';
       brandScript.onload = function () {
         indexBrandData();
         if (searchInput && searchInput.value.trim()) renderQuery(searchInput.value);
@@ -362,6 +362,13 @@
       renderEntries(matches, tokens);
       setStatus(matches.length + (matches.length === 1 ? ' result' : ' results') + ' for ' + query.trim());
     }
+
+    /* Exposed for automated search simulation tests + debugging. */
+    window.LETITEDIT_HOME_SEARCH = {
+      findMatches: findMatches,
+      renderQuery: renderQuery,
+      indexSize: function () { return index.length; }
+    };
 
     function showSuggestions() {
       if (!results || !searchInput || searchInput.value.trim()) return;
