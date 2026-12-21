@@ -205,13 +205,13 @@ Canonical site: https://letitedit.com/
 
 ## Live categories
 
-- [Image & Photo Editing](https://letitedit.com/categories/image-photo-editing/): Edit, compress, resize and convert images in your browser: photo editor, exact-KB compressor, signature resizer, batch resizer and converter, HEIC to JPG and AI background removal with consent before upload.
-- [Video Editing](https://letitedit.com/categories/video-editing/): Explore LetitEdit video editing tools. Trim a video in your browser, keep or remove a section, and download a real MP4 or WebM file without uploading it.
-- [Social Media Design Tools](https://letitedit.com/categories/social-media-design-tools/): Eight live social media tools: YouTube thumbnail downloader and title generator, Instagram fonts, hashtag generator, post formatter, emoji picker, X character counter and TikTok captions.
-- [PDF & Document Editing](https://letitedit.com/categories/pdf-document-editing/): Eight live PDF and document tools: editor, merger, splitter, compressor, organizer, JPG-to-PDF, PDF-to-JPG and an ATS-friendly resume builder with PDF and DOCX export. All in your browser.
-- [Text & Writing Editing](https://letitedit.com/categories/text-writing-editing/): Twenty-two free text tools in your browser: word counter, case converter, text cleaner, diff checker, Morse and Braille translators, slug generator, handwriting converter and more.
-- [Developer Tools](https://letitedit.com/categories/web-code-editing/): Format, encode, hash, convert and debug code in your browser: Base64, JWT, regex, cron, color, CSS generators, JSON/CSV/XML/YAML converters and more. Local processing, no sign-up.
-- [QR, Barcode & Utility Design](https://letitedit.com/categories/qr-barcode-utility-design/): Four live browser utilities: a static QR code generator for Wi-Fi, vCard and WhatsApp, a JSON formatter and validator, an exact age calculator and a credit-weighted CGPA calculator. All local, no account.
+- [Image & Photo Editing](https://letitedit.com/categories/image-photo-editing/): 30 free Image & Photo tools that run in your browser. No sign-up.
+- [Video Editing](https://letitedit.com/categories/video-editing/): 11 free Video tools that run in your browser. No sign-up.
+- [PDF & Document Editing](https://letitedit.com/categories/pdf-document-editing/): 2 free PDF & Documents tools that run in your browser. No sign-up.
+- [Text & Writing Editing](https://letitedit.com/categories/text-writing-editing/): 25 free Text & Writing tools that run in your browser. No sign-up.
+- [QR, Barcode & Utility Design](https://letitedit.com/categories/qr-barcode-utility-design/): 2 free QR & Utilities tools that run in your browser. No sign-up.
+- [Developer Tools](https://letitedit.com/categories/web-code-editing/): 60 free Developer tools that run in your browser. No sign-up.
+- [Social Media Design Tools](https://letitedit.com/categories/social-media-design-tools/): 11 free Social Media tools that run in your browser. No sign-up.
 - [Generators](https://letitedit.com/categories/generators/): Invoices, quotations, random names, numbers, words and identities — generated instantly in your browser.
 - [Counters & Calculators](https://letitedit.com/categories/counters-calculators/): Tally, prayer and automatic counters plus small everyday calculators that work with one tap.
 - [Games & Fun](https://letitedit.com/categories/games-fun/): Dice, coins, a spinning wheel, Tetris-style blocks and other quick browser games — no download, no sign-up.
