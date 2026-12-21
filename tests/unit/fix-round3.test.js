@@ -85,6 +85,10 @@ describe('fix round 3', () => {
     expect(js).toContain("['Spins', String(plays)]");
     expect(js).toContain("['Last winner'");
     expect(js).toContain('Winner:\\s*(.+)');
+    // Spin counting must run in capture phase: the wheel handler
+    // disables/relabels its button before bubble listeners fire.
+    expect(js).toContain('Capture phase: the wheel');
+    expect(js).toMatch(/plays\+\+;\s*\n\s*queueStats\(\);\s*\n\s*}\s*\n\s*}, true\);/);
   });
 
   it('invoice status: live grand total with correct label, never subtotal', () => {
