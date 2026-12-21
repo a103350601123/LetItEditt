@@ -99,7 +99,7 @@ const tools = [
     title: 'Favicon Generator — ICO & PNG Sizes 16 to 512 | LetitEdit',
     meta: 'Generate a complete favicon set from one image: ICO plus PNG sizes 16, 32, 48, 64, 128, 180, 192 and 512 in a ZIP, with HTML snippet. Free, local.',
     h1: 'Generate every favicon size from one image',
-    lede: 'Upload a logo or draw on a square canvas and download a complete favicon package: multi-size ICO, PNGs for browsers, Apple touch icon and PWA, plus the HTML to paste into your site.',
+    lede: 'Upload a logo, use an emoji or letters, draw on the canvas, or load an image URL, then download a complete favicon package: multi-size ICO, PNGs for browsers, Apple touch icon and PWA, plus the HTML to paste into your site.',
     keywords: ['favicon generator', 'ico generator', 'favicon from image', 'apple touch icon generator', 'pwa icon generator'],
     description: 'Generate ICO and PNG favicons in all standard sizes from one image, with HTML snippet and ZIP download. Local processing.',
     related: ['image-resizer', 'qr-code-generator', 'image-converter', 'add-border-to-image']
@@ -200,13 +200,13 @@ const tools = [
     title: 'Subtitle Generator — Create SRT & VTT Captions Online | LetitEdit',
     meta: 'Create and edit subtitles with a caption timeline editor. Import SRT/VTT, add cues while watching your video, export SRT or WebVTT. Free, local.',
     h1: 'Create subtitles for your video — SRT and VTT export',
-    lede: 'Load your video, add caption cues at the playhead, edit timing and text, then export standard SRT or WebVTT files for YouTube, TikTok and players. This is a manual caption editor — it does not fake automatic transcription.',
-    points: ['Caption cue editor', 'Import + export SRT/VTT', 'Video preview with playhead', 'Honest manual workflow'],
+    lede: 'Load your video, draft captions with browser speech recognition or add cues at the playhead, edit timing and text, export SRT/WebVTT, or burn captions into a WebM video.',
+    points: ['Auto-caption draft (microphone)', 'Import + export SRT/VTT', 'Burn-in WebM export', 'Video preview with playhead'],
     keywords: ['subtitle generator', 'srt generator online', 'create subtitles online', 'vtt editor', 'caption maker'],
-    description: 'Manual subtitle editor with video preview, cue timing, and SRT/WebVTT import/export. Local processing.',
+    description: 'Subtitle editor with speech-recognition caption draft, SRT/WebVTT import/export and burn-in WebM export.',
     limits: [
-      ['Manual captions', 'you type or paste the words; automatic speech transcription is not claimed. Import an existing SRT/VTT to edit it.'],
-      ['Burn-in', 'subtitles are exported as caption files, not burned into the video pixels.']
+      ['Auto-caption draft', 'browser speech recognition listens to your microphone (Chrome/Edge); audio may be processed by the browser vendor. Always correct the draft.'],
+      ['Burn-in', 'records in real time to WebM with captions drawn into the pixels; keep the tab open until the video ends.']
     ],
     related: ['video-trimmer', 'mp4-to-mp3', 'video-editor', 'voice-recorder']
   }),
