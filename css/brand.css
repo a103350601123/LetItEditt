@@ -250,3 +250,21 @@ html[data-theme="dark"] td{border-color:var(--border-soft)!important}
 .cat-page .page-head{background:linear-gradient(135deg,#08152f 0%,#102a63 46%,var(--cat,#1d4ed8) 130%)!important}
 .cat-hero-stat strong{color:#fff}
 .category-tile .tile-icon,.hp-category-card .hp-cat-icon{width:56px;height:56px}
+
+/* Dummy-look fix: real workspace reachable immediately on mobile. */
+.tool-jump{margin:16px 0 0}
+.tool-jump a{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:700}
+#workspace{scroll-margin-top:84px}
+html,body{overflow-x:clip}
+img,canvas,video,table{max-width:100%}
+@media(max-width:720px){
+  .doc-hero,.saas-hero{padding:20px 0 22px!important}
+  .doc-hero h1,.saas-hero h1{font-size:clamp(1.65rem,7.5vw,2.2rem)!important;margin:8px 0}
+  .doc-hero-lede,.saas-hero p{font-size:.95rem;line-height:1.55}
+  .doc-hero-points,.saas-hero-points{display:none!important}
+  .doc-hero-actions{margin-top:14px}
+  .doc-hero-actions a,.tool-jump a{min-height:48px}
+  .breadcrumbs{margin:10px auto 2px;font-size:.82rem}
+  button,.bd-btn,.doc-btn,input,select,textarea{min-height:44px}
+  .hp-hero{padding-top:28px}
+}
