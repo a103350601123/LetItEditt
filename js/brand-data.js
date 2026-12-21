@@ -2085,6 +2085,12 @@
 
 
 
+
+
+
+
+
+
   global.LETITEDIT_BRAND = data;
   if (typeof module !== 'undefined' && module.exports) module.exports = data;
 })(typeof window !== 'undefined' ? window : globalThis);

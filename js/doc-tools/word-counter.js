@@ -98,7 +98,7 @@ function updateScopeUI() {
     if (els.useSelection) els.useSelection.setAttribute('aria-pressed', 'true');
     if (els.useAll) els.useAll.setAttribute('aria-pressed', 'false');
   } else {
-    els.scope.innerHTML = '<span class="doc-chip">Entire text</span>';
+    els.scope.innerHTML = '';
     if (els.useSelection) els.useSelection.setAttribute('aria-pressed', 'false');
     if (els.useAll) els.useAll.setAttribute('aria-pressed', 'true');
   }
@@ -142,7 +142,7 @@ function classifyWords(text) {
     pronouns: 0, verbs: 0, nouns: 0, adjectives: 0, adverbs: 0,
     prepositions: 0, conjunctions: 0, determiners: 0, other: 0
   };
-  const examples = { pronouns: [], verbs: [], nouns: [], adjectives: [], adverbs: [] };
+  const examples = { pronouns: [], verbs: [], nouns: [], adjectives: [], adverbs: [], prepositions: [], conjunctions: [], determiners: [] };
   const addExample = (key, word) => {
     if (examples[key] && examples[key].length < 8 && !examples[key].includes(word)) examples[key].push(word);
   };
@@ -154,9 +154,9 @@ function classifyWords(text) {
     if (COMMON_ADJECTIVES.has(word) || (word.length > 5 && /(ful|less|ous|ive|able|ible|ish)$/.test(word))) {
       counts.adjectives += 1; addExample('adjectives', word); continue;
     }
-    if (PREPOSITIONS.has(word)) { counts.prepositions += 1; continue; }
-    if (CONJUNCTIONS.has(word)) { counts.conjunctions += 1; continue; }
-    if (DETERMINERS.has(word)) { counts.determiners += 1; continue; }
+    if (PREPOSITIONS.has(word)) { counts.prepositions += 1; addExample('prepositions', word); continue; }
+    if (CONJUNCTIONS.has(word)) { counts.conjunctions += 1; addExample('conjunctions', word); continue; }
+    if (DETERMINERS.has(word)) { counts.determiners += 1; addExample('determiners', word); continue; }
     if (/^\d+$/.test(word)) { counts.other += 1; continue; }
     if (/(tion|sion|ment|ness|ity|ship|ance|ence|ism|ist|er|or)$/.test(word) || word.length > 2) {
       counts.nouns += 1; addExample('nouns', word);
@@ -258,9 +258,9 @@ function renderResults() {
     ['Nouns (estimate)', pos.counts.nouns, pos.examples.nouns],
     ['Adjectives (estimate)', pos.counts.adjectives, pos.examples.adjectives],
     ['Adverbs (estimate)', pos.counts.adverbs, pos.examples.adverbs],
-    ['Prepositions', pos.counts.prepositions, []],
-    ['Conjunctions', pos.counts.conjunctions, []],
-    ['Determiners', pos.counts.determiners, []]
+    ['Prepositions', pos.counts.prepositions, pos.examples.prepositions],
+    ['Conjunctions', pos.counts.conjunctions, pos.examples.conjunctions],
+    ['Determiners', pos.counts.determiners, pos.examples.determiners]
   ].map(([label, count, examples]) => `
     <tr><td>${label}</td><td class="num">${formatNumber(count)}</td><td class="doc-muted">${escapeHtml(examples.join(', ')) || '—'}</td></tr>`).join('');
   const punctuationRows = punctuation.map((item) => `<tr><td>${escapeHtml(item.label)}</td><td class="num">${formatNumber(item.count)}</td></tr>`).join('');

@@ -369,7 +369,9 @@
     spin.addEventListener('click', function () {
       var list = lines(entries.value);
       if (list.length < 2) { showError(err, new Error('Add at least 2 entries, one per line.')); return; }
-      if (spinning) return; spinning = true; showError(err, null); out.innerHTML = '';
+      if (spinning) return; spinning = true; showError(err, null);
+      spin.disabled = true; spin.textContent = 'Spinning…'; spin.setAttribute('aria-busy', 'true');
+      out.innerHTML = ''; out.appendChild(el('p', 'bd-hint bd-spinning', 'Spinning the wheel…'));
       var target = angle + Math.PI * 2 * (5 + Math.random() * 3) + Math.random() * Math.PI * 2;
       var start = performance.now(), from = angle;
       (function frame(now) {
@@ -378,9 +380,11 @@
         if (t < 1) requestAnimationFrame(frame);
         else {
           spinning = false;
+          spin.disabled = false; spin.textContent = 'Spin again'; spin.removeAttribute('aria-busy');
           var slice = Math.PI * 2 / list.length;
           var pointer = ((Math.PI * 1.5 - angle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
-          bigResult(out, list[Math.floor(pointer / slice) % list.length], 'Winner from ' + list.length + ' entries.');
+          var winner = list[Math.floor(pointer / slice) % list.length];
+          bigResult(out, '🏆 Winner: ' + winner, 'Chosen from ' + list.length + ' entries. Spin again for another pick.');
         }
       })(start);
     });

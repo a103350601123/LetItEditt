@@ -150,9 +150,46 @@
       if (window.innerWidth > 980) closeNav();
     });
 
-    /* ---------- Search index from real cards ---------- */
-
+    /* ---------- Search index: ALL tools + categories from brand data ----------
+       Featured cards alone made most tools unsearchable ("Case Converter"
+       returned no match). Brand data is the single source of truth; DOM
+       cards only enrich keywords/icons. */
     var index = [];
+    var indexedUrls = {};
+    function addEntry(entry) {
+      if (!entry.title || !entry.url || indexedUrls[entry.url]) return;
+      indexedUrls[entry.url] = true;
+      entry.titleLower = entry.title.toLowerCase();
+      entry.descLower = (entry.desc || '').toLowerCase();
+      entry.keys = (entry.keys || '').toLowerCase();
+      index.push(entry);
+    }
+    function indexBrandData() {
+      var brand = window.LETITEDIT_BRAND;
+      if (!brand) return false;
+      var catName = {};
+      (brand.categories || []).forEach(function (c) {
+        catName[c.id] = c.full;
+        addEntry({ title: c.full, desc: c.count + ' free tools', keys: c.name + ' ' + c.full, type: 'category', url: c.path, icon: null });
+      });
+      (brand.tools || []).forEach(function (t) {
+        addEntry({
+          title: t.name, desc: t.desc || '',
+          keys: t.slug.replace(/-/g, ' ') + ' ' + (catName[t.cat] || '') + ' ' + (t.catName || ''),
+          type: 'tool', url: t.path, icon: null
+        });
+      });
+      return index.length > 0;
+    }
+    if (!indexBrandData()) {
+      var brandScript = document.createElement('script');
+      brandScript.src = '/js/brand-data.js';
+      brandScript.onload = function () {
+        indexBrandData();
+        if (searchInput && searchInput.value.trim()) renderQuery(searchInput.value);
+      };
+      document.head.appendChild(brandScript);
+    }
     document.querySelectorAll('[data-search-type]').forEach(function (card) {
       var titleNode = card.querySelector('.hp-tool-title, .hp-cat-name');
       var descNode = card.querySelector('.hp-tool-desc, .hp-cat-desc');
@@ -162,15 +199,17 @@
       var href = card.getAttribute('href');
       if (!title || !href) return;
       var keys = (card.getAttribute('data-search-keys') || '').toLowerCase();
-      index.push({
-        title: title,
-        titleLower: title.toLowerCase(),
-        desc: desc,
-        descLower: desc.toLowerCase(),
-        keys: keys,
+      var existing = null;
+      for (var i = 0; i < index.length; i += 1) if (index[i].url === href) existing = index[i];
+      if (existing) {
+        existing.keys += ' ' + keys;
+        if (!existing.icon && iconNode) existing.icon = iconNode.cloneNode(true);
+        return;
+      }
+      addEntry({
+        title: title, desc: desc, keys: keys,
         type: card.getAttribute('data-search-type') || 'tool',
-        url: href,
-        icon: iconNode ? iconNode.cloneNode(true) : null
+        url: href, icon: iconNode ? iconNode.cloneNode(true) : null
       });
     });
 

@@ -11,8 +11,11 @@
   function esc(s) { return C.escapeHtml(String(s == null ? '' : s)); }
   function statsFor(text) {
     var s = String(text || '');
-    return s.length + ' characters · ' + (s ? s.split('\n').length : 0) + ' lines · ' +
-      (s.trim() ? s.trim().split(/\s+/).length : 0) + ' words';
+    var lines = s ? s.split('\n').length : 0;
+    var words = s.trim() ? s.trim().split(/\s+/).length : 0;
+    var plural = function (n, one, many) { return n + ' ' + (n === 1 ? one : many); };
+    return plural(s.length, 'character', 'characters') + ' · ' +
+      plural(lines, 'line', 'lines') + ' · ' + plural(words, 'word', 'words');
   }
   var sel = function (id, label, options, value) {
     return { id: id, label: label, type: 'select', options: options, value: value || options[0][0] };
