@@ -67,6 +67,7 @@
 {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://letitedit.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://letitedit.com/categories/"},{"@type":"ListItem","position":3,"name":"Text & Writing Editing","item":"https://letitedit.com/categories/text-writing-editing/"},{"@type":"ListItem","position":4,"name":"Text to Handwriting Converter","item":"https://letitedit.com/media-and-motion/text-to-handwriting/"}]},{"@type":"SoftwareApplication","name":"Text to Handwriting Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern browser","url":"https://letitedit.com/media-and-motion/text-to-handwriting/","description":"Convert typed text, DOCX or PDF into realistic handwritten pages. Choose from 122 open-licence handwriting fonts and 20 paper designs, write in Arabic, Urdu, Persian, Hebrew, Chinese, Japanese, Korean, Hindi, Bengali, Russian and other scripts with automatic right-to-left layout, preview every page and download a PDF.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["122 open-licence handwriting fonts","Automatic LTR/RTL direction detection","Arabic, Urdu, Persian, Hebrew, CJK and Indic script support","Local custom font upload (TTF, OTF, WOFF, WOFF2)","20 paper and notebook designs","TXT, DOCX and text-based PDF import","Multi-page preview","Pen, spacing, margin and ink controls","A4 and US Letter page sizes","High-resolution PDF and PNG export","Local browser-side rendering"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the exported handwriting real text?","acceptedAnswer":{"@type":"Answer","text":"No. The handwriting is drawn on a canvas and embedded in the PDF as page images. It looks like the preview and prints at high resolution, but the letters cannot be selected, searched or edited as text."}},{"@type":"Question","name":"Are the fonts free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. The catalogue uses Google Fonts families released under the SIL Open Font License or a compatible open licence."}},{"@type":"Question","name":"Can I use this for Arabic, Hebrew or Chinese?","acceptedAnswer":{"@type":"Answer","text":"Yes, within the limits of the selected font. The tool detects the writing direction and the scripts in your text and switches the layout automatically, including a right-aligned red margin for right-to-left languages. The catalogue includes dedicated Arabic, Urdu, Persian, Chinese, Japanese, Korean, Hindi, Bengali and Punjabi handwriting families. If the selected font does not contain your characters, the tool warns you, suggests a covering font and uses a system fallback so no text disappears. You can also upload your own TTF, OTF, WOFF or WOFF2 font, which stays in your browser."}},{"@type":"Question","name":"Why does the PDF take a moment to build?","acceptedAnswer":{"@type":"Answer","text":"Every page is rendered at 1240 by 1754 pixels for A4 or 1275 by 1650 pixels for US Letter before the PDF is assembled. Long documents take longer and use more memory. The tool stops before 60 pages."}},{"@type":"Question","name":"Can I import a scanned PDF?","acceptedAnswer":{"@type":"Answer","text":"Not directly. A scanned PDF has no selectable text layer. Run OCR first, then import the searchable PDF or paste the recognised text."}},{"@type":"Question","name":"Does the tool upload my document?","acceptedAnswer":{"@type":"Answer","text":"No. Text, DOCX and PDF files are processed in the browser. The only network request is to Google Fonts when you choose a handwriting family. The document contents are not sent with that request."}}]}]}
 </script>
 <link rel="stylesheet" href="/css/brand.css">
+<link rel="stylesheet" href="/css/workspace-pro.css">
 </head>
 <body class="tool-page saas-tool doc-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -179,6 +180,7 @@
       <li>TXT, DOCX and PDF import</li>
       <li>Multi-page PDF export</li>
     </ul>
+      <p class="tool-jump"><a class="doc-btn doc-btn-primary" href="#workspace" data-jump-workspace>Use the Text to Handwriting Converter now ↓</a></p>
   </div>
 </section>
 
@@ -551,5 +553,6 @@
 <script type="module" src="../../js/doc-tools/text-to-handwriting.js"></script>
 <script src="/js/brand-data.js" defer></script>
 <script src="/js/brand.js" defer></script>
+<script src="/js/workspace-pro.js" defer></script>
 </body>
 </html>
